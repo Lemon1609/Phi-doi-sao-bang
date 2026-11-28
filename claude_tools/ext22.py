@@ -19,6 +19,10 @@ for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','nen24img','*.webp'))):NAMED[base64.b64encode(open(_f,'rb').read()).decode()]='bg/'+os.path.basename(_f)
 # V2.4-C: 3 VFX Xung Kích → www/assets/fx/, huy hiệu + 2 rương → www/assets/ui/
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','v24cimg','*.webp'))):NAMED[base64.b64encode(open(_f,'rb').read()).decode()]=('fx/' if os.path.basename(_f).startswith('fx_') else 'ui/')+os.path.basename(_f)
+# V2.4-D: 8 sprite trang bị & hiệu ứng (src/v24dimg) → www/assets/fx/
+for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','v24dimg','*.webp'))):NAMED[base64.b64encode(open(_f,'rb').read()).decode()]='fx/'+os.path.basename(_f)
+# V2.4 VKTT 1 màn: nền hangar (src/vk24img) → www/assets/ui/
+for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','vk24img','*.webp'))):NAMED[base64.b64encode(open(_f,'rb').read()).decode()]='ui/'+os.path.basename(_f)
 # V2.3 U4: 8 hiệu ứng trận VKTT (src/u4fx) → www/assets/fx/
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','u4fx','*.webp'))):NAMED[base64.b64encode(open(_f,'rb').read()).decode()]='fx/'+os.path.basename(_f)
 seen={};st={'files':0,'refs':0,'uniq':0,'bytes_b64':0,'bytes_bin':0,'kept_small':0}
@@ -26,7 +30,7 @@ def proc(path,prefix):
   s=open(path,encoding='utf-8').read();b0=len(s.encode('utf-8'))
   def sub(m):
     b=m.group(2)
-    if len(b)<MIN:st['kept_small']+=1;return m.group(0)
+    if len(b)<MIN and b not in NAMED:st['kept_small']+=1;return m.group(0)
     if b in NAMED:
       fn=NAMED[b];os.makedirs(os.path.join(W,'assets',os.path.dirname(fn)),exist_ok=True)
       if fn not in seen:raw=base64.b64decode(b);open(os.path.join(W,'assets',fn),'wb').write(raw);seen[fn]=len(raw);st['uniq']+=1;st['bytes_bin']+=len(raw)

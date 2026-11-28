@@ -56,7 +56,7 @@ def modules():
     """khối mô-đun chèn (đầu <head> cho perf24, cuối <body> cho phần còn lại)"""
     head='<script id="perf24-js">'+rd('src/perf24.js')+'</script>'
     tail=''
-    for f,sid in (('src/v24.js','v24-js'),('src/snd24.js','snd24-js'),('src/v24c.js','v24c-js'),('src/v24d.js','v24d-js')):
+    for f,sid in (('src/v24.js','v24-js'),('src/snd24.js','snd24-js'),('src/v24c.js','v24c-js'),('src/v24d.js','v24d-js'),('src/vk24.js','vk24-js'),('src/p25.js','p25-js')):
         if os.path.exists(os.path.join(ROOT,f)):
             if f=='src/v24.js' and os.path.isdir(os.path.join(ROOT,'src/wing24img')):
                 import base64
@@ -71,6 +71,10 @@ def modules():
                 import base64
                 IM={k[:-5]:'data:image/webp;base64,'+base64.b64encode(open(os.path.join(ROOT,'src/v24dimg',k),'rb').read()).decode() for k in sorted(os.listdir(os.path.join(ROOT,'src/v24dimg'))) if k.endswith('.webp')}
                 tail+='<script id="v24d-img-js">window.V24D_IMG='+json.dumps(IM,separators=(',',':'))+';</script>'
+            if f=='src/vk24.js' and os.path.isdir(os.path.join(ROOT,'src/vk24img')):
+                import base64
+                IM={k[:-5]:'data:image/webp;base64,'+base64.b64encode(open(os.path.join(ROOT,'src/vk24img',k),'rb').read()).decode() for k in sorted(os.listdir(os.path.join(ROOT,'src/vk24img'))) if k.endswith('.webp')}
+                tail+='<script id="vk24-img-js">window.VK24_IMG='+json.dumps(IM,separators=(',',':'))+';</script>'
             css=f[:-3]+'.css'
             if os.path.exists(os.path.join(ROOT,css)):tail+='<style id="'+sid[:-3]+'-css">'+rd(css)+'</style>'
             tail+='<script id="'+sid+'">'+rd(f)+'</script>'

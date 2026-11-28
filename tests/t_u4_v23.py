@@ -140,6 +140,38 @@ with sync_playwright() as p:
   # ---------- 5. Vô tận: hệ số điểm không đổi ----------
   e=pg.evaluate("(W)=>{const gm=gameMode;gameMode='endless';const g=()=>{try{return [gameMode,multiplier()]}catch(x){return ['?',String(x)]}};const a=g();U4V23S.quickFit(W);Ult72._set({main:'hunter',sup:['web','world']});const b=g();U4V23S.quickOff(W);const c=g();gameMode=gm;return {a,b,c,src:/U4V23|Chip72|Ult72/.test(String(multiplier))}}",W)
   ck('VKTT + mô-đun cộng 0 hệ số điểm Vô tận: multiplier() giống hệt khi đổi đội hình / lắp / tháo',e['a']==e['b']==e['c'] and not e['src'],e)
+  # ---------- 5b. V2.4 · VKTT 1 màn (vk24) ----------
+  if pg.evaluate("()=>typeof VK24S!=='undefined'"):
+    pg.evaluate("()=>{document.querySelectorAll('#u4m').forEach(e=>e.hidden=true);Ult72._set({w:{world:{own:1,r:10,lv:62,sh:30},fortress:{own:1,r:6,lv:40,sh:0},hunter:{own:1,r:3,lv:20,sh:0}},main:'world',sup:['fortress','hunter'],th:500});Ult72.open()}");pg.wait_for_timeout(1400)
+    FIT="""()=>{const v=document.querySelector('.u72 .vk24');if(!v)return null;const u=document.querySelector('.u72');const c=v.querySelector('.v4col'),bg=v.querySelector('.v4bg').getBoundingClientRect(),pl=v.querySelector('.v4plate').getBoundingClientRect(),pb=v.querySelector('.v4plate b').getBoundingClientRect();
+      const mid=v.querySelector('.v4mid').getBoundingClientRect(),bot=v.querySelector('.v4bot').getBoundingClientRect(),p=v.querySelector('.v4p').getBoundingClientRect(),mt=v.querySelector('.v4mt').getBoundingClientRect(),top=v.querySelector('.v4rs').getBoundingClientRect();
+      const W=bg.width,ey=bg.top+W*.7364,ex=bg.left+W/2;const out=[...v.querySelectorAll('.v4bot button,.v4s,.v4hd,.v4nv')].filter(b=>{const r=b.getBoundingClientRect();return r.bottom>innerHeight+.5||r.top<0||r.left<-.5||r.right>innerWidth+.5}).length;
+      return {vw:innerWidth,vh:innerHeight,scrU:u.scrollHeight-u.clientHeight,scrC:c.scrollHeight-c.clientHeight,dy:Math.round(Math.abs((pb.top+pb.bottom)/2-ey)*10)/10,dx:Math.round(Math.abs((pb.left+pb.right)/2-ex)*10)/10,fitTxt:pb.width<=pl.width,
+       gapMid:Math.round(bot.top-Math.max(p.bottom,mt.bottom)),gapTop:Math.round(p.top-pl.bottom),out,rows:v.querySelectorAll('.v4p li').length,vt:/V\u00f4 t\u1eadn|VÔ TẬN/i.test(v.querySelector('.v4p').textContent)}}"""
+    fits={}
+    for vw,vh in ((390,844),(393,873),(360,640)):
+      cx2=br.new_context(viewport={'width':vw,'height':vh});p2=cx2.new_page();p2.set_default_timeout(180000);p2.goto('file://'+os.path.abspath(HTML)+'?nopop',wait_until='domcontentloaded');p2.wait_for_timeout(9000)
+      try:
+        p2.evaluate(CLEAN);p2.evaluate("()=>{Ult72._set({gift:1,w:{world:{own:1,r:10,lv:62,sh:30},fortress:{own:1,r:6,lv:40,sh:0},hunter:{own:1,r:3,lv:20,sh:0}},main:'world',sup:['fortress','hunter'],th:500});Ult72.open()}");p2.wait_for_timeout(1500)
+        fits['%dx%d'%(vw,vh)]=p2.evaluate(FIT)
+      except Exception as ex:fits['%dx%d'%(vw,vh)]={'err':str(ex)[:200]}
+      cx2.close()
+    okf=all(f and 'err' not in f and f['scrU']<=1 and f['scrC']<=1 and f['out']==0 and f['gapMid']>=4 and f['gapTop']>=0 for f in fits.values())
+    ck('VKTT 1 màn: vừa 9:16 (390×844), 20:9 (393×873), 16:9 (360×640) không cuộn, không nút nào ra ngoài màn, bảng không đè thanh đáy',okf,fits)
+    okp=all(f and 'err' not in f and f['dy']<=2 and f['dx']<=2 and f['fitTxt'] for f in fits.values())
+    ck('Tên VKTT nằm đúng tấm bạc của nền (lệch ≤ 2 px cả 3 tỉ lệ), không tràn tấm',okp,{k:(v and [v['dx'],v['dy'],v['fitTxt']]) for k,v in fits.items()})
+    ck('Bảng BIẾN ĐỔI THUỘC TÍNH 4 dòng (Cấp độ · Công · Máu/Giáp · Nội tại), không có dòng điểm Vô tận',all('err' not in f and f['rows']==4 and not f['vt'] for f in fits.values()),{k:v.get('rows') for k,v in fits.items()})
+    bt=pg.evaluate("""async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));const q=s=>document.querySelector('.u72 .vk24 '+s);const o={};
+      o.c0=Ult72.cur();q('[data-v4=nav][data-d="1"]').click();await w(500);o.c1=Ult72.cur();q('[data-v4=nav][data-d="-1"]').click();await w(500);o.c2=Ult72.cur();
+      try{Progress.setLocked(false);Progress.grantCredits(200000)}catch(e){o.ge=String(e)};Ult72._set({th:500});Ult72.render();await w(500);const d0=VK24S.data();o.d0=[d0.mode,d0.ok,d0.cr,d0.lc,d0.st.th];const l0=Ult72.state().w[o.c2].lv;q('[data-v4=go]').click();await w(600);o.lv=[l0,Ult72.state().w[o.c2].lv];
+      q('[data-v4=guide]').click();await w(300);const g=q('.v4g');o.guide=g?[...g.querySelectorAll('p b')].map(b=>b.textContent.split(' ')[0]).join('|'):null;q('.v4gh button').click();await w(300);o.gclose=!q('.v4g');
+      const C=Ult72.C,cur=Ult72.cur(),r=Ult72.state().w[cur].r;Ult72._set({w:{[cur]:{lv:C.cap[r]}}});Ult72.render();await w(600);const go=q('[data-v4=go]');o.pro=[go.className.includes('pro'),go.firstChild.textContent];
+      q('[data-v4=mod]').click();await w(700);const m=document.getElementById('u4m');o.mod=!!(m&&!m.hidden);try{U4V23S.close()}catch{};await w(400);
+      o.vk=!!q('.v4col');q('[data-v4=back]').click();await w(600);const u=document.querySelector('.u72');o.back=!u||u.hidden||!u.classList.contains('srm');return o}""")
+    ck('Nút VKTT 1 màn: ‹ › đổi VKTT, NÂNG CẤP +1 cấp, HƯỚNG DẪN mở 3 mục + ✕ đóng, đủ cấp → ĐỘT PHÁ vàng cam, MÔ-ĐUN mở bảng Mô-đun, VỀ đóng màn',
+       bt['c1']!=bt['c0'] and bt['c2']==bt['c0'] and bt['lv'][1]==bt['lv'][0]+1 and bt['guide'] and bt['guide'].startswith('CHỦ|TỐI|NỘI') and bt['gclose'] and bt['pro'][0] and bt['pro'][1].startswith('ĐỘT PHÁ') and bt['mod'] and bt['back'],bt)
+    of=pg.evaluate("async()=>{window.VK24=false;Ult72.open();await new Promise(r=>setTimeout(r,900));const a=!!document.querySelector('.u72 .vk24');const b=!!document.querySelector('.u72.srm .sr.u4sr');window.VK24=undefined;document.querySelectorAll('.u72').forEach(e=>e.hidden=true);return {vk:a,u4:b}}")
+    ck('Tắt window.VK24=false → về màn U4 cũ',not of['vk'] and of['u4'],of)
   # ---------- 6. đồ họa giao diện ----------
   pg.reload();pg.wait_for_timeout(6500);pg.evaluate(CLEAN);pg.wait_for_timeout(1200)
   pg.evaluate("()=>{Ult72.open();return 0}");pg.wait_for_timeout(1200)
