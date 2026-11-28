@@ -8,7 +8,7 @@
 //   Vô tận chỉ hút HÌNH (bóng sáng bay về tàu, viên thật để nguyên) → điểm Vô tận 0 % thay đổi.
 //   Pha bứt tốc đầu trận Vô tận: 1,6 s đầu chỉ hiện nón + lửa + nền ×2,4 (chỉ hình).
 //  Laser dọc: 0,75 s cuối giai đoạn báo trước → đường ngắm đỏ mảnh + tam giác ⚠ nhấp nháy sát đỉnh + bíp (SND24S) ; lúc bắn thêm lõi trắng.
-//  Đạn boss: chấm lõi trắng sắc giữa mỗi viên khi có boss (nổi trên nền Dung Nham / Băng).
+//  Đạn địch: chấm lõi trắng sắc giữa mỗi viên (V2.4-D P0-5: cả đợt quái thường, trước chỉ khi có boss) — nổi trên nền Dung Nham / Băng.
 //  Kết trận: lật rương ở lưới VẬT PHẨM ĐẠT ĐƯỢC (rung → chớp → mở → quà nảy lần lượt; chạm để bỏ qua). Huy hiệu CHIẾN THẮNG vẽ trong v24.js.
 //  Tắt: window.V24C=false · riêng BLITZ24=false · LASER24=false · CORE24=false · CHEST24=false · BOSSXL24=false (boss 68–80 %, build).
 (()=>{
@@ -72,7 +72,7 @@
   if(on('LASER24')){g.globalCompositeOperation='lighter';try{for(const b of beams){if(!b||!(b.age>=b.warn)||b.age>b.warn+(b.duration||1))continue;const w=Math.max(4,(b.width||18)*.3),y0=Math.max(0,b.y||0),fl=.9+.1*Math.sin(t*50);g.globalAlpha=.85*fl;g.fillStyle='#ffffff';g.fillRect(b.x-w/2,y0,w,H-y0);g.globalAlpha=.35*fl;g.fillRect(b.x-w,y0,w*2,H-y0);}}catch{}}
   g.globalCompositeOperation='source-over';
   // lõi trắng đạn boss
-  if(on('CORE24')){let bo=null;try{bo=boss;}catch{}if(bo&&!bo.dead){const d=dot();g.globalAlpha=.95;try{for(const b of bullets){if(!b||b.dead)continue;const R=Math.max(2.6,Math.min(6,(b.r||4)*.5));g.drawImage(d,b.x-R,b.y-R,R*2,R*2);}}catch{}}}
+  if(on('CORE24')){let bo=null;try{bo=boss;}catch{}if((bo&&!bo.dead)||window.CORE25!==false){/* V2.4-D P0-5: lõi trắng cả đợt quái thường (tắt CORE25=false → chỉ khi có boss) */const d=dot();g.globalAlpha=.95;try{for(const b of bullets){if(!b||b.dead)continue;const R=Math.max(2.6,Math.min(6,(b.r||4)*.5));g.drawImage(d,b.x-R,b.y-R,R*2,R*2);}}catch{}}}
   g.restore();}
  // ---------- laser dọc ----------
  function hookBeam(){try{if(typeof Bosses28==='undefined'||!Bosses28.drawBeam||Bosses28.drawBeam.__v24c)return;const od=Bosses28.drawBeam;

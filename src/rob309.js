@@ -80,7 +80,7 @@ const RobUlt309=(()=>{
  function draw(i,u,t){const g=ctx,[c1,c2]=COL[i]||COL[0],px=player.x,py=player.y,E21=k=>{try{return window.Evo21?Evo21.rob(k):1;}catch{return 1;}},fade=Math.min(1,u*6,(1-u)*5)*E21('ultA'),zk=E21('ult');
   const m21=E21M(),usp=window.Evo21?Evo21.robUlt(i):null;
   if(usp){/* V2.1: Tuyệt kỹ E tranh GPT, phủ +20 % từ +3, +6 xóa đạn địch trong vùng quét */const cov=E21V([1,1.2,1.2,1.3],1),ww=W*.95*cov,hh=ww*usp.naturalHeight/usp.naturalWidth,yy=py-40-hh*(.35+.55*Math.min(1,u*1.6));
-   g.save();g.globalCompositeOperation='lighter';g.globalAlpha=Math.min(1,fade*1.1);g.drawImage(usp,px-ww/2,yy,ww,hh);if(m21>=1){g.globalAlpha=fade*.3;g.drawImage(usp,px-ww*.55,yy-hh*.05,ww*1.1,hh*1.1);}g.restore();
+   const k25=(i===0&&window.E25!==false)?1:0;/* V2.4-D P0-5: CT1 quầng E dịu hơn (lõi ×0,82, rìa .30→.14) để thấy đạn địch */g.save();g.globalCompositeOperation='lighter';g.globalAlpha=Math.min(k25?.82:1,fade*1.1*(k25?.82:1));g.drawImage(usp,px-ww/2,yy,ww,hh);if(m21>=1){g.globalAlpha=fade*(k25?.14:.3);g.drawImage(usp,px-ww*.55,yy-hh*.05,ww*1.1,hh*1.1);}g.restore();
    if(m21>=2&&mode==='play')try{bullets=bullets.filter(b=>!(b.y<py&&b.y>yy&&Math.abs(b.x-px)<ww/2));}catch{}
    if(u<.1)hz21=0;else if(u>.9&&!hz21&&m21>=2){hz21=1;try{const R0=fin21.r||(typeof activeRobot!=='undefined'?activeRobot:null),un=(()=>{try{return allyDamageScale()*gear.damage*1.25*Workshop.factor(R0.grade)*Workshop.levelFactor(R0);}catch{return 1;}})();Evo21.robHazard(i,px,yy,ww,hh,usp,un);}catch{}}/* V2.1 +6: vùng dư 1,2 s (#5 băng làm chậm đạn · #6 vệt lửa giữa làn 1,5 s) */
    if(i!==3)return;}

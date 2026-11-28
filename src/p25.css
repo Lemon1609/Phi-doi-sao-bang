@@ -1,0 +1,11 @@
+/* V2.4-D P0-4b · dải NÂNG LỰC NHANH ở màn THẤT BẠI (khung chrome Royal Blue, 0 backdrop-filter) */
+html body #overlay #rs .p25f{margin:10px 6px 8px;padding:8px 8px 10px;background:linear-gradient(180deg,rgba(29,79,166,.92),rgba(15,44,102,.92));box-shadow:inset 0 0 0 1.5px #8fd0ff;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+html body #overlay #rs .p25f .p25h{margin:0 0 7px;text-align:center;font:900 11px/1 'Be Vietnam Pro',Neo,sans-serif;letter-spacing:.12em;color:#ffd76a}
+html body #overlay #rs .p25f .p25r{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+html body #overlay #rs .p25f button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:92px;padding:8px 4px;border:0;border-radius:0;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);background:linear-gradient(180deg,#2f6fd0,#173f8a);box-shadow:inset 0 0 0 1px #a8dcff,inset 0 -3px 0 #0e2c63;color:#fff;cursor:pointer}
+html body #overlay #rs .p25f button i{width:36px;height:36px;background:center/contain no-repeat}
+html body #overlay #rs .p25f button b{font:900 12px/1 'Be Vietnam Pro',Neo,sans-serif;letter-spacing:.04em}
+html body #overlay #rs .p25f button small{font:600 9px/1.25 'Be Vietnam Pro',Neo,sans-serif;color:#cfe6ff;text-align:center}
+html body #overlay #rs .p25f button:first-child{background:linear-gradient(180deg,#ffe58a,#f0a020);box-shadow:inset 0 0 0 1px #fff3c0,inset 0 -3px 0 #a25a00;color:#3a1600}
+html body #overlay #rs .p25f button:first-child small{color:#5a2a00}
+html.p25lb body #cl78{display:none!important}
