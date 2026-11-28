@@ -49,11 +49,14 @@ SRC_PAIRS=[  # đã sửa trong src/*.js — chỉ dùng cho bản vá nhanh HTM
  ("const a=window.BG76??.28;","const a=(window.__dim24f!=null&&window.__dim24f===window.__f24)?0:(window.BG76??.28);",1),
  ("return {on,draw,state:()=>({on:on(),cur:S.cur>=0?NAMES[S.cur]:''","function full(){if(!on())return false;const t=biome();if(t<0||!im(NAMES[t]))return false;if(S.ft>0&&S.prev>=0&&!im(NAMES[S.prev]))return false;return true;}\n return {on,draw,full,state:()=>({on:on(),cur:S.cur>=0?NAMES[S.cur]:''",1),
 ]
+D_PAIRS=[
+ ("{const c183=typeof STAR183!=='undefined'&&STAR183(!!d.big,s);","{const c183=(window.V24DC&&V24DC(d,s))||(typeof STAR183!=='undefined'&&STAR183(!!d.big,s));",1),
+]
 def modules():
     """khối mô-đun chèn (đầu <head> cho perf24, cuối <body> cho phần còn lại)"""
     head='<script id="perf24-js">'+rd('src/perf24.js')+'</script>'
     tail=''
-    for f,sid in (('src/v24.js','v24-js'),('src/snd24.js','snd24-js'),('src/v24c.js','v24c-js')):
+    for f,sid in (('src/v24.js','v24-js'),('src/snd24.js','snd24-js'),('src/v24c.js','v24c-js'),('src/v24d.js','v24d-js')):
         if os.path.exists(os.path.join(ROOT,f)):
             if f=='src/v24.js' and os.path.isdir(os.path.join(ROOT,'src/wing24img')):
                 import base64
@@ -64,12 +67,17 @@ def modules():
                 import base64
                 IM={k[:-5]:'data:image/webp;base64,'+base64.b64encode(open(os.path.join(ROOT,'src/v24cimg',k),'rb').read()).decode() for k in sorted(os.listdir(os.path.join(ROOT,'src/v24cimg'))) if k.endswith('.webp')}
                 tail+='<script id="v24c-img-js">window.V24C_IMG='+json.dumps(IM,separators=(',',':'))+';</script>'
+            if f=='src/v24d.js' and os.path.isdir(os.path.join(ROOT,'src/v24dimg')):
+                import base64
+                IM={k[:-5]:'data:image/webp;base64,'+base64.b64encode(open(os.path.join(ROOT,'src/v24dimg',k),'rb').read()).decode() for k in sorted(os.listdir(os.path.join(ROOT,'src/v24dimg'))) if k.endswith('.webp')}
+                tail+='<script id="v24d-img-js">window.V24D_IMG='+json.dumps(IM,separators=(',',':'))+';</script>'
             css=f[:-3]+'.css'
             if os.path.exists(os.path.join(ROOT,css)):tail+='<style id="'+sid[:-3]+'-css">'+rd(css)+'</style>'
             tail+='<script id="'+sid+'">'+rd(f)+'</script>'
     return head,tail
 def apply_build(rep,get_h):
     for a,b,n in BASE_PAIRS:rep(a,b,n)
+    for a,b,n in D_PAIRS:rep(a,b,n)
     head,tail=modules()
     rep('</title>','</title>'+head,1)
     rep('</body>',tail+'</body>',1)

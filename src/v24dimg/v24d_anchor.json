@@ -1,0 +1,62 @@
+{
+ "fx_shield_bubble": {
+  "size": [
+   176,
+   176
+  ],
+  "bytes": 14126
+ },
+ "fx_bomb_sun": {
+  "size": [
+   192,
+   192
+  ],
+  "bytes": 22824
+ },
+ "fx_impact_blossom": {
+  "size": [
+   128,
+   128
+  ],
+  "bytes": 7630
+ },
+ "fx_wingman_wing_r_anchor": [
+  0.0587,
+  0.4763
+ ],
+ "fx_wingman_wing_r": {
+  "size": [
+   128,
+   119
+  ],
+  "bytes": 9644
+ },
+ "fx_pickup_ring": {
+  "size": [
+   128,
+   128
+  ],
+  "bytes": 6486
+ },
+ "fx_crystal_blue": {
+  "size": [
+   21,
+   40
+  ],
+  "bytes": 1222
+ },
+ "fx_crystal_green": {
+  "size": [
+   33,
+   40
+  ],
+  "bytes": 1276
+ },
+ "fx_crystal_gold": {
+  "size": [
+   34,
+   40
+  ],
+  "bytes": 1264
+ }
+}

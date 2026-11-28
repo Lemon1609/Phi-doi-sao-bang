@@ -1,0 +1,23 @@
+/* V2.4-D · nút hồi chiêu số lớn + quét sáng · ô kỹ năng phi công · kết quả (0 backdrop-filter, 0 shadow mờ lớn) */
+html body :is(#robot-skill,#missile-action,#bomb)>b:is(.cd24,.sw24,.n24){pointer-events:none;position:absolute;z-index:5}
+html body :is(#robot-skill,#missile-action)>b.cd24{inset:0;display:flex;align-items:center;justify-content:center;font:900 21px/1 'Be Vietnam Pro',Neo,sans-serif;color:#fff;-webkit-text-stroke:3px #0a1428;paint-order:stroke fill;background:rgba(6,12,26,.42);border-radius:50%}
+html body :is(#robot-skill,#missile-action)>b.cd24[hidden],html body #bomb>b.n24[hidden]{display:none}
+html body :is(#robot-skill,#missile-action)>b.sw24{inset:0;border-radius:50%;opacity:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.9) 48%,rgba(160,240,255,.65) 54%,transparent 70%) no-repeat;background-size:250% 100%}
+html body :is(#robot-skill,#missile-action)>b.sw24.go{animation:d24sw .55s ease-out 1 forwards}
+html body #bomb>b.n24{right:1px;top:1px;min-width:19px;height:19px;padding:0 4px;box-sizing:border-box;border-radius:10px;display:flex;align-items:center;justify-content:center;font:900 12px/1 'Be Vietnam Pro',Neo,sans-serif;color:#2b1300;background:linear-gradient(#fff0a8,#ffb820);border:1.5px solid #fff6d0}
+html body #bomb>b.n24.z{background:linear-gradient(#5b6478,#323a4c);color:#cfd6e4;border-color:#8a93a8}
+@keyframes d24sw{0%{background-position:120% 0;opacity:1}100%{background-position:-60% 0;opacity:0}}
+html body #game-field #pb24{position:absolute;z-index:6;width:132px;padding:4px 7px 5px;box-sizing:border-box;border-radius:8px;background:linear-gradient(180deg,rgba(20,44,92,.88),rgba(10,22,48,.88));border:1px solid rgba(140,220,255,.75);pointer-events:none;color:#e8f6ff;font:800 9px/1.15 'Be Vietnam Pro',Neo,sans-serif}
+html body #game-field #pb24 b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.03em;color:#9fe8ff}
+html body #game-field #pb24 i{display:block;height:4px;margin-top:3px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
+html body #game-field #pb24 em{display:block;height:100%;width:100%;background:linear-gradient(90deg,#3ad7ff,#b4f4ff)}
+html body #game-field #pb24 small{position:absolute;right:7px;top:4px;font-size:9px;color:#fff}
+html body #overlay #rs .rs-loot.d24s .rw78{position:relative;overflow:hidden}
+html body #overlay #rs .rs-loot.d24s .rw78::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%) no-repeat;background-size:260% 100%;animation:d24sw .7s ease-out 1 forwards;animation-delay:var(--c24d,0s)}
+html body #overlay #rs{isolation:isolate}
+html body #overlay #rs>.d24glow{position:absolute;z-index:-1;pointer-events:none;left:50%;top:18%;width:340px;height:340px;margin-left:-170px;border-radius:50%;background:radial-gradient(circle,rgba(90,190,255,.32),rgba(90,190,255,0) 68%);animation:d24gl 3.2s ease-in-out infinite}
+html body #overlay #rs>.d24glow.d24g2{top:auto;bottom:6%;width:280px;height:280px;margin-left:-140px;background:radial-gradient(circle,rgba(255,200,80,.26),rgba(255,200,80,0) 68%);animation-delay:-1.6s}
+@keyframes d24gl{0%,100%{opacity:.65;transform:scale(.94)}50%{opacity:1;transform:scale(1.04)}}
+html body #overlay #rs>.d24tem{position:absolute;right:10px;top:186px;z-index:5;transform:rotate(-12deg);pointer-events:none;animation:d24tm .45s cubic-bezier(.2,1.6,.4,1) 1 both}
+html body #overlay #rs>.d24tem b{display:block;padding:5px 12px;border:3px solid #ffcf3a;border-radius:6px;color:#ffe27a;font:900 12px/1 'Be Vietnam Pro',Neo,sans-serif;letter-spacing:.05em;background:rgba(60,26,0,.6);outline:1.5px solid rgba(255,240,180,.55);outline-offset:2px}
+@keyframes d24tm{from{opacity:0;transform:rotate(-12deg) scale(2.2)}to{opacity:1;transform:rotate(-12deg) scale(1)}}
