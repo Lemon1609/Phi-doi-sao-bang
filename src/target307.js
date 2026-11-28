@@ -20,13 +20,16 @@
  }
  function mount(){if(el&&el.isConnected)return el;el=document.createElement('div');el.className='tg307';el.setAttribute('aria-hidden','true');
   el.innerHTML='<small></small><b></b><i><u></u></i>';if(V24T()){el.classList.add('tg24');const a=document.createElement('img');a.className='tg24a';a.alt='';const s=ava();if(s)a.src=s;el.prepend(a);const p=document.createElement('em');p.className='tg24p';p.textContent='VƯỢT MỐC!';el.appendChild(p);}f.appendChild(el);return el;}
+ // V2.4-C chốt: neo đỉnh thẻ cách đáy nút Pause 8 px (Pause dời theo vùng an toàn tai thỏ, thẻ cũ top 46 cố định nên bị đè). Tắt: window.TGPZ24=false
+ let lastTop=null;function place(e){try{if(!V24T()||window.TGPZ24===false){if(lastTop!==null){e.style.top='';lastTop=null;}return;}const p=document.getElementById('pause');if(!p||!p.offsetParent)return;
+  const fr=f.getBoundingClientRect(),pr=p.getBoundingClientRect();const t=Math.max(46,Math.round(pr.bottom-fr.top+8));if(t!==lastTop){e.style.top=t+'px';lastTop=t;}}catch{}}
  function tick(){
   let on=false,sc=0;
   try{on=window.TARGET307!==false&&mode==='play'&&gameMode==='endless';sc=score|0;}catch{}
   if(!on){if(el)el.hidden=true;cur=null;return;}
   const e=mount();const T=targets().find(t=>t.v>sc);
   if(!T){e.hidden=false;e.querySelector('small').textContent='VƯỢT MỌI MỐC';e.querySelector('b').textContent=fmt(sc);e.querySelector('u').style.width='100%';return;}
-  e.hidden=false;
+  e.hidden=false;place(e);
   if(cur&&cur.v!==T.v&&sc>0){e.classList.remove('pass','slide24');void e.offsetWidth;e.classList.add('pass');if(V24T())e.classList.add('slide24');clearTimeout(flashT);flashT=setTimeout(()=>e.classList.remove('pass','slide24'),1300);}
   cur=T;
   e.querySelector('small').textContent=T.n;e.querySelector('b').textContent=fmt(T.v);

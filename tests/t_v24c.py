@@ -141,6 +141,14 @@ with sync_playwright() as p:
     if CHUP: shot('target_pass')
     chk('Vô tận: thẻ Mục tiêu có avatar phi công, vượt mốc → VƯỢT MỐC! + trượt mốc kế (%s → %s)' % (tg.get('t0'), tg.get('t1')), tg['tg'] and tg['avatar'] and tg['pass'] and float(tg['pp'] or 0) > .3 and tg['t0'] != tg['t1'], (g0, tg))
     lb = pg.evaluate("()=>{try{return (V92.CFG.rank.tiers.find(t=>t.min===60000)||{}).n}catch{return null}}")
+    # V2.4-C chốt: nhãn bậc dài nhất (HẠNG VÀNG / MỐC TUẦN …) không chạm nút Pause, cả khi có vùng an toàn (tai thỏ) 0 / 28 / 44 px
+    pz = pg.evaluate("""async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));const e=document.querySelector('#game-field .tg307'),p=document.getElementById('pause');if(!e||!p)return null;const sm=e.querySelector('small'),o=sm.textContent,R=document.documentElement;let worst=null;
+       for(const sa of [0,28,44]){R.style.setProperty('--sat42',sa+'px');R.style.setProperty('--satn',sa+'px');await w(320);
+        for(const t of ['HẠNG VÀNG','HẠNG KIM CƯƠNG','MỐC TUẦN · VÀNG','KỶ LỤC MÙA','LẦN TRƯỚC']){sm.textContent=t;const a=e.getBoundingClientRect(),c=sm.getBoundingClientRect(),b=p.getBoundingClientRect();
+         const hg=Math.max(b.left-Math.max(a.right,c.right),a.left-b.right),vg=Math.max(b.top-a.bottom,a.top-b.bottom);const sep=Math.max(hg,vg);const clip=sm.scrollWidth>sm.clientWidth+1;
+         if(!worst||sep<worst.sep)worst={t,sa,sep:Math.round(sep*10)/10,hg:Math.round(hg),vg:Math.round(vg),clip,card:[a.left,a.top,a.right,a.bottom].map(Math.round),pz:[b.left,b.top,b.right,b.bottom].map(Math.round)};if(clip)worst.clip=true}}
+       R.style.removeProperty('--sat42');R.style.removeProperty('--satn');sm.textContent=o;return worst}""")
+    chk('Thẻ Mục tiêu không chạm nút Pause (vùng an toàn 0/28/44): khe nhỏ nhất %s px, không cắt chữ (%s)' % (pz and pz['sep'], pz), pz and pz['sep'] >= 4 and not pz['clip'], pz)
     # 0 % đổi điểm Vô tận: hút Xung Kích không dời viên ★ thật; tông quái cộng điểm như khi tắt V2.4-C
     z = pg.evaluate("""()=>new Promise(res=>{enemies.length=0;drops.length=0;for(let i=0;i<6;i++)Safety31.push(drops,100,{x:60+i*60,y:200,type:'star',t:0,vy:0});const p0=drops.map(d=>d.x+','+d.y).join('|');
        V24CS.vortex();setTimeout(()=>{const p1=V24CS.S.pull<=0?p0:'moved';

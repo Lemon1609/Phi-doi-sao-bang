@@ -14,7 +14,9 @@
 @keyframes c24op{0%{transform:scale(.85)}100%{transform:scale(1.1)}}
 #overlay #rs .c24box.c24out{transition:opacity .5s ease,transform .5s ease;opacity:0;transform:translateY(-14px) scale(.85)}
 /* V2.4-C · thẻ Mục tiêu Vô tận: avatar phi công + VƯỢT MỐC! */
-html body #game-field .tg307.tg24{padding-left:44px;min-width:136px;max-width:172px;overflow:visible}
+html body #game-field .tg307.tg24{right:15px;padding-left:44px;min-width:136px;max-width:172px;overflow:visible}
+/* V2.4-C chốt (28/11): lùi trái 7 px + nhãn bậc 8 px + target307.js neo đỉnh thẻ dưới đáy nút Pause đo lúc chạy (máy có tai thỏ Pause bị đẩy xuống đè thẻ) → chữ HẠNG VÀNG không chạm nút Pause */
+html body #game-field .tg307.tg24 small{font-size:8px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:clip}
 html body #game-field .tg307.tg24 .tg24a{position:absolute;left:5px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:7px;object-fit:cover;object-position:50% 12%;border:1.5px solid #8fd4ff;background:#0a1630}
 html body #game-field .tg307.tg24 .tg24p{position:absolute;left:50%;top:100%;margin-top:3px;transform:translateX(-50%) scale(.4);opacity:0;white-space:nowrap;font:900 13px/1 'Be Vietnam Pro',Neo,sans-serif;font-style:normal;letter-spacing:.06em;color:#ffe34a;-webkit-text-stroke:3px #3b1800;paint-order:stroke fill;pointer-events:none}
 html body #game-field .tg307.tg24.pass .tg24p{animation:tg24p 1.25s cubic-bezier(.2,1.6,.4,1) both}
