@@ -122,14 +122,14 @@ with sync_playwright() as p:
     chk('Nhặt pha lê: chớp hấp thụ có màu (%s)' % ab, ab['n'] >= 1, ab)
     # ---------- hết Xung Kích → vòng cầu tinh thể ----------
     pg.evaluate("()=>{enemies.length=0;bullets.length=0;PKB25S.apply('s',player.x,player.y)}")
-    ob = pg.evaluate("()=>new Promise(res=>{const iv=setInterval(()=>{if(!(window.__surgeS25>0)){clearInterval(iv);setTimeout(()=>res(V24DS.kinds()),80)}},20)})")
+    ob = pg.evaluate("()=>new Promise(res=>{const c0=V24DS.cnt().orb||0;const iv=setInterval(()=>{if(!(window.__surgeS25>0)){clearInterval(iv);setTimeout(()=>res((V24DS.cnt().orb||0)-c0),150)}},20)})")
     if CHUP: shot('d_orb')
-    chk('Hết Xung Kích: vòng cầu tinh thể (%s)' % ('orb' in ob), 'orb' in ob, ob)
+    chk('Hết Xung Kích: vòng cầu tinh thể (%s lần)' % ob, ob >= 1, ob)
     # ---------- boss: bông trúng · phá cánh · mảnh giáp ----------
     pg.evaluate("()=>{try{startBoss()}catch{}}")
     pg.evaluate("()=>new Promise(r=>{const t0=performance.now();const iv=setInterval(()=>{if((boss&&boss.y>=110)||performance.now()-t0>14000){clearInterval(iv);setTimeout(r,900)}},100)})")
     bh = pg.evaluate("""()=>new Promise(res=>{const c0=V24DS.cnt();bullets.length=0;beams.length=0;for(let i=0;i<6;i++){Feedback31.damage(boss,5,{});}const P=boss.parts||boss.turrets||[];const live=P.filter(p=>p&&!p.dead);
-       setTimeout(()=>{if(live[0])try{breakWing(live[0])}catch(e){live[0].dead=true}const ph=boss.phase|0;setTimeout(()=>{boss.phase=ph+1;setTimeout(()=>{const k=V24DS.kinds();boss.phase=ph;res({bl:(V24DS.cnt().bl||0)-(c0.bl||0),fire:k.includes('fire'),shard:k.filter(x=>x==='shard').length,parts:P.length,live:live.length})},90)},90)},60)})""")
+       setTimeout(()=>{if(live[0])try{breakWing(live[0])}catch(e){live[0].dead=true}const ph=boss.phase|0;setTimeout(()=>{boss.phase=ph+1;setTimeout(()=>{const k=V24DS.kinds();boss.phase=ph;res({bl:(V24DS.cnt().bl||0)-(c0.bl||0),fire:(V24DS.cnt().fire||0)>(c0.fire||0),shard:(V24DS.cnt().shard||0)-(c0.shard||0),parts:P.length,live:live.length})},90)},90)},60)})""")
     if CHUP: shot('d_boss_hit')
     chk('Boss: bông trúng (%d) · bùng lửa khi phá cánh (%s, %d cánh) · 2 mảnh giáp sang pha (%d)' % (bh['bl'], bh['fire'], bh['live'], bh['shard']), bh['bl'] >= 1 and (bh['fire'] or bh['live'] == 0) and bh['shard'] == 2, bh)
     # ---------- bom (ải thường: ải boss có pha CẢNH BÁO dọn đạn) ----------
