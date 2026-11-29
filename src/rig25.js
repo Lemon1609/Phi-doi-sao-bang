@@ -25,14 +25,14 @@ const RIG25=(()=>{
   g.drawImage(s,0,0);g.globalCompositeOperation='source-atop';g.fillStyle=col;g.fillRect(0,0,c.width,c.height);return TINT[k]=c;}
  function preTint(){for(const b in J.boss){const R=J.boss[b];if(R.kind!=='gpt')continue;tinted(R.core.img[0],'#ff7a2e');tinted(R.core.img[0],'#ff2e6e');}}
  // ---------- hình học khối ----------
- function bbox(R){const c=R.core;let x0=0,x1=c.w,y0=0,y1=c.h;for(const P of [R.wing,R.arm]){if(!P)continue;const k=P.sc||1,l=P.anchor[0]-P.pivot[0]*k,t=P.anchor[1]-P.pivot[1]*k;
-   x1=Math.max(x1,l+P.w*k);x0=Math.min(x0,c.w-(l+P.w*k));y0=Math.min(y0,t);y1=Math.max(y1,t+P.h*k);}return {x0,x1,y0,y1,w:x1-x0,h:y1-y0,cx:(x0+x1)/2,cy:(y0+y1)/2};}
+ function bbox(R){const c=R.core;let x0=0,x1=c.w,y0=0,y1=c.h;for(const P of [R.wing,R.arm]){if(!P)continue;const k=P.sc||1,ky=k*(P.sy||1),l=P.anchor[0]-P.pivot[0]*k,t=P.anchor[1]-P.pivot[1]*ky;
+   x1=Math.max(x1,l+P.w*k);x0=Math.min(x0,c.w-(l+P.w*k));y0=Math.min(y0,t);y1=Math.max(y1,t+P.h*ky);}return {x0,x1,y0,y1,w:x1-x0,h:y1-y0,cx:(x0+x1)/2,cy:(y0+y1)/2};}
  for(const k in J.ct)J.ct[k].bb=bbox(J.ct[k]);for(const k in J.boss)J.boss[k].bb=bbox(J.boss[k]);
  // vẽ 1 mảnh: pivot của ảnh nằm tại (ax,ay) toạ độ lõi; side=1 phải, -1 trái (gương); ang>0 = nâng chóp ra ngoài
  //  sc = tỉ lệ mảnh (căn theo ảnh gốc) · rest (độ) cộng sẵn vào ang · opA = góc mở quanh khớp P.hinge (boss: khớp trên-trong)
-function piece(g,P,img,ax,ay,side,ang,opA){const k=P.sc||1;g.save();g.translate(ax,ay);if(side<0)g.scale(-1,1);if(ang)g.rotate(-ang);
-  if(opA&&P.hinge){const hx=(P.hinge[0]-P.pivot[0])*k,hy=(P.hinge[1]-P.pivot[1])*k;g.translate(hx,hy);g.rotate(-opA);g.translate(-hx,-hy);}
-  g.drawImage(img,-P.pivot[0]*k,-P.pivot[1]*k,P.w*k,P.h*k);g.restore();}
+function piece(g,P,img,ax,ay,side,ang,opA){const k=P.sc||1,ky=k*(P.sy||1);/* sy: tỉ lệ dọc riêng (rig25_fit3) */g.save();g.translate(ax,ay);if(side<0)g.scale(-1,1);if(ang)g.rotate(-ang);
+  if(opA&&P.hinge){const hx=(P.hinge[0]-P.pivot[0])*k,hy=(P.hinge[1]-P.pivot[1])*ky;g.translate(hx,hy);g.rotate(-opA);g.translate(-hx,-hy);}
+  g.drawImage(img,-P.pivot[0]*k,-P.pivot[1]*ky,P.w*k,P.h*ky);g.restore();}
  // ---------- 7 CHIẾN THẦN ----------
  const CS={};function cst(i){return CS[i]||(CS[i]={seen:-9,t0:-9,arm:[{x:0,v:0},{x:0,v:0}],ai:0,dr:[0,0,0,0],lx:null,vx:0});}
  function spring(s,dt){const a=-900*s.x-34*s.v;s.v+=a*dt;s.x+=s.v*dt;}
@@ -83,7 +83,8 @@ function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;con
    if(pl)alive['-1']=!(pl.dead||pl.hp<=0);if(pr)alive['1']=!(pr.dead||pr.hp<=0);if(m.w3&&ph>=2&&!ps.some(p=>!p.dead&&p.hp>0)){alive['-1']=alive['1']=false;}}catch{}
   // tỉ lệ + vị trí
   let s,ox,oy,C=R.core;if(kind==='auto'){s=S/C.w;ox=x-S/2;oy=y-S/2;}
-  else if(C.fit2){/* boss tấm GPT: lõi đặt theo fit2 trong khung S×S của phase1.png (căn bằng rig25_fit.py) */s=S*C.fit2.k;ox=x-S/2+S*C.fit2.ox;oy=y-S/2+S*C.fit2.oy;}
+  else if(C.fit2){/* boss tấm GPT: dáng đúng phase1.png (fit2, căn bằng rig25_fit3.py), phóng quanh tâm khung để bề ngang thấy nằm trong dải P0 330–370 px (T38c) */
+   const z=C.vis&&window.RIG25ZOOM!==false?clamp(S*.95,330,370)/(S*C.vis):1;s=S*C.fit2.k*z;ox=x+(S*C.fit2.ox-S/2)*z;oy=y+(S*C.fit2.oy-S/2)*z;}
   else{const bb=R.bb;s=S*.95/bb.w;ox=x-bb.cx*s;oy=y-bb.cy*s;}
   // gồng: boss tấm GPT mở quanh khớp trên-trong (openDeg) + trượt ra ngoài (slide); Tinh Vân chỉ trượt ngang (slideX) + xoay ≤ 3°
   const P=R.wing,idle=window.__rig25still?0:Math.sin(now*1.9)*2*D2R,rest=(P.rest||0)*D2R,hng=!!P.hinge,opA=st.open*(R.openDeg!=null?R.openDeg:11)*D2R,sl=st.open*((R.slide||0)+(R.slideX||0))/s;

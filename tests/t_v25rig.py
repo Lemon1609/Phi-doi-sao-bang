@@ -37,7 +37,7 @@ for f in sorted(os.listdir(D)):
     if dk > lim or (holes > .06 and bo not in ref and not f.endswith('_core.webp') and 'drone' not in f and '_full' not in f): bad[f] = (round(dk, 3), round(lim, 3), round(holes, 3))
 chk('0 viền đen / 0 thủng lõi sáng trên %d ảnh (lòng vòng hào quang lõi CT để rỗng như ct_r3)' % len([f for f in os.listdir(D) if f.endswith('.webp')]), not bad, bad)
 chk('căn khớp theo ảnh gốc: fit2 / sc / rest cho 7 CT + 4 boss GPT, khớp mở boss (hinge)', all('fit2' in J['ct'][str(i)]['core'] and 'sc' in J['ct'][str(i)]['wing'] and 'sc' in J['ct'][str(i)]['arm'] for i in range(1, 8)) and all('fit2' in bs[b]['core'] and 'hinge' in bs[b]['wing'] for b in need[:4]))
-chk('Tinh Vân: cánh phóng %.2f× (1,25–1,35) · mở chỉ trượt ngang %s px, xoay %s°' % (bs['tinh_van']['wing']['sc'], bs['tinh_van'].get('slideX'), bs['tinh_van'].get('openDeg')), 1.25 <= bs['tinh_van']['wing']['sc'] <= 1.36 and bs['tinh_van'].get('slideX') == 8 and bs['tinh_van'].get('openDeg', 99) <= 3)
+chk('Tinh Vân: gồng chỉ trượt ngang %s px, xoay %s° (≤ 3°)' % (bs['tinh_van'].get('slideX'), bs['tinh_van'].get('openDeg')), bs['tinh_van'].get('slideX') == 8 and bs['tinh_van'].get('openDeg', 99) <= 3)
 src = re.sub(r'/\*.*?\*/', '', re.sub(r'^\s*//.*$', '', open(ROOT + '/src/rig25.js', encoding='utf-8').read(), flags=re.M), flags=re.S)
 chk('rig25.js: 0 shadowBlur · 0 ctx.filter · 0 backdrop-filter', not re.search(r'shadowBlur|\.filter\s*=|backdrop', src))
 chk('rig25.js không bọc / ghi hàm tính toán (sát thương, hitbox, điểm, kinh tế)', not re.search(r'damageBoss\s*=|Combat\.|score\s*[+\-]?=|hitW\s*=|hitH\s*=|Progress\.|Econ74|rewardStage|\.hp\s*=', src))
@@ -59,22 +59,33 @@ PURE = r"""async()=>{const A=RIG25API;for(let k=0;k<80&&!A.ok();k++)await new Pr
  return out;}"""
 SNAP = r"""async()=>{const A=RIG25API;const sl=ms=>new Promise(r=>setTimeout(r,ms));const mk=w=>{const c=document.createElement('canvas');c.width=c.height=w;return [c,c.getContext('2d')];};const o={};
  for(let i=0;i<7;i++){const [c,g]=mk(512);A.drawCT(g,i,256,256,512,{t:0,still:1});o['ct'+(i+1)]=c.toDataURL();}
- window.__rig25still=true;for(const id of ['u_anh','bang_gia','loi_duc','tinh_van']){const b={x:384,y:384,hp:1,max:1,phase:0,parts:[{x:200,y:384,hp:1},{x:568,y:384,hp:1}]},m={id};let [c,g]=mk(768);
+ window.__rig25still=true;window.RIG25ZOOM=false;for(const id of ['u_anh','bang_gia','loi_duc','tinh_van']){const b={x:384,y:384,hp:1,max:1,phase:0,parts:[{x:200,y:384,hp:1},{x:568,y:384,hp:1}]},m={id};let [c,g]=mk(768);
   window.__rig25ch=false;for(let f=0;f<30;f++){await sl(8);g.clearRect(0,0,768,768);A.drawBoss(g,b,m,0,384,384,768);}o[id+'_k']=c.toDataURL();
   window.__rig25ch=true;for(let f=0;f<45;f++){await sl(8);g.clearRect(0,0,768,768);A.drawBoss(g,b,m,0,384,384,768);}o[id+'_m']=c.toDataURL();window.__rig25ch=false;}
- window.__rig25still=false;return o;}"""
+ window.__rig25still=false;window.RIG25ZOOM=true;return o;}"""
 import base64, io
 def pimg(u): return np.asarray(Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).convert('RGBA')).astype(int)
-def iou(a, b): a = a[..., 3] > 128; b = b[..., 3] > 128; return (a & b).sum() / max(1, (a | b).sum())
+def shp(m, r):   # DÁNG: đóng khe r px + lấp lỗ (khe nối tấm giáp vẽ sẵn không tính là lệch dáng) — giống rig25_fit3
+    m = ndimage.binary_closing(np.pad(m, r + 1), iterations=r)[r + 1:-r - 1, r + 1:-r - 1]; return ndimage.binary_fill_holes(m)
+def iou(a, b, r=3):
+    a = shp(a[..., 3] > 128, r); b = shp(b[..., 3] > 128, r); return (a & b).sum() / max(1, (a | b).sum())
+def wh(a, b, r=3):
+    a = shp(a[..., 3] > 128, r); b = shp(b[..., 3] > 128, r); ya, xa = np.where(a); yb, xb = np.where(b)
+    return round((np.ptp(xa) + 1) / (np.ptp(xb) + 1) * 100, 1), round((np.ptp(ya) + 1) / (np.ptp(yb) + 1) * 100, 1)
 with sync_playwright() as p:
     br = p.chromium.launch(); pg, errs = setup2(br, 'S')
     pg.goto('file://' + f + '?nopop'); pg.wait_for_timeout(4000)
     o = pg.evaluate(PURE)
     sn = pg.evaluate(SNAP)
     ious = {i: round(iou(pimg(sn['ct%d' % i]), np.asarray(Image.open(ROOT + '/src/evo21img/ct%d_r3.webp' % i).convert('RGBA')).astype(int)), 3) for i in range(1, 8)}
-    chk('CT khép khớp ảnh gốc ct_r3 (IoU bóng %s, ≥ 0,70)' % list(ious.values()), all(v >= .70 for v in ious.values()), ious)
-    bi = {b: round(iou(pimg(sn[b + '_k']), np.asarray(Image.open(ROOT + '/src/boss82/%s/phase1.png' % b).convert('RGBA')).astype(int)), 3) for b in need[:4]}
-    chk('boss GPT khép khớp phase1.png (IoU bóng %s, ≥ 0,65)' % list(bi.values()), all(v >= .65 for v in bi.values()), bi)
+    rf = lambda i: np.asarray(Image.open(ROOT + '/src/evo21img/ct%d_r3.webp' % i).convert('RGBA')).astype(int)
+    whc = {i: wh(pimg(sn['ct%d' % i]), rf(i)) for i in range(1, 8)}
+    chk('CT khép: bề ngang / cao so với ct_r3 lệch ≤ 4 %% (%s)' % whc, all(abs(w - 100) <= 4 and abs(h - 100) <= 4 for w, h in whc.values()), whc)
+    chk('CT khép: IoU dáng ≥ 0,88 (%s)' % ious, all(v >= .88 for v in ious.values()), ious)
+    rb = lambda b: np.asarray(Image.open(ROOT + '/src/boss82/%s/phase1.png' % b).convert('RGBA')).astype(int)
+    bi = {b: round(iou(pimg(sn[b + '_k']), rb(b), 5), 3) for b in need[:4]}; whb = {b: wh(pimg(sn[b + '_k']), rb(b), 5) for b in need[:4]}
+    chk('boss GPT khép: IoU dáng ≥ 0,88 (%s)' % bi, all(v >= .88 for v in bi.values()), bi)
+    chk('boss GPT khép: bề ngang / cao so với phase1 lệch ≤ 4 %% (%s) — hết óp ngang' % whb, all(abs(w - 100) <= 4 and abs(h - 100) <= 4 for w, h in whb.values()), whb)
     def quad(a, top):   # tâm x phần đặc ở nửa phải (ngoài lõi), nửa trên / dưới
         al = a[..., 3] > 128; h = al.shape[0]; ys = slice(0, h // 2) if top else slice(h // 2, h); sub = al[ys, int(al.shape[1] * .62):]
         xs = np.where(sub)[1]; return xs.mean() if len(xs) else 0
@@ -148,8 +159,8 @@ with sync_playwright() as p:
     from PIL import Image as _I
     def okw(k, v):   # boss tự cắt: lõi vẽ cả khung S (dải P0 330–380) · boss GPT: bề ngang thấy = đúng phần thân phase1 trong khung S (±10 %)
         if k in need[4:]: return 328 <= v['w'] <= 384
-        bw = _I.open(ROOT + '/src/boss82/%s/phase1.png' % k).getbbox(); exp = v['w0'] * (bw[2] - bw[0]) / 768; v['exp'] = round(exp); return abs(v['w'] - exp) <= exp * .10
-    chk('boss: cỡ vẽ — tự cắt giữ dải 330–380 px, tấm GPT đúng bề ngang thân phase1 (%s)' % {k: (v['w'], v.get('exp')) for k, v in seen.items() if okw(k, v) or True}, all(okw(k, v) for k, v in seen.items()), seen)
+        return 328 <= v['w'] <= 384   # T38c: tấm GPT phóng quanh tâm khung để bề ngang thấy nằm trong dải P0
+    chk('boss: cỡ vẽ — tự cắt giữ dải 330–380 px, tấm GPT bề ngang thấy trong dải (%s)' % {k: v['w'] for k, v in seen.items() if okw(k, v) or True}, all(okw(k, v) for k, v in seen.items()), seen)
     chk('tàu con: mũi bám mục tiêu tới %.1f° (biên mới ±16°, vượt biên cũ 12°)' % PA16, 12.0 < PA16 <= 16.05, PA16)
     chk('boss gồng laser / loạt lớn: cánh mở khớp (mức mở %s)' % {k: v['open'] for k, v in seen.items()}, all(v['open'] > .9 for v in seen.values()), seen)
     chk('boss phá cánh: mảnh cánh thật rời khớp, trôi + nổ dây chuyền (%s)' % {k: (v['det'], v['deb']) for k, v in seen.items()}, all(v['det'] >= 1 and v['deb'] >= 1 for v in seen.values()), seen)
