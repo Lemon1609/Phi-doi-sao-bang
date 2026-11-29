@@ -34,8 +34,10 @@ for f in sorted(os.listdir(D)):
     lim = .01 if not bo else (ref[bo] + .005 if bo in ref else .08)   # CT ≤ 1 % · boss tự cắt ≤ mức tranh boss82 gốc · boss GPT ≤ 8 % (khớp nối tối vẽ sẵn)
     lab, n = ndimage.label(al < 10); border = set(lab[0]) | set(lab[-1]) | set(lab[:, 0]) | set(lab[:, -1])
     holes = sum((lab == k).sum() for k in range(1, n + 1) if k not in border and (lab == k).sum() > 40) / max(1, solid.sum())
-    if dk > lim or (holes > .06 and bo not in ref and 'drone' not in f and '_full' not in f): bad[f] = (round(dk, 3), round(lim, 3), round(holes, 3))
-chk('0 viền đen / 0 thủng lõi sáng trên %d ảnh' % len([f for f in os.listdir(D) if f.endswith('.webp')]), not bad, bad)
+    if dk > lim or (holes > .06 and bo not in ref and not f.endswith('_core.webp') and 'drone' not in f and '_full' not in f): bad[f] = (round(dk, 3), round(lim, 3), round(holes, 3))
+chk('0 viền đen / 0 thủng lõi sáng trên %d ảnh (lòng vòng hào quang lõi CT để rỗng như ct_r3)' % len([f for f in os.listdir(D) if f.endswith('.webp')]), not bad, bad)
+chk('căn khớp theo ảnh gốc: fit2 / sc / rest cho 7 CT + 4 boss GPT, khớp mở boss (hinge)', all('fit2' in J['ct'][str(i)]['core'] and 'sc' in J['ct'][str(i)]['wing'] and 'sc' in J['ct'][str(i)]['arm'] for i in range(1, 8)) and all('fit2' in bs[b]['core'] and 'hinge' in bs[b]['wing'] for b in need[:4]))
+chk('Tinh Vân: cánh phóng %.2f× (1,25–1,35) · mở chỉ trượt ngang %s px, xoay %s°' % (bs['tinh_van']['wing']['sc'], bs['tinh_van'].get('slideX'), bs['tinh_van'].get('openDeg')), 1.25 <= bs['tinh_van']['wing']['sc'] <= 1.36 and bs['tinh_van'].get('slideX') == 8 and bs['tinh_van'].get('openDeg', 99) <= 3)
 src = re.sub(r'/\*.*?\*/', '', re.sub(r'^\s*//.*$', '', open(ROOT + '/src/rig25.js', encoding='utf-8').read(), flags=re.M), flags=re.S)
 chk('rig25.js: 0 shadowBlur · 0 ctx.filter · 0 backdrop-filter', not re.search(r'shadowBlur|\.filter\s*=|backdrop', src))
 chk('rig25.js không bọc / ghi hàm tính toán (sát thương, hitbox, điểm, kinh tế)', not re.search(r'damageBoss\s*=|Combat\.|score\s*[+\-]?=|hitW\s*=|hitH\s*=|Progress\.|Econ74|rewardStage|\.hp\s*=', src))
@@ -52,12 +54,35 @@ PURE = r"""async()=>{const A=RIG25API;for(let k=0;k<80&&!A.ok();k++)await new Pr
  for(let i=0;i<7;i++){const r=(st)=>{const [c,g]=mk();const od=g.drawImage;let n=0;g.drawImage=function(){n++;return od.apply(this,arguments)};A.drawCT(g,i,180,190,300,st);g.drawImage=od;c.__n=n;return c;};
   const c0=r({t:0}),c1=r({t:.6}),cb=r({t:0,bank:1}),co=r({t:0,open:1}),ca=r({t:0,asm:.12});
   A.shot(i);await new Promise(rr=>setTimeout(rr,30));const S0=performance.now();let cr=null;{const [c,g]=mk();A.drawCT(g,i,180,190,300,{t:0});cr=c;}
-  out[i]={idle:diff(c0,c1),bankW:bb(cb).w/bb(c0).w,openTop:bb(c0).y0-bb(co).y0,openW:bb(co).w-bb(c0).w,openDiff:diff(c0,co),asmN:bb(ca).n/bb(c0).n,n:c0.__n,nO:co.__n};}
+  const ta=r({t:0,only:'arm_r'}),tb=r({t:0,open:1,only:'arm_r'});
+  out[i]={armLock:diff(ta,tb),idle:diff(c0,c1),bankW:bb(cb).w/bb(c0).w,openTop:bb(c0).y0-bb(co).y0,openW:bb(co).w-bb(c0).w,openDiff:diff(c0,co),asmN:bb(ca).n/bb(c0).n,n:c0.__n,nO:co.__n};}
  return out;}"""
+SNAP = r"""async()=>{const A=RIG25API;const sl=ms=>new Promise(r=>setTimeout(r,ms));const mk=w=>{const c=document.createElement('canvas');c.width=c.height=w;return [c,c.getContext('2d')];};const o={};
+ for(let i=0;i<7;i++){const [c,g]=mk(512);A.drawCT(g,i,256,256,512,{t:0,still:1});o['ct'+(i+1)]=c.toDataURL();}
+ window.__rig25still=true;for(const id of ['u_anh','bang_gia','loi_duc','tinh_van']){const b={x:384,y:384,hp:1,max:1,phase:0,parts:[{x:200,y:384,hp:1},{x:568,y:384,hp:1}]},m={id};let [c,g]=mk(768);
+  window.__rig25ch=false;for(let f=0;f<30;f++){await sl(8);g.clearRect(0,0,768,768);A.drawBoss(g,b,m,0,384,384,768);}o[id+'_k']=c.toDataURL();
+  window.__rig25ch=true;for(let f=0;f<45;f++){await sl(8);g.clearRect(0,0,768,768);A.drawBoss(g,b,m,0,384,384,768);}o[id+'_m']=c.toDataURL();window.__rig25ch=false;}
+ window.__rig25still=false;return o;}"""
+import base64, io
+def pimg(u): return np.asarray(Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).convert('RGBA')).astype(int)
+def iou(a, b): a = a[..., 3] > 128; b = b[..., 3] > 128; return (a & b).sum() / max(1, (a | b).sum())
 with sync_playwright() as p:
     br = p.chromium.launch(); pg, errs = setup2(br, 'S')
     pg.goto('file://' + f + '?nopop'); pg.wait_for_timeout(4000)
     o = pg.evaluate(PURE)
+    sn = pg.evaluate(SNAP)
+    ious = {i: round(iou(pimg(sn['ct%d' % i]), np.asarray(Image.open(ROOT + '/src/evo21img/ct%d_r3.webp' % i).convert('RGBA')).astype(int)), 3) for i in range(1, 8)}
+    chk('CT khép khớp ảnh gốc ct_r3 (IoU bóng %s, ≥ 0,70)' % list(ious.values()), all(v >= .70 for v in ious.values()), ious)
+    bi = {b: round(iou(pimg(sn[b + '_k']), np.asarray(Image.open(ROOT + '/src/boss82/%s/phase1.png' % b).convert('RGBA')).astype(int)), 3) for b in need[:4]}
+    chk('boss GPT khép khớp phase1.png (IoU bóng %s, ≥ 0,65)' % list(bi.values()), all(v >= .65 for v in bi.values()), bi)
+    def quad(a, top):   # tâm x phần đặc ở nửa phải (ngoài lõi), nửa trên / dưới
+        al = a[..., 3] > 128; h = al.shape[0]; ys = slice(0, h // 2) if top else slice(h // 2, h); sub = al[ys, int(al.shape[1] * .62):]
+        xs = np.where(sub)[1]; return xs.mean() if len(xs) else 0
+    dirs = {}
+    for b in need[:4]:
+        k_, m_ = pimg(sn[b + '_k']), pimg(sn[b + '_m']); dirs[b] = (round(quad(m_, False) - quad(k_, False), 1), round(quad(m_, True) - quad(k_, True), 1))
+    chk('boss gồng: phần cánh / nòng dưới xòe RA NGOÀI, đỉnh cánh không cụp vào thân (Δx dưới, trên %s)' % dirs, all((d[0] >= 2 and d[1] >= -1) if b != 'tinh_van' else (d[0] + d[1]) / 2 >= 2 for b, d in dirs.items()), dirs)
+    chk('CT Bạo Tẩu: 2 tay khóa vai, không dạt theo cánh (điểm ảnh tay đổi khi mở: %s)' % [o[k]['armLock'] for k in o], all(o[k]['armLock'] == 0 for k in o), o)
     chk('CT nghỉ: cánh vỗ ±4° + thân nhún ±2 px (ảnh khác nhau giữa 2 thời điểm)', all(o[k]['idle'] > 150 for k in o), {k: o[k]['idle'] for k in o})
     chk('CT nghiêng: thân hẹp ~6 %% (tỉ lệ bề ngang %s)' % [round(o[k]['bankW'], 3) for k in o], all(.86 <= o[k]['bankW'] <= .99 for k in o), o)
     chk('CT Bạo Tẩu mở: cánh trượt +7 px xoay +14° (rộng thêm %s px · đổi %s điểm ảnh)' % ([o[k]['openW'] for k in o], [o[k]['openDiff'] for k in o]), all(o[k]['openDiff'] > 400 and (o[k]['openW'] >= 4 or o[k]['openTop'] >= 2) for k in o), o)
@@ -87,7 +112,7 @@ with sync_playwright() as p:
         pg.evaluate("()=>{try{activateSuper()}catch(e){}}"); pg.wait_for_timeout(2500)
         c1 = pg.evaluate("()=>({...RIG25API.cnt(),ncv:RIG25API.ncv(),dpr:canvas.width/W,sup:superTime,robot:!!activeRobot})")
         chk('trận: khối robot CT4 vẽ bằng rig (%d khung) + tay giật theo nhịp bắn RobGun309' % (c1['ct'] - c0['ct']), c1['ct'] - c0['ct'] > 10 and c1['robot'], c1)
-        chk('trận: tàu con xoay mũi về mục tiêu ±12° (%d khung lệch)' % c1['pod'], c1['pod'] > 5, c1)
+        chk('trận: tàu con xoay mũi về mục tiêu (%d khung lệch)' % c1['pod'], c1['pod'] > 5, c1)
         chk('trận: 0 canvas mới do rig25 (trước %d · sau %d)' % (c0['ncv'], c1['ncv']), c1['ncv'] == c0['ncv'], [c0, c1])
         chk('NHẸ: DPR khung trận = %.2f ≤ 1,00 (mức %s; RS105 hạ thêm khi máy chậm)' % (c0['dpr'], c0['q']), c0['q'] != 'light' or c0['dpr'] <= 1.001, c0)
         pg.evaluate("()=>{window.RIG25=false}"); n0 = pg.evaluate("()=>RIG25API.cnt().ct"); pg.wait_for_timeout(800); n1 = pg.evaluate("()=>RIG25API.cnt().ct"); pg.evaluate("()=>{window.RIG25=true}")
@@ -112,10 +137,20 @@ with sync_playwright() as p:
         d0 = pg.evaluate("()=>RIG25API.cnt().det")
         pg.evaluate("()=>{try{const p=(boss.parts||[]).find(p=>!p.dead&&p.hp>0);if(p){p.hp=0;p.dead=true;}}catch{}}"); pg.wait_for_timeout(500)
         d1 = pg.evaluate("()=>({...RIG25API.cnt()})")
+        pa = 0
+        if st == 20:
+            pg.evaluate("()=>{clearInterval(window.__px);window.__px=setInterval(()=>{player.x=80;player.y=820},16)}"); pg.wait_for_timeout(1300)
+            pa = pg.evaluate("()=>Math.max(Math.abs(RIG25API.pa().L),Math.abs(RIG25API.pa().R))*180/Math.PI"); pg.evaluate("()=>clearInterval(window.__px)")
+            PA16 = pa
         seen[m['id']] = dict(boss=pg.evaluate("()=>RIG25API.cnt().boss") - b0, w=m['w'], w0=m0['w'], open=round(op, 2), det=d1['det'] - d0, deb=d1['deb'], hb=h1 == h0)
         pg.evaluate("()=>{try{End78.goLobby()}catch{}}"); pg.wait_for_timeout(800)
     chk('boss82 vẽ bằng rig ở chiến dịch + Vô tận (%s)' % list(seen), all(v['boss'] > 10 for v in seen.values()) and len(seen) >= 3, seen)
-    chk('boss: cỡ vẽ giữ dải 330–380 px (%s)' % {k: v['w'] for k, v in seen.items()}, all(328 <= v['w'] <= 384 for v in seen.values()), seen)
+    from PIL import Image as _I
+    def okw(k, v):   # boss tự cắt: lõi vẽ cả khung S (dải P0 330–380) · boss GPT: bề ngang thấy = đúng phần thân phase1 trong khung S (±10 %)
+        if k in need[4:]: return 328 <= v['w'] <= 384
+        bw = _I.open(ROOT + '/src/boss82/%s/phase1.png' % k).getbbox(); exp = v['w0'] * (bw[2] - bw[0]) / 768; v['exp'] = round(exp); return abs(v['w'] - exp) <= exp * .10
+    chk('boss: cỡ vẽ — tự cắt giữ dải 330–380 px, tấm GPT đúng bề ngang thân phase1 (%s)' % {k: (v['w'], v.get('exp')) for k, v in seen.items() if okw(k, v) or True}, all(okw(k, v) for k, v in seen.items()), seen)
+    chk('tàu con: mũi bám mục tiêu tới %.1f° (biên mới ±16°, vượt biên cũ 12°)' % PA16, 12.0 < PA16 <= 16.05, PA16)
     chk('boss gồng laser / loạt lớn: cánh mở khớp (mức mở %s)' % {k: v['open'] for k, v in seen.items()}, all(v['open'] > .9 for v in seen.values()), seen)
     chk('boss phá cánh: mảnh cánh thật rời khớp, trôi + nổ dây chuyền (%s)' % {k: (v['det'], v['deb']) for k, v in seen.items()}, all(v['det'] >= 1 and v['deb'] >= 1 for v in seen.values()), seen)
     chk('hitbox boss / cánh / người chơi bật rig = tắt rig', all(v['hb'] for v in seen.values()), seen)

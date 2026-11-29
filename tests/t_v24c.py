@@ -108,11 +108,12 @@ with sync_playwright() as p:
       let x0=1e9,x1=-1e9;const di2=g.drawImage;g.drawImage=function(im){if(inB&&im&&(im.width||0)>40){const n=arguments.length,dx=n>=9?arguments[5]:arguments[1],dw=n>=9?arguments[7]:n>=5?arguments[3]:(im.width||0);const tr=g.getTransform();
         for(const xx of [dx,dx+dw]){const X=tr.a*xx+tr.e;x0=Math.min(x0,X);x1=Math.max(x1,X);}bw=x1-x0;}return di2.apply(this,arguments)};
       const f=()=>new Promise(r=>requestAnimationFrame(r));for(let i=0;i<10;i++)await f();g.drawImage=di;Bosses28.drawBoss=od;
-      let dpr=1;try{dpr=canvas.width/W}catch{};return {d,bw:bw/dpr,W,major:!!(boss&&boss.major36),bx:boss&&boss.x}}""")
+      let dpr=1;try{dpr=canvas.width/W}catch{};let fr=null,gpt=false;try{const m=Boss82.artFor(boss);if(window.RIG25API&&m){fr=RIG25API.lastS(m.id);gpt=(RIG25API.J.boss[m.id]||{}).kind==='gpt'&&window.RIG25!==false&&window.RIG25BOSS!==false;}}catch{};return {d,bw:bw/dpr,fr,gpt,W,major:!!(boss&&boss.major36),bx:boss&&boss.x}}""")
     if CHUP:
         pg.wait_for_timeout(200); shot('boss_core')
     chk('Đạn boss có lõi trắng sắc (%d chấm / 10 khung)' % c['d'], c['d'] >= 60, c)
-    chk('Boss lớn %.0f px = %.0f %% bề ngang (68–80 %%)' % (c['bw'], c['bw'] / c['W'] * 100), .66 <= c['bw'] / c['W'] <= .82, c)
+    BW = c['fr'] if c.get('gpt') and c.get('fr') else c['bw']   # V2.5-Rig: boss tấm GPT vẽ đúng thân phase1 → đo khung S boss82
+    chk('Boss lớn %.0f px = %.0f %% bề ngang (68–80 %%)' % (BW, BW / c['W'] * 100), .66 <= BW / c['W'] <= .82, c)
     # ---------- 5) huy hiệu + lật rương ----------
     pg.evaluate("""()=>{bullets.length=0;beams.length=0;window.__tl=[];const t0=performance.now();window.__tli=setInterval(()=>{const l=document.querySelector('#overlay.rs-on #rs .rs-loot');const k=(l?l.dataset.c24||'-':'x');const L=window.__tl;if(!L.length||L[L.length-1][0]!==k)L.push([k,Math.round(performance.now()-t0)])},20);
       try{boss.dead=true;finishStage36(true)}catch(e){window.__fe=String(e)}}""")

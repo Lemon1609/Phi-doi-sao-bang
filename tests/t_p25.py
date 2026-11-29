@@ -17,7 +17,8 @@ MEAS = """async()=>{const g=ctx;let x0=1e9,x1=-1e9,n=0;const od=Bosses28.drawBos
   g.drawImage=function(im){if(inB&&im&&(im.width||0)>40){const a=arguments,k=a.length,dx=k>=9?a[5]:a[1],dw=k>=9?a[7]:k>=5?a[3]:(im.width||0);const tr=g.getTransform();for(const xx of [dx,dx+dw]){const X=tr.a*xx+tr.e;x0=Math.min(x0,X);x1=Math.max(x1,X);}n++}return di.apply(this,arguments)};
   const f=()=>new Promise(r=>requestAnimationFrame(r));for(let i=0;i<6;i++)await f();g.drawImage=di;Bosses28.drawBoss=od;let dpr=1;try{dpr=canvas.width/W}catch{};
   let m=null;try{m=Boss82.artFor(boss)}catch{};
-  return {name:(document.getElementById('bossname')||{}).textContent,w:Math.round((x1-x0)/dpr),n,id:m&&m.id,rot:!!(m&&m.rot),hitH:boss&&boss.hitH,pw:boss&&(boss.parts||[]).map(p=>Math.round(p.hitW||0)).join(','),gm:gameMode,lv:level}}"""
+  let fr=null,gpt=false;try{if(window.RIG25API&&m){fr=RIG25API.lastS(m.id);gpt=(RIG25API.J.boss[m.id]||{}).kind==='gpt'&&window.RIG25!==false&&window.RIG25BOSS!==false;}}catch{};
+  return {fr:fr&&Math.round(fr),gpt,name:(document.getElementById('bossname')||{}).textContent,w:Math.round((x1-x0)/dpr),n,id:m&&m.id,rot:!!(m&&m.rot),hitH:boss&&boss.hitH,pw:boss&&(boss.parts||[]).map(p=>Math.round(p.hitW||0)).join(','),gm:gameMode,lv:level}}"""
 WAITB = "()=>new Promise(r=>{const t0=performance.now();const iv=setInterval(()=>{if((boss&&boss.y>=110)||performance.now()-t0>14000){clearInterval(iv);setTimeout(r,900)}},100)})"
 with sync_playwright() as p:
     br = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
@@ -47,7 +48,8 @@ with sync_playwright() as p:
     nm_ok = all(r['id'] and BN.get(r['id']) and BN[r['id']] in (r['name'] or '') for r in res.values())
     chk('P0-1: tên thanh máu khớp tranh boss82 ở mọi ải boss lớn (%s)' % {k: (v['id'], v['name']) for k, v in res.items()}, nm_ok, res)
     sz = {k: v['w'] for k, v in res.items()}
-    chk('P0-3: cỡ vẽ boss chiến dịch trong 330–380 px (%s)' % sz, all(328 <= v <= 382 for v in sz.values()), res)
+    SZ = lambda r: (r['fr'] if r.get('gpt') and r.get('fr') else r['w'])   # V2.5-Rig: boss tấm GPT vẽ đúng thân phase1 → đo khung S của boss82
+    chk('P0-3: cỡ vẽ / khung boss chiến dịch trong 330–380 px (%s)' % {k: SZ(v) for k, v in res.items()}, all(328 <= SZ(v) <= 382 for v in res.values()), res)
     # ---------- P0-2: Vô tận + ải lẻ dùng boss82 xoay vòng, tên khớp ----------
     rot = {}
     for tag, js in (('ai_30', None), ('ai_10', None), ('vo_tan_lv10', "()=>{gameMode='endless';level=10}"), ('vo_tan_lv20', "()=>{gameMode='endless';level=20}")):
@@ -58,8 +60,8 @@ with sync_playwright() as p:
         m = pg.evaluate(MEAS); rot[tag] = m
         if CHUP and tag in ('vo_tan_lv10', 'ai_30'): shot('p25_boss_' + tag)
         lobby()
-    rok = all(r['rot'] and r['id'] and BN.get(r['id']) in (r['name'] or '') and 328 <= r['w'] <= 382 for r in rot.values())
-    chk('P0-2: Vô tận + ải lẻ dùng tranh boss82 xoay vòng, tên khớp, cỡ 330–380 (%s)' % {k: (v['id'], v['w']) for k, v in rot.items()}, rok, rot)
+    rok = all(r['rot'] and r['id'] and BN.get(r['id']) in (r['name'] or '') and 328 <= SZ(r) <= 382 for r in rot.values())
+    chk('P0-2: Vô tận + ải lẻ dùng tranh boss82 xoay vòng, tên khớp, cỡ / khung 330–380 (%s)' % {k: (v['id'], SZ(v)) for k, v in rot.items()}, rok, rot)
     chk('P0-2: Vô tận 2 boss liên tiếp khác tranh (%s → %s)' % (rot['vo_tan_lv10']['id'], rot['vo_tan_lv20']['id']), rot['vo_tan_lv10']['id'] != rot['vo_tan_lv20']['id'], rot)
     # hitbox giữ nguyên: cùng ải 30, bật / tắt BOSS25ALL + BOSS25SZ
     hb = []
