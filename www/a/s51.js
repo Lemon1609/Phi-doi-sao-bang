@@ -30,7 +30,7 @@ const G22={f:-1,n:0};function glow22(){if(window.GLOW22===false)return true;cons
  const tierOf=id=>{try{return Dan299.tierOf(id)||'tim';}catch{return 'tim';}};
  const T=['thuong','luc','lam','tim','tim5','ss'];
  let bank=0,last=-9,tpl=null,bankId=-1;
- function emit(id){const c=CFG[id],bt=typeof superTime!=='undefined'&&superTime>0,ti=Math.max(0,T.indexOf(tierOf(id)));
+ function emit(id){try{if(window.SND24S&&mode==='play')SND24S.shot(id);}catch{}/* V2.4-B tiếng đạn chính */const c=CFG[id],bt=typeof superTime!=='undefined'&&superTime>0,ti=Math.max(0,T.indexOf(tierOf(id)));
   const n=bt?c.bt.rays:c.rays[ti],tot=(bt?c.bt.tot:c.tot[ti])*Math.PI/180,L=bt?c.bt.len:c.len[ti],col=bt?c.bt.col:c.col[window.MAUA309!==false?'tim':T[ti]];
   const dmg=bank/n*(DK[id]||1);bank=0;
   for(let k=0;k<n;k++){const a=n>1?-tot/2+tot*k/(n-1):0,vx=Math.sin(a)*c.speed,vy=-Math.cos(a)*c.speed,x=player.x+(k-(n-1)/2)*4;
@@ -72,7 +72,7 @@ const G22={f:-1,n:0};function glow22(){if(window.GLOW22===false)return true;cons
   try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');if(!('filter' in g))return TC[key]=im;g.filter=f;g.drawImage(im,0,0);return TC[key]=c;}catch{return TC[key]=im;}}
  function draw(g,s){let L=s.L307,a=Math.atan2(s.vy,s.vx)+Math.PI/2,sp=SPR[s.art28]||[],alt=s.art28===11&&(s.k307&1),im=(s.bt307&&window.CLEAN23===false)?(alt?tinted(11,sp[1],'ss',1):(window.DAN309!==false&&s.t307!=='tim'&&IM[sp[1]]&&IM[sp[1]].complete?(recolor(IM[sp[1]],sp[1],s.t307)||IM[sp[1]]):IM[sp[1]])):tinted(s.art28,sp[0],s.t307,alt);
   let e21=null;try{e21=window.Evo21&&Evo21.dan(s.art28,s.bt307&&window.CLEAN23===false);if(e21)im=e21;}catch{}/* V2.1 Đợt 1: ảnh đạn GPT mới (EVO21_IMG) */
-  if(im&&(im.width||im.naturalWidth)){const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,wd21=!!(e21&&iw>=ih*.9)/* V2.1: ảnh ngang / vuông (#07 trăng khuyết, #12 đĩa cưa) giữ tỉ lệ, vẽ quanh tâm */,h=wd21?L*(s.art28===11?.55:.8)*ih/Math.max(iw,ih):L*(s.bt307?1.05:1),w=wd21?L*(s.art28===11?.55:.8)*iw/Math.max(iw,ih):e21?h*iw/ih*1.15:h*iw/ih*(window.DAN309===false?1:(iw/ih<.22?1.9:1.4));
+  if(im&&(im.width||im.naturalWidth)){const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,wd21=!!(e21&&iw>=ih*.9)/* V2.1: ảnh ngang / vuông (#07 trăng khuyết, #12 đĩa cưa) giữ tỉ lệ, vẽ quanh tâm */,h=wd21?L*(s.art28===11?.55:.8)*ih/Math.max(iw,ih):L*(s.bt307?1.05:1),w=(window.V24TW?V24TW(s,wd21):1)*(wd21?L*(s.art28===11?.55:.8)*iw/Math.max(iw,ih):e21?h*iw/ih*1.15:h*iw/ih*(window.DAN309===false?1:(iw/ih<.22?1.9:1.4)));
    if(e21){try{if(Evo21.spin(s.art28))a+=(s.age||0)*10;}catch{}}/* V2.1: đĩa cưa xoay tròn */
    try{const ot=window.SK8T&&window.SK8T();if(ot&&!alt&&!e21&&window.DAN309!==false){const kk=sp[s.bt307?1:0];if(IM[kk]&&IM[kk].complete){const r8=recolor(IM[kk],kk,ot);if(r8)im=r8;}}}catch{}/* V309 Lượt 8: trang phục chiến cơ đổi màu đạn chính (bảng sk8_<hạng> trong MAU309) */const fa=Math.min(1,(s.age||0)/.07);/* V307: hiện dần 0,07 s đầu để loạt đạn vừa bắn không chồng thành khối sát mũi tàu */
    g.save();g.translate(s.x,s.y);g.rotate(a);g.globalCompositeOperation='source-over';g.globalAlpha=(wd21&&s.art28===11?.85:.95)*fa;g.drawImage(im,-w/2,wd21?-h/2:-h*.12,w,h);

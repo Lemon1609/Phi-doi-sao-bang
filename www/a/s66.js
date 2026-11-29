@@ -1,0 +1,1 @@
+window.V24C_IMG={"fx_blitz_cone":"assets/fx/fx_blitz_cone.webp","fx_blitz_flame":"assets/fx/fx_blitz_flame.webp","fx_blitz_vortex":"assets/fx/fx_blitz_vortex.webp","ui_chest_closed":"assets/ui/ui_chest_closed.webp","ui_chest_open":"assets/ui/ui_chest_open.webp","ui_victory_crest":"assets/ui/ui_victory_crest.webp"};
