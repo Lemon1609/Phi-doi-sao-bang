@@ -34,8 +34,10 @@ function piece(g,P,img,ax,ay,side,ang,opA){const k=P.sc||1,ky=k*(P.sy||1);/* sy:
   if(opA&&P.hinge){const hx=(P.hinge[0]-P.pivot[0])*k,hy=(P.hinge[1]-P.pivot[1])*ky;g.translate(hx,hy);g.rotate(-opA);g.translate(-hx,-hy);}
   g.drawImage(img,-P.pivot[0]*k,-P.pivot[1]*ky,P.w*k,P.h*ky);g.restore();}
  // ---------- 7 CHIẾN THẦN ----------
- const CS={};function cst(i){return CS[i]||(CS[i]={seen:-9,t0:-9,arm:[{x:0,v:0},{x:0,v:0}],ai:0,dr:[0,0,0,0],lx:null,vx:0});}
- function spring(s,dt){const a=-900*s.x-34*s.v;s.v+=a*dt;s.x+=s.v*dt;}
+ const CS={},ARM={};/* ARM: toạ độ màn khớp vai / gốc tay lần vẽ cuối (chỉ khi window.__r25arm) */function cst(i){return CS[i]||(CS[i]={seen:-9,t0:-9,arm:[{x:0,v:0,ts:-9,a:0},{x:0,v:0,ts:-9,a:0}],ai:0,dr:[0,0,0,0],lx:null,vx:0});}
+ /* T36c: giật tay giải tích (không lò xo Euler — dt 0,05 s làm lò xo nổ, tay bay 25–50 px): lên đỉnh 35 ms rồi tắt mũ 60 ms; luôn ≥ 0 (chỉ lùi xuống 6 giờ), kẹp cứng 0..6 px MÀN, bắn nhanh không cộng dồn */
+ const RECOIL_MAX=6;function recoilPx(a,now){const u=now-a.ts;if(!(u>=0)||u>.6)return 0;const v=a.a*(u<.035?u/.035:Math.exp(-(u-.035)/.06));return clamp(v,0,RECOIL_MAX);}
+ function spring(s,dt){}
  // st: {t, dt, bank(-1..1), open(0..1 mở Bạo Tẩu), react(0..1), asm(null|0..1 lắp ráp Hợp Thể)}
  // (cx,cy,H): ô vuông cạnh H (= ô atlas của ảnh gốc ct_r3); lõi đặt theo core.fit2 (căn bằng rig25_fit.py)
 function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;const C=R.core,cI=im(C.img),wI=im(R.wing.img),aI=im(R.arm.img);if(!ok(cI)||!ok(wI)||!ok(aI))return false;
@@ -44,21 +46,22 @@ function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;con
   const bank=clamp(st.bank||0,-1,1),flap=st.still?0:Math.sin(t*2.6+i)*4*D2R,bob=st.still?0:Math.sin(t*2.6+i+.6)*2*px;/* still: tư thế nghỉ đúng ảnh gốc (đối chiếu) */
   const op=st.open||0,wRot=op*14*D2R,wSl=op*7*px,asm=st.asm;
   const ccx=C.w/2;g.save();g.translate(cx-H/2+H*F.ox+ccx*s,cy-H/2+H*F.oy);g.scale(s*(1-.06*Math.abs(bank)),s);g.translate(-ccx,bob);
-  let off=0,cA=1,cK=1;if(asm!=null){const u=asm;cA=ease(u/.3);cK=.6+.4*ease(u/.3);off=(1-ease(clamp((u-.3)/.4,0,1)))*140*px;}
+  let off=0,cA=1,cK=1;if(asm!=null){const u=asm;cA=ease(u/.3);cK=.6+.4*ease(u/.3);off=u>=.7?0:(1-ease(clamp((u-.3)/.4,0,1)))*140*px;}
   const sideAng=sd=>{/* sd=1 phải: nghiêng sang phải → cánh phải khép, cánh trái mở */const b=bank*sd;return flap+wRot-b*6*D2R;};
-  const armY=k=>S.arm[k].x*px;
+  const nowA=T(),armY=k=>{const v=recoilPx(S.arm[k],nowA);S.arm[k].x=v;return v*px;};/* px màn → lõi (trục y lõi = s px màn, không nhân sy/sc ảnh) */
   for(const z of R.z){if(st.only&&z!==st.only)continue;/* st.only: vẽ riêng 1 lớp (kiểm thử) */
    if(z==='core'){if(op>0||(st.react||0)>0){const rs=(window.V24EAPI&&V24EAPI.core(i))/* V2.4-E: fx_reactor_core sau lưng */||reactSpr(i),a=Math.max(op,st.react||0),r0=C.w*(.34+.05*Math.sin(t*9));g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.42*a;g.drawImage(rs,C.pivot[0]-r0,C.pivot[1]+C.h*.06-r0,r0*2,r0*2);g.restore();}
     if(cA<1||cK<1){g.save();g.globalAlpha*=cA;g.translate(C.pivot[0],C.pivot[1]);g.scale(cK,cK);g.drawImage(cI,-C.pivot[0],-C.pivot[1],C.w,C.h);g.restore();}else g.drawImage(cI,0,0,C.w,C.h);}
    else if(z==='wing_r'){const P=R.wing;for(const sd of [1,-1]){const ax=sd>0?P.anchor[0]+wSl+off:C.w-P.anchor[0]-wSl-off;piece(g,P,wI,ax,P.anchor[1],sd,sideAng(sd)+(P.rest||0)*D2R);}}
-   else if(z==='arm_r'){const P=R.arm;for(const sd of [1,-1]){const k=sd>0?1:0,b=bank*sd,ax=sd>0?P.anchor[0]+off-b*3*px:C.w-P.anchor[0]-off+b*3*px;piece(g,P,aI,ax,P.anchor[1]+armY(k),sd,-b*4*D2R+(P.rest||0)*D2R);}}}
+   else if(z==='arm_r'){const P=R.arm;for(const sd of [1,-1]){const k=sd>0?1:0,b=bank*sd,ax=sd>0?P.anchor[0]+off:C.w-P.anchor[0]-off,ay=P.anchor[1]+armY(k);piece(g,P,aI,ax,ay,sd,-b*4*D2R+(P.rest||0)*D2R);
+     if(window.__r25arm){const M=g.getTransform(),q=(x,y)=>[M.a*x+M.c*y+M.e,M.b*x+M.d*y+M.f],sh=q(sd>0?P.anchor[0]:C.w-P.anchor[0],P.anchor[1]),rt=q(ax,ay);(ARM[i]||(ARM[i]=[null,null]))[k]={sx:sh[0],sy:sh[1],rx:rt[0],ry:rt[1],dy:rt[1]-sh[1],dx:rt[0]-sh[0],rec:S.arm[k].x,asm:asm,t:nowA};}}}}
   if(R.drones&&cA>.5&&!st.only){/* CT4: 4 drone lắc lệch pha, rung khi bắn */const DP=[];for(let k=0;k<R.drones.length;k++){const d=R.drones[k],dI=im(d.img);if(!ok(dI))continue;const sh=S.dr[k]||0,dw=d.dw||d.w,dh=d.dh||d.h,x=(d.cx!=null?d.cx:C.w/2)+Math.sin(t*3.1+k*1.7)*3*px+(rnd()-.5)*sh*px,y=(d.cy!=null?d.cy:C.h/2)+Math.sin(t*2.3+k*2.4)*4*px+sh*.6*px;g.drawImage(dI,x-dw/2,y-dh/2,dw,dh);DP.push([x,y]);}
    if(DP.length&&window.V24EAPI&&V24EAPI.sig(3)){/* V2.4-E chữ ký CT4: tia sét tím hồng lõi trắng nối 4 drone với lõi lưng (2 lượt lighter: ngoài 3 px, lõi 1,2 px) */g.save();g.globalCompositeOperation='lighter';g.lineJoin='round';g.lineCap='round';const cx0=C.pivot[0],cy0=C.pivot[1]+C.h*.06;
     const BOLT=DP.map(d=>{const P=[[d[0],d[1]]];for(let k=1;k<5;k++){const u=k/5;P.push([d[0]+(cx0-d[0])*u+(rnd()-.5)*14*px,d[1]+(cy0-d[1])*u+(rnd()-.5)*14*px]);}P.push([cx0,cy0]);return P;});
     for(const [lw,cl,al] of [[3,'#d946ef',.85],[1.2,'#ffffff',1]]){g.lineWidth=lw*px;g.strokeStyle=cl;g.globalAlpha=al*(.75+.25*Math.sin(t*14));for(const P of BOLT){g.beginPath();P.forEach((q,k)=>k?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();}}g.restore();CNT.ct4w=(CNT.ct4w||0)+1;}}
   g.restore();return true;}
  function stepCT(i,dt){const S=cst(i);for(const a of S.arm)spring(a,dt);for(let k=0;k<4;k++)S.dr[k]=(S.dr[k]||0)*Math.pow(.01,dt);}
- function shot(i){/* gọi từ rob309 fire: 2 tay giật luân phiên 4–6 px theo trục bắn */const S=cst(i);S.ai^=1;S.arm[S.ai].x=0;S.arm[S.ai].v=170+rnd()*40;for(let k=0;k<4;k++)if(((k+S.ai)&1)===0)S.dr[k]=3;S.shots=(S.shots||0)+1;}
+ function shot(i){/* gọi từ rob309 fire: 2 tay giật luân phiên 4–6 px theo trục bắn */const S=cst(i);S.ai^=1;{const a=S.arm[S.ai],n=T();a.a=Math.min(RECOIL_MAX,4+rnd()*2);a.ts=n;}/* đặt lại, không cộng */for(let k=0;k<4;k++)if(((k+S.ai)&1)===0)S.dr[k]=3;S.shots=(S.shots||0)+1;}
  // móc vào SSSGame.draw: thay lệnh vẽ hàng robot (atlas) bằng khối rig cùng ô
  let hk=0;function hookCT(){try{if(typeof SSSGame==='undefined'||!SSSGame.draw||SSSGame.draw.__r25)return;const od=SSSGame.draw;
   const f=function(r,bank){if(!ON('RIG25CT')||typeof ctx==='undefined')return od.apply(this,arguments);let i=-1;try{i=SSSGame.indexFor(r);}catch{}if(i<0||i>6||!J.ct[String(i+1)])return od.apply(this,arguments);
@@ -146,6 +149,6 @@ function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;con
  const CNT={ct:0,boss:0,bossOpen:0,det:0,ship:0,pod:0};
  function tick(){hookCT();hookDebris();hookShip();htScan();try{preTint();}catch{}}
  dg();setTimeout(preTint,800);setInterval(tick,700);setTimeout(tick,0);
- return {lastS:id=>LS[id],ncv:()=>NCV,drawDebris,pa:()=>({L:PA.L,R:PA.R}),drawCT,drawBoss,shot,podAng,cnt:()=>Object.assign({},CNT,{deb:DEB.length}),J,ok:()=>Object.keys(SRC).every(n=>ok(im(n))),htReplay:()=>{HT.t0=T();}};
+ return {lastS:id=>LS[id],ncv:()=>NCV,drawDebris,pa:()=>({L:PA.L,R:PA.R}),drawCT,drawBoss,shot,podAng,arm:()=>ARM,recoil:i=>cst(i).arm.map(a=>a.x),cnt:()=>Object.assign({},CNT,{deb:DEB.length}),J,ok:()=>Object.keys(SRC).every(n=>ok(im(n))),htReplay:()=>{HT.t0=T();}};
 })();
 window.RIG25API=RIG25;

@@ -106,7 +106,7 @@ with sync_playwright() as p:
       for(let k=0;k<5;k++){await new Promise(r=>setTimeout(r,120));}
       const a=snap();A.shot(0);const xs=[];for(let k=0;k<8;k++){await new Promise(r=>setTimeout(r,20));const b=snap();let s=0;for(let j=3;j<a.length;j+=4)if(Math.abs(a[j]-b[j])>60)s++;xs.push(s);}
       return xs;}""")
-    chk('CT giật tay khi bắn (lò xo tắt dần) %s' % rc, max(rc) > 60, rc)
+    chk('CT giật tay khi bắn (giật lùi rồi tắt dần) %s' % rc, max(rc) > 60, rc)
     # ---------- trận: chiến cơ (nhún hở lõi khi vào Bạo Tẩu + giật mũi loạt nặng) ----------
     pg.goto('file://' + f + '?nopop'); pg.wait_for_timeout(4000); pg.evaluate(PREP)
     start(pg, 14); pg.evaluate("()=>{invuln=1e9}"); pg.wait_for_timeout(2000); s0 = pg.evaluate("()=>RIG25API.cnt().ship")
@@ -129,6 +129,31 @@ with sync_playwright() as p:
         pg.evaluate("()=>{window.RIG25=false}"); n0 = pg.evaluate("()=>RIG25API.cnt().ct"); pg.wait_for_timeout(800); n1 = pg.evaluate("()=>RIG25API.cnt().ct"); pg.evaluate("()=>{window.RIG25=true}")
         chk('tắt window.RIG25=false → robot về tranh atlas cũ (0 khung rig)', n1 == n0, [n0, n1])
         pg.evaluate("()=>{try{End78.goLobby()}catch{}}"); pg.wait_for_timeout(800)
+    # ---------- T36c: tay 7 CT trong trận, Bạo Tẩu + bắn liên tục + nghiêng (sau 0,72 s) ----------
+    ARMR = {}
+    for i in range(7):
+        pg.add_init_script("""(()=>{const i=%d;const PP=[[5,8],[10,11],[7,9],[12,12],[2,6],[0,3],[1,4]];localStorage.setItem('saobang-robots-v1',JSON.stringify({unlocked:[],selected:'sss:'+i,supers:[0,1,2,3,4,5,6].map(k=>({key:'sss:'+k,model:k,a:PP[k][0],b:PP[k][1],form:0})),fusionVersion:2}));localStorage.setItem('saobang-hop4309-v1','1');})()""" % i)
+        pg.goto('file://' + f + '?nopop'); pg.wait_for_timeout(4000); pg.evaluate(PREP)
+        pg.evaluate("()=>{Hop309.enh=function(){return 10};try{Hop309.refreshAtlas()}catch(e){}}")
+        start(pg, 14); pg.evaluate("()=>{invuln=1e9;setInterval(()=>{try{hp=maxHp}catch(e){}},300)}"); pg.wait_for_timeout(2000)
+        pg.evaluate("()=>{try{activateSuper()}catch(e){}}"); pg.wait_for_timeout(900)
+        ARMR[i] = pg.evaluate("""async(i)=>{window.__r25arm=true;const A=RIG25API,sl=ms=>new Promise(r=>setTimeout(r,ms));const t0=performance.now();
+          // lách trái/phải gắt để có nghiêng; nửa sau bắn dồn (ép RIG25API.shot mỗi 25 ms) để thử cộng dồn
+          const mv=setInterval(()=>{try{const u=(performance.now()-t0)/1000;player.x=240+170*Math.sign(Math.sin(u*5));}catch{}},40);let fast=null;
+          const R={n:0,dyMin:1e9,dyMax:-1e9,lr:0,dev:0,dx:0,asm:[],bank:0,shots0:A.cnt().ct,rec:0,robot:0};
+          for(let k=0;k<70;k++){if(k===35)fast=setInterval(()=>A.shot(i),25);await sl(45);const a=A.arm()[i];if(!a||!a[0]||!a[1])continue;
+            const L=a[0],Rr=a[1];if(performance.now()/1000-L.t>.1)continue;R.n++;R.robot+=(typeof activeRobot!=='undefined'&&activeRobot&&superTime>0)?1:0;
+            for(const q of [L,Rr]){R.dyMin=Math.min(R.dyMin,q.dy);R.dyMax=Math.max(R.dyMax,q.dy);R.dev=Math.max(R.dev,Math.hypot(q.dx,q.dy));R.dx=Math.max(R.dx,Math.abs(q.dx));R.rec=Math.max(R.rec,q.rec);}
+            R.lr=Math.max(R.lr,Math.abs((L.ry)-(Rr.ry)));if(L.asm!=null)R.asm.push(+L.asm.toFixed(2));}
+          clearInterval(mv);clearInterval(fast);R.asm=[...new Set(R.asm)].slice(0,4);window.__r25arm=false;
+          for(const k of ['dyMin','dyMax','lr','dev','dx','rec'])R[k]=+R[k].toFixed(2);return R;}""", i)
+        pg.evaluate("()=>{try{End78.goLobby()}catch{}}"); pg.wait_for_timeout(600)
+    print('ARM T36c', json.dumps(ARMR))
+    chk('T36c trận Bạo Tẩu: đo đủ khung tay 7 CT (%s)' % {k: v['n'] for k, v in ARMR.items()}, all(v['n'] >= 25 and v['robot'] >= 25 for v in ARMR.values()), ARMR)
+    chk('T36c: dy màn 2 tay ∈ [0, +6 px] — chỉ giật lùi xuống (%s)' % {k: (v['dyMin'], v['dyMax']) for k, v in ARMR.items()}, all(v['dyMin'] >= -0.01 and v['dyMax'] <= 6.01 for v in ARMR.values()), ARMR)
+    chk('T36c: lệch cao tay trái – phải ≤ 6 px (%s)' % {k: v['lr'] for k, v in ARMR.items()}, all(v['lr'] <= 6.01 for v in ARMR.values()), ARMR)
+    chk('T36c: gốc tay lệch tâm khớp vai ≤ 6 px khi nghiêng + bắn dồn, lệch ngang %s' % {k: (v['dev'], v['dx']) for k, v in ARMR.items()}, all(v['dev'] <= 6.01 and v['dx'] <= .01 for v in ARMR.values()), ARMR)
+    chk('T36c: sau 0,72 s lắp ráp về đúng 0 (mốc asm thấy %s)' % {k: v['asm'] for k, v in ARMR.items()}, all(all(a >= .7 for a in v['asm']) for v in ARMR.values()), ARMR)
     # ---------- trận: boss ----------
     def boss_at(st, js=None):
         pg.evaluate("()=>{try{Progress.canStart=()=>true}catch{}}"); start(pg, st)
