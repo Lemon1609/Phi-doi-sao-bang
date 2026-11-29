@@ -1,0 +1,130 @@
+# V2.5-Rig · MechaRig2D: 7 Chiến Thần (21 mảnh + 4 drone CT4) · 10 boss boss82 · vi chuyển động chiến cơ / tàu con
+#  Kiểm: tài sản (đủ bộ, nhẹ, 0 viền đen, 0 lỗ thủng lõi sáng) · 5 trạng thái CT · boss mở khớp khi gồng + rời cánh vật lý ·
+#  tàu con xoay mũi · luật FPS (0 shadowBlur / filter / backdrop, 0 canvas mới trong trận, DPR NHẸ 1,00, ≤ 7 lệnh vẽ / khối) ·
+#  0 % đổi hitbox / sát thương / điểm Vô tận (rig25 không bọc hàm tính toán nào; hitbox đo bật/tắt bằng nhau).
+#  Dùng: python3 tests/t_v25rig.py <html tuyệt đối>
+import sys, os, json, re
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+ROOT = '/home/claude/phi-doi-sao-bang'; HTML = sys.argv[1]
+R = []
+def chk(n, ok, info=''):
+    R.append(bool(ok)); print(('✓ ' if ok else '✗ TRƯỢT ') + n, ('' if ok else json.dumps(info, ensure_ascii=False, default=str)[:700]), flush=True)
+# ---------- 1. tài sản ----------
+D = ROOT + '/src/rig25'; J = json.load(open(D + '/mecha_rigs.json'))
+ct_pieces = [J['ct'][str(i)][p]['img'] for i in range(1, 8) for p in ('core', 'wing', 'arm')]
+drones = [d['img'] for d in J['ct']['4'].get('drones', [])]
+chk('7 bộ Chiến Thần đủ core / wing_r / arm_r (%d mảnh) + %d drone CT4' % (len(set(ct_pieces)), len(drones)), len(set(ct_pieces)) == 21 and len(drones) == 4 and all(os.path.exists(D + '/' + n + '.webp') for n in ct_pieces + drones))
+bs = J['boss']; need = ['tinh_van', 'bang_gia', 'loi_duc', 'u_anh', 'thietgiap', 'dung_nham', 'san_moi', 'omega', 'hoangde', 'thaico']
+chk('10 bộ boss core + wing_r (4 tấm GPT · 6 tự cắt boss82)', all(b in bs and os.path.exists(D + '/' + bs[b]['wing']['img'] + '.webp') and all(os.path.exists(D + '/' + c + '.webp') for c in bs[b]['core']['img']) for b in need), list(bs))
+chk('thứ tự lớp đúng đặc tả (CT1/2/5/6/7: arm→wing→core · CT3/4: arm→core→wing · boss GPT: wing dưới core)',
+    all(J['ct'][str(i)]['z'] == ['wing24', 'arm_r', 'wing_r', 'core'] for i in (1, 2, 5, 6, 7)) and all(J['ct'][str(i)]['z'] == ['wing24', 'arm_r', 'core', 'wing_r'] for i in (3, 4)) and all(bs[b]['z'] == ['wing_r', 'core'] for b in need[:4]))
+chk('pivot / anchor / z lưu trong mecha_rigs.json', all('pivot' in J['ct'][str(i)][p] and 'anchor' in J['ct'][str(i)][p] for i in range(1, 8) for p in ('wing', 'arm')) and all('pivot' in bs[b]['wing'] for b in need))
+tot = sum(os.path.getsize(D + '/' + f) for f in os.listdir(D))
+chk('tổng dung lượng nhẹ: %.0f KB (≤ 1.400 KB)' % (tot / 1024), tot <= 1400 * 1024)
+bad = {}
+def dark_ring(a):   # tỉ lệ điểm gần đen (max kênh < 16) ở vành mép ngoài (alpha 20–140)
+    al = a[..., 3]; mx = a[..., :3].max(2); e = (al > 20) & (al < 140); return ((e & (mx < 16)).sum()) / max(1, e.sum())
+ref = {b: dark_ring(np.array(Image.open(ROOT + '/src/boss82/%s/phase1.png' % b).convert('RGBA')).astype(int)) for b in need[4:]}
+for f in sorted(os.listdir(D)):
+    if not f.endswith('.webp'): continue
+    a = np.array(Image.open(D + '/' + f).convert('RGBA')).astype(int); al = a[..., 3]; solid = al > 200
+    dk = dark_ring(a); bo = next((b for b in need if f.startswith('b_' + b + '_')), None)
+    lim = .01 if not bo else (ref[bo] + .005 if bo in ref else .08)   # CT ≤ 1 % · boss tự cắt ≤ mức tranh boss82 gốc · boss GPT ≤ 8 % (khớp nối tối vẽ sẵn)
+    lab, n = ndimage.label(al < 10); border = set(lab[0]) | set(lab[-1]) | set(lab[:, 0]) | set(lab[:, -1])
+    holes = sum((lab == k).sum() for k in range(1, n + 1) if k not in border and (lab == k).sum() > 40) / max(1, solid.sum())
+    if dk > lim or (holes > .06 and bo not in ref and 'drone' not in f and '_full' not in f): bad[f] = (round(dk, 3), round(lim, 3), round(holes, 3))
+chk('0 viền đen / 0 thủng lõi sáng trên %d ảnh' % len([f for f in os.listdir(D) if f.endswith('.webp')]), not bad, bad)
+src = re.sub(r'/\*.*?\*/', '', re.sub(r'^\s*//.*$', '', open(ROOT + '/src/rig25.js', encoding='utf-8').read(), flags=re.M), flags=re.S)
+chk('rig25.js: 0 shadowBlur · 0 ctx.filter · 0 backdrop-filter', not re.search(r'shadowBlur|\.filter\s*=|backdrop', src))
+chk('rig25.js không bọc / ghi hàm tính toán (sát thương, hitbox, điểm, kinh tế)', not re.search(r'damageBoss\s*=|Combat\.|score\s*[+\-]?=|hitW\s*=|hitH\s*=|Progress\.|Econ74|rewardStage|\.hp\s*=', src))
+# ---------- 2. trong trình duyệt ----------
+from playwright.sync_api import sync_playwright
+CAP = ROOT + '/claude_tools/ui_audit/cap_ui.py'; __file__ = CAP; _a = sys.argv; sys.argv = ['x', HTML, '/tmp/t25rig']
+os.makedirs('/tmp/t25rig', exist_ok=True)
+exec(open(CAP).read().split("with sync_playwright() as p:")[0]); sys.argv = _a
+PURE = r"""async()=>{const A=RIG25API;for(let k=0;k<80&&!A.ok();k++)await new Promise(r=>setTimeout(r,100));
+ const mk=()=>{const c=document.createElement('canvas');c.width=360;c.height=380;return [c,c.getContext('2d')];};
+ const bb=(c)=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let x0=1e9,x1=-1,y0=1e9,y1=-1,n=0;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>40){n++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}return {w:x1-x0,h:y1-y0,y0,x0,n};};
+ const diff=(a,b)=>{const p=a.getContext('2d').getImageData(0,0,360,380).data,q=b.getContext('2d').getImageData(0,0,360,380).data;let s=0;for(let k=3;k<p.length;k+=4)if(Math.abs(p[k]-q[k])>60)s++;return s;};
+ const out={};let di=0;
+ for(let i=0;i<7;i++){const r=(st)=>{const [c,g]=mk();const od=g.drawImage;let n=0;g.drawImage=function(){n++;return od.apply(this,arguments)};A.drawCT(g,i,180,190,300,st);g.drawImage=od;c.__n=n;return c;};
+  const c0=r({t:0}),c1=r({t:.6}),cb=r({t:0,bank:1}),co=r({t:0,open:1}),ca=r({t:0,asm:.12});
+  A.shot(i);await new Promise(rr=>setTimeout(rr,30));const S0=performance.now();let cr=null;{const [c,g]=mk();A.drawCT(g,i,180,190,300,{t:0});cr=c;}
+  out[i]={idle:diff(c0,c1),bankW:bb(cb).w/bb(c0).w,openTop:bb(c0).y0-bb(co).y0,openW:bb(co).w-bb(c0).w,openDiff:diff(c0,co),asmN:bb(ca).n/bb(c0).n,n:c0.__n,nO:co.__n};}
+ return out;}"""
+with sync_playwright() as p:
+    br = p.chromium.launch(); pg, errs = setup2(br, 'S')
+    pg.goto('file://' + f + '?nopop'); pg.wait_for_timeout(4000)
+    o = pg.evaluate(PURE)
+    chk('CT nghỉ: cánh vỗ ±4° + thân nhún ±2 px (ảnh khác nhau giữa 2 thời điểm)', all(o[k]['idle'] > 150 for k in o), {k: o[k]['idle'] for k in o})
+    chk('CT nghiêng: thân hẹp ~6 %% (tỉ lệ bề ngang %s)' % [round(o[k]['bankW'], 3) for k in o], all(.86 <= o[k]['bankW'] <= .99 for k in o), o)
+    chk('CT Bạo Tẩu mở: cánh trượt +7 px xoay +14° (rộng thêm %s px · đổi %s điểm ảnh)' % ([o[k]['openW'] for k in o], [o[k]['openDiff'] for k in o]), all(o[k]['openDiff'] > 400 and (o[k]['openW'] >= 4 or o[k]['openTop'] >= 2) for k in o), o)
+    chk('CT Hợp Thể lắp ráp: đầu 0,12 s chỉ còn lõi (%s phần điểm ảnh)' % [round(o[k]['asmN'], 2) for k in o], all(o[k]['asmN'] < .6 for k in o), o)
+    chk('≤ 7 lệnh drawImage / khối CT (CT4 có 4 drone: ≤ 10) — %s' % [o[k]['n'] for k in o] + ' · mở %s' % [o[k]['nO'] for k in o], all(o[k]['nO'] <= (10 if k == '3' else 7) for k in o), o)
+    # giật tay: lò xo
+    rc = pg.evaluate("""async()=>{const A=RIG25API;const c=document.createElement('canvas');c.width=360;c.height=380;const g=c.getContext('2d');
+      const snap=()=>{g.clearRect(0,0,360,380);A.drawCT(g,0,180,190,300,{t:0});return g.getImageData(0,0,360,380).data.slice();};
+      // ổn định lò xo trước
+      for(let k=0;k<5;k++){await new Promise(r=>setTimeout(r,120));}
+      const a=snap();A.shot(0);const xs=[];for(let k=0;k<8;k++){await new Promise(r=>setTimeout(r,20));const b=snap();let s=0;for(let j=3;j<a.length;j+=4)if(Math.abs(a[j]-b[j])>60)s++;xs.push(s);}
+      return xs;}""")
+    chk('CT giật tay khi bắn (lò xo tắt dần) %s' % rc, max(rc) > 60, rc)
+    # ---------- trận: chiến cơ (nhún hở lõi khi vào Bạo Tẩu + giật mũi loạt nặng) ----------
+    pg.goto('file://' + f + '?nopop'); pg.wait_for_timeout(4000); pg.evaluate(PREP)
+    start(pg, 14); pg.evaluate("()=>{invuln=1e9}"); pg.wait_for_timeout(2000); s0 = pg.evaluate("()=>RIG25API.cnt().ship")
+    pg.evaluate("()=>{try{activateSuper()}catch(e){}}"); pg.wait_for_timeout(1500); s1 = pg.evaluate("()=>({...RIG25API.cnt(),sup:superTime,rb:!!(typeof activeRobot!=='undefined'&&activeRobot)})")
+    chk('chiến cơ: giật mũi / nhún hở lõi khi vào Bạo Tẩu (%d khung)' % (s1['ship'] - s0), s1['ship'] - s0 > 2, s1)
+    pg.evaluate("()=>{try{End78.goLobby()}catch{}}"); pg.wait_for_timeout(800)
+    # ---------- trận: robot ----------
+    for i, adv in ((3, 10),):
+        pg.add_init_script("""(()=>{const i=%d,adv=%d;const PP=[[5,8],[10,11],[7,9],[12,12],[2,6],[0,3],[1,4]];localStorage.setItem('saobang-robots-v1',JSON.stringify({unlocked:[],selected:'sss:'+i,supers:[0,1,2,3,4,5,6].map(k=>({key:'sss:'+k,model:k,a:PP[k][0],b:PP[k][1],form:0})),fusionVersion:2}));localStorage.setItem('saobang-hop4309-v1','1');})()""" % (i, adv))
+        pg.goto('file://' + f + '?nopop'); pg.wait_for_timeout(4000); pg.evaluate(PREP)
+        pg.evaluate("(a)=>{window.__adv=a;Hop309.enh=function(){return window.__adv};try{Hop309.refreshAtlas()}catch(e){}}", adv)
+        start(pg, 14); pg.evaluate("()=>{invuln=1e9;setInterval(()=>{try{hp=maxHp}catch(e){}},300)}"); pg.wait_for_timeout(2500)
+        c0 = pg.evaluate("()=>({...RIG25API.cnt(),ncv:RIG25API.ncv(),dpr:canvas.width/W,q:VisualFX.counts().quality})")
+        pg.evaluate("()=>{try{activateSuper()}catch(e){}}"); pg.wait_for_timeout(2500)
+        c1 = pg.evaluate("()=>({...RIG25API.cnt(),ncv:RIG25API.ncv(),dpr:canvas.width/W,sup:superTime,robot:!!activeRobot})")
+        chk('trận: khối robot CT4 vẽ bằng rig (%d khung) + tay giật theo nhịp bắn RobGun309' % (c1['ct'] - c0['ct']), c1['ct'] - c0['ct'] > 10 and c1['robot'], c1)
+        chk('trận: tàu con xoay mũi về mục tiêu ±12° (%d khung lệch)' % c1['pod'], c1['pod'] > 5, c1)
+        chk('trận: 0 canvas mới do rig25 (trước %d · sau %d)' % (c0['ncv'], c1['ncv']), c1['ncv'] == c0['ncv'], [c0, c1])
+        chk('NHẸ: DPR khung trận = %.2f ≤ 1,00 (mức %s; RS105 hạ thêm khi máy chậm)' % (c0['dpr'], c0['q']), c0['q'] != 'light' or c0['dpr'] <= 1.001, c0)
+        pg.evaluate("()=>{window.RIG25=false}"); n0 = pg.evaluate("()=>RIG25API.cnt().ct"); pg.wait_for_timeout(800); n1 = pg.evaluate("()=>RIG25API.cnt().ct"); pg.evaluate("()=>{window.RIG25=true}")
+        chk('tắt window.RIG25=false → robot về tranh atlas cũ (0 khung rig)', n1 == n0, [n0, n1])
+        pg.evaluate("()=>{try{End78.goLobby()}catch{}}"); pg.wait_for_timeout(800)
+    # ---------- trận: boss ----------
+    def boss_at(st, js=None):
+        pg.evaluate("()=>{try{Progress.canStart=()=>true}catch{}}"); start(pg, st)
+        pg.evaluate("()=>{clearInterval(window.__iv25);window.__iv25=setInterval(()=>{try{invuln=999;hp=maxHp;const d=document.getElementById('st80');if(d)d.hidden=true;}catch{}},150)}")
+        if js: pg.evaluate(js)
+        pg.wait_for_timeout(400); pg.evaluate("()=>{try{startBoss()}catch{}}")
+        pg.evaluate("()=>new Promise(r=>{const t0=performance.now();const iv=setInterval(()=>{if((boss&&boss.y>=110)||performance.now()-t0>14000){clearInterval(iv);setTimeout(r,900)}},100)})")
+    HB = "()=>JSON.stringify({h:boss&&[boss.hitW,boss.hitH,boss.r],p:boss&&(boss.parts||[]).map(p=>[p.hitW,p.hitH,p.r,Math.round(p.x-boss.x)]),pr:[player.r,player.hitR]})"
+    MEAS = """async()=>{const g=ctx;let x0=1e9,x1=-1e9;const od=Bosses28.drawBoss;let inB=0;Bosses28.drawBoss=function(){inB=1;const r=od.apply(this,arguments);inB=0;return r};const di=g.drawImage;
+      g.drawImage=function(im){if(inB&&im&&(im.width||0)>40){const a=arguments,k=a.length,dx=k>=9?a[5]:a[1],dw=k>=9?a[7]:k>=5?a[3]:(im.width||0);const tr=g.getTransform();for(const xx of [dx,dx+dw]){const X=tr.a*xx+tr.e;x0=Math.min(x0,X);x1=Math.max(x1,X);}}return di.apply(this,arguments)};
+      const f=()=>new Promise(r=>requestAnimationFrame(r));for(let i=0;i<6;i++)await f();g.drawImage=di;Bosses28.drawBoss=od;let dpr=1;try{dpr=canvas.width/W}catch{};let m=null;try{m=Boss82.artFor(boss)}catch{};return {w:Math.round((x1-x0)/dpr),id:m&&m.id}}"""
+    seen = {}
+    for st, js in ((20, None), (60, None), (12, "()=>{gameMode='endless';level=10}"), (12, "()=>{gameMode='endless';level=30}")):
+        boss_at(st, js); b0 = pg.evaluate("()=>RIG25API.cnt().boss"); m = pg.evaluate(MEAS); pg.wait_for_timeout(300)
+        h1 = pg.evaluate(HB); pg.evaluate("()=>{window.RIG25=false}"); pg.wait_for_timeout(300); h0 = pg.evaluate(HB); m0 = pg.evaluate(MEAS); pg.evaluate("()=>{window.RIG25=true}")
+        pg.evaluate("()=>{window.__rig25ch=true}"); pg.wait_for_timeout(700); op = pg.evaluate("()=>RIG25API.cnt().bossOpen"); pg.evaluate("()=>{window.__rig25ch=false}")
+        d0 = pg.evaluate("()=>RIG25API.cnt().det")
+        pg.evaluate("()=>{try{const p=(boss.parts||[]).find(p=>!p.dead&&p.hp>0);if(p){p.hp=0;p.dead=true;}}catch{}}"); pg.wait_for_timeout(500)
+        d1 = pg.evaluate("()=>({...RIG25API.cnt()})")
+        seen[m['id']] = dict(boss=pg.evaluate("()=>RIG25API.cnt().boss") - b0, w=m['w'], w0=m0['w'], open=round(op, 2), det=d1['det'] - d0, deb=d1['deb'], hb=h1 == h0)
+        pg.evaluate("()=>{try{End78.goLobby()}catch{}}"); pg.wait_for_timeout(800)
+    chk('boss82 vẽ bằng rig ở chiến dịch + Vô tận (%s)' % list(seen), all(v['boss'] > 10 for v in seen.values()) and len(seen) >= 3, seen)
+    chk('boss: cỡ vẽ giữ dải 330–380 px (%s)' % {k: v['w'] for k, v in seen.items()}, all(328 <= v['w'] <= 384 for v in seen.values()), seen)
+    chk('boss gồng laser / loạt lớn: cánh mở khớp (mức mở %s)' % {k: v['open'] for k, v in seen.items()}, all(v['open'] > .9 for v in seen.values()), seen)
+    chk('boss phá cánh: mảnh cánh thật rời khớp, trôi + nổ dây chuyền (%s)' % {k: (v['det'], v['deb']) for k, v in seen.items()}, all(v['det'] >= 1 and v['deb'] >= 1 for v in seen.values()), seen)
+    chk('hitbox boss / cánh / người chơi bật rig = tắt rig', all(v['hb'] for v in seen.values()), seen)
+    # ---------- Hợp Thể + Đồ Giám ----------
+    dg = pg.evaluate("()=>[1,2,4,5].every(i=>CODEX7_IMG['r'+i+'b']===RIG25_IMG['ct'+(i+1)+'_full'])")
+    chk('Đồ Giám: ảnh lưng CT2/3/5/6 = ảnh ghép sạch lõi + cánh + tay', dg)
+    ht = pg.evaluate("""async()=>{try{Nav74.tab('home')}catch{};try{(window.HT197||window.Hub40||{}).open&&0}catch{};
+      const b=[...document.querySelectorAll('[data-go],button')].find(x=>/HỢP THỂ/i.test(x.textContent||''));if(b)b.click();await new Promise(r=>setTimeout(r,1800));
+      const cv=document.querySelector('.ht197 canvas.r25cv');if(!cv)return {cv:false};RIG25API.htReplay();await new Promise(r=>setTimeout(r,120));const a=cv.toDataURL();await new Promise(r=>setTimeout(r,800));const b2=cv.toDataURL();return {cv:true,diff:a!==b2,w:cv.width}}""")
+    chk('Hợp Thể: sân khấu rig + lắp ráp 1,0 s (%s)' % ht, ht.get('cv') and ht.get('diff'), ht)
+    chk('0 lỗi trang', not errs, errs[:5])
+print('KẾT QUẢ %d/%d' % (sum(R), len(R)))

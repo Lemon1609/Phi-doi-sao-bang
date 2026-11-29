@@ -1,0 +1,734 @@
+{
+ "version": "v25-rig-1",
+ "ct": {
+  "1": {
+   "z": [
+    "wing24",
+    "arm_r",
+    "wing_r",
+    "core"
+   ],
+   "core": {
+    "img": "ct1_core",
+    "w": 194,
+    "h": 399,
+    "pivot": [
+     97.11,
+     120.12
+    ]
+   },
+   "wing": {
+    "img": "ct1_wing_r",
+    "w": 272,
+    "h": 307,
+    "pivot": [
+     26.24,
+     92.52
+    ],
+    "anchor": [
+     144.5,
+     114.13
+    ],
+    "rest": 0
+   },
+   "arm": {
+    "img": "ct1_arm_r",
+    "w": 121,
+    "h": 291,
+    "pivot": [
+     18.93,
+     260.17
+    ],
+    "anchor": [
+     178.61,
+     128.11
+    ],
+    "rest": 0
+   },
+   "src": "92043_ct1.png",
+   "k": 0.6184,
+   "fit": {
+    "h": 0.7773,
+    "cy": 0.498,
+    "cx": 0.499
+   }
+  },
+  "2": {
+   "z": [
+    "wing24",
+    "arm_r",
+    "wing_r",
+    "core"
+   ],
+   "core": {
+    "img": "ct2_core",
+    "w": 158,
+    "h": 399,
+    "pivot": [
+     78.78,
+     88.14
+    ]
+   },
+   "wing": {
+    "img": "ct2_wing_r",
+    "w": 197,
+    "h": 314,
+    "pivot": [
+     33.05,
+     107.23
+    ],
+    "anchor": [
+     117.0,
+     82.15
+    ],
+    "rest": 0
+   },
+   "arm": {
+    "img": "ct2_arm_r",
+    "w": 133,
+    "h": 219,
+    "pivot": [
+     20.49,
+     191.06
+    ],
+    "anchor": [
+     144.52,
+     96.13
+    ],
+    "rest": 0
+   },
+   "src": "92046_ct2.png",
+   "k": 0.5858,
+   "fit": {
+    "h": 0.9434,
+    "cy": 0.499,
+    "cx": 0.499
+   }
+  },
+  "3": {
+   "z": [
+    "wing24",
+    "arm_r",
+    "core",
+    "wing_r"
+   ],
+   "core": {
+    "img": "ct3_core",
+    "w": 131,
+    "h": 399,
+    "pivot": [
+     65.52,
+     100.62
+    ]
+   },
+   "wing": {
+    "img": "ct3_wing_r",
+    "w": 183,
+    "h": 332,
+    "pivot": [
+     18.74,
+     104.24
+    ],
+    "anchor": [
+     93.21,
+     94.63
+    ],
+    "rest": 0
+   },
+   "arm": {
+    "img": "ct3_arm_r",
+    "w": 134,
+    "h": 225,
+    "pivot": [
+     20.66,
+     186.62
+    ],
+    "anchor": [
+     113.15,
+     108.61
+    ],
+    "rest": 0
+   },
+   "src": "92040_ct3.png",
+   "k": 0.5967,
+   "fit": {
+    "h": 0.9746,
+    "cy": 0.499,
+    "cx": 0.499
+   }
+  },
+  "4": {
+   "z": [
+    "wing24",
+    "arm_r",
+    "core",
+    "wing_r"
+   ],
+   "core": {
+    "img": "ct4_core",
+    "w": 214,
+    "h": 399,
+    "pivot": [
+     107.25,
+     105.3
+    ]
+   },
+   "wing": {
+    "img": "ct4_wing_r",
+    "w": 194,
+    "h": 280,
+    "pivot": [
+     21.96,
+     80.5
+    ],
+    "anchor": [
+     139.03,
+     99.31
+    ],
+    "rest": 0
+   },
+   "arm": {
+    "img": "ct4_arm_r",
+    "w": 109,
+    "h": 191,
+    "pivot": [
+     16.06,
+     164.45
+    ],
+    "anchor": [
+     161.92,
+     113.29
+    ],
+    "rest": 0
+   },
+   "src": "92042_ct4.png",
+   "k": 0.5759,
+   "drones": [
+    {
+     "img": "ct4_drone0",
+     "w": 30,
+     "h": 64,
+     "off": [
+      -0.3583984375,
+      -0.302734375
+     ]
+    },
+    {
+     "img": "ct4_drone1",
+     "w": 31,
+     "h": 64,
+     "off": [
+      -0.30078125,
+      -0.35546875
+     ]
+    },
+    {
+     "img": "ct4_drone2",
+     "w": 31,
+     "h": 64,
+     "off": [
+      0.302734375,
+      -0.35546875
+     ]
+    },
+    {
+     "img": "ct4_drone3",
+     "w": 30,
+     "h": 64,
+     "off": [
+      0.3603515625,
+      -0.302734375
+     ]
+    }
+   ],
+   "fit": {
+    "h": 0.9355,
+    "cy": 0.499,
+    "cx": 0.5
+   }
+  },
+  "5": {
+   "z": [
+    "wing24",
+    "arm_r",
+    "wing_r",
+    "core"
+   ],
+   "core": {
+    "img": "ct5_core",
+    "w": 189,
+    "h": 399,
+    "pivot": [
+     94.38,
+     118.56
+    ]
+   },
+   "wing": {
+    "img": "ct5_wing_r",
+    "w": 257,
+    "h": 282,
+    "pivot": [
+     25.48,
+     80.96
+    ],
+    "anchor": [
+     140.4,
+     112.57
+    ],
+    "rest": 0
+   },
+   "arm": {
+    "img": "ct5_arm_r",
+    "w": 105,
+    "h": 256,
+    "pivot": [
+     16.18,
+     225.42
+    ],
+    "anchor": [
+     173.53,
+     126.55
+    ],
+    "rest": 0
+   },
+   "src": "92044_ct5.png",
+   "k": 0.6074,
+   "fit": {
+    "h": 0.8223,
+    "cy": 0.499,
+    "cx": 0.499
+   }
+  },
+  "6": {
+   "z": [
+    "wing24",
+    "arm_r",
+    "wing_r",
+    "core"
+   ],
+   "core": {
+    "img": "ct6_core",
+    "w": 197,
+    "h": 399,
+    "pivot": [
+     98.67,
+     117.0
+    ]
+   },
+   "wing": {
+    "img": "ct6_wing_r",
+    "w": 254,
+    "h": 300,
+    "pivot": [
+     22.62,
+     89.52
+    ],
+    "anchor": [
+     146.84,
+     111.01
+    ],
+    "rest": 0
+   },
+   "arm": {
+    "img": "ct6_arm_r",
+    "w": 119,
+    "h": 367,
+    "pivot": [
+     16.99,
+     296.72
+    ],
+    "anchor": [
+     181.51,
+     124.99
+    ],
+    "rest": 0
+   },
+   "src": "92041_ct6.png",
+   "k": 0.5865,
+   "fit": {
+    "h": 0.7617,
+    "cy": 0.498,
+    "cx": 0.499
+   }
+  },
+  "7": {
+   "z": [
+    "wing24",
+    "arm_r",
+    "wing_r",
+    "core"
+   ],
+   "core": {
+    "img": "ct7_core",
+    "w": 157,
+    "h": 399,
+    "pivot": [
+     78.39,
+     131.82
+    ]
+   },
+   "wing": {
+    "img": "ct7_wing_r",
+    "w": 191,
+    "h": 351,
+    "pivot": [
+     18.99,
+     111.79
+    ],
+    "anchor": [
+     116.42,
+     125.83
+    ],
+    "rest": 0
+   },
+   "arm": {
+    "img": "ct7_arm_r",
+    "w": 98,
+    "h": 253,
+    "pivot": [
+     16.27,
+     228.12
+    ],
+    "anchor": [
+     143.79,
+     139.81
+    ],
+    "rest": 0
+   },
+   "src": "92045_ct7.png",
+   "k": 0.5831,
+   "fit": {
+    "h": 0.9746,
+    "cy": 0.499,
+    "cx": 0.5
+   }
+  }
+ },
+ "boss": {
+  "tinh_van": {
+   "z": [
+    "wing_r",
+    "core"
+   ],
+   "src": "92088_tinh_van.png",
+   "k": 0.6519,
+   "kind": "gpt",
+   "core": {
+    "img": [
+     "b_tinh_van_core",
+     "b_tinh_van_core",
+     "b_tinh_van_core"
+    ],
+    "w": 230,
+    "h": 448
+   },
+   "wing": {
+    "img": "b_tinh_van_wing_r",
+    "w": 130,
+    "h": 123,
+    "pivot": [
+     10.73,
+     61.92
+    ],
+    "anchor": [
+     207.72,
+     290.4
+    ]
+   },
+   "slide": 6
+  },
+  "bang_gia": {
+   "z": [
+    "wing_r",
+    "core"
+   ],
+   "src": "92089_bang_gia.png",
+   "k": 0.6627,
+   "kind": "gpt",
+   "core": {
+    "img": [
+     "b_bang_gia_core",
+     "b_bang_gia_core",
+     "b_bang_gia_core"
+    ],
+    "w": 145,
+    "h": 448
+   },
+   "wing": {
+    "img": "b_bang_gia_wing_r",
+    "w": 168,
+    "h": 318,
+    "pivot": [
+     17.02,
+     112.18
+    ],
+    "anchor": [
+     135.16,
+     159.2
+    ]
+   },
+   "slide": 0
+  },
+  "loi_duc": {
+   "z": [
+    "wing_r",
+    "core"
+   ],
+   "src": "92090_loi_duc.png",
+   "k": 0.6481,
+   "kind": "gpt",
+   "core": {
+    "img": [
+     "b_loi_duc_core",
+     "b_loi_duc_core",
+     "b_loi_duc_core"
+    ],
+    "w": 136,
+    "h": 448
+   },
+   "wing": {
+    "img": "b_loi_duc_wing_r",
+    "w": 162,
+    "h": 372,
+    "pivot": [
+     16.97,
+     186.85
+    ],
+    "anchor": [
+     126.8,
+     218.4
+    ]
+   },
+   "slide": 0
+  },
+  "u_anh": {
+   "z": [
+    "wing_r",
+    "core"
+   ],
+   "src": "92091_u_anh.png",
+   "k": 0.6422,
+   "kind": "gpt",
+   "core": {
+    "img": [
+     "b_u_anh_core",
+     "b_u_anh_core",
+     "b_u_anh_core"
+    ],
+    "w": 193,
+    "h": 448
+   },
+   "wing": {
+    "img": "b_u_anh_wing_r",
+    "w": 136,
+    "h": 310,
+    "pivot": [
+     13.18,
+     137.07
+    ],
+    "anchor": [
+     180.76,
+     236.8
+    ]
+   },
+   "slide": 0
+  },
+  "thietgiap": {
+   "z": [
+    "core",
+    "wing_r"
+   ],
+   "src": "src/boss82/thietgiap/phase1-3.png",
+   "k": 0.7292,
+   "kind": "auto",
+   "core": {
+    "img": [
+     "b_thietgiap_core_p1",
+     "b_thietgiap_core_p2",
+     "b_thietgiap_core_p3"
+    ],
+    "w": 448,
+    "h": 448
+   },
+   "wing": {
+    "img": "b_thietgiap_wing_r",
+    "w": 125,
+    "h": 130,
+    "pivot": [
+     2.35,
+     61.44
+    ],
+    "anchor": [
+     280.02,
+     215.44
+    ]
+   },
+   "slide": 0
+  },
+  "dung_nham": {
+   "z": [
+    "core",
+    "wing_r"
+   ],
+   "src": "src/boss82/dung_nham/phase1-3.png",
+   "k": 0.7292,
+   "kind": "auto",
+   "core": {
+    "img": [
+     "b_dung_nham_core_p1",
+     "b_dung_nham_core_p2",
+     "b_dung_nham_core_p3"
+    ],
+    "w": 448,
+    "h": 448
+   },
+   "wing": {
+    "img": "b_dung_nham_wing_r",
+    "w": 138,
+    "h": 285,
+    "pivot": [
+     2.8,
+     127.98
+    ],
+    "anchor": [
+     287.46,
+     228.89
+    ]
+   },
+   "slide": 0
+  },
+  "san_moi": {
+   "z": [
+    "core",
+    "wing_r"
+   ],
+   "src": "src/boss82/san_moi/phase1-3.png",
+   "k": 0.7292,
+   "kind": "auto",
+   "core": {
+    "img": [
+     "b_san_moi_core_p1",
+     "b_san_moi_core_p2",
+     "b_san_moi_core_p3"
+    ],
+    "w": 448,
+    "h": 448
+   },
+   "wing": {
+    "img": "b_san_moi_wing_r",
+    "w": 119,
+    "h": 242,
+    "pivot": [
+     2.47,
+     106.13
+    ],
+    "anchor": [
+     280.13,
+     228.63
+    ]
+   },
+   "slide": 0
+  },
+  "omega": {
+   "z": [
+    "core",
+    "wing_r"
+   ],
+   "src": "src/boss82/omega/phase1-3.png",
+   "k": 0.7292,
+   "kind": "auto",
+   "core": {
+    "img": [
+     "b_omega_core_p1",
+     "b_omega_core_p2",
+     "b_omega_core_p3"
+    ],
+    "w": 448,
+    "h": 448
+   },
+   "wing": {
+    "img": "b_omega_wing_r",
+    "w": 134,
+    "h": 382,
+    "pivot": [
+     2.73,
+     172.8
+    ],
+    "anchor": [
+     289.73,
+     215.38
+    ]
+   },
+   "slide": 0
+  },
+  "hoangde": {
+   "z": [
+    "core",
+    "wing_r"
+   ],
+   "src": "src/boss82/hoangde/phase1-3.png",
+   "k": 0.7292,
+   "kind": "auto",
+   "core": {
+    "img": [
+     "b_hoangde_core_p1",
+     "b_hoangde_core_p2",
+     "b_hoangde_core_p3"
+    ],
+    "w": 448,
+    "h": 448
+   },
+   "wing": {
+    "img": "b_hoangde_wing_r",
+    "w": 139,
+    "h": 386,
+    "pivot": [
+     2.38,
+     186.09
+    ],
+    "anchor": [
+     288.22,
+     222.84
+    ]
+   },
+   "slide": 0
+  },
+  "thaico": {
+   "z": [
+    "core",
+    "wing_r"
+   ],
+   "src": "src/boss82/thaico/phase1-3.png",
+   "k": 0.7292,
+   "kind": "auto",
+   "core": {
+    "img": [
+     "b_thaico_core_p1",
+     "b_thaico_core_p2",
+     "b_thaico_core_p3"
+    ],
+    "w": 448,
+    "h": 448
+   },
+   "wing": {
+    "img": "b_thaico_wing_r",
+    "w": 133,
+    "h": 301,
+    "pivot": [
+     2.6,
+     134.49
+    ],
+    "anchor": [
+     284.94,
+     226.66
+    ]
+   },
+   "slide": 0
+  }
+ },
+ "nen": {
+  "kc": 0.78,
+  "kb": 0.8,
+  "q": 84
+ }
+}

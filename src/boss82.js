@@ -26,6 +26,7 @@ const Boss82=(()=>{
   // V86: tranh có tọa độ 2 cánh (GPT đợt V85) → chỉnh tỉ lệ để cánh trong tranh trùng đúng vị trí cánh phá được (hitbox giữ nguyên)
   try{if(m.wings&&b.parts&&b.parts.length>=2){const dx=Math.abs(b.parts[b.parts.length-1].x-b.parts[0].x)/2,aw=Math.abs(m.wings[1][0]-m.wings[0][0])/2;if(dx>20&&aw>20)S=Math.max(150,Math.min(420,dx*768/aw));if(window.BOSS25SZ!==false)S=Math.max(350,Math.min(370,300*768/m.w));/* V2.4-D P0-3: khung vẽ 350–370 px (cánh nhịp ±4°, gồng laser ±7° vẫn trong 330–380), phần thân thấy ~300 px (tắt BOSS25SZ=false) */const wy=(m.wings[0][1]+m.wings[1][1])/2-383.5,py=(b.parts[0].y+b.parts[b.parts.length-1].y)/2-b.y;y=b.y+py-wy*S/768;}}catch{}
   if(window.BOSS25SZ!==false&&!(m.wings&&b.parts&&b.parts.length>=2))S=Math.max(350,Math.min(370,300*768/m.w));
+  try{if(window.RIG25API&&RIG25API.drawBoss(ctx,b,m,ph,x,y,S))return true;}catch{}/* V2.5-Rig: lõi + cánh khớp động (tắt window.RIG25BOSS=false) */
   ctx.save();
   if(f.shown<1&&f.prev!=null&&ok(m.id+'_p'+(f.prev+1))){ctx.globalAlpha=1-f.shown;ctx.drawImage(pre107(m.id+'_p'+(f.prev+1),S),x-S/2,y-S/2,S,S);}
   ctx.globalAlpha=f.shown<1?f.shown:1;if(window.WING10&&window.ANIM10!==false)WING10.bossDraw(ctx,pre107(k,S),x-S/2,y-S/2,S,b);else ctx.drawImage(pre107(k,S),x-S/2,y-S/2,S,S);ctx.restore();return true;}

@@ -21,6 +21,8 @@ for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','v24cimg','*.webp'))):NAMED[base64.b64encode(open(_f,'rb').read()).decode()]=('fx/' if os.path.basename(_f).startswith('fx_') else 'ui/')+os.path.basename(_f)
 # V2.4-D: 8 sprite trang bị & hiệu ứng (src/v24dimg) → www/assets/fx/
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','v24dimg','*.webp'))):NAMED[base64.b64encode(open(_f,'rb').read()).decode()]='fx/'+os.path.basename(_f)
+# V2.5-Rig: mảnh khớp MechaRig2D (src/rig25) → www/assets/rig/ (+ www/data/mecha_rigs.json ghi ở cuối)
+for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','rig25','*.webp'))):NAMED[base64.b64encode(open(_f,'rb').read()).decode()]='rig/'+os.path.basename(_f)
 # V2.4 VKTT 1 màn: nền hangar (src/vk24img) → www/assets/ui/
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','vk24img','*.webp'))):NAMED[base64.b64encode(open(_f,'rb').read()).decode()]='ui/'+os.path.basename(_f)
 # V2.3 U4: 8 hiệu ứng trận VKTT (src/u4fx) → www/assets/fx/
@@ -52,6 +54,8 @@ for p in sorted(glob.glob(os.path.join(W,'a','*.css'))):
 if 'charset' not in H[:1024]:H='<meta charset="UTF-8">'+H   # split.py bỏ <head> gốc → máy chủ không ghi charset sẽ đọc latin1 (WebView APK vẫn đúng, nhưng thêm cho chắc)
 open(ix,'w',encoding='utf-8').write(H)
 for p in sorted(glob.glob(os.path.join(W,'*.css'))):sz[os.path.relpath(p,W)]=proc(p,'')
+_rj=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','rig25','mecha_rigs.json')
+if os.path.exists(_rj):os.makedirs(os.path.join(W,'data'),exist_ok=True);open(os.path.join(W,'data','mecha_rigs.json'),'w',encoding='utf-8').write(open(_rj,encoding='utf-8').read())
 st['code_before']=sum(a for a,b in sz.values());st['code_after']=sum(b for a,b in sz.values())
 json.dump(st,open(os.path.join(W,'ext22.json'),'w'),indent=1)
 print(json.dumps(st))

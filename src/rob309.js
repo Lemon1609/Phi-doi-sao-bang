@@ -167,7 +167,7 @@ const RobGun309=(()=>{
   SSSGame.draw=function(r){const res=od.apply(this,arguments);try{if(window.ROBGUN309!==false){const now=typeof time==='number'?time:performance.now()/1000,dt=last<0?0:Math.max(0,Math.min(.05,now-last));last=now;
     let i=-1;try{i=SSSGame.indexFor(r);}catch{}const demo=!!window.HANGAR_DEMO&&mode!=='play',on=i>=0&&superTime>0&&(mode==='play'&&robot()||demo);
     if(on&&mode==='play'&&dt>0&&window.ROBPOS309!==false){/* V309: robot đứng cao hơn mép đáy ≥150 (≈120 px màn) để không bị cắt chân */const lim=H-260;if(player.y>lim)player.y=Math.max(lim,player.y-900*dt);}
-    if(on&&dt>0){acc+=dt;const cd=PAT[i][0];let n=0;while(acc>=cd&&n<3){acc-=cd;n++;fire(i,r,player.x,player.y,now);}}else acc=0;
+    if(on&&dt>0){acc+=dt;const cd=PAT[i][0];let n=0;while(acc>=cd&&n<3){acc-=cd;n++;fire(i,r,player.x,player.y,now);try{if(window.RIG25API)RIG25API.shot(i);}catch{}/* V2.5-Rig: tay giật */}}else acc=0;
     if((mode==='play'||demo)&&dt>0)step(dt,i,r);if(mode!=='play'&&mode!=='pause'&&!demo)P=[];draw(ctx);}}catch(e){}return res;};}
  setTimeout(install,0);
  return {install,_n:()=>P.length};

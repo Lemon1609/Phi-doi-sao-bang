@@ -52,11 +52,17 @@ SRC_PAIRS=[  # đã sửa trong src/*.js — chỉ dùng cho bản vá nhanh HTM
 D_PAIRS=[
  ("{const c183=typeof STAR183!=='undefined'&&STAR183(!!d.big,s);","{const c183=(window.V24DC&&V24DC(d,s))||(typeof STAR183!=='undefined'&&STAR183(!!d.big,s));",1),
 ]
+def rig25_data():
+    """V2.5-Rig: RIG25_DATA (mecha_rigs.json) + RIG25_IMG (webp src/rig25)"""
+    import base64
+    D=os.path.join(ROOT,'src/rig25')
+    IM={k[:-5]:'data:image/webp;base64,'+base64.b64encode(open(os.path.join(D,k),'rb').read()).decode() for k in sorted(os.listdir(D)) if k.endswith('.webp')}
+    return '<script id="rig25-img-js">window.RIG25_DATA='+open(os.path.join(D,'mecha_rigs.json'),encoding='utf-8').read().replace('\n','')+';window.RIG25_IMG='+json.dumps(IM,separators=(',',':'))+';</script>'
 def modules():
     """khối mô-đun chèn (đầu <head> cho perf24, cuối <body> cho phần còn lại)"""
     head='<script id="perf24-js">'+rd('src/perf24.js')+'</script>'
     tail=''
-    for f,sid in (('src/v24.js','v24-js'),('src/snd24.js','snd24-js'),('src/v24c.js','v24c-js'),('src/v24d.js','v24d-js'),('src/vk24.js','vk24-js'),('src/p25.js','p25-js')):
+    for f,sid in (('src/v24.js','v24-js'),('src/snd24.js','snd24-js'),('src/v24c.js','v24c-js'),('src/v24d.js','v24d-js'),('src/vk24.js','vk24-js'),('src/p25.js','p25-js'),('src/rig25.js','rig25-js')):
         if os.path.exists(os.path.join(ROOT,f)):
             if f=='src/v24.js' and os.path.isdir(os.path.join(ROOT,'src/wing24img')):
                 import base64
@@ -75,6 +81,8 @@ def modules():
                 import base64
                 IM={k[:-5]:'data:image/webp;base64,'+base64.b64encode(open(os.path.join(ROOT,'src/vk24img',k),'rb').read()).decode() for k in sorted(os.listdir(os.path.join(ROOT,'src/vk24img'))) if k.endswith('.webp')}
                 tail+='<script id="vk24-img-js">window.VK24_IMG='+json.dumps(IM,separators=(',',':'))+';</script>'
+            if f=='src/rig25.js' and os.path.isdir(os.path.join(ROOT,'src/rig25')):
+                tail+=rig25_data()
             css=f[:-3]+'.css'
             if os.path.exists(os.path.join(ROOT,css)):tail+='<style id="'+sid[:-3]+'-css">'+rd(css)+'</style>'
             tail+='<script id="'+sid+'">'+rd(f)+'</script>'
