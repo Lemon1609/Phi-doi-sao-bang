@@ -48,9 +48,9 @@ with sync_playwright() as p:
         if CHUP: pg.screenshot(path=os.path.join(CHUP, n + '.png'))
     def fshot(n, tjs):   # đóng băng đồng hồ hiệu ứng V2.4-E tại thời điểm tjs (JS trả giây) rồi chụp
         if not CHUP: return
-        t = pg.evaluate("()=>{const S=V24EAPI.S,n=performance.now()/1000;return " + tjs + "}")
+        t = pg.evaluate("()=>{const S=V24EAPI.S,n=performance.now()/1000;const t=" + tjs + ";if(t!=null)window.__v24eNow=t;return t}")   # đóng băng ngay trong cùng lượt (nhãn không bị lọc)
         if t is None: return
-        pg.evaluate("(t)=>{window.__v24eNow=t}", t); pg.wait_for_timeout(300); shot(n); pg.evaluate("()=>{delete window.__v24eNow}")
+        pg.wait_for_timeout(300); shot(n); pg.evaluate("()=>{delete window.__v24eNow}")
     def goto_rob(i):
         pg.add_init_script(ROB % i); pg.goto('file://' + f + '?nopop'); pg.wait_for_timeout(4000); pg.evaluate(PREP)
         pg.add_style_tag(content='#q307,#tutorial392,#st80{display:none!important}')
@@ -62,8 +62,8 @@ with sync_playwright() as p:
     sp = pg.evaluate("""async()=>{for(let k=0;k<60&&!V24EAPI.ready();k++)await new Promise(r=>setTimeout(r,100));const S=V24EAPI.SP;
       const mx=(c,cx,cy,r)=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let m=0;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){if((x-cx)**2+(y-cy)**2<r*r)m=Math.max(m,d[(y*c.width+x)*4+3]);}return m;};
       const rim=(c)=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let m=0;for(let k=3;k<d.length;k+=4)m=Math.max(m,d[k]);return m;};
-      return {ready:V24EAPI.ready(),dome:mx(S.dome,128,128,100),domeRim:rim(S.dome),fan:(()=>{const d=S.fan.getContext('2d').getImageData(80,30,1,80).data;let m=0;for(let k=3;k<d.length;k+=4)m=Math.max(m,d[k]);return m})(),col:mx(S.col,16,200,4),sw:mx(V24EAPI.tint('fx_mecha_shockwave','#2dd4bf'),112,112,32),circ:mx(V24EAPI.tint('fx_fusion_circle','#2dd4bf'),112,112,48)}}""")
-    chk('Lòng vòm năng lượng / quạt lửa CT6 / cột plasma CT3 / sóng / pháp trận α ≤ 0,35 (≤ 89), viền vòm sáng (%s)' % sp,
+      return {ready:V24EAPI.ready(),dome:mx(S.dome,128,128,100),domeRim:rim(S.dome),fan:mx(S.fwave,110,60,10),col:mx(S.col,16,200,4),sw:mx(V24EAPI.tint('fx_mecha_shockwave','#2dd4bf'),112,112,32),circ:mx(V24EAPI.tint('fx_fusion_circle','#2dd4bf'),112,112,48)}}""")
+    chk('Lòng vòm năng lượng / sóng lửa CT6 / cột plasma CT3 / sóng / pháp trận α ≤ 0,35 (≤ 89), viền vòm sáng (%s)' % sp,
         sp['ready'] and max(sp['dome'], sp['fan'], sp['col'], sp['sw'], sp['circ']) <= 89 and sp['domeRim'] >= 200, sp)
     # ---------- Hợp Thể trong trận: CT1 ----------
     enter(14); pg.wait_for_timeout(600)
@@ -83,12 +83,14 @@ with sync_playwright() as p:
         for u, n in ((.35, 'ht_1_hoitu'), (.8, 'ht_2_khoa'), (.98, 'ht_3_vom')):
             fshot(n, "(S.lbl=[{k:'ht',t:S.ht.t0+%s-.25}],S.ht.t0+%s)" % (u, u))
         fshot('sig_ct1', 'S.ht.t0+1.7')
+        fshot('lbl_ht', "(S.lbl=[{k:'ht',t:S.ht.t0+1.45}],S.ht.t0+1.65)")
     pg.evaluate("()=>{V24EAPI.S.ht.t0=performance.now()/1000-2;V24EAPI.S.ht.lock=true}")
     r = pg.evaluate(INST, 30)
     chk('Trong trận: 0 shadowBlur · 0 filter · V2.4-E tạo 0 canvas · DPR %.2f ≤ 1,00 (NHẸ)' % r['dpr'], r['sh'] == 0 and r['fi'] == 0 and r['nc'] == 0 and (r['q'] != 'light' or r['dpr'] <= 1.001), r)
     s1 = pg.evaluate(C)
     chk('Chữ ký CT1 (vệt xoáy hồng) + lõi lò phản ứng fx_reactor_core sau lưng robot', d(c1, s1, 'sig0') >= 20 and pg.evaluate("()=>!!V24EAPI.core(0)"), s1)
     # giải thể
+    if not pg.evaluate("()=>V24EAPI.S.ht.was"): pg.evaluate("()=>{try{activateSuper()}catch(e){}}"); pg.wait_for_timeout(1200)   # robot đã hết giờ trong lúc chụp
     g0 = pg.evaluate(C); pg.evaluate("()=>{superTime=0}"); pg.wait_for_timeout(700); g1 = pg.evaluate(C)
     chk('Giải thể: nhãn GIẢI THỂ + vòng sáng co về chiến cơ 0,45 s (%d / %d khung)' % (d(g0, g1, 'lbl_gt'), d(g0, g1, 'dis')), d(g0, g1, 'lbl_gt') == 1 and d(g0, g1, 'dis') >= 3, g1)
     pg.evaluate("()=>{try{End78.goLobby()}catch{}}"); pg.wait_for_timeout(600)
@@ -118,7 +120,7 @@ with sync_playwright() as p:
     pg.evaluate("()=>{superTime=0;try{End78.goLobby()}catch{}}"); pg.wait_for_timeout(600); enter(14)
     # ---------- nhãn combo ----------
     m0 = pg.evaluate(C)
-    cm = pg.evaluate("""async()=>{let n=0;for(let k=0;k<60&&!n;k++){for(const e of enemies){if(e.dead||e===boss||e.bossPart||e.y<90||e.y>H*.62)continue;combo=12;kill(e);n++;break;}if(!n)await new Promise(r=>setTimeout(r,100));}return {n,c:combo,len:enemies.length,mode,boss:!!boss,lv:level}}""")
+    cm = pg.evaluate("""async()=>{let n=0;for(let k=0;k<60&&!n;k++){for(const e of enemies){if(e.dead||e===boss||e.bossPart)continue;e.x=240;e.y=320;/* đưa vào giữa màn để nhãn hiện trọn (chỉ bài kiểm) */combo=12;kill(e);n++;break;}if(!n)await new Promise(r=>setTimeout(r,100));}return {n,c:combo,len:enemies.length,mode,boss:!!boss,lv:level}}""")
     pg.wait_for_timeout(60)
     m1 = pg.evaluate(C); txt = pg.evaluate("()=>V24EAPI.S.fx.filter(q=>q.k==='cmb').map(q=>q.txt)")
     fshot('combo', "(S.fx.find(q=>q.k==='cmb')||{t:n}).t+.1")
