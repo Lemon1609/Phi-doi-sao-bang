@@ -136,13 +136,15 @@ with sync_playwright() as p:
         pg.goto('file://' + f + '?nopop'); pg.wait_for_timeout(4000); pg.evaluate(PREP)
         pg.evaluate("()=>{Hop309.enh=function(){return 10};try{Hop309.refreshAtlas()}catch(e){}}")
         start(pg, 14); pg.evaluate("()=>{invuln=1e9;setInterval(()=>{try{hp=maxHp}catch(e){}},300)}"); pg.wait_for_timeout(2000)
-        pg.evaluate("()=>{try{activateSuper()}catch(e){}}"); pg.wait_for_timeout(900)
+        for _ in range(4):  # Bạo Tẩu có lúc không kích ngay (đang đếm / chưa đủ nạp) → thử lại tới khi robot đứng
+            pg.evaluate("()=>{try{if(!(activeRobot&&superTime>2))activateSuper()}catch(e){}}"); pg.wait_for_timeout(900)
+            if pg.evaluate("()=>{try{return !!(activeRobot&&superTime>2&&RIG25API.cnt().ct>0)}catch(e){return false}}"): break
         ARMR[i] = pg.evaluate("""async(i)=>{window.__r25arm=true;const A=RIG25API,sl=ms=>new Promise(r=>setTimeout(r,ms));const t0=performance.now();
           // lách trái/phải gắt để có nghiêng; nửa sau bắn dồn (ép RIG25API.shot mỗi 25 ms) để thử cộng dồn
           const mv=setInterval(()=>{try{const u=(performance.now()-t0)/1000;player.x=240+170*Math.sign(Math.sin(u*5));}catch{}},40);let fast=null;
           const R={n:0,dyMin:1e9,dyMax:-1e9,lr:0,dev:0,dx:0,asm:[],bank:0,shots0:A.cnt().ct,rec:0,robot:0};
           for(let k=0;k<70;k++){if(k===35)fast=setInterval(()=>A.shot(i),25);await sl(45);const a=A.arm()[i];if(!a||!a[0]||!a[1])continue;
-            const L=a[0],Rr=a[1];if(performance.now()/1000-L.t>.1)continue;R.n++;R.robot+=(typeof activeRobot!=='undefined'&&activeRobot&&superTime>0)?1:0;
+            const kc=canvas.getBoundingClientRect().width/canvas.width;/* bộ đệm canvas → px màn CSS (RS105 đổi độ nét) */const cv=q=>({dy:q.dy*kc,dx:q.dx*kc,ry:q.ry*kc,rec:q.rec,t:q.t,asm:q.asm});const L=cv(a[0]),Rr=cv(a[1]);if(performance.now()/1000-L.t>.1)continue;R.n++;R.robot+=(typeof activeRobot!=='undefined'&&activeRobot&&superTime>0)?1:0;
             for(const q of [L,Rr]){R.dyMin=Math.min(R.dyMin,q.dy);R.dyMax=Math.max(R.dyMax,q.dy);R.dev=Math.max(R.dev,Math.hypot(q.dx,q.dy));R.dx=Math.max(R.dx,Math.abs(q.dx));R.rec=Math.max(R.rec,q.rec);}
             R.lr=Math.max(R.lr,Math.abs((L.ry)-(Rr.ry)));if(L.asm!=null)R.asm.push(+L.asm.toFixed(2));}
           clearInterval(mv);clearInterval(fast);R.asm=[...new Set(R.asm)].slice(0,4);window.__r25arm=false;

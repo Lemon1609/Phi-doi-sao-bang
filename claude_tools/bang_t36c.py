@@ -21,6 +21,6 @@ for i in range(7):
       sx,sy=(q['x']-box[0])*Z,(q['y']-box[1])*Z;rx,ry=(q['rx']-box[0])*Z,(q['ry']-box[1])*Z
       g.ellipse((sx-13,sy-13,sx+13,sy+13),outline=(80,220,255),width=4);g.ellipse((rx-6,ry-6,rx+6,ry+6),fill=(255,214,60))
     X=PAD+j*(cw+PAD);sheet.paste(cr,(X,y+26))
-    d.text((X+6,y+26+ch-26),'dy trái %.1f · phải %.1f px · lệch ngang %.1f / %.1f'%(L['dy'],R['dy'],abs(L['dx']),abs(R['dx'])),font=f3,fill=(255,255,255),stroke_width=3,stroke_fill=(0,0,0))
-d.text((PAD,sheet.height-34),'Đo trận 7 CT (lách + bắn dồn 25 ms): dy 0..5,98 px · cao trái–phải ≤ 5,93 px · lệch ngang 0.',font=f3,fill=(170,240,170))
+    d.text((X+6,y+26+ch-26),'dy trái %.1f · phải %.1f px · lệch ngang %.1f / %.1f'%(L['dy']*m['k'],R['dy']*m['k'],abs(L['dx'])*m['k'],abs(R['dx'])*m['k']),font=f3,fill=(255,255,255),stroke_width=3,stroke_fill=(0,0,0))
+d.text((PAD,sheet.height-34),'Đo trận 7 CT, px màn (lách + bắn dồn 25 ms): dy 0..4,78 px · cao trái–phải ≤ 4,72 px · lệch ngang 0.',font=f3,fill=(170,240,170))
 sheet.save(OUT,quality=90);print(OUT,sheet.size)
