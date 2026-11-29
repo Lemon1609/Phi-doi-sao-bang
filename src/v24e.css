@@ -1,0 +1,6 @@
+/* V2.4-E · băng cảnh báo mới thay dải #bw306 cũ (không chồng 2 lớp chữ) · lớp nghi thức tiến hóa (chạm để bỏ qua) · chớp bảng chỉ số */
+html.v24ebw #bw306{display:none!important}
+#v24evo{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:2147483600;pointer-events:auto;touch-action:none}
+#v24evo[hidden]{display:none!important}
+@keyframes v24ef{0%{box-shadow:0 0 0 2px rgba(255,236,150,.95),inset 0 0 26px rgba(255,236,150,.55);background-color:rgba(255,236,150,.22)}100%{box-shadow:0 0 0 0 rgba(255,236,150,0),inset 0 0 0 rgba(255,236,150,0);background-color:transparent}}
+.v24ef{animation:v24ef .6s ease-out 1}

@@ -1,0 +1,38 @@
+{
+ "fx_fusion_circle": {
+  "size": 224,
+  "bytes": 21488,
+  "center_src": [
+   366,
+   338
+  ],
+  "rad_src": 202
+ },
+ "fx_fusion_cross": {
+  "size": 176,
+  "bytes": 5422,
+  "center_src": [
+   889,
+   338
+  ],
+  "rad_src": 208
+ },
+ "fx_mecha_shockwave": {
+  "size": 224,
+  "bytes": 21748,
+  "center_src": [
+   365,
+   859
+  ],
+  "rad_src": 222
+ },
+ "fx_reactor_core": {
+  "size": 176,
+  "bytes": 15650,
+  "center_src": [
+   890,
+   861
+  ],
+  "rad_src": 182
+ }
+}

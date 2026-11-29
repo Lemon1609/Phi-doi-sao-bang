@@ -21,6 +21,8 @@ for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','v24cimg','*.webp'))):NAMED[base64.b64encode(open(_f,'rb').read()).decode()]=('fx/' if os.path.basename(_f).startswith('fx_') else 'ui/')+os.path.basename(_f)
 # V2.4-D: 8 sprite trang bị & hiệu ứng (src/v24dimg) → www/assets/fx/
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','v24dimg','*.webp'))):NAMED[base64.b64encode(open(_f,'rb').read()).decode()]='fx/'+os.path.basename(_f)
+# V2.4-E: 4 sprite Hợp Thể / tiến hóa (src/v24eimg) → www/assets/fx/
+for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','v24eimg','*.webp'))):NAMED[base64.b64encode(open(_f,'rb').read()).decode()]='fx/'+os.path.basename(_f)
 # V2.5-Rig: mảnh khớp MechaRig2D (src/rig25) → www/assets/rig/ (+ www/data/mecha_rigs.json ghi ở cuối)
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','rig25','*.webp'))):NAMED[base64.b64encode(open(_f,'rb').read()).decode()]='rig/'+os.path.basename(_f)
 # V2.4 VKTT 1 màn: nền hangar (src/vk24img) → www/assets/ui/

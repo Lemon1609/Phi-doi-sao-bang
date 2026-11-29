@@ -48,11 +48,13 @@ function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;con
   const sideAng=sd=>{/* sd=1 phải: nghiêng sang phải → cánh phải khép, cánh trái mở */const b=bank*sd;return flap+wRot-b*6*D2R;};
   const armY=k=>S.arm[k].x*px;
   for(const z of R.z){if(st.only&&z!==st.only)continue;/* st.only: vẽ riêng 1 lớp (kiểm thử) */
-   if(z==='core'){if(op>0||(st.react||0)>0){const rs=reactSpr(i),a=Math.max(op,st.react||0),r0=C.w*(.34+.05*Math.sin(t*9));g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.42*a;g.drawImage(rs,C.pivot[0]-r0,C.pivot[1]+C.h*.06-r0,r0*2,r0*2);g.restore();}
+   if(z==='core'){if(op>0||(st.react||0)>0){const rs=(window.V24EAPI&&V24EAPI.core(i))/* V2.4-E: fx_reactor_core sau lưng */||reactSpr(i),a=Math.max(op,st.react||0),r0=C.w*(.34+.05*Math.sin(t*9));g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.42*a;g.drawImage(rs,C.pivot[0]-r0,C.pivot[1]+C.h*.06-r0,r0*2,r0*2);g.restore();}
     if(cA<1||cK<1){g.save();g.globalAlpha*=cA;g.translate(C.pivot[0],C.pivot[1]);g.scale(cK,cK);g.drawImage(cI,-C.pivot[0],-C.pivot[1],C.w,C.h);g.restore();}else g.drawImage(cI,0,0,C.w,C.h);}
    else if(z==='wing_r'){const P=R.wing;for(const sd of [1,-1]){const ax=sd>0?P.anchor[0]+wSl+off:C.w-P.anchor[0]-wSl-off;piece(g,P,wI,ax,P.anchor[1],sd,sideAng(sd)+(P.rest||0)*D2R);}}
    else if(z==='arm_r'){const P=R.arm;for(const sd of [1,-1]){const k=sd>0?1:0,b=bank*sd,ax=sd>0?P.anchor[0]+off-b*3*px:C.w-P.anchor[0]-off+b*3*px;piece(g,P,aI,ax,P.anchor[1]+armY(k),sd,-b*4*D2R+(P.rest||0)*D2R);}}}
-  if(R.drones&&cA>.5&&!st.only){/* CT4: 4 drone lắc lệch pha, rung khi bắn */for(let k=0;k<R.drones.length;k++){const d=R.drones[k],dI=im(d.img);if(!ok(dI))continue;const sh=S.dr[k]||0,dw=d.dw||d.w,dh=d.dh||d.h,x=(d.cx!=null?d.cx:C.w/2)+Math.sin(t*3.1+k*1.7)*3*px+(rnd()-.5)*sh*px,y=(d.cy!=null?d.cy:C.h/2)+Math.sin(t*2.3+k*2.4)*4*px+sh*.6*px;g.drawImage(dI,x-dw/2,y-dh/2,dw,dh);}}
+  if(R.drones&&cA>.5&&!st.only){/* CT4: 4 drone lắc lệch pha, rung khi bắn */const DP=[];for(let k=0;k<R.drones.length;k++){const d=R.drones[k],dI=im(d.img);if(!ok(dI))continue;const sh=S.dr[k]||0,dw=d.dw||d.w,dh=d.dh||d.h,x=(d.cx!=null?d.cx:C.w/2)+Math.sin(t*3.1+k*1.7)*3*px+(rnd()-.5)*sh*px,y=(d.cy!=null?d.cy:C.h/2)+Math.sin(t*2.3+k*2.4)*4*px+sh*.6*px;g.drawImage(dI,x-dw/2,y-dh/2,dw,dh);DP.push([x,y]);}
+   if(DP.length>1&&window.V24EAPI&&V24EAPI.sig(3)){/* V2.4-E chữ ký CT4: dây năng lượng mảnh nối 4 drone */g.save();g.globalCompositeOperation='lighter';const P=DP.slice().sort((a,b)=>Math.atan2(a[1]-C.h/2,a[0]-C.w/2)-Math.atan2(b[1]-C.h/2,b[0]-C.w/2));
+    for(const [lw,cl,al] of [[5,'#e879f9',.55],[1.8,'#ffffff',.95]]){g.lineWidth=lw*px;g.strokeStyle=cl;for(let k=0;k<P.length;k++){const a=P[k],b=P[(k+1)%P.length];g.globalAlpha=al*(.7+.3*Math.sin(t*12+k));g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();}}g.restore();CNT.ct4w=(CNT.ct4w||0)+1;}}
   g.restore();return true;}
  function stepCT(i,dt){const S=cst(i);for(const a of S.arm)spring(a,dt);for(let k=0;k<4;k++)S.dr[k]=(S.dr[k]||0)*Math.pow(.01,dt);}
  function shot(i){/* gọi từ rob309 fire: 2 tay giật luân phiên 4–6 px theo trục bắn */const S=cst(i);S.ai^=1;S.arm[S.ai].x=0;S.arm[S.ai].v=170+rnd()*40;for(let k=0;k<4;k++)if(((k+S.ai)&1)===0)S.dr[k]=3;S.shots=(S.shots||0)+1;}
@@ -64,7 +66,7 @@ function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;con
      if(done)return;const R=J.ct[String(i+1)];if(now-S.seen>.35)S.t0=now;S.seen=now;
      let vx=0;try{if(typeof player!=='undefined'){if(S.lx!=null&&dt>0)vx=(player.x-S.lx)/dt;S.lx=player.x;}}catch{}S.vx+=(vx-S.vx)*Math.min(1,dt*10);
      const u=now-S.t0,op=u<.22?ease(u/.22):.62+.38*Math.exp(-(u-.22)*2.2);/* Bạo Tẩu: 0,22 s trượt +7 px xoay +14°, rồi dịu về ~60 % */
-     const okd=drawCT(g,i,dx+dw/2,dy+dh/2,dh,{t:now,bank:clamp(S.vx/420,-1,1),open:op,react:op});if(okd){done=true;CNT.ct++;return;}}}catch{}return raw.apply(g,arguments);};
+     const okd=drawCT(g,i,dx+dw/2,dy+dh/2,dh,{t:now,bank:clamp(S.vx/420,-1,1),open:op,react:op,asm:window.V24EAPI?V24EAPI.asm(i):null/* V2.4-E: lắp ráp 1,0 s đồng bộ Hợp Thể */});if(okd){done=true;CNT.ct++;return;}}}catch{}return raw.apply(g,arguments);};
    try{return od.apply(this,arguments);}finally{g.drawImage=raw;}};
   f.__r25=1;for(const k in od)try{f[k]=od[k];}catch{}SSSGame.draw=f;hk++;}catch{}}
  // ---------- 10 BOSS ----------
@@ -129,7 +131,8 @@ function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;con
   const asm=u>=0&&u<1?u:null,op=u>=.7&&u<1.6?ease((u-.7)/.2)*(1-clamp((u-1.1)/.5,0,1)*.6):(u>=1.6?.4:0);
   let sx=0,sy=0;if(u>=.7&&u<.9){const a=(1-(u-.7)/.2)*5;sx=(rnd()-.5)*a;sy=(rnd()-.5)*a;}
   drawCT(g,i,W/2+sx,H*.5+sy,H*1.02,{t:now,bank:0,open:op,react:op>0?op:.25,asm});
-  if(u>=.7&&u<1.15){const v=(u-.7)/.45;g.save();g.globalCompositeOperation='lighter';g.strokeStyle=CTCOL[i];g.lineWidth=4*(1-v)+1;g.globalAlpha=1-v;g.beginPath();g.ellipse(W/2,H*.5,20+W*.5*v,(20+W*.5*v)*.55,0,0,Math.PI*2);g.stroke();
+  if(window.V24EAPI&&V24EAPI.htDraw(g,W,H,u,i)){/* V2.4-E: pháp trận / chữ thập / sóng / vòm */}
+  else if(u>=.7&&u<1.15){const v=(u-.7)/.45;g.save();g.globalCompositeOperation='lighter';g.strokeStyle=CTCOL[i];g.lineWidth=4*(1-v)+1;g.globalAlpha=1-v;g.beginPath();g.ellipse(W/2,H*.5,20+W*.5*v,(20+W*.5*v)*.55,0,0,Math.PI*2);g.stroke();
    for(let k=0;k<8;k++){const a=k/8*Math.PI*2+.3,r=30+v*90;g.globalAlpha=(1-v)*.9;g.drawImage(GLOW.o,W/2+Math.cos(a)*r*1.2-6,H*.36+Math.sin(a)*r*.5-6,12,12);}g.restore();}}
  function htScan(){try{if(!ON('RIG25HT'))return;const hero=document.querySelector('.ht197 .ht-hero');if(!hero)return;const pic=hero.querySelector('.ht-pic');if(!pic)return;const i=htIdx(pic);if(i<0||!J.ct[String(i+1)])return;
   let cv=hero.querySelector('canvas.r25cv');if(!cv){NCV++;cv=document.createElement('canvas');cv.className='r25cv';hero.appendChild(cv);}
