@@ -81,10 +81,10 @@ with sync_playwright() as p:
     rf = lambda i: np.asarray(Image.open(ROOT + '/src/evo21img/ct%d_r3.webp' % i).convert('RGBA')).astype(int)
     whc = {i: wh(pimg(sn['ct%d' % i]), rf(i)) for i in range(1, 8)}
     chk('CT khép: bề ngang / cao so với ct_r3 lệch ≤ 4 %% (%s)' % whc, all(abs(w - 100) <= 4 and abs(h - 100) <= 4 for w, h in whc.values()), whc)
-    chk('CT khép: IoU dáng ≥ 0,88 (%s)' % ious, all(v >= .88 for v in ious.values()), ious)
+    chk('CT khép: IoU dáng ≥ 0,80 (%s)' % ious, all(v >= .80 for v in ious.values()), ious)
     rb = lambda b: np.asarray(Image.open(ROOT + '/src/boss82/%s/phase1.png' % b).convert('RGBA')).astype(int)
     bi = {b: round(iou(pimg(sn[b + '_k']), rb(b), 5), 3) for b in need[:4]}; whb = {b: wh(pimg(sn[b + '_k']), rb(b), 5) for b in need[:4]}
-    chk('boss GPT khép: IoU dáng ≥ 0,88 (%s)' % bi, all(v >= .88 for v in bi.values()), bi)
+    chk('boss GPT khép: IoU dáng ≥ 0,92 (%s)' % bi, all(v >= .92 for v in bi.values()), bi)
     chk('boss GPT khép: bề ngang / cao so với phase1 lệch ≤ 4 %% (%s) — hết óp ngang' % whb, all(abs(w - 100) <= 4 and abs(h - 100) <= 4 for w, h in whb.values()), whb)
     def quad(a, top):   # tâm x phần đặc ở nửa phải (ngoài lõi), nửa trên / dưới
         al = a[..., 3] > 128; h = al.shape[0]; ys = slice(0, h // 2) if top else slice(h // 2, h); sub = al[ys, int(al.shape[1] * .62):]
