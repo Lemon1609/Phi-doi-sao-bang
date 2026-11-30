@@ -3301,6 +3301,414 @@
     "icon3": "Dạng 1: Thân súng railgun gắn ấn sư tử tím trên lưng súng. Dạng 2: 2 cánh railgun mạ vàng trượt mở ôm tượng sư tử phát sáng. Dạng 3: Đại pháo railgun Đế Vương 4 nòng viền vàng tím.",
     "note": "Kết hợp tia ray thẳng đứng với tia xích giật ngang giữa các phù ấn."
    }
+  },
+  {
+   "id": "sss_storm_aegis",
+   "group": 3,
+   "kind": "armor",
+   "parents": [
+    "storm_a",
+    "storm_a"
+   ],
+   "name": "Thiên Lôi Thái Cực Giáp",
+   "cost": {
+    "sss_core": 5,
+    "mats": {
+     "alloy3": 3,
+     "plasma3": 3
+    },
+    "credits": 20000,
+    "totalToLv5": {
+     "sss_core": 50,
+     "matsTotal": 56,
+     "creditsTotal": 200000,
+     "estDaysUnlock": 0.3,
+     "estDaysMax": 3.3
+    },
+    "lvSteps": [
+     {
+      "lv": 1,
+      "sss_core": 5,
+      "mats": {
+       "alloy3": 3,
+       "plasma3": 3
+      },
+      "credits": 20000
+     },
+     {
+      "lv": 2,
+      "sss_core": 7,
+      "mats": {
+       "alloy3": 4,
+       "plasma3": 4
+      },
+      "credits": 25000
+     },
+     {
+      "lv": 3,
+      "sss_core": 10,
+      "mats": {
+       "alloy3": 5,
+       "plasma3": 5
+      },
+      "credits": 35000
+     },
+     {
+      "lv": 4,
+      "sss_core": 13,
+      "mats": {
+       "alloy3": 7,
+       "plasma3": 7
+      },
+      "credits": 50000
+     },
+     {
+      "lv": 5,
+      "sss_core": 15,
+      "mats": {
+       "alloy3": 9,
+       "plasma3": 9
+      },
+      "credits": 70000
+     }
+    ]
+   },
+   "trait": {
+    "name": "Lôi Cầu Thái Cực",
+    "ho": "chặn đòn định kỳ kết hợp phản tia",
+    "lv": [
+     {
+      "lv": 1,
+      "value": 15,
+      "desc": "Mỗi 24s tạo 1 tầng khiên gương chặn 1 đòn (kèm 15% phản đòn thường); khi chặn phóng 2 tia gương (140% ST trang bị)."
+     },
+     {
+      "lv": 2,
+      "value": 17,
+      "desc": "Mỗi 22s tạo 1 tầng khiên gương chặn 1 đòn (kèm 17% phản đòn thường); khi chặn phóng 2 tia gương (160% ST trang bị)."
+     },
+     {
+      "lv": 3,
+      "value": 20,
+      "desc": "Mỗi 20s tạo 1 tầng khiên gương chặn 1 đòn (kèm 20% phản đòn thường); khi chặn phóng 3 tia gương (180% ST trang bị)."
+     },
+     {
+      "lv": 4,
+      "value": 22,
+      "desc": "Mỗi 18s tạo 1 tầng khiên gương chặn 1 đòn (kèm 22% phản đòn thường); khi chặn phóng 3 tia gương (200% ST trang bị)."
+     },
+     {
+      "lv": 5,
+      "value": 25,
+      "desc": "Mỗi 16s tạo 1 tầng khiên gương chặn 1 đòn (kèm 25% phản đòn thường); khi chặn phóng 3 tia lăng kính (220% ST trang bị)."
+     }
+    ]
+   },
+   "skill": {
+    "name": "Kết Giới Phản Quang",
+    "cooldown": 15,
+    "effect": "Dựng mặt gương chữ V trong 2 giây chặn 1 đòn đánh kế tiếp, xóa đạn nhỏ trước mũi và phản 3 tia sáng.",
+    "new": false
+   },
+   "super": {
+    "name": "BẤT ĐỘNG KÍNH THÀNH",
+    "effect": "Thời gian hồi khiên gương giảm còn 13 giây; tỷ lệ phản đòn thường tăng lên 35%."
+   },
+   "ult": {
+    "name": "THIÊN THÀNH VẠN KÍNH",
+    "duration": 2.2,
+    "effect": "Mở trận địa gương chữ V trước mũi tàu, biến tối đa 8 viên đạn địch bay vào thành tia laser bắn trả Boss.",
+    "new": false
+   },
+   "budget": {
+    "singleDPSvsBase": 0.0,
+    "crowdMax": 0.0,
+    "savesAt6": 2.9,
+    "savesAt20": 7.8
+   },
+   "art": {
+    "partsFrom": [
+     "vương miện hoàng đế có tua rua",
+     "tấm giáp mặt nguyệt"
+    ],
+    "color": "#18E0FF",
+    "icon3": "Dạng 1: 2 tấm giáp mặt nguyệt ghép đối xứng đỡ vương miện vàng. Dạng 2: Cánh mặt nguyệt mạ vàng mở rộng kèm tua rua tím. Dạng 3: Pháo đài vương miện hoàng kim 4 cánh nổi uy nghi.",
+    "note": "Khung giáp đôi cánh mặt nguyệt hở đỉnh và đáy; trong trận chớp sáng kim loại vàng 0,3s.",
+    "set8": 1
+   },
+   "solo": 1
+  },
+  {
+   "id": "sss_storm_missile",
+   "group": 3,
+   "kind": "missiles",
+   "parents": [
+    "storm_m",
+    "storm_m"
+   ],
+   "name": "Ngũ Lôi Phá Thiên Tiễn",
+   "cost": {
+    "sss_core": 5,
+    "mats": {
+     "crystal3": 3,
+     "alloy3": 3
+    },
+    "credits": 20000,
+    "totalToLv5": {
+     "sss_core": 50,
+     "matsTotal": 56,
+     "creditsTotal": 200000,
+     "estDaysUnlock": 0.3,
+     "estDaysMax": 3.3
+    },
+    "lvSteps": [
+     {
+      "lv": 1,
+      "sss_core": 5,
+      "mats": {
+       "crystal3": 3,
+       "alloy3": 3
+      },
+      "credits": 20000
+     },
+     {
+      "lv": 2,
+      "sss_core": 7,
+      "mats": {
+       "crystal3": 4,
+       "alloy3": 4
+      },
+      "credits": 25000
+     },
+     {
+      "lv": 3,
+      "sss_core": 10,
+      "mats": {
+       "crystal3": 5,
+       "alloy3": 5
+      },
+      "credits": 35000
+     },
+     {
+      "lv": 4,
+      "sss_core": 13,
+      "mats": {
+       "crystal3": 7,
+       "alloy3": 7
+      },
+      "credits": 50000
+     },
+     {
+      "lv": 5,
+      "sss_core": 15,
+      "mats": {
+       "crystal3": 9,
+       "alloy3": 9
+      },
+      "credits": 70000
+     }
+    ]
+   },
+   "trait": {
+    "name": "Ngũ Lôi Liên Phát",
+    "ho": "xoáy hút quái kết hợp trụ phóng sét dây chuyền",
+    "lv": [
+     {
+      "lv": 1,
+      "value": 2,
+      "desc": "Ngư lôi nổ tạo xoáy hút quái nhỏ (45px); tâm xoáy phóng sét giật chuyền 2 mục tiêu (+15% ST)."
+     },
+     {
+      "lv": 2,
+      "value": 3,
+      "desc": "Ngư lôi nổ tạo xoáy hút quái nhỏ (50px); tâm xoáy phóng sét giật chuyền 3 mục tiêu (+20% ST)."
+     },
+     {
+      "lv": 3,
+      "value": 3,
+      "desc": "Ngư lôi nổ tạo xoáy hút quái nhỏ (55px) và nuốt 2 đạn; tâm xoáy giật sét 3 mục tiêu (+25% ST)."
+     },
+     {
+      "lv": 4,
+      "value": 4,
+      "desc": "Ngư lôi nổ tạo xoáy hút quái nhỏ (60px) và nuốt 3 đạn; tâm xoáy giật sét 4 mục tiêu (+30% ST)."
+     },
+     {
+      "lv": 5,
+      "value": 4,
+      "desc": "Tạo xoáy lôi từ 65px trong 1,2s hút quái nhỏ và nuốt 4 đạn địch; tâm xoáy giật sét 4 mục tiêu (+35% ST đồng đều)."
+     }
+    ]
+   },
+   "skill": {
+    "name": "Tụ Điểm Lôi Đình",
+    "cooldown": 10,
+    "effect": "Đặt 2 xoáy lôi từ trước mũi tàu gom quái nhỏ, nuốt đạn địch và giật 8 nhánh sét liên hoàn.",
+    "new": false
+   },
+   "super": {
+    "name": "CỬU U LÔI VỰC",
+    "effect": "Mỗi viên đạn địch bị xoáy hút vào sẽ chuyển hóa thành 1 tia sét phụ bắn thẳng vào Boss."
+   },
+   "ult": {
+    "name": "LÔI UYÊN DIỆT GIỚI",
+    "duration": 2.5,
+    "effect": "Dựng 2 tâm bão lôi uyên hút gom quái và đạn địch, đồng thời giật 12 tia sét tím hủy diệt giữa 2 tâm bão.",
+    "new": false
+   },
+   "budget": {
+    "singleDPSvsBase": 1.33,
+    "crowdMax": 2.0,
+    "savesAt6": 0.0,
+    "savesAt20": 0.0
+   },
+   "art": {
+    "partsFrom": [
+     "đại kích 2 lưỡi liềm đối xứng",
+     "cụm 3 đầu đạn liên kết"
+    ],
+    "color": "#18E0FF",
+    "icon3": "Dạng 1: Đại kích 2 lưỡi liềm gắn cụm 3 ống tên lửa lửa ở trục giữa. Dạng 2: Lưỡi kích bốc lửa vàng đỏ kèm 4 đầu đạn phản lực. Dạng 3: Thần kích Viêm Đế hoàng kim 6 ống phóng nhiệt hạch.",
+    "note": "Lưỡi kích xoay parabol để lại vệt lửa rực sáng.",
+    "set8": 1
+   },
+   "solo": 1
+  },
+  {
+   "id": "sss_storm_pod",
+   "group": 3,
+   "kind": "sidearm",
+   "parents": [
+    "storm_s",
+    "storm_s"
+   ],
+   "name": "Cửu Thiên Lôi Trụ",
+   "cost": {
+    "sss_core": 5,
+    "mats": {
+     "circuit3": 3,
+     "plasma3": 3
+    },
+    "credits": 20000,
+    "totalToLv5": {
+     "sss_core": 50,
+     "matsTotal": 56,
+     "creditsTotal": 200000,
+     "estDaysUnlock": 0.3,
+     "estDaysMax": 3.3
+    },
+    "lvSteps": [
+     {
+      "lv": 1,
+      "sss_core": 5,
+      "mats": {
+       "circuit3": 3,
+       "plasma3": 3
+      },
+      "credits": 20000
+     },
+     {
+      "lv": 2,
+      "sss_core": 7,
+      "mats": {
+       "circuit3": 4,
+       "plasma3": 4
+      },
+      "credits": 25000
+     },
+     {
+      "lv": 3,
+      "sss_core": 10,
+      "mats": {
+       "circuit3": 5,
+       "plasma3": 5
+      },
+      "credits": 35000
+     },
+     {
+      "lv": 4,
+      "sss_core": 13,
+      "mats": {
+       "circuit3": 7,
+       "plasma3": 7
+      },
+      "credits": 50000
+     },
+     {
+      "lv": 5,
+      "sss_core": 15,
+      "mats": {
+       "circuit3": 9,
+       "plasma3": 9
+      },
+      "credits": 70000
+     }
+    ]
+   },
+   "trait": {
+    "name": "Cửu Thiên Lôi Trụ",
+    "ho": "tia ray nạp điện cho đĩa boomerang",
+    "lv": [
+     {
+      "lv": 1,
+      "value": 20,
+      "desc": "2 pod bắn tia ray và phóng đĩa hồi hoàn; khi tia ray cắt qua đĩa đang bay sẽ nạp điện làm đĩa tăng 20% ST."
+     },
+     {
+      "lv": 2,
+      "value": 26,
+      "desc": "2 pod bắn tia ray và phóng đĩa hồi hoàn; khi tia ray cắt qua đĩa đang bay sẽ nạp điện làm đĩa tăng 26% ST."
+     },
+     {
+      "lv": 3,
+      "value": 32,
+      "desc": "2 pod bắn tia ray và phóng đĩa hồi hoàn; khi tia ray cắt qua đĩa sẽ phóng hồ quang điện tăng 32% ST."
+     },
+     {
+      "lv": 4,
+      "value": 38,
+      "desc": "2 pod bắn tia ray và phóng đĩa hồi hoàn; khi tia ray cắt qua đĩa sẽ phóng hồ quang điện tăng 38% ST."
+     },
+     {
+      "lv": 5,
+      "value": 45,
+      "desc": "Tia ray xuyên 100% mục tiêu; khi tia ray chạm đĩa nguyệt nhận sẽ nạp điện làm đĩa nở rộng gấp rưỡi và tăng 45% ST."
+     }
+    ]
+   },
+   "skill": {
+    "name": "Lôi Nhận Xuyên Tâm",
+    "cooldown": 9,
+    "effect": "Phóng 4 đại nguyệt nhận hội tụ vào tâm Boss và bắn 2 tia railgun cực đại kích nổ hồ quang điện.",
+    "new": true
+   },
+   "super": {
+    "name": "LƯỠNG CỰC NGUYỆT LÔI",
+    "effect": "Tàu con mở 4 cánh lưỡi liềm, bắn đồng thời 4 tuyến ray điện từ nối liền với đĩa xoay."
+   },
+   "ult": {
+    "name": "NGUYỆT LÔI VẠN TRẢM",
+    "duration": 2.4,
+    "effect": "4 đại nguyệt nhận tích điện khóa chặt mục tiêu trong khi 4 cột railgun giật xuyên qua tâm đĩa cắt nát cánh Boss.",
+    "new": false
+   },
+   "budget": {
+    "singleDPSvsBase": 1.35,
+    "crowdMax": 1.9,
+    "savesAt6": 0.0,
+    "savesAt20": 0.0
+   },
+   "art": {
+    "partsFrom": [
+     "con dấu sư tử ngồi trên đài",
+     "thân súng tiêm kích railgun"
+    ],
+    "color": "#18E0FF",
+    "icon3": "Dạng 1: Thân súng railgun gắn ấn sư tử tím trên lưng súng. Dạng 2: 2 cánh railgun mạ vàng trượt mở ôm tượng sư tử phát sáng. Dạng 3: Đại pháo railgun Đế Vương 4 nòng viền vàng tím.",
+    "note": "Kết hợp tia ray thẳng đứng với tia xích giật ngang giữa các phù ấn.",
+    "set8": 1
+   },
+   "solo": 1
   }
  ]
 }

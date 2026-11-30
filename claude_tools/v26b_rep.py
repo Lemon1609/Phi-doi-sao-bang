@@ -57,9 +57,21 @@ def quick_data():
         S[os.path.basename(p)[6:-4]] = 'data:image/webp;base64,' + base64.b64encode(bf.getvalue()).decode()
     E = {os.path.basename(p)[:-5]: b64(p) for p in sorted(glob.glob(os.path.join(ROOT, 'src/evo21img/*.webp'))) if re.search(r'(tau14|storm|ct8)', os.path.basename(p))}
     return '<script id="bo8q-js">try{SHIP118["13"]=' + json.dumps(S) + ';Object.assign(window.EVO21_IMG||{},' + json.dumps(E) + ');}catch(e){console.warn("bo8q",e)}</script>'
+def bo8_data():
+    from PIL import Image; import io
+    D = {}
+    def w(p, mx, q=88):
+        im = Image.open(p).convert('RGBA'); im.thumbnail((mx, mx), Image.LANCZOS); bf = io.BytesIO(); im.save(bf, 'WEBP', quality=q)
+        return 'data:image/webp;base64,' + base64.b64encode(bf.getvalue()).decode()
+    for k in ('storm_a', 'storm_m', 'storm_s'): D[k] = w(os.path.join(ROOT, 'src/icon309/%s.png' % k), 192)
+    for k in ('sss_storm_aegis', 'sss_storm_missile', 'sss_storm_pod'): D[k] = w(os.path.join(ROOT, 'src/sss309/%s.png' % k), 256)
+    D['fx_loi_cau'] = b64(os.path.join(ROOT, 'src/v26img/fx_loi_cau.webp'))
+    return D
 def modules(quick):
     s = ''
     if quick: s += quick_data()
+    s += '<script id="bo8-img-js">window.BO8_IMG=' + json.dumps(bo8_data()) + ';</script>'
+    s += '<script id="bo8-js">' + rd('src/bo8.js') + '</script>'
     return s
 if __name__ == '__main__':
     h = open(sys.argv[1], encoding='utf-8').read()

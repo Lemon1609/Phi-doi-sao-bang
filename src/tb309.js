@@ -27,6 +27,7 @@
  const CTAIL={inferno:'#f97316',nova36:'#f59e0b',cryo:'#38bdf8',thunder:'#facc15',singularity:'#a855f7',devour10_m:'#e11d74',spiral:'#10b981',swarm9:'#38bdf8',stellar:'#38bdf8',comet36:'#fde047',judgement36:'#fde047',monarch12_m:'#c084fc',chrono11_m:'#2dd4bf'};
  const POD={rail:'pod_cannon',solar:'pod_cannon',prism:'pod_cannon',ricochet:'pod_cannon',disc:'pod_disc',gravity:'pod_disc',halo36:'pod_disc',chrono11_s:'pod_disc',
   lance36:'pod_wing',orbit36:'pod_wing',monarch12_s:'pod_wing',carrier9:'pod_void',devour10_s:'pod_void'};
+ SPR.storm_m='m_lightning';POD.storm_s='pod_cannon';/* V2.6-B */
  const SHF={aegis:'shield_hex',aegis9:'shield_hex',mirror:'shield_mirror',aurora36:'shield_mirror',seraph36:'shield_mirror',orbital:'shield_orbital',chrono11_a:'shield_orbital',monarch12_a:'shield_orbital',
   nanite:'shield_wave',phase:'shield_wave',void36:'shield_wave',devour10_a:'shield_wave',reactive:'shield_wave'};
  const SPINSH={shield_mirror:.6,shield_orbital:1,shield_wave:1.2,shield_hex:.25};
@@ -45,15 +46,16 @@
  const FAM={ice:['#cbd5e1','#3b82f6','#22d3ee','#e0f2fe','#22d3ee'],bio:['#e2e8f0','#475569','#10b981','#bbf7d0','#10b981'],fire:['#334155','#b45309','#f97316','#fef08a','#f97316'],
   storm:['#334155','#94a3b8','#facc15','#fef9c3','#38bdf8'],grav:['#475569','#6b21a8','#c084fc','#f5d0fe','#c084fc'],gold:['#f1f5f9','#d97706','#fde047','#fefce8','#38bdf8'],
   void:['#1e1b4b','#64748b','#d946ef','#f5d0fe','#d946ef'],devour:['#1e1b4b','#64748b','#e11d74','#fbcfe8','#e11d74'],fleet:['#1e293b','#64748b','#38bdf8','#e0f2fe','#38bdf8'],
-  chrono:['#0f172a','#ca8a04','#2dd4bf','#ccfbf1','#2dd4bf'],monarch:['#0f172a','#ca8a04','#a855f7','#f3e8ff','#a855f7']};
- const FOF=v=>/^chrono11/.test(v)?'chrono':/^monarch12/.test(v)?'monarch':/^devour10/.test(v)?'devour':/^(aegis9|swarm9|carrier9)$/.test(v)?'fleet':v==='void36'?'void':/36$/.test(v)?'gold':
+  chrono:['#0f172a','#ca8a04','#2dd4bf','#ccfbf1','#2dd4bf'],monarch:['#0f172a','#ca8a04','#a855f7','#f3e8ff','#a855f7'],
+  phongbao:['#e2e8f0','#ffc82e','#18e0ff','#fff4c2','#18e0ff']};/* V2.6-B Bộ #8 Lôi Thần Phong Bạo: cyan điện – vàng lôi */
+ const FOF=v=>/^(storm_|sss_storm)/.test(v)?'phongbao':/^chrono11/.test(v)?'chrono':/^monarch12/.test(v)?'monarch':/^devour10/.test(v)?'devour':/^(aegis9|swarm9|carrier9)$/.test(v)?'fleet':v==='void36'?'void':/36$/.test(v)?'gold':
   /^(nanite|spiral)$/.test(v)?'bio':/^(reactive|inferno|solar)$/.test(v)?'fire':/^(thunder|stellar)$/.test(v)?'storm':/^(orbital|phase|disc|gravity|singularity)$/.test(v)?'grav':'ice';
  // pal = [lõi sáng, lõi, viền, đuôi/vòng nổ, giáp nền]
  function palOf(v,tier,sss){if(sss){const A=FAM[FOF(sss.parents[0])],B=FAM[FOF(sss.parents[1])];return ['#fef08a',A[2],A[1],B[4],A[0]];}
   const F=FAM[FOF(v)];let c1=F[3],c0=F[2];if(tier==='tim5'||tier==='ss'){c0=mix(c0,'#ffffff',.15);}return [c1,c0,F[1],F[4],F[0]];}
  const TRAIL={thuong:[5,24],luc:[5,24],lam:[5,24],tim:[8,34],tim5:[8,34],ss:[10,40],sss:[10,40]};
  // món v đang bắn: bậc + SSS (nếu SSS đang lắp chứa v hoặc chính là v)
- function info(v,kind){const it=byVar(v)||eq(kind);kind=kind||(it&&it.kind);const sss=sssOf(kind);
+ function info(v,kind){let it=byVar(v);if(!it){it=eq(kind);/* V2.6-B: món Bộ #8 mượn cơ chế (behavior) món gốc → GEAR_FX báo id món gốc; trả về món đang mặc để lấy đúng hình */try{if(it&&it.variant!==v&&GearCatalog[it.variant]&&GearCatalog[it.variant].set8&&GearCatalog[it.variant].behavior===v)v=it.variant;}catch{}}kind=kind||(it&&it.kind);const sss=sssOf(kind);
   if(sss&&(sss.id===v||sss.parents.includes(v)||(it&&sss.parents.includes(it.variant))))return {v:sss.parents.includes(v)?v:sss.parents[0],tier:'sss',sss,pal:palOf(v,'sss',sss)};
   const t=tierOf(it);return {v,tier:t,sss:null,pal:palOf(v,t,null)};}
  // ---- nhuộm (gradient map 3 điểm theo độ sáng) ----

@@ -109,6 +109,9 @@
   sss_monarch_rail:{p:1.1,c:'#a855f7',c2:'#ffd56a',proc(D,e,lv,s){const n=Math.round(L(lv,2,4));const tg=[e,...near(e,260,e).slice(0,n-1)];for(const m of tg)glyph(m,this.c,.5);const p=P();later(.2,()=>{beam(p,{x:e.x,y:-20},this.c2,3,.2);let a=null;for(const m of tg){if(m.dead)continue;if(a)bolt(a,m,this.c,2);a=m;hurt(m,m===e?D*(1+L(lv,.15,.35))/1.25:D*.4);}});},
    skill(D){const e=primary();if(!e)return;const tg=[e,...near(e,300,e).slice(0,4)];for(const m of tg)glyph(m,this.c,1.2);for(let i=0;i<4;i++)later(.3+i*.2,()=>{beam(P(),{x:e.x,y:-20},this.c2,4,.2);let a=null;for(const m of tg){if(m.dead)continue;if(a)bolt(a,m,this.c,2);a=m;hurt(m,m===e?D/4:D*.1);}});},
    ult(D){const e=primary();if(!e)return;glyph(e,this.c2,2);for(let i=0;i<4;i++)later(.2+i*.4,()=>{const x=e.x+(i-1.5)*26;beam({x,y:H},{x,y:-20},this.c2,6,.35);hurt(e,D/4);for(const m of near(e,120,e))hurt(m,D*.08);});}}};
+ // V2.6-B Bộ #8: 3 SSS Phong Bạo mượn cơ chế món cùng hệ, đổi màu cyan #18e0ff / vàng #ffc82e
+ const ALI8={sss_storm_aegis:'sss_aegis_mirror',sss_storm_missile:'sss_thunder_singularity',sss_storm_pod:'sss_rail_disc'};
+ W.sss_storm_missile=Object.assign(Object.create(W.sss_thunder_singularity),{c:'#ffc82e',c2:'#18e0ff'});W.sss_storm_pod=Object.assign(Object.create(W.sss_rail_disc),{c:'#18e0ff',c2:'#ffc82e'});CAL.sss_storm_missile=CAL.sss_thunder_singularity;CAL.sss_storm_pod=CAL.sss_rail_disc;
  // ================= GIÁP (8) =================
  // hit = 1 đòn chuẩn (enemyScale); hồi máu tính theo % máu tối đa
  const AC={sss_aegis_mirror:'#7dd3fc',sss_orbital_phase:'#c084fc',sss_reactive_nanite:'#34d399',sss_aurora_void:'#f59e0b',sss_seraph_aegis9:'#fde047',sss_devour_chrono_a:'#ec4899',sss_chrono_monarch_a:'#fbbf24',sss_monarch_aegis:'#f59e0b'};
@@ -188,7 +191,7 @@
   for(let i=Q.length-1;i>=0;i--)if(t>=Q[i].at){const q=Q[i];Q.splice(i,1);try{q.f();}catch{}}
   const s=sup(),edge=s&&!S.lastSup;S.lastSup=s;
   // giáp
-  const ad=defOf('armor');if(ad){if(!S.a||S.a.id!==ad.id){S.a=Object.assign(A0(),{id:ad.id,lv:lvOf(ad.id),cd:t+3,shieldCd:t,skCd:t+4});}S.a.lv=lvOf(ad.id);window.SSSE_A=true;aTick(S.a,dt);if(edge)aUlt(S.a);}else{S.a=null;window.SSSE_A=false;}
+  const ad=defOf('armor');if(ad){if(!S.a||S.a.id!==(ALI8[ad.id]||ad.id)){S.a=Object.assign(A0(),{id:ALI8[ad.id]||ad.id,lv:lvOf(ad.id),cd:t+3,shieldCd:t,skCd:t+4});}S.a.lv=lvOf(ad.id);window.SSSE_A=true;aTick(S.a,dt);if(edge)aUlt(S.a);}else{S.a=null;window.SSSE_A=false;}
   // vũ khí
   for(const k of ['missiles','sidearm']){const d=defOf(k),w=d&&W[d.id];if(!w){delete S.w[k];continue;}let st=S.w[k];if(!st||st.id!==d.id)st=S.w[k]={id:d.id,next:t+.8,sk:t+3};const lv=lvOf(d.id),F=full(k)*(CAL[d.id]||1);if(!(F>0))continue;
    const p=w.p*(s?.8:1);if(t>=st.next){st.next=t+p;const e=primary();if(e){const D=F*(SHARE+.02*(lv-1))*p;try{w.proc(D,e,lv,s);}catch(er){}try{if(d.kind==='sidearm'&&window.Evo21&&Evo21.sssHit)Evo21.sssHit(d.id,e.x,e.y);}catch(er){}/* V2.1 Đợt 3: bùng trúng tranh GPT */spr(d.id+(s?'_is':'_in'),{x:e.x,y:e.y,sz:isBoss(e)?110:80,life:.4});}}

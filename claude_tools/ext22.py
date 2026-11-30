@@ -27,6 +27,8 @@ for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','rig25','*.webp'))):NAMED[base64.b64encode(open(_f,'rb').read()).decode()]='rig/'+os.path.basename(_f)
 # V2.6-A HUD kim loại (src/hud26img) → www/assets/ui/
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','hud26img','*.webp'))):NAMED[base64.b64encode(open(_f,'rb').read()).decode()]='ui/'+os.path.basename(_f)
+# V2.6-B Bộ #8: Lôi Cầu (src/v26img) → www/assets/fx/
+for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','v26img','*.webp'))):NAMED[base64.b64encode(open(_f,'rb').read()).decode()]='fx/'+os.path.basename(_f)
 # V2.4 VKTT 1 màn: nền hangar (src/vk24img) → www/assets/ui/
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','vk24img','*.webp'))):NAMED[base64.b64encode(open(_f,'rb').read()).decode()]='ui/'+os.path.basename(_f)
 # V2.3 U4: 8 hiệu ứng trận VKTT (src/u4fx) → www/assets/fx/

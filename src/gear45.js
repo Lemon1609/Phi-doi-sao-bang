@@ -20,7 +20,7 @@ const Gear44=(()=>{
  //  Cường hóa SSS = 2 × min(n của "Tím +n" hai món mẹ), tối đa +10 · chọn SSS xuất chiến cho từng món mẹ (bind)
  //  Lưu ở khóa MỚI saobang-gear-sss-v2; khóa v1 giữ nguyên, chỉ đọc 1 lần để chuyển.
  const EJ=(typeof SSS_E!=='undefined'&&SSS_E)||{sss_equipment:[]},KEY2='saobang-gear-sss-v2';
- const DEF2={};EJ.sss_equipment.forEach((x,i)=>{const fx=BY[x.id];DEF2[x.id]={id:x.id,kind:x.kind,tier:'sss',group:x.group|0,ord:i,parents:x.parents.slice(),name:x.name,color:(x.art&&x.art.color)||(fx&&fx.color)||'#ffd56a',second:fx&&fx.second,ring:fx?fx.ring:undefined,fx:!!fx,steps:x.cost.lvSteps,trait:x.trait,skill:x.skill,super:x.super,ult:x.ult,traits:[{name:x.trait.name}],flavor:''};});
+ const DEF2={};EJ.sss_equipment.forEach((x,i)=>{const fx=BY[x.id];DEF2[x.id]={id:x.id,kind:x.kind,tier:'sss',group:x.group|0,ord:i,parents:x.parents.slice(),name:x.name,color:(x.art&&x.art.color)||(fx&&fx.color)||'#ffd56a',second:fx&&fx.second,ring:fx?fx.ring:undefined,fx:!!fx,steps:x.cost.lvSteps,trait:x.trait,skill:x.skill,super:x.super,ult:x.ult,traits:[{name:x.trait.name}],flavor:'',solo:x.solo?1:undefined};});
  // V309 Lượt 4 (chủ dự án 21/11): 21 món SSS = 6 cặp 1–1 (món 1+2 … 11+12) + 1 món Độc Tôn tự thức tỉnh từ món 13 mỗi loại. Tắt: window.SSS4309=false (đặt trước khi tải)
  const L4REM=['sss_chrono_monarch_a','sss_chrono_monarch_m','sss_chrono_monarch_s','sss_monarch_aegis','sss_monarch_inferno','sss_monarch_rail'];
  const L4COST={};for(const id of L4REM)if(DEF2[id])L4COST[id]=DEF2[id].steps;
