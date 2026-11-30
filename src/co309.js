@@ -20,7 +20,7 @@
  const fx=(o)=>{if(FXL.length>60)FXL.shift();FXL.push(Object.assign({t:0},o));};
  // ---------- gắn hành vi lúc phát đạn (gọi từ dan307 emit) ----------
  function decor(id,s,k,n,bt){if(off(id))return;s.co309=id;const dk=DK[id]||1;if(dk!==1)s.damage*=dk;
-  if(id===3){s.piercing=true;s.p309=0;s.d309=s.damage;}
+  if(id===3||id===13){s.piercing=true;s.p309=0;s.d309=s.damage;}
   else if(id===6){s.r=(s.r||4)*C.crescentR;}
   else if(id===11){s.damage*=C.sawPre;s.saw309=s.damage*(1-C.sawPre)/C.sawPre;}
   else if(id===12){if(n>1){s.pathStyle=2;s.pathCurve=C.waveCurve*(k%2?1:-1);s.pathPhase=k%2?0:Math.PI;}}
@@ -32,11 +32,12 @@
   if(id===0){const L=near(e.x,e.y,C.splashR+ (e.large?14:0),new Set([e]));for(const n of L)hurt(n,s.damage*C.splashK,s);fx({k:'ring',x:e.x,y:e.y,life:.22,tt:t,s:46});}
   else if(id===2){if(!B&&!s.shard309){for(let q=0;q<C.shardN;q++){const a=(-.5+q/(C.shardN-1))*.9+Math.atan2(s.vy,s.vx);const sp=900;try{shot(e.x,e.y-6,Math.cos(a)*sp,Math.sin(a)*sp,'rapid',s.damage*C.shardK,3);const z=shots.at(-1);if(z){z.d307=1;z.art28=s.art28;z.t307=s.t307;z.c307=s.c307;z.L307=(s.L307||80)*.42;z.bt307=false;z.k307=0;z.age=.1;z.shard309=1;z.co309=2;z.life309=C.shardLife;z.damage=s.damage*C.shardK;z.hit=new Set([e]);}}catch{}}}}
   else if(id===3){if(B){/* L13: boss/cánh — xuyên qua cánh + lõi như đạn gốc, không suy hao (trước đây tắt xuyên → boss đơn chỉ 0,66). Quay lại: window.XUYEN13=false */if(window.XUYEN13===false)s.piercing=false;}else{s.p309=(s.p309||0)+1;if(s.p309>=C.pierceN)s.piercing=false;else s.damage=(s.d309||s.damage)*C.pierceF[s.p309];/* suy hao theo lần xuyên 100/70/45 % */}fx({k:'spark',x:e.x,y:e.y,tt:t,n:3});}
+  else if(id===13){/* V2.6-B tau14: giáo sét xuyên 3 (suy hao như tàu 4) + 1 tia sét nảy sang quái gần */if(!B){s.p309=(s.p309||0)+1;if(s.p309>=C.pierceN)s.piercing=false;else s.damage=(s.d309||s.damage)*C.pierceF[s.p309];const n=near(e.x,e.y,C.bounceR,new Set([e]))[0];if(n){hurt(n,s.damage*(C.zapK14||.2),s);fx({k:'beam',x:e.x,y:e.y,x2:n.x,y2:n.y,life:.12,tt:t});}}fx({k:'spark',x:e.x,y:e.y,tt:t,n:3});}
   else if(id===4){const ex=new Set([e]);let from=e;for(let q=0;q<C.bounceN;q++){const n=near(from.x,from.y,C.bounceR,ex)[0];if(!n)break;ex.add(n);hurt(n,s.damage*C.bounceK,s);fx({k:'beam',x:from.x,y:from.y,x2:n.x,y2:n.y,life:.14,tt:t});from=n;}}
   else if(id===7){const L=near(e.x,e.y,C.nukeR+(e.large?14:0),new Set([e]));for(const n of L)hurt(n,s.damage*C.nukeK,s);fx({k:'nuke',x:s.x,y:s.y-4,life:.32,tt:t});}
   else if(id===10){if(!B)for(const n of near(e.x,e.y,C.gravR,new Set([e])))if(!n.large&&!n.rescue28&&!n.immovable&&!n.bia304&&!n.pull309&&!((n.pullICD309||0)>performance.now()/1000)){n.pull309={x:e.x,y:e.y,t:C.gravT};}/* 1 lực hút / quái, ICD 0,4 s, không hút boss / bia đo */fx({k:'grav',x:e.x,y:e.y,life:.34,tt:t});}
   else if(id===11){if(s.saw309)fx({k:'saw',e,x:e.x,y:e.y,dx:s.x-e.x,dy:s.y-e.y,life:C.sawT,tt:t,d:s.saw309,acc:0,src:s});}
-  if(id!==3&&id!==2)fx({k:'spark',x:s.x,y:s.y,tt:t,n:2});}
+  if(id!==3&&id!==2&&id!==13)fx({k:'spark',x:s.x,y:s.y,tt:t,n:2});}
  // ---------- mỗi khung: lái đạn, chém đạn địch, hút quái, cưa ----------
  let lastT=0;
  function step(dt){if(typeof mode==='undefined'||mode!=='play')return;

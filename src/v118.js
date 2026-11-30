@@ -36,7 +36,7 @@
     const ft=now-st.tOn;if(ft>=0&&ft<.3&&!q){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=(1-ft/.3)*.65;const s=sil(a,cellB,cw,ch),k=(1+.1*(ft/.3))*hsB;ctx.drawImage(s,-size*k/2,-size*k/2,size*k,size*k);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}
     if(B218)try{B218.front(ctx,a,cellB,cw,ch,size,on,now,now-st.tOn,id,lite);}catch{}/* V218: sét + lấp lánh trước thân */
     ctx.restore();return true;}
-  function install(){try{if(SuperGame.__c118)return;const o=SuperGame.drawShip;SuperGame.drawShip=function(id,rot){window.__clean118=false;try{if(has(id)){window.__clean118=true;if((id<=9||(window.ART239!==false&&id<=12&&window.BtFx218&&BtFx218.has&&BtFx218.has(id)))&&draw(id,rot))return true;}}catch{}return o.apply(this,arguments);};SuperGame.__c118=1;}catch{}}
+  function install(){try{if(SuperGame.__c118)return;const o=SuperGame.drawShip;SuperGame.drawShip=function(id,rot){window.__clean118=false;try{if(has(id)){window.__clean118=true;if((id<=9||id===13||(window.ART239!==false&&id<=12&&window.BtFx218&&BtFx218.has&&BtFx218.has(id)))&&draw(id,rot))return true;}}catch{}return o.apply(this,arguments);};SuperGame.__c118=1;}catch{}}
   setTimeout(install,0);
   window.V118={state:()=>({...st,clean:!!window.__clean118})};
 })();

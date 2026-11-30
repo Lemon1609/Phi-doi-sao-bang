@@ -1,6 +1,6 @@
 {
- "phienBan": "V2.6-A",
- "moTa": "7 Bộ 4 món: 1 ô tàu (2 chiến cơ nền hoặc Chiến Thần) + giáp + tên lửa + tàu con. Món thường = món mẹ của 3 SSS cùng Bộ.",
+ "phienBan": "V2.6-B",
+ "moTa": "8 Bộ 4 món: 1 ô tàu (2 chiến cơ nền hoặc Chiến Thần) + giáp + tên lửa + tàu con. Món thường = món mẹ của 3 SSS cùng Bộ.",
  "moc": {
   "dongDieu": {
    "n": 2,
@@ -277,6 +277,37 @@
    ],
    "mau": "Đa Sắc Lăng Kính / Vàng–Lam Tinh Hà",
    "noiTai": "Tách tia cầu vồng · Tăng tốc theo combo",
+   "stat": "atk"
+  },
+  {
+   "id": 8,
+   "ten": "Lôi Thần Phong Bạo",
+   "ct": 7,
+   "crafts": [
+    13
+   ],
+   "sss": {
+    "armor": "sss_storm_aegis",
+    "missiles": "sss_storm_missile",
+    "sidearm": "sss_storm_pod"
+   },
+   "normal": {
+    "armor": [
+     "storm_a"
+    ],
+    "missiles": [
+     "storm_m"
+    ],
+    "sidearm": [
+     "storm_s"
+    ]
+   },
+   "col": [
+    "#18e0ff",
+    "#ffc82e"
+   ],
+   "mau": "Xanh Điện Cyan / Vàng Lôi Hoàng Kim – Bạch Kim",
+   "noiTai": "Ấn Tích Điện · Sét Chuỗi · Phản Xung Lôi",
    "stat": "atk"
   }
  ]

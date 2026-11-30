@@ -1298,6 +1298,7 @@ rep("g.globalAlpha=strength*(long?.75:.55);g.drawImage(P.rays","g.globalAlpha=st
 # V2.4-A (nhánh v24-combat-feel): PERF24 + cánh Bạo Tẩu riêng WING_CONFIG_BY_ID + hỏa lực / sân khấu Boss — claude_tools/v24_rep.py
 import sys as _s24;_s24.path.insert(0,'claude_tools');import v24_rep as _v24;_v24.apply_build(rep,None)
 import v26_rep as _v26;_v26.apply_build(rep)
+import v26b_rep as _v26b;h=_v26b.apply_html(h)  # V2.6-B Bộ #8 Lôi Thần Phong Bạo (tau14, CT8)
 open('Phi_Doi_Sao_Bang_V74_mau.html','w',encoding='utf-8').write(h)
 # V309 Lượt 15 · giảm dung lượng sau khi dựng: PNG→WebP q90 + gộp ảnh trùng (claude_tools/opt15_assets.py). Bỏ qua: OPT15_ANH=0
 if os.environ.get('OPT15_ANH','1')!='0':

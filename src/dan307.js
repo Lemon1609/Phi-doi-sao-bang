@@ -23,9 +23,10 @@ const G22={f:-1,n:0};function glow22(){if(window.GLOW22===false)return true;cons
   9:G([2,3,4,5,6,7],[8,14,22,30,36,42],1500,6,9,96,'#eef6ff'),
   10:G([1,2,3,3,4,5],[0,12,20,26,32,38],1300,5,5,104,'#f6e0ff'),
   11:G([2,3,4,5,6,7],[8,14,20,28,34,40],1700,6.5,10,112,'#fffbe8'),
-  12:G([1,2,3,4,5,6],[0,14,22,30,36,42],1400,5.5,7,100,'#f6e6ff')});
+  12:G([1,2,3,4,5,6],[0,14,22,30,36,42],1400,5.5,7,100,'#f6e6ff'),
+  13:G([2,2,3,3,4,5],[4,6,9,12,15,18],1650,6.5,7,118,'#e8fdff')}); /* V2.6-B tau14 Lôi Ưng: giáo sét xuyên, quạt hẹp, bay nhanh */
  // hệ số bù để sát thương trên bia cố định (15 bia) khớp bản cũ (đo 19/11: quạt rộng + xuyên/nổ trúng nhiều bia hơn)
- const DK={3:.90,5:.90,6:1.09,7:.72,8:.93,10:.77,12:.715};
+ const DK={3:.90,5:.90,6:1.09,7:.72,8:.93,10:.77,12:.715,13:.9};
  const on=id=>window.DAN307B!==false&&(window.DAN307IDS||Object.keys(CFG).map(Number)).includes(id)&&CFG[id];
  const tierOf=id=>{try{return Dan299.tierOf(id)||'tim';}catch{return 'tim';}};
  const T=['thuong','luc','lam','tim','tim5','ss'];
