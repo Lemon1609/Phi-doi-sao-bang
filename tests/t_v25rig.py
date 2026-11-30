@@ -110,7 +110,11 @@ with sync_playwright() as p:
     # ---------- trận: chiến cơ (nhún hở lõi khi vào Bạo Tẩu + giật mũi loạt nặng) ----------
     pg.goto('file://' + f + '?nopop'); pg.wait_for_timeout(4000); pg.evaluate(PREP)
     start(pg, 14); pg.evaluate("()=>{invuln=1e9}"); pg.wait_for_timeout(2000); s0 = pg.evaluate("()=>RIG25API.cnt().ship")
-    pg.evaluate("()=>{try{activateSuper()}catch(e){}}"); pg.wait_for_timeout(1500); s1 = pg.evaluate("()=>({...RIG25API.cnt(),sup:superTime,rb:!!(typeof activeRobot!=='undefined'&&activeRobot)})")
+    # V2.6-A: chờ Bạo Tẩu thật sự bật (activateSuper có thể bị nuốt khi trận chưa ổn định) rồi mới đếm
+    for _ in range(5):
+        pg.evaluate("()=>{try{if(!(superTime>0))activateSuper()}catch(e){}}"); pg.wait_for_timeout(500)
+        if pg.evaluate("()=>{try{return superTime>0}catch(e){return false}}"): break
+    pg.wait_for_timeout(1000); s1 = pg.evaluate("()=>({...RIG25API.cnt(),sup:superTime,rb:!!(typeof activeRobot!=='undefined'&&activeRobot)})")
     chk('chiến cơ: giật mũi / nhún hở lõi khi vào Bạo Tẩu (%d khung)' % (s1['ship'] - s0), s1['ship'] - s0 > 2, s1)
     pg.evaluate("()=>{try{End78.goLobby()}catch{}}"); pg.wait_for_timeout(800)
     # ---------- trận: robot ----------
@@ -119,12 +123,16 @@ with sync_playwright() as p:
         pg.goto('file://' + f + '?nopop'); pg.wait_for_timeout(4000); pg.evaluate(PREP)
         pg.evaluate("(a)=>{window.__adv=a;Hop309.enh=function(){return window.__adv};try{Hop309.refreshAtlas()}catch(e){}}", adv)
         start(pg, 14); pg.evaluate("()=>{invuln=1e9;setInterval(()=>{try{hp=maxHp}catch(e){}},300)}"); pg.wait_for_timeout(2500)
-        c0 = pg.evaluate("()=>({...RIG25API.cnt(),ncv:RIG25API.ncv(),dpr:canvas.width/W,q:VisualFX.counts().quality})")
-        pg.evaluate("()=>{try{activateSuper()}catch(e){}}"); pg.wait_for_timeout(2500)
+        c00 = pg.evaluate("()=>({...RIG25API.cnt(),ncv:RIG25API.ncv(),dpr:canvas.width/W,q:VisualFX.counts().quality})")
+        # V2.6-A (sửa chập chờn 40/42): thử lại tới khi robot đứng ổn định + rig đã vẽ, rồi mới đo 1,6 s
+        for _ in range(6):
+            pg.evaluate("()=>{try{if(!(activeRobot&&superTime>2))activateSuper()}catch(e){}}"); pg.wait_for_timeout(900)
+            if pg.evaluate("()=>{try{return !!(activeRobot&&superTime>2&&RIG25API.cnt().ct>0)}catch(e){return false}}"): break
+        c0 = pg.evaluate("()=>({...RIG25API.cnt(),ncv:RIG25API.ncv(),dpr:canvas.width/W,q:VisualFX.counts().quality})"); pg.wait_for_timeout(1600)
         c1 = pg.evaluate("()=>({...RIG25API.cnt(),ncv:RIG25API.ncv(),dpr:canvas.width/W,sup:superTime,robot:!!activeRobot})")
         chk('trận: khối robot CT4 vẽ bằng rig (%d khung) + tay giật theo nhịp bắn RobGun309' % (c1['ct'] - c0['ct']), c1['ct'] - c0['ct'] > 10 and c1['robot'], c1)
         chk('trận: tàu con xoay mũi về mục tiêu (%d khung lệch)' % c1['pod'], c1['pod'] > 5, c1)
-        chk('trận: 0 canvas mới do rig25 (trước %d · sau %d)' % (c0['ncv'], c1['ncv']), c1['ncv'] == c0['ncv'], [c0, c1])
+        chk('trận: 0 canvas mới do rig25 (trước %d · sau %d)' % (c00['ncv'], c1['ncv']), c1['ncv'] == c00['ncv'], [c00, c1])
         chk('NHẸ: DPR khung trận = %.2f ≤ 1,00 (mức %s; RS105 hạ thêm khi máy chậm)' % (c0['dpr'], c0['q']), c0['q'] != 'light' or c0['dpr'] <= 1.001, c0)
         pg.evaluate("()=>{window.RIG25=false}"); n0 = pg.evaluate("()=>RIG25API.cnt().ct"); pg.wait_for_timeout(800); n1 = pg.evaluate("()=>RIG25API.cnt().ct"); pg.evaluate("()=>{window.RIG25=true}")
         chk('tắt window.RIG25=false → robot về tranh atlas cũ (0 khung rig)', n1 == n0, [n0, n1])
@@ -133,12 +141,15 @@ with sync_playwright() as p:
     ARMR = {}
     for i in range(7):
         pg.add_init_script("""(()=>{const i=%d;const PP=[[5,8],[10,11],[7,9],[12,12],[2,6],[0,3],[1,4]];localStorage.setItem('saobang-robots-v1',JSON.stringify({unlocked:[],selected:'sss:'+i,supers:[0,1,2,3,4,5,6].map(k=>({key:'sss:'+k,model:k,a:PP[k][0],b:PP[k][1],form:0})),fusionVersion:2}));localStorage.setItem('saobang-hop4309-v1','1');})()""" % i)
-        pg.goto('file://' + f + '?nopop'); pg.wait_for_timeout(4000); pg.evaluate(PREP)
-        pg.evaluate("()=>{Hop309.enh=function(){return 10};try{Hop309.refreshAtlas()}catch(e){}}")
-        start(pg, 14); pg.evaluate("()=>{invuln=1e9;setInterval(()=>{try{hp=maxHp}catch(e){}},300)}"); pg.wait_for_timeout(2000)
-        for _ in range(4):  # Bạo Tẩu có lúc không kích ngay (đang đếm / chưa đủ nạp) → thử lại tới khi robot đứng
-            pg.evaluate("()=>{try{if(!(activeRobot&&superTime>2))activateSuper()}catch(e){}}"); pg.wait_for_timeout(900)
-            if pg.evaluate("()=>{try{return !!(activeRobot&&superTime>2&&RIG25API.cnt().ct>0)}catch(e){return false}}"): break
+        for _att in range(3):  # V2.6-A: trận có lúc không vào / Bạo Tẩu bị nuốt → nạp lại trang, tối đa 3 lượt, tới khi robot đứng + rig đã vẽ
+            pg.goto('file://' + f + '?nopop'); pg.wait_for_timeout(4000); pg.evaluate(PREP)
+            pg.evaluate("()=>{Hop309.enh=function(){return 10};try{Hop309.refreshAtlas()}catch(e){}}")
+            start(pg, 14); pg.evaluate("()=>{invuln=1e9;setInterval(()=>{try{hp=maxHp}catch(e){}},300)}"); pg.wait_for_timeout(2000)
+            okr = False
+            for _ in range(6):
+                pg.evaluate("()=>{try{if(mode==='pause')mode='play';if(!(activeRobot&&superTime>2))activateSuper()}catch(e){}}"); pg.wait_for_timeout(900)
+                if pg.evaluate("()=>{try{return !!(activeRobot&&superTime>2&&RIG25API.cnt().ct>0)}catch(e){return false}}"): okr = True; break
+            if okr: break
         ARMR[i] = pg.evaluate("""async(i)=>{window.__r25arm=true;const A=RIG25API,sl=ms=>new Promise(r=>setTimeout(r,ms));const t0=performance.now();
           // lách trái/phải gắt để có nghiêng; nửa sau bắn dồn (ép RIG25API.shot mỗi 25 ms) để thử cộng dồn
           const mv=setInterval(()=>{try{const u=(performance.now()-t0)/1000;player.x=240+170*Math.sign(Math.sin(u*5));}catch{}},40);let fast=null;

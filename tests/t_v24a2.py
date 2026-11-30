@@ -6,6 +6,9 @@ from playwright.sync_api import sync_playwright
 HTML=sys.argv[1];CHUP=os.environ.get('CHUP','');ST=10
 if CHUP:os.makedirs(CHUP,exist_ok=True)
 SETUP="localStorage.setItem('saobang-gfx-v66','light');"
+# V2.6-A: hạt giống RNG cố định (mulberry32, SEED= để đổi) → quái / rơi / dao động đạn lặp lại giữa các lần chạy
+SEED=int(os.environ.get('SEED','2611'))
+SETUP+="(()=>{let a=%d>>>0;Math.random=function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};})();"%SEED
 _t193=open('/home/claude/phi-doi-sao-bang/claude_tools/do_dac/t193.py').read().split('# ---------------- V190')[0]
 _argv=sys.argv;sys.argv=['x',HTML,'40'];exec(_t193);sys.argv=_argv
 _t209=open('/home/claude/phi-doi-sao-bang/tests/v203_v212/t209.py').read();exec(_t209[_t209.find('def start'):_t209.find('with sync_playwright')])

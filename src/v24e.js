@@ -86,7 +86,7 @@
   // cấp vũ khí trong trận
   let pw=0;try{pw=power|0;}catch{}if(S.pw&&pw>S.pw){if(!rb)fx('lvx',{});if(pw>=5)label('max');}S.pw=pw;
   // cảnh báo boss
-  let pd=false;try{pd=!!Feedback31.state().pending;}catch{}if(pd&&!S.pend&&on('BW24E')){S.bw=n;S.bwName=bossName();cnt('bw');}S.pend=pd;
+  let pd=false;try{pd=!!Feedback31.state().pending;}catch{}if(pd&&!S.pend&&on('BW24E')){const A26=window.V26!==false&&window.ARR26!==false;S.arr=A26?n:-9;S.bw=n+(A26?.4:0);S.bwName=bossName();cnt('bw');if(A26)cnt('arr');}S.pend=pd;
   try{document.documentElement.classList.toggle('v24ebw',on('BW24E')&&n-S.bw<1.7);}catch{}
   // tuyệt kỹ E VKTT (đọc mức sạc: ≥ 1 rồi rơi về thấp = vừa dùng)
   let ch=0;try{ch=Ult72.charge()||0;}catch{}if(ch>=.99)S.chArm=true;else if(S.chArm&&ch<.5){S.chArm=false;if(on('E24E')){let id='hunter';try{id=Ult72.mainW()||id;}catch{}fx('eult',{col:VKC[id]||TEAL});shake(3,.12);}}
@@ -130,6 +130,11 @@
   const pi=PIM[c.id];if(ok(pi)){g.save();g.beginPath();g.rect(0,y0,Wd*.46,bh);g.clip();const ph=bh*1.7,pw=ph*pi.naturalWidth/pi.naturalHeight;g.drawImage(pi,Wd*.23-pw/2,y0-bh*.12,pw,ph);g.restore();}
   g.textAlign='left';g.textBaseline='middle';g.font="900 22px 'Be Vietnam Pro',Neo,sans-serif";g.lineJoin='round';g.lineWidth=4;g.strokeStyle='#041a22';g.strokeText(c.txt,Wd*.48,y0+bh*.42);g.fillStyle='#bff9f0';g.fillText(c.txt,Wd*.48,y0+bh*.42);
   if(c.nm){g.font="700 13px 'Be Vietnam Pro',Neo,sans-serif";g.fillStyle='#ffd24d';g.fillText(c.nm,Wd*.48,y0+bh*.72);}g.restore();cnt('cutf');}
+ /* V2.6-A: 3 mũi tên V đỏ chớp 0,4 s ngay trước băng cảnh báo boss. Tắt: window.ARR26=false */
+ function drawArr(g,Wd){const u=T()-(S.arr==null?-9:S.arr);if(u<0||u>.4)return;const y0=Math.round((typeof H!=='undefined'?H:900)*.16)+4,cx=Wd/2;g.save();g.globalCompositeOperation='source-over';g.lineJoin='miter';g.lineCap='butt';
+  for(let k=0;k<3;k++){const ph=u*3-k*.28,al=Math.max(0,Math.min(1,ph*4))*(.55+.45*Math.abs(Math.sin(u*TAU*5)))*(u>.32?1-(u-.32)/.08:1);if(al<=0)continue;const y=y0+k*24;g.globalAlpha=al;
+   g.beginPath();g.moveTo(cx-34,y);g.lineTo(cx,y+20);g.lineTo(cx+34,y);g.strokeStyle='#2a0006';g.lineWidth=12;g.stroke();g.strokeStyle='#ff2a3a';g.lineWidth=7;g.stroke();g.strokeStyle='#ffd0d4';g.lineWidth=1.6;g.stroke();}
+  g.restore();}
  function drawBW(g,Wd){const u=T()-S.bw;if(u<0||u>1.5)return;/* 1,5 s (chủ dự án 29/11) */const y0=Math.round((typeof H!=='undefined'?H:900)*.16);const xin=u<.16?-Wd*(1-ease(u/.16)):u>1.3?Wd*ease((u-1.3)/.2):0;
   g.save();g.globalCompositeOperation='source-over';g.globalAlpha=1;g.drawImage(SP.band,xin,y0,Wd,80);
   const fl=.35+.35*Math.abs(Math.sin(u*TAU*2.2));g.globalAlpha=fl;g.drawImage(SP.edge,0,y0-60,34,200);g.save();g.translate(Wd,0);g.scale(-1,1);g.drawImage(SP.edge,0,y0-60,34,200);g.restore();
@@ -147,7 +152,7 @@
    if(on('SIG24E')&&S.ht.was){const u=n-S.ht.t0;if(u>.72)drawSig(g,S.ht.i,px,py,n,u);}
    drawFx(g);
    if(on('LBL24E'))drawLbl(g,px,py);
-   if(on('BW24E'))drawBW(g,Wd);
+   if(on('BW24E')){drawArr(g,Wd);drawBW(g,Wd);}
    drawCut(g,Wd);}catch(e){window.__v24eDraw=String(e);}
   g.restore();}
  // ---------- móc ----------

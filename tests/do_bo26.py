@@ -1,27 +1,45 @@
-# V309 L13 · ĐO BOSS ĐƠN: boss ải 40 ghim giữa màn (x 240, y 190), máu vô hạn (hp + coreHp lõi + cánh), không bắn, không quái phụ, Math.random cố định.
-# Hỏa lực trong lượt ghim 5 (P tối đa). Chỉ cộng sát thương đạn CHÍNH lên boss (bọc damageBoss ngoài cùng, bỏ đạn trang bị gearKind/gearItem). Bậc Tím, không Bạo Tẩu.
-# V2.6-A · biến thể: đo TẤT CẢ sát thương lên boss (đạn chính + trang bị + vòng lặp Bộ). K=<bộ 0-6> V26=1|0 GIAY=20 python3 tests/do_bo26.py <html>
+# V2.6-A · ĐO DPS BỘ 4/4 vs LẮP LẪN cùng bậc trên bia cố định (15 bia đứng yên, Math.random hạt giống cố định).
+#  A = chiến cơ Bộ K + giáp + tên lửa + tàu con cùng Bộ K (4/4, vòng lặp đánh dấu → nổ → tên lửa +K bật)
+#  B = ĐÚNG cùng 4 món, cùng bậc nhưng tắt hiệu lực Bộ (SET26/LOOP26=false) ≡ lắp lẫn không thành Bộ.
+#      (Lắp lẫn bằng món khác Bộ làm lệch sát thương gốc từng món → không đo được riêng phần Bộ.)  MIX=1: B lắp lẫn món khác Bộ thật.
+#  Đo tổng sát thương mọi nguồn lên bia trong GIAY giây (mặc định 14). In {a,b,ratio}. Mục tiêu đặc tả: +12..+16 %.
+#  Dùng: K=0 GIAY=14 SEED=2611 python3 tests/do_bo26.py <html tuyệt đối>
 import sys, os, json
 from playwright.sync_api import sync_playwright
-H = sys.argv[1]; KB=int(os.environ.get('K','0')); ON26=os.environ.get('V26','1')=='1'; SETS=json.load(open('src/sets_v26.json'))['sets']; SID = SETS[KB]['crafts'][0]; CO = os.environ.get('CO', '1') == '1'; T = float(os.environ.get('GIAY', 20)); BAC = os.environ.get('BAC', 'tim')
-sys.argv = ['x', H]; exec(open('tests/v203_v212/t209.py').read().split("with sync_playwright() as p:")[0])
-E = {'thuong': (0, 0, 0), 'luc': (1, 0, 0), 'lam': (3, 0, 0), 'tim': (5, 0, 0), 'tim5': (5, 1, 0), 'ss': (5, 1, 1)}[BAC]
+H = sys.argv[1]; K = int(os.environ.get('K', '0')); T = float(os.environ.get('GIAY', '14')); SEED26 = int(os.environ.get("SEED", "2611"))
+sys.argv = ['x', H]; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'v203_v212/t209.py')).read().split("with sync_playwright() as p:")[0])
+D = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src/sets_v26.json'), encoding='utf-8'))['sets']
+RNG = "Math.random=(()=>{let a=%d>>>0;return function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};})();" % SEED26
 CLEAN = "()=>{document.getElementById('tutorial392')?.remove();window.RULE84=false;window.TITLE84=false;try{Ch9.open=()=>true}catch{};document.querySelectorAll('.m63,.adv70,.st71').forEach(e=>e.hidden=true)}"
-PATCH = """(a)=>{const SID=%d;const [e,mx,ss]=a;const o=V70.ve.bind(V70);V70.ve=(k,i)=>k==='c'&&i===SID?e:o(k,i);const m=V70.isMax.bind(V70);V70.isMax=i=>i===SID?!!mx:m(i);
-  const g=Workshop.craftGrade.bind(Workshop);Workshop.craftGrade=i=>i===SID&&ss?'SS':(i===SID?'S':g(i));}""" % SID
-with sync_playwright() as p:
-    br = p.chromium.launch(); pg, errs, _o = setup(br, 'SS'); pg.wait_for_timeout(1500)
-    pg.add_init_script(('' if ON26 else 'window.V26=false;')+"%sMath.random=(()=>{let x=12345;return()=>{x=(x*1103515245+12345)%%2147483648;return x/2147483648;}})();" % ('' if CO else 'window.CO309B=false;'))
-    pg.reload(); pg.wait_for_timeout(4500); pg.evaluate(CLEAN); pg.evaluate(PATCH, list(E))
-    NV=SETS[KB]['normal']
-    pg.evaluate("""(nv)=>{Progress.setLocked(false);for(const kd in nv){const S=Progress.getState();let it=S.items.find(i=>i.kind===kd&&nv[kd].includes(i.variant));if(!it){try{it=Progress.grantChestGear(nv[kd][0],'','story')}catch(e){}}if(it)Progress.equip(it.id);}}""",NV)
-    pg.evaluate("""()=>{const SID=%d;Progress.setLocked(false);selectCraft(SID);launchCraft=SID;document.getElementById('gamemode').value='campaign';document.getElementById('mission-select').value='40';Lobby.hide();reset();if(mode==='pause')mode='play';try{startBoss()}catch(e){}
-      window.__iv=setInterval(()=>{try{hp=maxHp;shield=0;superTime=0;power=5;powerUpgrades=4;player.y=760;player.x=240;for(const e of enemies)e.dead=true;bullets.length=0;
-        if(boss&&!boss.dead){if(!boss.__bd){boss.__bd=1;boss.max=boss.hp=1e12;boss.coreMax=boss.coreHp=1e12;for(const q of boss.parts||[]){q.hp=q.max=1e12;}}boss.x=240;boss.y=190;boss.hp=Math.max(boss.hp,1e11);boss.coreHp=Math.max(boss.coreHp||0,1e11);for(const q of boss.parts||[])if(!q.dead)q.hp=Math.max(q.hp,1e11);if(boss.beams)boss.beams.length=0;}}catch(e){}},30);}""" % SID)
-    if os.environ.get('NOCOMP','1')=='1':pg.evaluate("()=>{try{Combat.stageRequirement=()=>1e12}catch(e){}}")  # tắt bù vượt lực chiến v66 (giống Vô tận) — đo sức mạnh thật của Bộ
-    pg.wait_for_function("()=>typeof boss!=='undefined'&&boss&&boss.__bd", timeout=90000)
+MIX = os.environ.get('MIX') == '1'
+def run(br, mix, off=False):
+    s = D[K]; craft = s['crafts'][0]
+    pick = {'armor': s['normal']['armor'][0], 'missiles': (D[(K+1) % 7] if mix else s)['normal']['missiles'][0], 'sidearm': (D[(K+2) % 7] if mix else s)['normal']['sidearm'][0]}
+    pg, errs, _o = setup(br, 'SS'); pg.add_init_script(RNG + ('window.SET26=false;window.LOOP26=false;' if off else '')); pg.reload(); pg.wait_for_timeout(4500); pg.evaluate(CLEAN)
+    eq = pg.evaluate("""(a)=>{const [c,pk]=a;Progress.setLocked(false);try{Campaign36.acquire('craft',c,'','story')}catch{};const out={};
+      for(const kd in pk){let S=Progress.getState();if(!S.items.some(i=>i.kind===kd&&i.variant===pk[kd]))try{Progress.grantChestGear(pk[kd],'','story')}catch(e){}
+        S=Progress.getState();const it=S.items.filter(i=>i.kind===kd&&i.variant===pk[kd]).sort((x,y)=>((y.rank|0)-(x.rank|0)))[0];if(it){Progress.equip(it.id);out[kd]=[it.variant,it.rank|0,it.enhance|0];}}
+      try{for(const kd of ['armor','missiles','sidearm'])Gear44.equipSSS&&Gear44.unequipSSS&&Gear44.unequipSSS(kd)}catch{}
+      selectCraft(c);launchCraft=c;try{gear=Progress.stats()}catch{};return out}""", [craft, pick])
+    pg.evaluate("""()=>{document.getElementById('gamemode').value='campaign';document.getElementById('mission-select').value='40';Lobby.hide();reset();if(mode==='pause')mode='play';
+      window.__bia=[];for(let r=0;r<3;r++)for(let c=0;c<5;c++)window.__bia.push({x:64+c*88,y:170+r*90,hp:1e9,maxHp:1e9,v:0,type:0,age:0,phase:0,fire:999,dead:false,bia304:true});
+      window.__iv=setInterval(()=>{hp=maxHp;superTime=0;try{player.y=760;player.x=240}catch{};for(const e of enemies)if(!e.bia304)e.dead=true;try{bullets.length=0}catch{};enemies.length=0;for(const b of window.__bia){b.dead=false;enemies.push(b)}},20)}""")
     pg.wait_for_timeout(2500)
-    pg.evaluate("""()=>{window.__dm=0;const o=damageBoss;damageBoss=function(a,s,p){if(Number.isFinite(a)&&a>0)window.__dm+=a*((window.CO309&&CO309.bkMul)?CO309.bkMul(s):1);/* L13: hệ số boss của co309 nằm ở lớp trong */return o.apply(this,arguments)}}""")
+    st = pg.evaluate("()=>{try{const s=V26A.state(true);return {set:s.set,n:s.n,lv:s.lv}}catch(e){return String(e)}}")
+    pg.evaluate("()=>{window.__bia0=window.__bia.reduce((t,b)=>t+(1e9-b.hp),0);window.__c0=V26A.cnt()}")
     pg.wait_for_timeout(int(T * 1000))
-    r = pg.evaluate("()=>({dm:Math.round(window.__dm),sel:selected,st:window.V26A?V26A.state(true):null,cnt:window.V26A?V26A.cnt():null,cf:Combat.factor(),bn:window.V26A?V26A.bonus():null,unit:window.V26A?V26A.unit():0})")
-    print(json.dumps({'k':KB,'v26':ON26,'sid': SID, 'giay': T, **r, 'err': len(errs)}), flush=True); br.close()
+    fr = pg.evaluate("()=>{const f1=Combat.factor();const o=window.SET26;window.SET26=false;const f0=Combat.factor();window.SET26=o;return f0?f1/f0:1}")
+    r = pg.evaluate("()=>({dm:window.__bia.reduce((t,b)=>t+(1e9-b.hp),0)-window.__bia0,c:(()=>{const a=V26A.cnt(),b=window.__c0;const o={};for(const k in a)o[k]=a[k]-(b[k]||0);return o})()})")
+    pg.context.close(); return dict(eq=eq, st=st, fr=fr, **r, err=errs[:2])
+# Tỉ lệ TẤT ĐỊNH (mặc định): đo trong cùng 1 lần chạy A → hệ số Công Bộ (Combat.factor bật/tắt SET26) × sát thương vòng lặp
+#  (dm / (dm − phần cộng thêm của vòng lặp)). Không phụ thuộc nhịp khung của máy đo (A/B 2 lần chạy dao động ±25 % trên máy không GPU).
+#  AB=1: chạy thêm B (tắt Bộ, hoặc MIX=1 lắp lẫn) để so thô.
+with sync_playwright() as p:
+    br = p.chromium.launch()
+    A = run(br, False); ex = (A['c'].get('ex') or 0)
+    det = A['fr'] * (A['dm'] / (A['dm'] - ex) if A['dm'] > ex else 1)
+    out = {'k': K, 'a': A, 'det': round(det, 4), 'loop': round(ex / max(1e-9, A['dm'] - ex), 4)}
+    if os.environ.get('AB') == '1':
+        B = run(br, True) if MIX else run(br, False, True); out['b'] = B; out['ratio'] = round(A['dm'] / B['dm'], 4) if B['dm'] else 0
+    br.close()
+    print(json.dumps(out, ensure_ascii=False), flush=True)

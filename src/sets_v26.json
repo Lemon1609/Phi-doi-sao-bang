@@ -20,7 +20,9 @@
   "boThuong": {
    "noK": 1.1,
    "tenLuaK": 0.12,
-   "phanCong": 3
+   "phanCong": 3,
+   "tenLuaF": 0.08,
+   "noS": 0.09
   },
   "boChienThan": {
    "noK": 1.7,
@@ -28,8 +30,12 @@
    "phanCong": 5,
    "lan": 0.4,
    "lanR": 60,
-   "xoaDanR": 90
-  }
+   "xoaDanR": 90,
+   "tenLuaF": 0.12,
+   "noS": 0.14
+  },
+  "noCdChung": 1.5,
+  "chuKyTL": 0.6
  },
  "sets": [
   {

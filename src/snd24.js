@@ -92,7 +92,10 @@ const SND24=(()=>{
  setInterval(()=>{try{if(mtEl&&mtEl.classList.contains('on')){let md='';try{md=mode;}catch{}if(md!=='play'&&md!=='pause')mtEl.classList.remove('on');}}catch{}},400);
  // ---------- mở màn radar GO! ----------
  const GOD=.65;
- function drawGo(){if(window.GO24===false||window.V24===false)return;const u=window.__go24u!=null?window.__go24u:(nowS()-goT)/GOD;/* __go24u: giữ 1 pha để chụp */if(!(u>=0&&u<1))return;let md='';try{md=mode;}catch{}if(md!=='play')return;
+ /* V2.6-A: chữ READY / GO! dựng sẵn lúc tải (×2 độ nét) → trong trận chỉ drawImage (không tạo canvas bộ đệm chữ) */
+ const GOTX={};try{for(const [w,f1,f2,f3,fs] of [['READY','#022633','#5eeaff','#e0fbff',54],['GO!','#3a1600','#ffa51f','#fff1b0',68]]){const c=document.createElement('canvas'),x=c.getContext('2d');x.font='900 '+fs*2+'px system-ui,Arial,sans-serif';const m=x.measureText(w);c.width=Math.ceil(m.width+40);c.height=Math.ceil(fs*2*1.3+20);
+  x.font='900 '+fs*2+'px system-ui,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=18;x.strokeStyle=f1;x.strokeText(w,c.width/2,c.height/2);x.fillStyle=f2;x.fillText(w,c.width/2,c.height/2);x.lineWidth=4;x.strokeStyle=f3;x.strokeText(w,c.width/2,c.height/2-2);GOTX[w]=c;}}catch{}
+ function drawGo(){if(window.GO24===false||window.V24===false)return;const G26=window.V26!==false&&window.READY26!==false;/* V2.6-A: READY (cyan) → GO! (cam vàng) ~0,9 s. Tắt: window.READY26=false */const u=window.__go24u!=null?window.__go24u:(nowS()-goT)/(G26?.9:GOD);/* __go24u: giữ 1 pha để chụp */if(!(u>=0&&u<1))return;let md='';try{md=mode;}catch{}if(md!=='play')return;
   const g=ctx,cx=W/2,cy=H*.46;g.save();try{
    // vòng radar quét (0 → .55)
    if(u<.62){const v=Math.min(1,u/.55),R=40+v*Math.min(W,H)*.42,a=(1-v*.6);g.globalCompositeOperation='lighter';
@@ -101,7 +104,9 @@ const SND24=(()=>{
     const ang=-1.5708+v*6.2832;g.globalAlpha=.75*a;g.lineWidth=2.5;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(ang)*R,cy+Math.sin(ang)*R);g.stroke();
     g.globalAlpha=.18*a;g.fillStyle='#38e1ff';g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,R,ang-.9,ang);g.closePath();g.fill();}
    // chữ GO! (.38 → 1)
-   if(u>.38){const v=(u-.38)/.62,s=v<.35?.55+(v/.35)*.7:v<.55?1.25-(v-.35)/.2*.25:1,al=v<.7?1:Math.max(0,1-(v-.7)/.3);
+   const tx=(w,f1,f2,f3,v,fs)=>{const im=GOTX[w];if(!im)return;const s=v<.3?.55+(v/.3)*.7:v<.5?1.25-(v-.3)/.2*.25:1,al=v<.72?1:Math.max(0,1-(v-.72)/.28);g.save();g.globalCompositeOperation='source-over';g.globalAlpha=al;g.translate(cx,cy);g.scale(s,s);g.drawImage(im,-im.width/4,-im.height/4,im.width/2,im.height/2);g.restore();};
+   if(G26){if(u>=.06&&u<.5)tx('READY','#022633','#5eeaff','#e0fbff',(u-.06)/.44,54);if(u>=.5)tx('GO!','#3a1600','#ffa51f','#fff1b0',(u-.5)/.5,68);}
+   else if(u>.38){const v=(u-.38)/.62,s=v<.35?.55+(v/.35)*.7:v<.55?1.25-(v-.35)/.2*.25:1,al=v<.7?1:Math.max(0,1-(v-.7)/.3);
     g.globalCompositeOperation='source-over';g.globalAlpha=al;g.translate(cx,cy);g.scale(s,s);g.textAlign='center';g.textBaseline='middle';
     g.font='900 64px system-ui,Arial,sans-serif';g.lineJoin='round';g.lineWidth=9;g.strokeStyle='#3a1a00';g.strokeText('GO!',0,0);
     g.fillStyle='#ffd21f';g.fillText('GO!',0,0);g.lineWidth=2;g.strokeStyle='#fff6b0';g.strokeText('GO!',0,-1);}

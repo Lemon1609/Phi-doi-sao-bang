@@ -41,19 +41,26 @@ window.HUD26BS=(()=>{
   const ms=document.getElementById('missile-action'),bm=document.getElementById('bomb'),rs=document.getElementById('robot-skill');
   const a=cd(ms);btn(ms,'skill',a>.01?'c':'f',1-a);
   const r=cd(rs);btn(rs,'ult',r>.01?'c':'f',1-r);
-  // % nạp nút Kỹ năng: thẻ riêng ngoài nút (nút bị viết lại nội dung mỗi nhịp)
-  {let pc=document.getElementById('pcm26');if(!pc){pc=document.createElement('i');pc.id='pcm26';pc.setAttribute('aria-hidden','true');}if(pc.parentNode!==host())host().appendChild(pc);const on2=ms&&a>.01;if(pc.hidden===on2)pc.hidden=!on2;if(on2){T(pc,Math.round((1-a)*100)+'%');const q=ms.getBoundingClientRect();pc.style.left=Math.round(q.left+q.width/2)+'px';pc.style.top=Math.round(q.bottom-6)+'px';}}
+  // số nạp lớn giữa nút (giây hồi chiêu; thiếu số giây thì % nạp) · thẻ riêng ngoài nút (nút bị viết lại nội dung mỗi nhịp)
+  const fmt=v=>v>=3?String(Math.ceil(v)):(Math.ceil(v*10)/10).toFixed(1);
+  const big=(id,el,on2,txt)=>{let pc=document.getElementById(id);if(!pc){pc=document.createElement('i');pc.id=id;pc.className='bn26';pc.setAttribute('aria-hidden','true');}if(pc.parentNode!==host())host().appendChild(pc);if(pc.hidden===!!on2)pc.hidden=!on2;if(on2){T(pc,txt);const q=el.getBoundingClientRect();const l=Math.round(q.left+q.width/2)+'px',t=Math.round(q.top+q.height/2)+'px';if(pc.style.left!==l)pc.style.left=l;if(pc.style.top!==t)pc.style.top=t;}};
+  {let sec=0;try{sec=+Equipment25.cooldown()||0;}catch{}big('pcm26',ms,ms&&a>.01,sec>.05?fmt(sec)+'s':Math.round((1-a)*100)+'%');}
+  {let sec=0;try{if(typeof activeRobot!=='undefined'&&activeRobot)sec=+robotCooldown||0;else sec=+(Rank36.state().cool)||0;}catch{}big('pcu26',rs,rs&&rs.offsetParent&&r>.01,sec>.05?fmt(sec)+'s':Math.round((1-r)*100)+'%');}
   let n=0;try{n=+(document.getElementById('bombcount')||{}).textContent||0;}catch{}btn(bm,'bomb',n>0?'':'c',n>0?1:0);
   if(bm){let b=bm.querySelector('#bc26');if(!b){b=document.createElement('b');b.id='bc26';bm.appendChild(b);}T(b,String(n));}
   // đặt 3 nút theo bố cục buồng lái (bù translate như pkb25; chỉ ghi khi lệch > 1 px)
   const H=innerHeight,Wv=innerWidth;let sb=0;try{sb=parseFloat(getComputedStyle(R).getPropertyValue('--sab42'))||0;}catch{}
   const put=(el,x,y)=>{if(!el)return;const q=el.getBoundingClientRect();if(!q.width)return;const dx=x-q.left,dy=y-q.top;if(Math.abs(dx)<=1&&Math.abs(dy)<=1)return;const v=getComputedStyle(el).translate,p=(!v||v==='none')?[0,0]:v.split(' ').map(parseFloat);el.style.setProperty('translate',((p[0]||0)+dx)+'px '+((p[1]||0)+dy)+'px','important');CNT.put=(CNT.put|0)+1;};
-  const by=H-sb-24-54;put(bm,10,by);put(ms,60,by-38);put(rs,Wv-12-64,H-sb-24-64);
+  const by=H-sb-24-54;put(bm,10,by);put(ms,74,by-16);put(rs,Wv-12-64,H-sb-24-64);
   // dải nền vát nối 2 nút trái
   if(ms&&bm){const A=ms.getBoundingClientRect(),B=bm.getBoundingClientRect();const x=Math.min(A.left,B.left)-4,y=Math.min(A.top,B.top)-4,ww=Math.max(A.right,B.right)-x+4,hh=Math.max(A.bottom,B.bottom)-y+4;
    const k=[x,y,ww,hh].map(v=>Math.round(v)).join(',');if(ckE.__k!==k){ckE.__k=k;Object.assign(ckE.style,{left:x+'px',top:y+'px',width:ww+'px',height:hh+'px'});}}
   // ô buff: khung hud_slot_buff
   document.querySelectorAll('#bs25 i').forEach(i=>{if(!i.querySelector(':scope>span.f26')){const sp=document.createElement('span');sp.className='f26';i.prepend(sp);}});}
+ // chạm nút: vòng sáng nở 0,35 s quanh vành (1 thẻ / nút, chạy lại hoạt ảnh bằng đổi lớp)
+ const RG={'missile-action':'k','bomb':'b','robot-skill':'u'};
+ document.addEventListener('pointerdown',e=>{try{if(!on())return;const el=e.target&&e.target.closest&&e.target.closest('#missile-action,#bomb,#robot-skill');if(!el)return;const id='rg26'+RG[el.id];let g=document.getElementById(id);if(!g){g=document.createElement('i');g.id=id;g.className='rg26 '+RG[el.id];g.setAttribute('aria-hidden','true');}if(g.parentNode!==host())host().appendChild(g);
+  const q=el.getBoundingClientRect();Object.assign(g.style,{left:Math.round(q.left+q.width/2)+'px',top:Math.round(q.top+q.height/2)+'px',width:Math.round(q.width)+'px',height:Math.round(q.height)+'px'});g.classList.remove('go');void g.offsetWidth;g.classList.add('go');CNT.ring=(CNT.ring|0)+1;}catch{}},true);
  setInterval(()=>{try{tick();}catch{}},100);
  return {cnt:()=>JSON.parse(JSON.stringify(CNT)),tick};
 })();

@@ -44,7 +44,8 @@
  // ---------- vẽ ----------
  // V2.6-A · khiên 3 cấp theo bậc giáp: Trắng/Lục = 1 vòng đơn · Lam/Tím = vòng kép có khía công nghệ · SS/SSS = lưới lục giác phát sáng đúng màu Bộ (window.__v26col khi có Bộ, không thì màu giáp). Vẽ bằng nét / sprite dựng sẵn. Tắt: window.SH26=false
  const HEXC={};function hexOf(col){if(HEXC[col])return HEXC[col];if(play())return null;try{const c=document.createElement('canvas');c.width=c.height=HEX.width;const g=c.getContext('2d');g.drawImage(HEX,0,0);g.globalCompositeOperation='source-atop';g.fillStyle=col;g.globalAlpha=.78;g.fillRect(0,0,c.width,c.height);g.globalAlpha=1;g.globalCompositeOperation='lighter';g.drawImage(HEX,0,0,c.width,c.height);return HEXC[col]=c;}catch{return null;}}
- for(const c of ['#e879f9','#f5b942','#ffb020','#8b5cf6','#38bdf8','#ef233c','#c4b5fd'])hexOf(c);
+ const GLC={};function glowOf(col){if(GLC[col])return GLC[col];if(play())return null;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');const gr=g.createRadialGradient(24,24,0,24,24,24);gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(.25,col);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,48,48);return GLC[col]=c;}catch{return null;}}
+ for(const c of ['#e879f9','#f5b942','#ffb020','#8b5cf6','#38bdf8','#ef233c','#c4b5fd','#7dd3fc'])hexOf(c),glowOf(c);
  let sh26c=null,sh26t=0;function sh26info(){const n=performance.now();if(sh26c&&n-sh26t<500)return sh26c;sh26t=n;let lv=2,col=null;try{const a=(gear.equipment||[]).find(i=>i&&i.kind==='armor');if(a&&window.TB309){const I=TB309.info(a.variant,'armor');lv=(I.tier==='thuong'||I.tier==='luc')?0:(I.tier==='lam'||I.tier==='tim'||I.tier==='tim5')?1:2;col=(I.pal&&(I.pal[1]||I.pal[0]))||null;}}catch{}if(window.__v26col)col=window.__v26col;if(window.__sh26lv!=null)lv=window.__sh26lv;/* chỉ để chụp ảnh */return sh26c={lv,col:col||'#7dd3fc'};}
  window.SH26S=()=>sh26info();
  // V2.6-A (đặc tả HUD): bay thường chỉ 2 cung năng lượng ôm 2 bên sải cánh (α .35, thân giữa trống); chớp cả lưới lục giác 0,35 s khi đỡ đòn / khiên hồi đầy
@@ -52,11 +53,20 @@
  function sh26(g,R,t){if(window.SH26===false)return false;window.__sh26n=(window.__sh26n|0)+1;const I=sh26info();const c=I.col;
   let s=0,b=0;try{s=shield|0;}catch{}try{b=bulletShieldTime>0?1:0;}catch{}const k=s*2+b;if(sh26p!=null&&(k!==sh26p||t-sh26l>250)){sh26f=t+350;window.__sh26fl=(window.__sh26fl|0)+1;}sh26p=k;sh26l=t;if(window.__sh26flash)sh26f=t+350;
   if(t<sh26f){const u=(sh26f-t)/350;g.globalAlpha=.3+.5*u;const H=hexOf(c)||HEX;g.drawImage(H,-R,-R,R*2,R*2);return true;}
-  g.rotate(-t/1000*.35);g.globalAlpha=.35;const A=[[-.95,.95],[Math.PI-.95,Math.PI+.95]];
+  g.rotate(-t/1000*.35);const A=[[-.95,.95],[Math.PI-.95,Math.PI+.95]];
   const arc=(r,lw,col)=>{g.strokeStyle=col;g.lineWidth=lw;for(const [a0,a1] of A){g.beginPath();g.arc(0,0,r,a0,a1);g.stroke();}};
-  if(I.lv===0){arc(R-2,2.4,c);arc(R-2,1,'rgba(255,255,255,.7)');return true;}
-  if(I.lv===1){arc(R-1,2.2,c);arc(R-7,1.4,c);g.lineWidth=3;g.strokeStyle='rgba(255,255,255,.85)';for(const [a0,a1] of A)for(let q=1;q<4;q++){const a=a0+(a1-a0)*q/4;g.beginPath();g.arc(0,0,R-4,a-.07,a+.07);g.stroke();}return true;}
-  arc(R,3.4,c);arc(R-5,1.2,'rgba(255,255,255,.8)');g.globalAlpha=.3;arc(R+4,1.2,c);return true;}
+  // cấp 1 (Trắng/Lục): 1 cung cyan mảnh sắc nét
+  if(I.lv===0){g.globalAlpha=.55;arc(R-2,1.6,'#67e8f9');g.globalAlpha=.8;arc(R-2,.7,'#ecfeff');return true;}
+  // cấp 2 (Lam/Tím): 2 cung song song + khía công nghệ ở 2 đầu cung
+  if(I.lv===1){g.globalAlpha=.55;arc(R,1.8,c);arc(R-6,1.4,c);g.globalAlpha=.85;g.strokeStyle='#e6fbff';g.lineWidth=1.6;
+   for(const [a0,a1] of A)for(const a of [a0,a1]){const cs=Math.cos(a),sn=Math.sin(a),d=a===a0?1:-1;g.beginPath();g.moveTo(cs*(R+2),sn*(R+2));g.lineTo(cs*(R-8),sn*(R-8));g.stroke();
+    const b=a+d*.09;g.beginPath();g.moveTo(Math.cos(b)*(R+2),Math.sin(b)*(R+2));g.lineTo(Math.cos(b)*(R-3),Math.sin(b)*(R-3));g.stroke();}return true;}
+  // cấp 3 (SS/SSS): cung kép dày sáng + 2 "mắt" lục giác phát sáng ở đầu 2 cánh, màu Bộ
+  g.globalAlpha=.7;arc(R,3.6,c);arc(R-6,2.4,c);g.globalAlpha=.9;arc(R-1,1,'rgba(255,255,255,.9)');
+  const gl=glowOf(c);for(const sx of [-1,1]){const ex=sx*(R+1);if(gl){g.globalAlpha=.85;g.drawImage(gl,ex-18,-18,36,36);}
+   g.globalAlpha=1;g.fillStyle=c;g.beginPath();for(let q=0;q<6;q++){const a=Math.PI/6+q*Math.PI/3;g.lineTo(ex+Math.cos(a)*6.5,Math.sin(a)*6.5);}g.closePath();g.fill();
+   g.fillStyle='#fff';g.beginPath();for(let q=0;q<6;q++){const a=Math.PI/6+q*Math.PI/3;g.lineTo(ex+Math.cos(a)*3,Math.sin(a)*3);}g.closePath();g.fill();}
+  return true;}
  function draw(g){const t=now();let x=240,y=700;try{x=player.x;y=player.y;}catch{}
   if(shieldOn()){let sz=0;try{sz=(window.Rig23&&Rig23.last&&Rig23.last.size)||0;}catch{}const R=Math.max(48,Math.min(78,sz*.62||52));g.save();g.translate(x,y);g.rotate(t/1000*.35);g.globalCompositeOperation='lighter';g.globalAlpha=.62+.12*Math.sin(t/180);if(!sh26(g,R,t))g.drawImage(HEX,-R,-R,R*2,R*2);g.restore();}
   for(let i=FX.length-1;i>=0;i--){const f=FX[i],u=(t-f.t0)/f.l;if(u>=1){FX.splice(i,1);continue;}g.save();g.globalCompositeOperation='lighter';

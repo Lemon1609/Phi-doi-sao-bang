@@ -98,9 +98,21 @@ with sync_playwright() as p:
       await sl(300);out.f=m.classList.contains('s26f');m.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));m.click();await sl(350);out.c=m.classList.contains('s26c');out.q=m.style.getPropertyValue('--q26');out.pc=(document.getElementById('pcm26')||{}).textContent;
       const css=[...document.styleSheets].map(x=>{try{return [...x.cssRules].map(r=>r.cssText).join('')}catch{return ''}}).join('');out.act=/missile-action:active/.test(css)&&/scale: 0.92|scale:\\s*0\\.92/.test(css);out.pulse=/pu26/.test(css);
       const R=e=>{const r=e.getBoundingClientRect();return [Math.round(r.x),Math.round(r.y),e.offsetWidth]};out.m=R(m);out.b=R(document.getElementById('bomb'));out.k=R(k);out.kv=!!k.offsetParent;out.st=HUD26BS.cnt().st;return out}""")
-    chk('Nút buồng lái 3 trạng thái: nạp (vòng LED + %) · đầy (đập + vệt xoay) · chạm (lún .92)', r2b['c'] and r2b['q'] not in ('','1.00') and (r2b['pc'] or '').endswith('%') and r2b['f'] and r2b['act'] and r2b['pulse'], r2b)
+    chk('Nút buồng lái 3 trạng thái: nạp (vòng LED + %) · đầy (đập + vệt xoay) · chạm (lún .92)', r2b['c'] and r2b['q'] not in ('','1.00') and ((r2b['pc'] or '').endswith('%') or (r2b['pc'] or '').endswith('s')) and r2b['f'] and r2b['act'] and r2b['pulse'], r2b)
     chk('Cỡ nút: Kỹ năng 46 · Bom 54 · Tuyệt kỹ 64; Kỹ năng lệch chéo trên-phải Bom', r2b['m'][2] == 46 and r2b['b'][2] == 54 and (r2b['k'][2] == 64 or not r2b['kv']) and r2b['m'][0] > r2b['b'][0] and r2b['m'][1] < r2b['b'][1], r2b)
     chk('Nút kỹ năng có số % / giây', len(r2['pc']) >= 1, r2)
+    # ---------- T39b nhóm 1–2: cụm nút tách ≥ 10 px · huy hiệu bom không đè Kỹ năng · tim +15 % · số nạp lớn giữa nút · vòng sóng 0,35 s khi chạm
+    r2c = pg.evaluate("""async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const R=e=>e.getBoundingClientRect();const m=document.getElementById('missile-action'),b=document.getElementById('bomb'),bc=document.getElementById('bc26');
+      const A=R(m),B=R(b),C=bc?R(bc):null;const c=r=>[r.left+r.width/2,r.top+r.height/2];const [ax,ay]=c(A),[bx,by]=c(B);const gap=Math.hypot(ax-bx,ay-by)-A.width/2-B.width/2;
+      let bg=99;if(C){const [cx,cy]=c(C);bg=Math.hypot(ax-cx,ay-cy)-A.width/2-Math.max(C.width,C.height)/2;}
+      m.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));m.click();await sl(400);const pc=document.getElementById('pcm26');const P=pc&&!pc.hidden?R(pc):null,cs=pc?getComputedStyle(pc):null;
+      const ic=document.querySelector('#hp26 .ic');b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));await sl(30);const rg=document.getElementById('rg26b');const rcs=rg?getComputedStyle(rg):null;
+      return {gap:Math.round(gap*10)/10,bg:Math.round(bg*10)/10,pcT:pc&&pc.textContent,pcF:cs&&parseFloat(cs.fontSize),pcStroke:cs&&cs.webkitTextStrokeWidth,pcIn:!!(P&&P.left>=A.left&&P.right<=A.right&&Math.abs((P.top+P.height/2)-ay)<=4),
+        ic:ic?[ic.offsetWidth,ic.offsetHeight]:null,rg:!!(rg&&rg.classList.contains('go')),rgD:rcs&&rcs.animationDuration,ring:HUD26BS.cnt().ring|0,H:innerHeight,mb:A.bottom,bb:B.bottom}}""")
+    chk('T39b: vành Kỹ năng ↔ Bom hở ≥ 10 px (%.1f), huy hiệu bom không đè Kỹ năng (%.1f px)' % (r2c['gap'], r2c['bg']), r2c['gap'] >= 10 and r2c['bg'] >= 0, r2c)
+    chk('T39b: tim thanh máu to +15 %% (%s, trước 16×15)' % r2c['ic'], r2c['ic'] and r2c['ic'][0] >= 18 and r2c['ic'][1] >= 17, r2c)
+    chk('T39b: đang nạp → số lớn trắng viền đen 15–18 px giữa nút (%s)' % r2c['pcT'], r2c['pcIn'] and 15 <= (r2c['pcF'] or 0) <= 18 and r2c['pcStroke'] in ('4px',) and (r2c['pcT'] or '')[-1:] in ('s', '%'), r2c)
+    chk('T39b: chạm Kỹ năng / Bom / Tuyệt kỹ → vòng sáng nở 0,35 s quanh vành', r2c['rg'] and r2c['rgD'] == '0.35s' and r2c['ring'] >= 2, r2c)
     sz = pg.evaluate("()=>{let k=null;try{const od=Pickup51.draw;}catch{};return window.P26!==false&&window.V26!==false}")
     chk('Vật phẩm P thu nhỏ (cờ P26 bật, ×0,62)', sz)
     wt = pg.evaluate("()=>{try{const s=document.createElement('div');return typeof window.__wt26}catch{return 'x'}}")
@@ -144,6 +156,29 @@ with sync_playwright() as p:
         m = re.search(r'<script id="%s">(.*?)</script>' % i, src, re.S); return m.group(1) if m else ''
     v = blk('v26a-js') + blk('sets26-js') + blk('hud26b-js') + blk('fx26b-js'); css = ''.join(m.group(1) for m in re.finditer(r'<style id="(?:v26a|hud26b)-css">(.*?)</style>', src, re.S))
     chk('v26a: 0 shadowBlur / 0 ctx.filter / 0 backdrop-filter', 'shadowBlur' not in re.sub(r'//[^\n]*','',v) and '.filter=' not in v and 'backdrop-filter' not in re.sub(r'/\*.*?\*/','',css,flags=re.S), None)
+    # ---------- T39b nhóm 3–4: khiên 3 cấp tách bạch · tắt sét xanh evo-v55 · READY→GO · 3 mũi tên V · mưa tinh thể nổ boss · huy hiệu 75 %
+    js = open(HTML, encoding="utf-8").read()
+    chk('T39b: khiên cấp 1 cung cyan mảnh · cấp 2 cung kép + khía 2 đầu · cấp 3 cung kép dày + 2 mắt lục giác màu Bộ (thân giữa trống)', "'#67e8f9'" in js and 'glowOf(c)' in js and 'for(const a of [a0,a1])' in js and 'A=[[-.95,.95],[Math.PI-.95,Math.PI+.95]]' in js, None)
+    chk('T39b: sét xanh dài evo-v55 tắt (chỉ hình; sát thương zap giữ)', 'function bolt(x0,y0,x1,y1,t){if(window.V26!==false&&window.BOLT26!==false)return;' in js, None)
+    chk('T39b: mở màn READY (cyan) → GO! (cam vàng) ~0,9 s; huy hiệu CHIẾN THẮNG ×0,75', "tx('READY'" in js and "tx('GO!'" in js and '(G26?.9:GOD)' in js and "?.75:1)/* V2.6-A: huy hiệu ~75 % */" in js, None)
+    enter(20, 0); pg.wait_for_timeout(800)
+    r7 = pg.evaluate("""async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const a0=V24EAPI.cnt().arr|0,bw0=V24EAPI.cnt().bw|0;try{startBoss()}catch(e){}
+      const t0=performance.now();while(performance.now()-t0<14000){await sl(100);try{if(boss&&boss.y>=110)break}catch{}}
+      const a1=V24EAPI.cnt().arr|0,bw1=V24EAPI.cnt().bw|0,c0=FX26BS.cnt().cry|0,r0=FX26BS.cnt().rain|0;try{boss.hp=0;boss.dead=true}catch{}await sl(700);
+      return {arr:a1-a0,bw:bw1-bw0,rain:(FX26BS.cnt().rain|0)-r0,cry:(FX26BS.cnt().cry|0)-c0}}""")
+    chk('T39b: 3 mũi tên V đỏ 0,4 s trước băng cảnh báo boss (%d lần)' % r7['arr'], r7['arr'] >= 1 and r7['bw'] >= 1, r7)
+    chk('T39b: nổ boss → mưa tinh thể lam hút về tàu (%d khung hạt)' % r7['cry'], r7['rain'] >= 1 and r7['cry'] > 20, r7)
+    lobby()
+    # ---------- T39b nhóm 5: DPS Bộ 4/4 so cùng 4 món tắt Bộ, bia cố định + hạt giống (tests/do_bo26.py, tỉ lệ tất định trong 1 lần chạy)
+    if os.environ.get('DPS', '1') == '1':
+        import subprocess
+        dd = {}
+        for k in (0, 2):
+            o = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'do_bo26.py'), HTML], capture_output=True, text=True, env=dict(os.environ, K=str(k)), cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            try: dd[k] = json.loads(o.stdout.strip().splitlines()[-1])['det']
+            except Exception: dd[k] = 0
+        mn = sum(dd.values()) / len(dd)
+        chk('T39b: Bộ 4/4 (Công) so lắp không thành Bộ, bia cố định hạt giống: trung bình +%.1f %% %s (mục tiêu +12..+16 %%)' % ((mn - 1) * 100, dd), 1.12 <= mn <= 1.16 and all(1.09 <= v <= 1.19 for v in dd.values()), dd)
     enter(14, 0)
     r6 = pg.evaluate("""async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const a=V26A.ncv()+FX26BS.ncv(),b=window.RIG25API&&RIG25API.ncv?RIG25API.ncv():0;await sl(4000);
       let dpr=1;try{dpr=canvas.width/W}catch{};return {a0:a,a1:V26A.ncv()+FX26BS.ncv(),b0:b,b1:window.RIG25API&&RIG25API.ncv?RIG25API.ncv():0,dpr:Math.round(dpr*100)/100}}""")

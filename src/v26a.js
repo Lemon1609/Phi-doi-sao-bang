@@ -40,7 +40,7 @@ const V26A=(()=>{
    Combat.__v26=1;return true;}catch{return false;}}
  // ---------- vòng lặp 4 món ----------
  const CNT={mark:0,burst:0,hunt:0,counter:0,sat:0,mini:0,hitfx:0,bar:0,kho:0};
- const FX=[],SP=[];let unit=1,busy=false,lastCtr=-9;
+ const FX=[],SP=[];let unit=1,busy=false,lastCtr=-9,mAcc=0,mdps=0,mT0=-1;
  const cat=s=>{if(!s)return '';if(typeof s==='string')return strCat(s);if(s.weaponSource==='pod'||s.drone309||s.gearKind==='sidearm'||s.gearKind==='auxiliary')return 'pod';if(s.gearKind==='missiles')return 'mis';if(s.d307||(!s.gearKind&&!s.gearItem&&!s.ally&&!s.rescued28))return 'main';return '';};
  const LF={sidearm:-9,missiles:-9};function strCat(src){if(src!=='gear'&&src!=='sss')return '';const n=T(),a=n-LF.sidearm,b=n-LF.missiles;if(a<1.2&&(a<=b||b>1.2))return 'pod';if(b<1.2)return 'mis';return '';}
  const isB=e=>{try{return e===boss||!!e.bossPart;}catch{return false;}};
@@ -49,11 +49,20 @@ const V26A=(()=>{
  function onDmg(e,amount,s){if(!play()||!e||busy)return;const n=T();
   if(on('HIT26')&&!isB(e)&&!e.dead){if(n-(e.__hf26||0)>.06){e.__hf26=n;CNT.hitfx++;}const x=(s&&Number.isFinite(s.x))?s.x:e.x,y=(s&&Number.isFinite(s.y))?s.y:e.y+8;if(SP.length<24)SP.push({x,y,t0:n,a:Math.random()*6.283,n:3});}
   if(!on('LOOP26')||(isB(e)&&!s.__b26))return;/* boss / cánh: xử lý ở bọc damageBoss (tránh đếm 2 lần) */const st=state();if(st.n<4||!(amount>0))return;const c=cat(s),T2=st.tier===2,K=T2?(VL.boChienThan||{}):(VL.boThuong||{});
-  if(c==='main'){unit+=(amount-unit)*.05;if((e.__mk26||0)<n)CNT.mark++;e.__mk26=n+(VL.anGiay||3);return;}
+  if(c==='main'){unit+=(amount-unit)*.05;mAcc+=amount;if((e.__mk26||0)<n)CNT.mark++;e.__mk26=n+(VL.anGiay||3);return;}
   if((e.__mk26||0)<n)return;
-  if(c==='pod'&&(e.__cd26||0)<n){e.__mk26=0;e.__cd26=n+(VL.noCd||1.8);const ex=amount*(K.noK||1.1);extra(e,ex);CNT.burst++;fxPush({k:'burst',x:e.x,y:e.y,r:T2?70:52});
+  if(c==='pod'&&(e.__cd26||0)<n&&n>=gBurst){gBurst=n+(VL.noCdChung||1.5);/* T39b: hồi chung giữa 2 lần nổ (tàu con bắn dày không nhân đôi Bộ) */e.__mk26=0;e.__cd26=n+(VL.noCd||1.8);const ex=Math.max(amount*(K.noK||1.1),mdps*(K.noS||0));/* V2.6-A T39b: nổ tàu con = noS giây sát thương đạn chính (trước chỉ ×đạn tàu con, quá nhỏ) */extra(e,ex);CNT.burst++;fxPush({k:'burst',x:e.x,y:e.y,r:T2?70:52});
    if(T2&&K.lan){const R=K.lanR||60;try{for(const o of enemies){if(o===e||o.dead||Math.hypot(o.x-e.x,o.y-e.y)>R)continue;extra(o,ex*K.lan);}}catch{}}}
-  else if(c==='mis'){extra(e,amount*(K.tenLuaK||.12));CNT.hunt++;}}
+  else if(c==='mis'){if(s&&s.__h26===e)return;extra(e,amount*(K.tenLuaK||.12));if(s&&typeof s==='object')s.__h26=e;CNT.hunt++;}}
+ /* tên lửa bắn qua Skill81 / Gear81 (bộ 36…) không báo trúng từng quái → mỗi lượt phóng săn ≤ 3 quái đang bị đánh dấu */
+ let gBurst=0;
+ /* T39b: tên lửa Bộ dẫn đường theo nhịp đều (mỗi chuKyTL s, mặc định 0,6) săn ≤ 3 quái đang bị đánh dấu — không phụ thuộc kiểu tên lửa
+    (bộ 36 / 12 món gốc / đạn shots báo trúng khác nhau nên đếm theo sự kiện lệch tới ×10 giữa các Bộ) */
+ let gHunt=0;setInterval(()=>{try{let tm=0;try{tm=+time||0;}catch{}/* đồng hồ trận (không chạy khi tạm dừng / máy chậm) */if(tm<gHunt-5){gHunt=tm;mT0=tm;mAcc=0;}
+  if(mT0<0||tm<mT0)mT0=tm;else if(tm-mT0>=1){const v=mAcc/(tm-mT0);mdps=v;mAcc=0;mT0=tm;}/* DPS đạn chính trượt theo đồng hồ trận */
+  if(tm>=gHunt){const cy=VL.chuKyTL||.6;gHunt=tm+cy;hunt(cy);}}catch{}},50);
+ function hunt(cy){if(!play()||!on('LOOP26'))return;const st=state();if(st.n<4)return;const n=T(),T2=st.tier===2,K=T2?(VL.boChienThan||{}):(VL.boThuong||{}),u=mdps*(cy||.6)*(K.tenLuaF||0)/3;/* mỗi nhịp: tenLuaF × DPS đạn chính chia ≤ 3 quái đánh dấu */if(!(u>0))return;let k=0;
+  try{for(const e of enemies){if(e.dead||isB(e)||!((e.__mk26||0)>=n))continue;extra(e,u);fxPush({k:'burst',x:e.x,y:e.y,r:34});CNT.hunt++;if(++k>=3)break;}if(k<3&&boss&&!boss.dead&&(boss.__mk26||0)>=n){extra(boss,u);CNT.hunt++;}}catch{}}
  function onHurt(){if(!play()||!on('LOOP26'))return;const st=state();if(st.n<4)return;const n=T();if(n-lastCtr<(VL.phanCongCd||2.5))return;lastCtr=n;const T2=st.tier===2,K=T2?(VL.boChienThan||{}):(VL.boThuong||{}),R=120,dmg=unit*(K.phanCong||3);
   try{for(const o of enemies){if(o.dead||Math.hypot(o.x-player.x,o.y-player.y)>R)continue;extra(o,dmg);}if(boss&&!boss.dead&&Math.hypot(boss.x-player.x,boss.y-player.y)<R+80)extra(boss,dmg*.5);}catch{}
   if(T2&&K.xoaDanR){try{const r=K.xoaDanR;bullets=bullets.filter(b=>Math.hypot(b.x-player.x,b.y-player.y)>r);}catch{}}
@@ -61,9 +70,10 @@ const V26A=(()=>{
  function hookLoop(){let ok=0;
   try{if(typeof Feedback31!=='undefined'&&!Feedback31.__v26){const fd=Feedback31.damage;Feedback31.damage=function(e,amount,s){const r=fd.apply(this,arguments);try{onDmg(e,amount,s);}catch{}return r;};Feedback31.__v26=1;}ok++;}catch{}
   try{if(typeof damageBoss==='function'&&!damageBoss.__v26){const db=damageBoss;const f=function(amount,source,part){const r=db.apply(this,arguments);try{if(!busy&&source){const e=part||boss;if(e){if(typeof source==='object'){source.__b26=1;onDmg(e,amount,source);source.__b26=0;}else if(strCat(source))onDmg(e,amount,{__b26:1,gearKind:strCat(source)==='pod'?'sidearm':'missiles'});}}}catch{}return r;};f.__v26=1;window.damageBoss=f;try{damageBoss=f;}catch{}}ok++;}catch{}
-  for(const nm of ['Skill81','Gear81']){try{const O=window[nm];if(O&&O.fire&&!O.fire.__v26){const of=O.fire;O.fire=function(i){try{if(i&&LF[i.kind]!=null)LF[i.kind]=T();}catch{}return of.apply(this,arguments);};O.fire.__v26=1;}}catch{}}
+  /* tên lửa dạng đạn (Equipment25) không qua Feedback31 → bắt ở Equipment25.hit (đánh dấu viên để không cộng 2 lần) */
+  try{if(typeof Equipment25!=='undefined'&&Equipment25.hit&&!Equipment25.hit.__v26){const oh=Equipment25.hit;const f=function(s,e){const r=oh.apply(this,arguments);try{if(s&&e&&s.gearKind==='missiles'&&!isB(e)&&s.__h26!==e){onDmg(e,s.damage||0,s);}}catch{}return r;};f.__v26=1;for(const k in oh)try{f[k]=oh[k];}catch{}Equipment25.hit=f;}ok++;}catch{}
   try{if(typeof Equipment25!=='undefined'&&!Equipment25.__v26){const od=Equipment25.onDamage;Equipment25.onDamage=function(){const r=od.apply(this,arguments);try{onHurt();}catch{}return r;};Equipment25.__v26=1;}ok++;}catch{}
-  return ok===3;}
+  return ok>=4;}
  // ---------- 2 tàu con nhập vai robot (Bộ Chiến Thần) ----------
  let robT0=-9,wasRob=false;const robOn=()=>{try{return typeof activeRobot!=='undefined'&&activeRobot&&activeRobot.super&&superTime>0;}catch{return false;}};
  function satActive(){const st=state();return on('SAT26')&&st.lv==='ct'&&robOn()&&T()-robT0>=.72;}
@@ -145,6 +155,6 @@ const V26A=(()=>{
  function prebakeSkin(){if(play())return;try{if(window.RIG25API&&RIG25API.prebake&&typeof L8309!=='undefined'){const o=L8309.wear('ship');if(o&&o.id!=='def')RIG25API.prebake(o);}}catch{}}
  let hooked=0;(function boot(){const a=hookStats(),b=hookLoop(),c=hookPods(),d=hookDraw();hooked=(a?1:0)+(b?2:0)+(c?4:0)+(d?8:0);if(hooked<15)setTimeout(boot,400);})();
  setInterval(()=>{try{hudTick();}catch{}},200);setInterval(()=>{try{if(!play())khoTick();}catch{}try{prebakeSkin();}catch{}},500);
- return {state,calc,bonus,quick,panel,H,holoImg,stage,cnt:()=>Object.assign({},CNT),ncv:()=>NCV,SETS,SOF,hooked:()=>hooked,satActive,unit:()=>unit};
+ return {state,calc,bonus,quick,panel,H,holoImg,stage,cnt:()=>Object.assign({},CNT),ncv:()=>NCV,SETS,SOF,hooked:()=>hooked,satActive,unit:()=>unit,mdps:()=>mdps};
 })();
 window.V26A=V26A;

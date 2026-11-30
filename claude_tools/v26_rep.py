@@ -12,11 +12,13 @@ PAIRS=[
  # tàu con ngang vai: +40 → +18 dưới tâm chiến cơ (lên 22 px). Tắt: window.POD26=false
  ("pods[i].y+=(player.y+((window.V22!==false&&window.FORM22!==false)?40:window.FORM122!==false?26:12)+",
   "pods[i].y+=(player.y+((window.V22!==false&&window.FORM22!==false)?(window.POD26===false?40:18):window.FORM122!==false?26:12)+",1),
+  # sét xanh dài nối đạn ↔ quái / đạn ↔ đạn (evo-v55 bolt, chỉ hình; sát thương zap giữ nguyên). Tắt: window.BOLT26=false
+ ("function bolt(x0,y0,x1,y1,t){const n=7,","function bolt(x0,y0,x1,y1,t){if(window.V26!==false&&window.BOLT26!==false)return;const n=7,",1),
 ]
 # mô-đun đã sửa trong V2.6-A: (id thẻ script, tệp)
 MODS=[('dan307-js','src/dan307.js'),('co309-js','src/co309.js'),('evo21-js','src/evo21.js'),('rig25-js','src/rig25.js'),('a10309-js','src/a10309.js'),
       ('v24e-js','src/v24e.js'),('ui309-js','src/ui309.js'),('vfx23c-js','src/vfx23c.js'),('l5309-js','src/l5309.js'),('pkb25-js','src/pkb25.js'),
-      ('v24c-js','src/v24c.js'),('warn307-js','src/warn307.js'),('v24-js','src/v24.js'),('rw23-js','src/rw23.js')]
+      ('v24c-js','src/v24c.js'),('snd24-js','src/snd24.js'),('warn307-js','src/warn307.js'),('v24-js','src/v24.js'),('rw23-js','src/rw23.js')]
 def css26():
     s=rd('src/v26a.css');n=':not(#_s26)'*70
     return re.sub(r'#set26p?(?=[ .\[:{])',lambda m:m.group(0)+n,s)

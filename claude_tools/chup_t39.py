@@ -31,6 +31,8 @@ with sync_playwright() as p:
      pg.screenshot(path=O+'/btn_day.png')
      pg.evaluate("()=>{const m=document.getElementById('missile-action');m.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));m.click();}");pg.wait_for_timeout(700)
      pg.screenshot(path=O+'/btn_nap.png')
+     # T39b: vòng sáng 0,35 s khi chạm Bom (chụp ở ~90 ms: vòng đang nở)
+     pg.add_style_tag(content='i.rg26.go{animation-delay:-.1s!important;animation-play-state:paused!important}');pg.evaluate("()=>{const b=document.getElementById('bomb');b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}");pg.wait_for_timeout(120);pg.screenshot(path=O+'/btn_ring.png')
      r=pg.evaluate("()=>{const b=document.getElementById('bomb').getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2]}")
      pg.add_style_tag(content='html.hud26b body #bomb{scale:.92!important;animation:none!important}html.hud26b body #bomb::after{background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 70%)!important}')
      pg.wait_for_timeout(120);pg.screenshot(path=O+'/btn_cham.png');print('btn',pg.evaluate("()=>HUD26BS.cnt().st"),errs[:2],flush=True);pg.context.close()
@@ -60,6 +62,22 @@ with sync_playwright() as p:
          pg.wait_for_timeout(1300);pg.screenshot(path=O+'/'+tag+'_full.png')
          r=pg.evaluate("()=>({x:player.x*canvas.getBoundingClientRect().width/W,y:player.y*canvas.getBoundingClientRect().width/W,st:V26A.state(true).lv,sat:V26A.satActive(),mini:V26A.cnt().mini})")
          crop(O+'/'+tag+'_full.png',O+'/'+tag+'.png',r['x'],r['y']-40,340,300);print(tag,json.dumps(r),errs[:2],flush=True);pg.context.close()
+    if 'go' in ONLY:
+     # T39b: READY (cyan) → GO! (cam vàng) · 3 mũi tên V trước băng cảnh báo · mưa tinh thể khi nổ boss
+     pg,errs=setup2(br,'S');pg.goto('file://'+f+'?nopop');pg.wait_for_timeout(4500);pg.evaluate(PREP);battle(pg,14);pg.wait_for_timeout(1500)
+     for tag,u in (('go_ready',.26),('go_go',.62)):
+         pg.evaluate("(u)=>{window.__go24u=u}",u);pg.wait_for_timeout(150);pg.screenshot(path=O+'/'+tag+'.png')
+     pg.evaluate("()=>{window.__go24u=null}")
+     pg.evaluate("()=>{window.__v24eNow=5000;V24EAPI.S.arr=5000-.29;V24EAPI.S.bw=5000+.11;V24EAPI.S.bwName='THỬ'}");pg.wait_for_timeout(200);pg.screenshot(path=O+'/arr.png')
+     pg.evaluate("()=>{window.__v24eNow=5000.5}");pg.wait_for_timeout(150);pg.screenshot(path=O+'/arr_band.png');pg.evaluate("()=>{window.__v24eNow=null;V24EAPI.S.arr=-9;V24EAPI.S.bw=-9}")
+     print('go',errs[:2],flush=True);pg.context.close()
+    if 'rain' in ONLY:
+     pg,errs=setup2(br,'S');pg.goto('file://'+f+'?nopop');pg.wait_for_timeout(4500);pg.evaluate(PREP)
+     pg.evaluate("()=>{try{for(let s=1;s<20;s++){if(!Progress.getState().cleared.includes(s))Progress.rewardStage(s)}}catch(e){}}")
+     battle(pg,20);pg.wait_for_timeout(1500);pg.evaluate("()=>{try{startBoss()}catch{}}")
+     pg.evaluate("()=>new Promise(r=>{const t0=performance.now();const iv=setInterval(()=>{if((boss&&boss.y>=110)||performance.now()-t0>14000){clearInterval(iv);setTimeout(r,900)}},100)})")
+     pg.evaluate("()=>{beams.length=0;bullets.length=0;boss.hp=0;boss.dead=true}");pg.wait_for_timeout(260);pg.screenshot(path=O+'/rain.png')
+     print('rain',pg.evaluate("()=>FX26BS.cnt().cry|0"),errs[:2],flush=True);pg.context.close()
     if 'crest' in ONLY:
      # 4) chớp CHIẾN THẮNG
      pg,errs=setup2(br,'S');pg.goto('file://'+f+'?nopop');pg.wait_for_timeout(4500);pg.evaluate(PREP)
