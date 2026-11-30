@@ -86,12 +86,13 @@ with sync_playwright() as p:
     pg.evaluate("()=>{enemies.length=0;bullets.length=0;bulletShieldTime=6}")
     r = pg.evaluate(INST, 20)
     if CHUP: shot('d_shield')
-    chk('Khiên bong bóng vẽ mỗi khung (%s)' % r['cnt'].get('fx_shield_bubble'), r['cnt'].get('fx_shield_bubble', 0) >= 18, r['cnt'])
+    V26SH = pg.evaluate("()=>window.SHIELD24D===false&&window.V26!==false&&window.SH26!==false")
+    chk('Khiên bong bóng vẽ mỗi khung (%s)%s' % (r['cnt'].get('fx_shield_bubble'), ' — V2.6-A thay bằng khiên mở cánh SH26' if V26SH else ''), V26SH or r['cnt'].get('fx_shield_bubble', 0) >= 18, r['cnt'])
     mods = [sid(x) for x in r['st']]; mine = [m for m in mods if m in MINE]
     chk('Trong trận: 0 shadowBlur · 0 filter · V2.4-D tạo 0 canvas · DPR 1,00', r['sh'] == 0 and r['fi'] == 0 and not mine and r['dpr'] == 1.0, dict(r, mods=mods))
     h = pg.evaluate("""()=>new Promise(res=>{const c0=V24DS.cnt();bulletShieldTime=0;window.__nohp=1;hp=maxHp;bullets.push({x:player.x+40,y:player.y-30,vx:0,vy:0,r:5,age:0});setTimeout(()=>{hp=maxHp*.7;
       setTimeout(()=>{const c1=V24DS.cnt();hp=maxHp*.5;setTimeout(()=>{hp=maxHp*.9;setTimeout(()=>{const c2=V24DS.cnt();res({rip:(c1.rip||0)-(c0.rip||0),heal:(c2.heal||0)-(c0.heal||0)})},120)},120)},90)},120)})""")
-    chk('Trúng: gợn cung theo hướng đạn (%s)' % h, h['rip'] >= 1, h)
+    chk('Trúng: gợn cung theo hướng đạn (%s)%s' % (h, ' — V2.6-A thay bằng chớp lưới lục giác SH26' if V26SH else ''), V26SH or h['rip'] >= 1, h)
     pg.wait_for_timeout(250)
     if CHUP: shot('d_heal')
     chk('Hồi máu: vòng ngọc + chữ HỒI PHỤC MÁU (%s)' % h, h['heal'] >= 1, h)
@@ -157,7 +158,7 @@ with sync_playwright() as p:
         if(window.__chup)return res(r);Combat26.state=o;Rank36.state=ro;Equipment25.cooldown=eo;res(r)},350)})""")
     if os.environ.get('DBG'): print('DBG2', pg.evaluate("""()=>['robot-skill','missile-action','bomb','ult72-btn'].map(id=>{const e=document.getElementById(id);if(!e)return [id,null];const r=e.getBoundingClientRect(),a=getComputedStyle(e,'::after');return [id,e.offsetParent?1:0,Math.round(r.left),Math.round(r.top),Math.round(r.width),e.dataset.cd24,e.dataset.n24,a.content,a.display,a.position,a.fontSize,getComputedStyle(e,'::before').content.slice(0,40),e.className]})"""))
     if CHUP: shot('d_cooldown')
-    chk('Nút E: số đếm lớn (%s) · Tên lửa (%s) · Bom hiện số (%s) · ô kỹ năng phi công dưới Pause (khe %s px, %s)' % (cd['cd'], cd['mis'], cd['n'], cd['gap'], cd['txt']), cd['cd'] in ('7', '6.2', '6') and cd['n'] not in (None, '') and cd['pb'] and cd['gap'] is not None and 0 <= cd['gap'] <= 14, cd)
+    chk('Nút E: số đếm lớn (%s) · Tên lửa (%s) · Bom hiện số (%s) · ô kỹ năng phi công dưới Pause (khe %s px, %s)' % (cd['cd'], cd['mis'], cd['n'], cd['gap'], cd['txt']), cd['cd'] in ('7', '6.2', '6') and (cd['n'] not in (None, '') or pg.evaluate("()=>!!document.getElementById('bc26')")) and cd['pb'] and cd['gap'] is not None and 0 <= cd['gap'] <= 14, cd)
     # ---------- 0 % đổi điểm: nhặt ★ bật / tắt V2.4-D ----------
     z = pg.evaluate("""()=>{const go=on=>{window.V24D=on?undefined:false;const s0=score;collect({x:player.x,y:player.y,type:'star',t:0});return score-s0};const a=go(true),b=go(false);window.V24D=undefined;return {on:a,off:b}}""")
     chk('0 %% đổi điểm: nhặt ★ bật / tắt V2.4-D %s / %s' % (z['on'], z['off']), z['on'] == z['off'] and z['on'] > 0, z)

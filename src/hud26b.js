@@ -1,0 +1,59 @@
+// V2.6-A · HUD siêu thoáng kim loại + cụm nút buồng lái (khung 93621, icon 93622 → window.HUD26_IMG)
+//  Chỉ DOM/CSS, 0 canvas mới, 0 filter / backdrop-filter. Đọc trạng thái game mỗi 100 ms, chỉ ghi khi đổi.
+//  Tắt: window.HUD26B=false (về HUD dải V2.6-A trước).
+window.HUD26BS=(()=>{
+ const on=()=>window.V26!==false&&window.HUD26B!==false&&!!window.HUD26_IMG;
+ const play=()=>{try{return mode==='play'||mode==='pause';}catch{return false;}};
+ const host=()=>{const p=document.getElementById('pause');return (p&&p.parentNode)||document.fullscreenElement||document.body;};
+ const CNT={tick:0,vk:0,wave:0,st:{}};let vars=false,hpE=null,scE=null,wvE=null,ckE=null,lastPw=-1,vkT=0,lastW=-1,wT=0;
+ function setVars(){if(vars)return;const I=window.HUD26_IMG,r=document.documentElement.style,u=k=>I[k]?'url("'+I[k]+'")':'none';
+  r.setProperty('--f26',u('hud_hp_bar'));r.setProperty('--i26',u('icon_hud_hp'));r.setProperty('--st26',u('hud_btn_steel'));r.setProperty('--gd26',u('hud_btn_gold'));
+  r.setProperty('--isk',u('icon_btn_skill'));r.setProperty('--ibo',u('icon_btn_bomb'));r.setProperty('--iul',u('icon_btn_ult'));r.setProperty('--sb26',u('hud_slot_buff'));vars=true;}
+ const W=(el,v)=>{if(el.__w!==v){el.__w=v;el.style.setProperty('--w',v);}};
+ const T=(el,v)=>{if(el.textContent!==v)el.textContent=v;};
+ const cls=(el,c,b)=>{if(el.classList.contains(c)!==!!b)el.classList.toggle(c,!!b);};
+ function build(){const h=host();
+  if(!hpE){hpE=document.createElement('div');hpE.id='hp26';hpE.setAttribute('aria-hidden','true');hpE.innerHTML='<span class="ic"></span><span class="r1"><i></i><s></s></span><span class="r2"><i></i></span>';}
+  if(!scE){scE=document.createElement('div');scE.id='sc26';scE.setAttribute('aria-hidden','true');scE.innerHTML='<b class="s" data-t="0">0</b><b class="c">◈ 0</b><span class="led"><i></i><i></i><i></i><i></i></span><b class="vk">VK +1</b>';}
+  if(!wvE){wvE=document.createElement('div');wvE.id='wv26';wvE.setAttribute('aria-hidden','true');}
+  if(!ckE){ckE=document.createElement('div');ckE.id='ck26';ckE.setAttribute('aria-hidden','true');}
+  for(const e of [hpE,scE,wvE,ckE])if(e.parentNode!==h)h.appendChild(e);}
+ function btn(el,k,state,q){if(!el)return;cls(el,'s26c',state==='c');cls(el,'s26f',state==='f');const qq=Math.max(0,Math.min(1,q)).toFixed(2);if(el.__q!==qq){el.__q=qq;el.style.setProperty('--q26',qq);}CNT.st[k]=state;}
+ const cd=el=>{if(!el)return 0;const v=parseFloat(el.style.getPropertyValue('--cd07'));return isFinite(v)?v:0;};
+ function tick(){const R=document.documentElement;
+  if(!on()||!play()){if(R.classList.contains('hud26b'))R.classList.remove('hud26b');for(const e of [hpE,scE,wvE,ckE])if(e&&!e.hidden)e.hidden=true;return;}
+  setVars();build();if(!R.classList.contains('hud26b'))R.classList.add('hud26b');for(const e of [hpE,scE,wvE,ckE])if(e.hidden)e.hidden=false;CNT.tick++;
+  // thanh kép: máu (rãnh trên) · khiên (vệt mảnh trên máu) · Bạo Tẩu (rãnh dưới)
+  let h=1,m=1,c=0,sup=false,sh='0%';try{h=hp;m=maxHp||1;}catch{}try{c=Combat26.state().charge||0;}catch{}if(c>1)c/=100;try{sup=superTime>0;}catch{}
+  try{const e=document.querySelector('#tele07 .t7-sh em');if(e)sh=e.style.width||'0%';}catch{}
+  const f=Math.max(0,Math.min(1,h/m));W(hpE.querySelector('.r1 i'),(f*100).toFixed(1)+'%');W(hpE.querySelector('.r1 s'),sh);W(hpE.querySelector('.r2 i'),(sup?100:Math.max(0,Math.min(1,c))*100).toFixed(1)+'%');
+  cls(hpE,'lo',f<.3);cls(hpE,'bz',sup||c>=.999);
+  // điểm · tinh thể · 4 LED P (thay P 0/4) · nháy VK +1 1,5 s khi vũ khí lên cấp
+  let sc=0,cr=0,pw=1,pn=0;try{sc=score|0;}catch{}try{cr=runCredits|0;}catch{}try{pw=power|0;}catch{}
+  try{const t=(document.querySelector('#tele07 .t7-pw')||{}).textContent||'';const mm=t.match(/(\d+)\s*\/\s*(\d+)/);if(mm)pn=+mm[1];}catch{}
+  const s=scE.querySelector('.s'),st=sc.toLocaleString('vi-VN');if(s.textContent!==st){s.textContent=st;s.dataset.t=st;}T(scE.querySelector('.c'),'◈ '+cr.toLocaleString('vi-VN'));
+  scE.querySelectorAll('.led i').forEach((e,i)=>cls(e,'on',i<pn||pw>=5));
+  const now=performance.now();if(lastPw>=0&&pw>lastPw){vkT=now+1500;CNT.vk++;T(scE.querySelector('.vk'),'VK +'+(pw-lastPw));}lastPw=pw;cls(scE.querySelector('.vk'),'on',now<vkT);
+  // SÓNG X/Y: rõ 1,5 s đầu mỗi sóng rồi mờ .40
+  let w=0,wt=0,end=false;try{end=gameMode==='endless';}catch{}try{if(end)w=Waves30.state().wave|0;else{wt=Waves30.total()|0;w=Math.min(wt,(endlessWave|0)+1);}}catch{}
+  if(w!==lastW){lastW=w;wT=now+1500;CNT.wave++;}T(wvE,'SÓNG '+(wt?Math.min(w,wt)+'/'+wt:w));cls(wvE,'nw',now<wT);
+  // nút buồng lái: nạp (vòng LED + alpha .65) · đầy (đập 1↔1,05 + vệt xoay) · chạm (lún .92, CSS :active)
+  const ms=document.getElementById('missile-action'),bm=document.getElementById('bomb'),rs=document.getElementById('robot-skill');
+  const a=cd(ms);btn(ms,'skill',a>.01?'c':'f',1-a);
+  const r=cd(rs);btn(rs,'ult',r>.01?'c':'f',1-r);
+  // % nạp nút Kỹ năng: thẻ riêng ngoài nút (nút bị viết lại nội dung mỗi nhịp)
+  {let pc=document.getElementById('pcm26');if(!pc){pc=document.createElement('i');pc.id='pcm26';pc.setAttribute('aria-hidden','true');}if(pc.parentNode!==host())host().appendChild(pc);const on2=ms&&a>.01;if(pc.hidden===on2)pc.hidden=!on2;if(on2){T(pc,Math.round((1-a)*100)+'%');const q=ms.getBoundingClientRect();pc.style.left=Math.round(q.left+q.width/2)+'px';pc.style.top=Math.round(q.bottom-6)+'px';}}
+  let n=0;try{n=+(document.getElementById('bombcount')||{}).textContent||0;}catch{}btn(bm,'bomb',n>0?'':'c',n>0?1:0);
+  if(bm){let b=bm.querySelector('#bc26');if(!b){b=document.createElement('b');b.id='bc26';bm.appendChild(b);}T(b,String(n));}
+  // đặt 3 nút theo bố cục buồng lái (bù translate như pkb25; chỉ ghi khi lệch > 1 px)
+  const H=innerHeight,Wv=innerWidth;let sb=0;try{sb=parseFloat(getComputedStyle(R).getPropertyValue('--sab42'))||0;}catch{}
+  const put=(el,x,y)=>{if(!el)return;const q=el.getBoundingClientRect();if(!q.width)return;const dx=x-q.left,dy=y-q.top;if(Math.abs(dx)<=1&&Math.abs(dy)<=1)return;const v=getComputedStyle(el).translate,p=(!v||v==='none')?[0,0]:v.split(' ').map(parseFloat);el.style.setProperty('translate',((p[0]||0)+dx)+'px '+((p[1]||0)+dy)+'px','important');CNT.put=(CNT.put|0)+1;};
+  const by=H-sb-24-54;put(bm,10,by);put(ms,60,by-38);put(rs,Wv-12-64,H-sb-24-64);
+  // dải nền vát nối 2 nút trái
+  if(ms&&bm){const A=ms.getBoundingClientRect(),B=bm.getBoundingClientRect();const x=Math.min(A.left,B.left)-4,y=Math.min(A.top,B.top)-4,ww=Math.max(A.right,B.right)-x+4,hh=Math.max(A.bottom,B.bottom)-y+4;
+   const k=[x,y,ww,hh].map(v=>Math.round(v)).join(',');if(ckE.__k!==k){ckE.__k=k;Object.assign(ckE.style,{left:x+'px',top:y+'px',width:ww+'px',height:hh+'px'});}}
+  // ô buff: khung hud_slot_buff
+  document.querySelectorAll('#bs25 i').forEach(i=>{if(!i.querySelector(':scope>span.f26')){const sp=document.createElement('span');sp.className='f26';i.prepend(sp);}});}
+ setInterval(()=>{try{tick();}catch{}},100);
+ return {cnt:()=>JSON.parse(JSON.stringify(CNT)),tick};
+})();

@@ -98,7 +98,7 @@ const V26A=(()=>{
  let hud=null,pcS=null,pcU=null;const host=()=>{const p=document.getElementById('pause');return (p&&p.parentNode)||document.fullscreenElement||document.body;};
  function hudTick(){if(!on('HUD26')||!play()){if(hud)hud.hidden=true;document.documentElement.classList.remove('hud26');return;}document.documentElement.classList.add('hud26');
   if(!hud){hud=document.createElement('div');hud.id='hud26';hud.setAttribute('aria-hidden','true');}if(hud.parentNode!==host())host().appendChild(hud);hud.hidden=false;
-  let sc=0,cr=0,w=0,wt=0,pw=1,end=false;try{sc=score|0;}catch{}try{cr=runCredits|0;}catch{}try{w=Waves30.state().wave|0;}catch{}try{end=gameMode==='endless';}catch{}try{if(!end)wt=Waves30.total(level)|0;}catch{}try{pw=power|0;}catch{}
+  let sc=0,cr=0,w=0,wt=0,pw=1,end=false;try{sc=score|0;}catch{}try{cr=runCredits|0;}catch{}try{end=gameMode==='endless';}catch{}try{if(end)w=Waves30.state().wave|0;else{wt=Waves30.total()|0;w=Math.min(wt,(endlessWave|0)+1);}}catch{}try{pw=power|0;}catch{}
   const h='<span class="s">ĐIỂM <b>'+sc.toLocaleString('vi-VN')+'</b></span><span class="c">◈ <b>'+cr.toLocaleString('vi-VN')+'</b></span><span class="w">SÓNG <b>'+(wt?Math.min(w,wt)+'/'+wt:w)+'</b></span><span class="v">VK <b>'+pw+'</b></span>';if(hud.__h!==h){hud.__h=h;hud.innerHTML=h;}
   // % nạp Bạo Tẩu trên nút KỸ NĂNG, % tuyệt kỹ VKTT trên nút E
   const rs=document.getElementById('robot-skill');if(rs){if(!pcS||pcS.parentNode!==rs){pcS=document.createElement('i');pcS.className='pc26';rs.appendChild(pcS);}let c=0,sup=false;try{c=Combat26.state().charge||0;}catch{}try{sup=superTime>0;}catch{}if(c>1)c/=100;let cool=0;try{cool=Rank36.state().cool||0;}catch{}

@@ -25,6 +25,20 @@ with sync_playwright() as p:
      W1="""()=>new Promise(res=>{const t0=performance.now();const iv=setInterval(()=>{if(document.querySelector('.wt307 .wl26')||performance.now()-t0>20000){clearInterval(iv);setTimeout(()=>res(!!document.querySelector('.wt307')),120);}},30);})"""
      B1="""()=>new Promise(res=>{const t0=performance.now();const iv=setInterval(()=>{let b=0;try{for(const e of enemies)if(!e.dead&&(e.large||e.elite)&&e.y>60&&e.y<700){e.maxHp=Math.max(e.maxHp||0,e.hp);if(e.hp>=e.maxHp*.95)e.hp=e.maxHp*.45;b++;}}catch{}if(b||performance.now()-t0>20000){clearInterval(iv);res(b);}},30);})"""
      w=pg.evaluate(W1);pg.screenshot(path=O+'/hud_warn.png');b=pg.evaluate(B1);pg.screenshot(path=O+'/hud_hit.png');print('hud',w,b,pg.evaluate("()=>V26A.cnt()"));print('hud',errs[:2],flush=True);pg.context.close()
+    if 'btn' in ONLY:
+     # 3 trạng thái nút buồng lái + cận cảnh thanh trên / cụm đáy / ô buff
+     pg,errs=setup2(br,'S');pg.goto('file://'+f+'?nopop');pg.wait_for_timeout(4500);pg.evaluate(PREP);battle(pg,14);pg.wait_for_timeout(3000)
+     pg.screenshot(path=O+'/btn_day.png')
+     pg.evaluate("()=>{const m=document.getElementById('missile-action');m.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));m.click();}");pg.wait_for_timeout(700)
+     pg.screenshot(path=O+'/btn_nap.png')
+     r=pg.evaluate("()=>{const b=document.getElementById('bomb').getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2]}")
+     pg.add_style_tag(content='html.hud26b body #bomb{scale:.92!important;animation:none!important}html.hud26b body #bomb::after{background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 70%)!important}')
+     pg.wait_for_timeout(120);pg.screenshot(path=O+'/btn_cham.png');print('btn',pg.evaluate("()=>HUD26BS.cnt().st"),errs[:2],flush=True);pg.context.close()
+    if 'cmp' in ONLY:
+     # trước/sau cùng ải, cùng thời điểm (HTML trong biến CMP_HTML là bản cũ)
+     for tag,hh in (('truoc',os.environ.get('CMP_HTML','')),('sau',H)):
+      if not hh:continue
+      pg,errs=setup2(br,'S');pg.goto('file://'+hh+'?nopop');pg.wait_for_timeout(4500);pg.evaluate(PREP);battle(pg,14);pg.wait_for_timeout(4200);pg.screenshot(path=O+'/cmp_'+tag+'.png');print('cmp',tag,errs[:2],flush=True);pg.context.close()
     if 'sh' in ONLY:
      # 2) khiên 3 cấp
      for lv in (0,1,2):

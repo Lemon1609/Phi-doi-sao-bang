@@ -38,6 +38,29 @@ with sync_playwright() as p:
     chk('V26A nạp, 7 bộ, móc ≥ 12 điểm', inf['on'] and inf['n'] == 7 and (inf['hk'] or 0) >= 12, inf)
     chk('7 tên bộ là tiếng Việt (không mã tiếng Anh)', all(t and not t.isascii() for t in (inf['cfg'] or [])), inf['cfg'])
 
+    # ---------- 0b. tài sản HUD 93621 / 93622
+    from PIL import Image
+    import glob
+    HI = sorted(glob.glob(ROOT + '/src/hud26img/*.webp'))
+    tot = sum(os.path.getsize(f) for f in HI)
+    def holl(f):
+        im = Image.open(f).convert('RGBA'); w, h = im.size; return im.getpixel((w//2, h//2))[3]
+    def fringe(f):
+        im = Image.open(f).convert('RGBA'); px = [p for p in im.getdata() if 20 < p[3] < 200]
+        return sum(max(p[:3]) for p in px) / max(1, len(px))
+    hol = {os.path.basename(f): holl(f) for f in HI if 'hud_btn' in f or 'slot' in f}
+    fr = {os.path.basename(f): round(fringe(f)) for f in HI}
+    chk('8 tài sản HUD (4 khung + 4 icon) webp, tổng ≤ 90 KB', len(HI) == 8 and tot <= 90 * 1024, [len(HI), tot])
+    chk('Khung lõi rỗng (tâm alpha 0) + 0 viền đen (điểm bán trong suốt sáng TB ≥ 60)', all(v <= 8 for v in hol.values()) and all(v >= 60 for v in fr.values()), [hol, fr])
+    import re as _re
+    _h = open(HTML, encoding='utf-8').read()
+    chk('HUD26_IMG nhúng đủ 8 khóa', len(_re.findall(r'"(hud_[a-z_]+|icon_[a-z_]+)":"data:image/webp', _h[_h.find('id="hud26img-js"'):_h.find('id="hud26img-js"') + 200000])) == 8)
+    # ---------- 1a. thanh máu mini (đánh dấu tinh anh máu lớn cho mọi quái mới vào màn)
+    enter(14, 0)
+    pg.wait_for_timeout(1500)
+    bt = pg.evaluate("""async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const c0=V26A.cnt().bar;let n=0;const iv=setInterval(()=>{for(const e of enemies)if(!e.dead&&e.y>60&&e.y<700&&!e.__t26){e.__t26=1;e.elite=true;e.maxHp=1e4;e.hp=5e3;n++;}},20);for(let t=0;t<80&&V26A.cnt().bar-c0<=0;t++)await sl(100);clearInterval(iv);return {d:V26A.cnt().bar-c0,n,m:mode,ne:enemies.length,st:Math.round(stageTime||0)}}""")
+    chk('Thanh máu mini quái vừa / tinh anh có vẽ', bt['d'] > 0, bt)
+    lobby()
     # ---------- 1. tách đạn tàu con + tàu con sát vai
     enter(14, 9)
     pg.evaluate("()=>{try{V70.setTier('craft',9,9)}catch{}}"); lobby(); enter(14, 9)
@@ -49,17 +72,34 @@ with sync_playwright() as p:
     chk('Đạn tàu con có nguồn riêng (weaponSource=pod) và vẽ bằng drawPod', r1['draw'] > 0 and r1['main'] > 0, r1)
     chk('Tàu con lùi lên sát vai (lệch dọc 10–26 px)', r1['dy'] is not None and 10 <= r1['dy'] <= 26, r1)
 
+    r2f = pg.evaluate("""async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const a=FX26BS.cnt();const f0=window.__sh26fl|0;try{bulletShieldTime=0;shield=0}catch{};await sl(400);try{bulletShieldTime=6}catch{};await sl(500);let s0=null,s1=null;try{s0=shield;shield=(shield|0)+1;s1=shield}catch{};await sl(1400);const b=FX26BS.cnt();return {a,b,s0,s1,fl:(window.__sh26fl|0)-f0,ncv:FX26BS.ncv(),hk:FX26BS.hooked(),bub:window.SHIELD24D}}""")
+    d = {k: r2f['b'][k]-r2f['a'][k] for k in r2f['a']}
+    chk('Chớp đầu nòng (chiến cơ + tàu con) · lửa đuôi giãn · bóng đổ · hạt tiền cảnh đều vẽ', d['muz'] > 0 and d['pmuz'] > 0 and d['flm'] > 0 and d['shd'] > 0 and d['par'] > 0, [d, r2f['hk']])
+    chk('Khiên mở cánh: chớp lưới lục giác khi khiên đổi; bong bóng khép kín V2.4-D tắt', r2f['fl'] >= 1 and r2f['bub'] is False, r2f)
     # ---------- 2. dễ đọc chiến trường + HUD
     lobby(); enter(25, 0); pg.wait_for_timeout(2500)
     r2 = pg.evaluate("""async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));
-      const iv=setInterval(()=>{try{if(!enemies.some(e=>!e.dead&&(e.large||e.elite)&&e.y>60)){const q=enemies.find(e=>!e.dead&&e.y>60&&e.y<700);if(q){q.elite=true;q.hp=Math.max(q.hp,50)*3;}}for(const e of enemies)if(!e.dead&&(e.large||e.elite)&&e.y>60&&e.y<700){e.maxHp=Math.max(e.maxHp||0,e.hp);if(e.hp>=e.maxHp*.95)e.hp=e.maxHp*.45;}}catch{}},20);
+      const iv=setInterval(()=>{try{if(!enemies.some(e=>!e.dead&&(e.large||e.elite)&&e.y>60)){const q=enemies.find(e=>!e.dead&&e.y>60&&e.y<700);if(q){q.elite=true;q.large=true;q.maxHp=1e4;q.hp=5e3;q.__h26=1e4;}}for(const e of enemies)if(!e.dead&&(e.large||e.elite)&&e.y>60&&e.y<700){e.maxHp=Math.max(e.maxHp||0,e.hp);if(e.hp>=e.maxHp*.95)e.hp=e.maxHp*.45;}}catch{}},20);
       try{Pickup51.spawn&&Pickup51.spawn('power',200,300)}catch{}
       await sl(9000);clearInterval(iv);const c=V26A.cnt();const h=document.getElementById('hud26');
       const pc=[...document.querySelectorAll('.pc26')].map(x=>x.textContent);
       return {hit:c.hitfx,bar:c.bar,hud:h?h.textContent:'',hv:!!(h&&h.getBoundingClientRect().width>0),pc,bs:!!document.querySelector('#bs25'),p26:!!document.querySelector('[style*="--p26"]')}}""")
     chk('Tia tóe trúng quái có vẽ', r2['hit'] > 0, r2)
-    chk('Thanh máu mini quái lớn / tinh anh có vẽ', r2['bar'] > 0, r2)
-    chk('Dải HUD có ĐIỂM · ◈ · SÓNG x/y', r2['hv'] and 'ĐIỂM' in r2['hud'] and 'SÓNG' in r2['hud'] and '/' in r2['hud'], r2)
+    r2h = pg.evaluate("""()=>{const R=e=>{if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height)]};const op=s=>{const e=document.querySelector(s);return e?+getComputedStyle(e).opacity:null};
+      const vis=[];{const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode()){if(!/TỰ ĐỘNG/.test(n.nodeValue))continue;let e=n.parentElement,ok=true;const c0=getComputedStyle(e);if(parseFloat(c0.fontSize)<1||c0.color==='rgba(0, 0, 0, 0)')ok=false;for(let q=e;q&&ok;q=q.parentElement){const c=getComputedStyle(q);if(c.display==='none'||c.visibility==='hidden'||+c.opacity<0.05)ok=false;}if(ok&&e.getBoundingClientRect().width>0)vis.push(e.id||e.className||e.tagName);}}
+      const bi=[...document.querySelectorAll('#bs25 i')].map(i=>{const b=i.querySelector('b');if(!b)return 1;const a=i.getBoundingClientRect(),c=b.getBoundingClientRect();return c.left>=a.left-.5&&c.right<=a.right+.5&&c.top>=a.top-.5&&c.bottom<=a.bottom+.5?1:0});
+      return {hp:R(document.getElementById('hp26')),sc:(document.getElementById('sc26')||{}).textContent,wv:(document.getElementById('wv26')||{}).textContent,led:document.querySelectorAll('#sc26 .led i').length,tele:op('#tele07'),strip:op('#hud26'),auto:R(document.getElementById('auto6')),pause:R(document.getElementById('pause')),vis,bi,
+        bs:R(document.querySelector('#bs25 i')),hpH:document.getElementById('hp26')&&document.getElementById('hp26').getBoundingClientRect().height}}""")
+    chk('HUD 1 dải: thanh kép #hp26 cao ≤ 26 px, rộng ~46 % (≤ 221)', r2h['hp'] and r2h['hpH'] <= 26 and 150 <= r2h['hp'][2] <= 222, r2h)
+    chk('Bỏ hộp số + hàng TỰ ĐỘNG: #tele07 / dải cũ ẩn, không còn chữ TỰ ĐỘNG hiện, AUTO cạnh Pause góc phải', r2h['tele'] == 0 and r2h['strip'] == 0 and not r2h['vis'] and r2h['auto'] and r2h['auto'][0] > 300 and r2h['auto'][1] < 50 and abs(r2h['auto'][1]-r2h['pause'][1]) <= 4, r2h)
+    chk('Điểm + ◈ trôi không khung, 4 LED thay P n/4, SÓNG nổi đỉnh màn', r2h['led'] == 4 and '◈' in (r2h['sc'] or '') and 'SÓNG' in (r2h['wv'] or ''), r2h)
+    chk('Ô buff 28×28 khung hud_slot_buff, số nằm gọn trong khung', r2h['bs'] and abs(r2h['bs'][2]-28) <= 1 and all(r2h['bi']), r2h)
+    r2b = pg.evaluate("""async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const m=document.getElementById('missile-action'),k=document.getElementById('robot-skill');const out={};
+      await sl(300);out.f=m.classList.contains('s26f');m.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));m.click();await sl(350);out.c=m.classList.contains('s26c');out.q=m.style.getPropertyValue('--q26');out.pc=(document.getElementById('pcm26')||{}).textContent;
+      const css=[...document.styleSheets].map(x=>{try{return [...x.cssRules].map(r=>r.cssText).join('')}catch{return ''}}).join('');out.act=/missile-action:active/.test(css)&&/scale: 0.92|scale:\\s*0\\.92/.test(css);out.pulse=/pu26/.test(css);
+      const R=e=>{const r=e.getBoundingClientRect();return [Math.round(r.x),Math.round(r.y),e.offsetWidth]};out.m=R(m);out.b=R(document.getElementById('bomb'));out.k=R(k);out.kv=!!k.offsetParent;out.st=HUD26BS.cnt().st;return out}""")
+    chk('Nút buồng lái 3 trạng thái: nạp (vòng LED + %) · đầy (đập + vệt xoay) · chạm (lún .92)', r2b['c'] and r2b['q'] not in ('','1.00') and (r2b['pc'] or '').endswith('%') and r2b['f'] and r2b['act'] and r2b['pulse'], r2b)
+    chk('Cỡ nút: Kỹ năng 46 · Bom 54 · Tuyệt kỹ 64; Kỹ năng lệch chéo trên-phải Bom', r2b['m'][2] == 46 and r2b['b'][2] == 54 and (r2b['k'][2] == 64 or not r2b['kv']) and r2b['m'][0] > r2b['b'][0] and r2b['m'][1] < r2b['b'][1], r2b)
     chk('Nút kỹ năng có số % / giây', len(r2['pc']) >= 1, r2)
     sz = pg.evaluate("()=>{let k=null;try{const od=Pickup51.draw;}catch{};return window.P26!==false&&window.V26!==false}")
     chk('Vật phẩm P thu nhỏ (cờ P26 bật, ×0,62)', sz)
@@ -102,12 +142,11 @@ with sync_playwright() as p:
     import re
     def blk(i):
         m = re.search(r'<script id="%s">(.*?)</script>' % i, src, re.S); return m.group(1) if m else ''
-    v = blk('v26a-js') + blk('sets26-js'); css = re.search(r'<style id="v26a-css">(.*?)</style>', src, re.S)
-    css = css.group(1) if css else ''
+    v = blk('v26a-js') + blk('sets26-js') + blk('hud26b-js') + blk('fx26b-js'); css = ''.join(m.group(1) for m in re.finditer(r'<style id="(?:v26a|hud26b)-css">(.*?)</style>', src, re.S))
     chk('v26a: 0 shadowBlur / 0 ctx.filter / 0 backdrop-filter', 'shadowBlur' not in re.sub(r'//[^\n]*','',v) and '.filter=' not in v and 'backdrop-filter' not in re.sub(r'/\*.*?\*/','',css,flags=re.S), None)
     enter(14, 0)
-    r6 = pg.evaluate("""async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const a=V26A.ncv(),b=window.RIG25API&&RIG25API.ncv?RIG25API.ncv():0;await sl(4000);
-      let dpr=1;try{dpr=canvas.width/W}catch{};return {a0:a,a1:V26A.ncv(),b0:b,b1:window.RIG25API&&RIG25API.ncv?RIG25API.ncv():0,dpr:Math.round(dpr*100)/100}}""")
+    r6 = pg.evaluate("""async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const a=V26A.ncv()+FX26BS.ncv(),b=window.RIG25API&&RIG25API.ncv?RIG25API.ncv():0;await sl(4000);
+      let dpr=1;try{dpr=canvas.width/W}catch{};return {a0:a,a1:V26A.ncv()+FX26BS.ncv(),b0:b,b1:window.RIG25API&&RIG25API.ncv?RIG25API.ncv():0,dpr:Math.round(dpr*100)/100}}""")
     chk('Trong trận 0 canvas mới (V26A + rig), độ nét ≤ 1,00 (NHẸ; RS105 có thể hạ)', r6['a0'] == r6['a1'] and r6['b0'] == r6['b1'] and r6['dpr'] <= 1, r6)
     lobby()
     chk('0 lỗi JS', not errs, errs[:3])

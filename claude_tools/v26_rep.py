@@ -2,11 +2,13 @@
 #  build74_mau.py gọi apply_build(rep) sau v24_rep; vá nhanh bản HTML đã dựng (cùng nguồn 7f34c37):
 #    python3 claude_tools/v26_rep.py <vào.html> <ra.html>
 #  Bản vá nhanh thay luôn các khối mô-đun đã sửa trong src/ (khẳng định khối trong HTML = bản gốc ở commit BASE).
-import sys,os,json,re,subprocess
+import sys,os,json,re,subprocess,base64,glob
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE='7f34c37'
 def rd(p):return open(os.path.join(ROOT,p),encoding='utf-8').read()
 PAIRS=[
+ # chữ ĐỢT x/y + vạch tiến độ vẽ trên canvas đỉnh màn → nhường chữ SÓNG nổi của HUD26B (tắt HUD26B thì vẽ lại)
+ ("if(mode==='play'&&!boss&&gameMode!=='endless'){ctx.fillStyle='#ffffff10'","if(mode==='play'&&!boss&&gameMode!=='endless'&&(window.HUD26B===false||window.V26===false)){ctx.fillStyle='#ffffff10'",1),
  # tàu con ngang vai: +40 → +18 dưới tâm chiến cơ (lên 22 px). Tắt: window.POD26=false
  ("pods[i].y+=(player.y+((window.V22!==false&&window.FORM22!==false)?40:window.FORM122!==false?26:12)+",
   "pods[i].y+=(player.y+((window.V22!==false&&window.FORM22!==false)?(window.POD26===false?40:18):window.FORM122!==false?26:12)+",1),
@@ -20,8 +22,11 @@ def css26():
     return re.sub(r'#set26p?(?=[ .\[:{])',lambda m:m.group(0)+n,s)
 def modules():
     D=json.load(open(os.path.join(ROOT,'src/sets_v26.json'),encoding='utf-8'))
-    return ('<script id="sets26-js">window.SETS26='+json.dumps(D,ensure_ascii=False,separators=(',',':'))+';</script>'
-            '<style id="v26a-css">'+css26()+'</style><script id="v26a-js">'+rd('src/v26a.js')+'</script>')
+    I={os.path.basename(f)[:-5]:'data:image/webp;base64,'+base64.b64encode(open(f,'rb').read()).decode() for f in sorted(glob.glob(os.path.join(ROOT,'src/hud26img/*.webp')))}
+    return ('<script id="hud26img-js">window.HUD26_IMG='+json.dumps(I,separators=(',',':'))+';</script>'
+            '<script id="sets26-js">window.SETS26='+json.dumps(D,ensure_ascii=False,separators=(',',':'))+';</script>'
+            '<style id="v26a-css">'+css26()+'</style><script id="v26a-js">'+rd('src/v26a.js')+'</script>'
+            '<style id="hud26b-css">'+rd('src/hud26b.css').replace('@H ','html.hud26b body'+':not(#_h26)'*72+' ')+'</style><script id="hud26b-js">'+rd('src/hud26b.js')+'</script><script id="fx26b-js">'+rd('src/fx26b.js')+'</script>')
 def apply_build(rep):
     for a,b,n in PAIRS:rep(a,b,n)
     rep('</body>',modules()+'</body>',1)

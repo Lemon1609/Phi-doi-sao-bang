@@ -47,10 +47,16 @@
  for(const c of ['#e879f9','#f5b942','#ffb020','#8b5cf6','#38bdf8','#ef233c','#c4b5fd'])hexOf(c);
  let sh26c=null,sh26t=0;function sh26info(){const n=performance.now();if(sh26c&&n-sh26t<500)return sh26c;sh26t=n;let lv=2,col=null;try{const a=(gear.equipment||[]).find(i=>i&&i.kind==='armor');if(a&&window.TB309){const I=TB309.info(a.variant,'armor');lv=(I.tier==='thuong'||I.tier==='luc')?0:(I.tier==='lam'||I.tier==='tim'||I.tier==='tim5')?1:2;col=(I.pal&&(I.pal[1]||I.pal[0]))||null;}}catch{}if(window.__v26col)col=window.__v26col;if(window.__sh26lv!=null)lv=window.__sh26lv;/* chỉ để chụp ảnh */return sh26c={lv,col:col||'#7dd3fc'};}
  window.SH26S=()=>sh26info();
- function sh26(g,R,t){if(window.SH26===false)return false;const I=sh26info();const c=I.col;
-  if(I.lv===0){g.globalAlpha*=.85;g.strokeStyle=c;g.lineWidth=2.2;g.beginPath();g.arc(0,0,R-2,0,6.283);g.stroke();g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=.9;g.beginPath();g.arc(0,0,R-2,0,6.283);g.stroke();return true;}
-  if(I.lv===1){g.strokeStyle=c;g.lineWidth=2;g.beginPath();g.arc(0,0,R-1,0,6.283);g.stroke();g.lineWidth=1.3;g.beginPath();g.arc(0,0,R-7,0,6.283);g.stroke();g.lineWidth=3;g.strokeStyle='rgba(255,255,255,.75)';for(let k=0;k<6;k++){const a=k*1.0472;g.beginPath();g.arc(0,0,R-4,a-.09,a+.09);g.stroke();}return true;}
-  const H=hexOf(c);if(H){g.drawImage(H,-R,-R,R*2,R*2);return true;}return false;}
+ // V2.6-A (đặc tả HUD): bay thường chỉ 2 cung năng lượng ôm 2 bên sải cánh (α .35, thân giữa trống); chớp cả lưới lục giác 0,35 s khi đỡ đòn / khiên hồi đầy
+ let sh26p=null,sh26f=0,sh26l=0;window.SH26F=()=>sh26f;
+ function sh26(g,R,t){if(window.SH26===false)return false;window.__sh26n=(window.__sh26n|0)+1;const I=sh26info();const c=I.col;
+  let s=0,b=0;try{s=shield|0;}catch{}try{b=bulletShieldTime>0?1:0;}catch{}const k=s*2+b;if(sh26p!=null&&(k!==sh26p||t-sh26l>250)){sh26f=t+350;window.__sh26fl=(window.__sh26fl|0)+1;}sh26p=k;sh26l=t;if(window.__sh26flash)sh26f=t+350;
+  if(t<sh26f){const u=(sh26f-t)/350;g.globalAlpha=.3+.5*u;const H=hexOf(c)||HEX;g.drawImage(H,-R,-R,R*2,R*2);return true;}
+  g.rotate(-t/1000*.35);g.globalAlpha=.35;const A=[[-.95,.95],[Math.PI-.95,Math.PI+.95]];
+  const arc=(r,lw,col)=>{g.strokeStyle=col;g.lineWidth=lw;for(const [a0,a1] of A){g.beginPath();g.arc(0,0,r,a0,a1);g.stroke();}};
+  if(I.lv===0){arc(R-2,2.4,c);arc(R-2,1,'rgba(255,255,255,.7)');return true;}
+  if(I.lv===1){arc(R-1,2.2,c);arc(R-7,1.4,c);g.lineWidth=3;g.strokeStyle='rgba(255,255,255,.85)';for(const [a0,a1] of A)for(let q=1;q<4;q++){const a=a0+(a1-a0)*q/4;g.beginPath();g.arc(0,0,R-4,a-.07,a+.07);g.stroke();}return true;}
+  arc(R,3.4,c);arc(R-5,1.2,'rgba(255,255,255,.8)');g.globalAlpha=.3;arc(R+4,1.2,c);return true;}
  function draw(g){const t=now();let x=240,y=700;try{x=player.x;y=player.y;}catch{}
   if(shieldOn()){let sz=0;try{sz=(window.Rig23&&Rig23.last&&Rig23.last.size)||0;}catch{}const R=Math.max(48,Math.min(78,sz*.62||52));g.save();g.translate(x,y);g.rotate(t/1000*.35);g.globalCompositeOperation='lighter';g.globalAlpha=.62+.12*Math.sin(t/180);if(!sh26(g,R,t))g.drawImage(HEX,-R,-R,R*2,R*2);g.restore();}
   for(let i=FX.length-1;i>=0;i--){const f=FX[i],u=(t-f.t0)/f.l;if(u>=1){FX.splice(i,1);continue;}g.save();g.globalCompositeOperation='lighter';
