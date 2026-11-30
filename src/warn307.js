@@ -9,7 +9,7 @@
   const r=cv.getBoundingClientRect(),fr=f.getBoundingClientRect();
   const x=(e.x/W)*r.width+(r.left-fr.left);
   const d=document.createElement('div');d.className='wt307'+(e.elite?' el':'');d.setAttribute('aria-hidden','true');
-  d.style.left=Math.max(14,Math.min(fr.width-14,x))+'px';f.appendChild(d);live++;
+  d.style.left=Math.max(14,Math.min(fr.width-14,x))+'px';if(window.V26!==false&&window.WARN26!==false){/* V2.6-A: vòng radar chớp + vệt dẫn hướng mờ 0,4 s dọc làn rơi (CSS trong v26a.css) */const ln=Math.round(r.height*.42);d.innerHTML='<i class="wr26"></i><i class="wl26" style="height:'+ln+'px"></i>';window.__wt26=(window.__wt26|0)+1;}f.appendChild(d);live++;
   setTimeout(()=>{d.remove();live--;},1500);
  }
  setInterval(()=>{

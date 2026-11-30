@@ -35,7 +35,8 @@ const L5309=(()=>{
  function hook(){
   if(typeof Pickup51!=='undefined'&&!Pickup51.__l5){Pickup51.__l5=1;const od=Pickup51.draw;Pickup51.draw=function(d,y,sz){
     if(!dOn()||!d||!DCOL[d.type])return od.apply(this,arguments);
-    try{const base=quiet()?1:1+.06*Math.sin(T()*6+(d.ph||0));sz=sz/base*kp(d);glow(d.x,y,sz,DCOL[d.type],d.ph);}catch{}
+    try{const base=quiet()?1:1+.06*Math.sin(T()*6+(d.ph||0));sz=sz/base*kp(d);if(window.P26!==false&&window.V26!==false)sz*=.62;/* V2.6-A: vật phẩm rơi 62 % cỡ cũ (vùng nhặt không đổi) */glow(d.x,y,sz,DCOL[d.type],d.ph);}catch{}
+    if(window.P26!==false&&window.V26!==false&&!quiet()){const g=ctx,a0=g.globalAlpha;g.globalAlpha=a0*(.8+.2*Math.sin(T()*7+(d.ph||0)));try{return od.call(this,d,y,sz);}finally{g.globalAlpha=a0;}}/* nhấp nháy nhẹ */
     return od.call(this,d,y,sz);};}
  }
  // ---- 2. quái tinh anh ----

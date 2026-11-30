@@ -40,7 +40,11 @@ function piece(g,P,img,ax,ay,side,ang,opA){const k=P.sc||1,ky=k*(P.sy||1);/* sy:
  function spring(s,dt){}
  // st: {t, dt, bank(-1..1), open(0..1 mở Bạo Tẩu), react(0..1), asm(null|0..1 lắp ráp Hợp Thể)}
  // (cx,cy,H): ô vuông cạnh H (= ô atlas của ảnh gốc ct_r3); lõi đặt theo core.fit2 (căn bằng rig25_fit.py)
-function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;const C=R.core,cI=im(C.img),wI=im(R.wing.img),aI=im(R.arm.img);if(!ok(cI)||!ok(wI)||!ok(aI))return false;
+/* V2.6-A: st.tier 0 (+0..2) · 1 (+3..9) · 2 (+10) — cánh .78/.90/1 · tay .88/.94/1 · CT4 mốc 0 ẩn 2 drone ngoài · mốc 0 tắt quầng lõi phụ; st.o8 = trang phục đang mặc → dùng bản nhuộm đã dựng sẵn (RIG25API.prebake ngoài trận) */
+ const WT=[.78,.90,1],AT=[.88,.94,1];function scP(P,f){if(f===1)return P;const k='_s'+f;return P[k]||(P[k]=Object.assign({},P,{sc:(P.sc||1)*f}));}
+ function sk8(img,o8){if(!o8||!img)return img;const m=img.__k8;const b=m&&m[o8.id];return b||img;}
+ function prebake(o8){if(!o8||typeof L8309==='undefined'||!L8309.bake)return 0;let n=0;for(const k in J.ct){const R=J.ct[k];const L=[R.core.img,R.wing.img,R.arm.img].concat((R.drones||[]).map(d=>d.img));for(const nm of L){const I=im(nm);if(ok(I)&&!(I.__k8&&I.__k8[o8.id]!==undefined)){try{L8309.bake(I,o8);n++;}catch{}}}}return n;}
+function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;const C=R.core,o8=st.o8||null;let cI=im(C.img),wI=im(R.wing.img),aI=im(R.arm.img);if(!ok(cI)||!ok(wI)||!ok(aI))return false;cI=sk8(cI,o8);wI=sk8(wI,o8);aI=sk8(aI,o8);const tier=st.tier==null?2:st.tier;
   const F=C.fit2||{k:R.fit.h/R.bb.h,ox:R.fit.cx-R.bb.cx*R.fit.h/R.bb.h,oy:R.fit.cy-R.bb.cy*R.fit.h/R.bb.h},s=H*F.k,S=cst(i),t=st.t,px=1/s;/* px màn → toạ độ lõi */
   {const n=T(),d=Math.min(.05,Math.max(0,n-(S.ls||n)));S.ls=n;if(d>0)stepCT(i,d);}/* lò xo tay / drone theo đồng hồ thật */
   const bank=clamp(st.bank||0,-1,1),flap=st.still?0:Math.sin(t*2.6+i)*4*D2R,bob=st.still?0:Math.sin(t*2.6+i+.6)*2*px;/* still: tư thế nghỉ đúng ảnh gốc (đối chiếu) */
@@ -50,12 +54,12 @@ function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;con
   const sideAng=sd=>{/* sd=1 phải: nghiêng sang phải → cánh phải khép, cánh trái mở */const b=bank*sd;return flap+wRot-b*6*D2R;};
   const nowA=T(),armY=k=>{const v=recoilPx(S.arm[k],nowA);S.arm[k].x=v;return v*px;};/* px màn → lõi (trục y lõi = s px màn, không nhân sy/sc ảnh) */
   for(const z of R.z){if(st.only&&z!==st.only)continue;/* st.only: vẽ riêng 1 lớp (kiểm thử) */
-   if(z==='core'){if(op>0||(st.react||0)>0){const rs=(window.V24EAPI&&V24EAPI.core(i))/* V2.4-E: fx_reactor_core sau lưng */||reactSpr(i),a=Math.max(op,st.react||0),r0=C.w*(.34+.05*Math.sin(t*9));g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.42*a;g.drawImage(rs,C.pivot[0]-r0,C.pivot[1]+C.h*.06-r0,r0*2,r0*2);g.restore();}
+   if(z==='core'){if((op>0||(st.react||0)>0)&&tier>0){const rs=(window.V24EAPI&&V24EAPI.core(i))/* V2.4-E: fx_reactor_core sau lưng */||reactSpr(i),a=Math.max(op,st.react||0),r0=C.w*(.34+.05*Math.sin(t*9));g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.42*a*(tier===1?.6:1.15);g.drawImage(rs,C.pivot[0]-r0,C.pivot[1]+C.h*.06-r0,r0*2,r0*2);g.restore();}
     if(cA<1||cK<1){g.save();g.globalAlpha*=cA;g.translate(C.pivot[0],C.pivot[1]);g.scale(cK,cK);g.drawImage(cI,-C.pivot[0],-C.pivot[1],C.w,C.h);g.restore();}else g.drawImage(cI,0,0,C.w,C.h);}
-   else if(z==='wing_r'){const P=R.wing;for(const sd of [1,-1]){const ax=sd>0?P.anchor[0]+wSl+off:C.w-P.anchor[0]-wSl-off;piece(g,P,wI,ax,P.anchor[1],sd,sideAng(sd)+(P.rest||0)*D2R);}}
-   else if(z==='arm_r'){const P=R.arm;for(const sd of [1,-1]){const k=sd>0?1:0,b=bank*sd,ax=sd>0?P.anchor[0]+off:C.w-P.anchor[0]-off,ay=P.anchor[1]+armY(k);piece(g,P,aI,ax,ay,sd,-b*4*D2R+(P.rest||0)*D2R);
+   else if(z==='wing_r'){const P=scP(R.wing,WT[tier]);for(const sd of [1,-1]){const ax=sd>0?P.anchor[0]+wSl+off:C.w-P.anchor[0]-wSl-off;piece(g,P,wI,ax,P.anchor[1],sd,sideAng(sd)+(P.rest||0)*D2R);}}
+   else if(z==='arm_r'){const P=scP(R.arm,AT[tier]);for(const sd of [1,-1]){const k=sd>0?1:0,b=bank*sd,ax=sd>0?P.anchor[0]+off:C.w-P.anchor[0]-off,ay=P.anchor[1]+armY(k);piece(g,P,aI,ax,ay,sd,-b*4*D2R+(P.rest||0)*D2R);
      if(window.__r25arm){const M=g.getTransform(),q=(x,y)=>[M.a*x+M.c*y+M.e,M.b*x+M.d*y+M.f],sh=q(sd>0?P.anchor[0]:C.w-P.anchor[0],P.anchor[1]),rt=q(ax,ay);(ARM[i]||(ARM[i]=[null,null]))[k]={sx:sh[0],sy:sh[1],rx:rt[0],ry:rt[1],dy:rt[1]-sh[1],dx:rt[0]-sh[0],rec:S.arm[k].x,asm:asm,t:nowA};}}}}
-  if(R.drones&&cA>.5&&!st.only){/* CT4: 4 drone lắc lệch pha, rung khi bắn */const DP=[];for(let k=0;k<R.drones.length;k++){const d=R.drones[k],dI=im(d.img);if(!ok(dI))continue;const sh=S.dr[k]||0,dw=d.dw||d.w,dh=d.dh||d.h,x=(d.cx!=null?d.cx:C.w/2)+Math.sin(t*3.1+k*1.7)*3*px+(rnd()-.5)*sh*px,y=(d.cy!=null?d.cy:C.h/2)+Math.sin(t*2.3+k*2.4)*4*px+sh*.6*px;g.drawImage(dI,x-dw/2,y-dh/2,dw,dh);DP.push([x,y]);}
+  if(R.drones&&cA>.5&&!st.only){/* CT4: 4 drone lắc lệch pha, rung khi bắn */const DP=[];const far=tier===0?R.drones.map((d,k)=>[Math.abs((d.cx!=null?d.cx:C.w/2)-C.w/2),k]).sort((p,q)=>q[0]-p[0]).slice(0,2).map(p=>p[1]):[];for(let k=0;k<R.drones.length;k++){if(far.includes(k))continue;const d=R.drones[k];let dI=im(d.img);if(!ok(dI))continue;dI=sk8(dI,o8);const sh=S.dr[k]||0,dw=d.dw||d.w,dh=d.dh||d.h,x=(d.cx!=null?d.cx:C.w/2)+Math.sin(t*3.1+k*1.7)*3*px+(rnd()-.5)*sh*px,y=(d.cy!=null?d.cy:C.h/2)+Math.sin(t*2.3+k*2.4)*4*px+sh*.6*px;g.drawImage(dI,x-dw/2,y-dh/2,dw,dh);DP.push([x,y]);}
    if(DP.length&&window.V24EAPI&&V24EAPI.sig(3)){/* V2.4-E chữ ký CT4: tia sét tím hồng lõi trắng nối 4 drone với lõi lưng (2 lượt lighter: ngoài 3 px, lõi 1,2 px) */g.save();g.globalCompositeOperation='lighter';g.lineJoin='round';g.lineCap='round';const cx0=C.pivot[0],cy0=C.pivot[1]+C.h*.06;
     const BOLT=DP.map(d=>{const P=[[d[0],d[1]]];for(let k=1;k<5;k++){const u=k/5;P.push([d[0]+(cx0-d[0])*u+(rnd()-.5)*14*px,d[1]+(cy0-d[1])*u+(rnd()-.5)*14*px]);}P.push([cx0,cy0]);return P;});
     for(const [lw,cl,al] of [[3,'#d946ef',.85],[1.2,'#ffffff',1]]){g.lineWidth=lw*px;g.strokeStyle=cl;g.globalAlpha=al*(.75+.25*Math.sin(t*14));for(const P of BOLT){g.beginPath();P.forEach((q,k)=>k?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();}}g.restore();CNT.ct4w=(CNT.ct4w||0)+1;}}
@@ -70,7 +74,8 @@ function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;con
      if(done)return;const R=J.ct[String(i+1)];if(now-S.seen>.35)S.t0=now;S.seen=now;
      let vx=0;try{if(typeof player!=='undefined'){if(S.lx!=null&&dt>0)vx=(player.x-S.lx)/dt;S.lx=player.x;}}catch{}S.vx+=(vx-S.vx)*Math.min(1,dt*10);
      const u=now-S.t0,op=u<.22?ease(u/.22):.62+.38*Math.exp(-(u-.22)*2.2);/* Bạo Tẩu: 0,22 s trượt +7 px xoay +14°, rồi dịu về ~60 % */
-     const okd=drawCT(g,i,dx+dw/2,dy+dh/2,dh,{t:now,bank:clamp(S.vx/420,-1,1),open:op,react:op,asm:window.V24EAPI?V24EAPI.asm(i):null/* V2.4-E: lắp ráp 1,0 s đồng bộ Hợp Thể */});if(okd){done=true;CNT.ct++;return;}}}catch{}return raw.apply(g,arguments);};
+     let tr=2,o8=null;try{if(window.TIER26!==false){const e=Math.max(0,Math.min(10,(activeRobot&&activeRobot.enhance)|0));tr=e<=2?0:e<=9?1:2;if(window.__tier26!=null)tr=window.__tier26;}}catch{}try{if(window.SK8ROB!==false&&window.SKIN8!==false&&typeof L8309!=='undefined'){const o=L8309.wear('ship');if(o&&o.id!=='def')o8=o;}}catch{}
+     const okd=drawCT(g,i,dx+dw/2,dy+dh/2,dh,{t:now,bank:clamp(S.vx/420,-1,1),open:op,react:op,asm:window.V24EAPI?V24EAPI.asm(i):null/* V2.4-E: lắp ráp 1,0 s đồng bộ Hợp Thể */,tier:tr,o8});if(okd){done=true;CNT.ct++;return;}}}catch{}return raw.apply(g,arguments);};
    try{return od.apply(this,arguments);}finally{g.drawImage=raw;}};
   f.__r25=1;for(const k in od)try{f[k]=od[k];}catch{}SSSGame.draw=f;hk++;}catch{}}
  // ---------- 10 BOSS ----------
@@ -149,6 +154,6 @@ function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;con
  const CNT={ct:0,boss:0,bossOpen:0,det:0,ship:0,pod:0};
  function tick(){hookCT();hookDebris();hookShip();htScan();try{preTint();}catch{}}
  dg();setTimeout(preTint,800);setInterval(tick,700);setTimeout(tick,0);
- return {lastS:id=>LS[id],ncv:()=>NCV,drawDebris,pa:()=>({L:PA.L,R:PA.R}),drawCT,drawBoss,shot,podAng,arm:()=>ARM,recoil:i=>cst(i).arm.map(a=>a.x),cnt:()=>Object.assign({},CNT,{deb:DEB.length}),J,ok:()=>Object.keys(SRC).every(n=>ok(im(n))),htReplay:()=>{HT.t0=T();}};
+ return {lastS:id=>LS[id],ncv:()=>NCV,drawDebris,pa:()=>({L:PA.L,R:PA.R}),drawCT,drawBoss,shot,podAng,prebake,WT,AT,arm:()=>ARM,recoil:i=>cst(i).arm.map(a=>a.x),cnt:()=>Object.assign({},CNT,{deb:DEB.length}),J,ok:()=>Object.keys(SRC).every(n=>ok(im(n))),htReplay:()=>{HT.t0=T();}};
 })();
 window.RIG25API=RIG25;

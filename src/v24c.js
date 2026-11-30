@@ -72,7 +72,8 @@
   if(on('LASER24')){g.globalCompositeOperation='lighter';try{for(const b of beams){if(!b||!(b.age>=b.warn)||b.age>b.warn+(b.duration||1))continue;const w=Math.max(4,(b.width||18)*.3),y0=Math.max(0,b.y||0),fl=.9+.1*Math.sin(t*50);g.globalAlpha=.85*fl;g.fillStyle='#ffffff';g.fillRect(b.x-w/2,y0,w,H-y0);g.globalAlpha=.35*fl;g.fillRect(b.x-w,y0,w*2,H-y0);}}catch{}}
   g.globalCompositeOperation='source-over';
   // lõi trắng đạn boss
-  if(on('CORE24')){let bo=null;try{bo=boss;}catch{}if((bo&&!bo.dead)||window.CORE25!==false){/* V2.4-D P0-5: lõi trắng cả đợt quái thường (tắt CORE25=false → chỉ khi có boss) */const d=dot();g.globalAlpha=.95;try{for(const b of bullets){if(!b||b.dead)continue;const R=Math.max(2.6,Math.min(6,(b.r||4)*.5));g.drawImage(d,b.x-R,b.y-R,R*2,R*2);}}catch{}}}
+  if(on('CORE24')){let bo=null;try{bo=boss;}catch{}if((bo&&!bo.dead)||window.CORE25!==false){/* V2.4-D P0-5: lõi trắng cả đợt quái thường (tắt CORE25=false → chỉ khi có boss) */const d=dot();g.globalAlpha=.95;try{for(const b of bullets){if(!b||b.dead)continue;const R=Math.max(2.6,Math.min(6,(b.r||4)*.5));g.drawImage(d,b.x-R,b.y-R,R*2,R*2);}}catch{}
+   if(window.RIM26!==false&&window.V26!==false){/* V2.6-A: viền sắc độ đậm bao ngoài lõi trắng (1 nét gộp cho cả loạt) để đạn địch nổi trên nền tối lẫn sáng */try{g.globalCompositeOperation='source-over';g.globalAlpha=.9;g.strokeStyle='#9b0d2a';g.lineWidth=1.7;g.beginPath();let n=0;for(const b of bullets){if(!b||b.dead)continue;const R=Math.max(2.6,Math.min(6,(b.r||4)*.5))+1.4;g.moveTo(b.x+R,b.y);g.arc(b.x,b.y,R,0,6.283);if(++n>=160)break;}g.stroke();}catch{}}}}
   g.restore();}
  // ---------- laser dọc ----------
  function hookBeam(){try{if(typeof Bosses28==='undefined'||!Bosses28.drawBeam||Bosses28.drawBeam.__v24c)return;const od=Bosses28.drawBeam;

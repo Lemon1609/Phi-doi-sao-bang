@@ -171,9 +171,13 @@
  setInterval(()=>{try{if(CH.on)shake=Math.max(shake||0,.25);}catch{}},60);
  // V2.4-C: sau chuỗi nổ 1,2 s bật huy hiệu ui_victory_crest (0,7 → 1,05 → 1,0) + chữ CHIẾN THẮNG giữa dải bảng xanh; tổng kết lùi tới 2,0 s
  const crestOn=()=>window.V24C!==false&&window.V24CI&&(()=>{const i=V24CI('ui_victory_crest');return i&&i.complete&&i.naturalWidth>0;})();
+ /* V2.6-A: vệt sáng ngang ~0,8 s quét qua huy hiệu CHIẾN THẮNG (sprite dựng lúc tải). Tắt: window.WIN26=false */
+ const SWP26=(()=>{try{const c=document.createElement('canvas');c.width=96;c.height=8;const g=c.getContext('2d'),r=g.createLinearGradient(0,0,96,0);r.addColorStop(0,'rgba(255,255,255,0)');r.addColorStop(.45,'rgba(255,246,214,.55)');r.addColorStop(.5,'rgba(255,255,255,1)');r.addColorStop(.55,'rgba(255,246,214,.55)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,96,8);return c;}catch{return null;}})();
  function drawCrest(g,t){const i=V24CI('ui_victory_crest'),u=(t-CH.t0-1.15)/.85;if(u<0)return;const v=Math.min(1,u/.35),s=v<.6?.7+.35*(v/.6):1.05-.05*Math.min(1,(v-.6)/.4),w=Math.min(W*.86,380)*s,h=w*i.naturalHeight/i.naturalWidth,x=W/2-w/2,y=H*.36-h/2;
   g.globalAlpha=Math.min(1,u*5);g.globalCompositeOperation='lighter';const cs=coreSpr();g.globalAlpha*=.35;g.drawImage(cs,W/2-w*.6,y-h*.1,w*1.2,h*1.2);g.globalCompositeOperation='source-over';g.globalAlpha=Math.min(1,u*5);g.drawImage(i,x,y,w,h);
-  const im=txt('win','CHIẾN THẮNG','#fff3b0','#ffb000',46),pw=w*.62,ph=pw*im.height/im.width,py=y+h*.795;g.drawImage(im,W/2-pw/2,py-ph/2,pw,ph);}
+  const im=txt('win','CHIẾN THẮNG','#fff3b0','#ffb000',46),pw=w*.62,ph=pw*im.height/im.width,py=y+h*.795;g.drawImage(im,W/2-pw/2,py-ph/2,pw,ph);
+  if(SWP26&&window.WIN26!==false&&window.V26!==false&&u<.3){/* chớp huy hiệu */g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.55*(1-u/.3);g.drawImage(coreSpr(),W/2-w*.75,y-h*.25,w*1.5,h*1.5);g.restore();}
+  if(SWP26&&window.WIN26!==false&&window.V26!==false&&u>=.25&&u<1.05){const q=(u-.25)/.8,sx=x-w*.25+w*1.5*q;g.save();g.globalCompositeOperation='lighter';g.globalAlpha=Math.sin(q*Math.PI);g.translate(sx,y+h*.5);g.rotate(.22);g.drawImage(SWP26,-w*.16,-h*.62,w*.32,h*1.24);g.drawImage(SWP26,-w*.08,-h*.62,w*.16,h*1.24);g.restore();g.globalAlpha=.8*Math.sin(q*Math.PI);g.globalCompositeOperation='lighter';g.drawImage(SWP26,0,0,96,8,W*.04,py-2,W*.92,4);window.__win26=(window.__win26|0)+1;}}
  function drawWin(){if(!fxOn())return;const g=ctx,t=nowS();g.save();
   if(crestOn()&&(CH.on||(t-CH.t0<2.0&&CH.done&&playing()))){drawCrest(g,t);g.restore();return;}
   if(CH.on||(t-CH.t0<1.25&&CH.done&&playing())){const u=(t-CH.t0)/1.2;if(u>.25){const v=Math.min(1,(u-.25)/.2),im=txt('win','CHIẾN THẮNG','#fff3b0','#ffb000',46),s=.7+.35*Math.sin(v*Math.PI/2)-(v>=1?.05*Math.min(1,(u-.45)/.3):0),w=im.width*.62*s,h=im.height*.62*s;

@@ -24,7 +24,7 @@
   else if(id===6){s.r=(s.r||4)*C.crescentR;}
   else if(id===11){s.damage*=C.sawPre;s.saw309=s.damage*(1-C.sawPre)/C.sawPre;}
   else if(id===12){if(n>1){s.pathStyle=2;s.pathCurve=C.waveCurve*(k%2?1:-1);s.pathPhase=k%2?0:Math.PI;}}
-  else if(id===9){if(n>=3&&(k===0||k===n-1)){const sd=k===0?-1:1;let px=player.x+sd*C.droneX,py=player.y+4;try{const S=Battle28.support();const q=S&&S.find(z=>z&&(z.x-player.x)*sd>0);if(q){px=q.x;py=q.y-8;}}catch{}s.x=px;s.y=py;const sp=Math.hypot(s.vx,s.vy),a=-Math.atan2(px-player.x,C.droneConv);/* hội tụ cách tàu ~500 px (Gemini mục C) dù tàu con đứng ở đâu */s.vx=Math.sin(a)*sp;s.vy=-Math.cos(a)*sp;s.drone309=sd;}}
+  else if(id===9){if(n>=3&&(k===0||k===n-1)){const sd=k===0?-1:1;let px=player.x+sd*C.droneX,py=player.y+4;try{const S=Battle28.support();const q=S&&S.find(z=>z&&(z.x-player.x)*sd>0);if(q){px=q.x;py=q.y-8;}}catch{}s.x=px;s.y=py;const sp=Math.hypot(s.vx,s.vy),a=-Math.atan2(px-player.x,C.droneConv);/* hội tụ cách tàu ~500 px (Gemini mục C) dù tàu con đứng ở đâu */s.vx=Math.sin(a)*sp;s.vy=-Math.cos(a)*sp;s.drone309=sd;/* V2.6-A: 2 viên này bắn từ tàu con → gắn nguồn riêng, dan307 vẽ đạn tàu con (không mượn sprite chiến cơ). Sát thương giữ nguyên. */if(window.POD26!==false){s.weaponSource='pod';try{const it=(gear.equipment||[]).find(z=>z&&z.kind==='sidearm');s.podId=it?it.variant:null;s.podTier=it&&window.TB309?TB309.info(it.variant,'sidearm').tier:null;}catch{}}}}
   else if(id===8){if(n>=2){const sd=k%2?1:-1;s.x=player.x+sd*24;s.y=player.y-6;}s.home309=1;}
   else if(id===5){s.lock309=1;}}
  // ---------- khi trúng (bọc Equipment25.hit) ----------

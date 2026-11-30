@@ -62,7 +62,9 @@
  function tips(i,x,y,P){const c=CFG[i],o=[];if(i===1){const r=P.W*.48;o.push([x-r*.8,y+c.y+r*.5],[x+r*.8,y+c.y+r*.5]);}else{const w=P.W*.46;o.push([x-w,y+c.y+P.W*.18],[x+w,y+c.y+P.W*.18]);}return o;}
  // ---------- vẽ chính (gọi ngay trước thân robot) ----------
  const stat={f:0,ghost:0,mote:0};
- function draw(g,i,x,y){const t=now()/1000,dt=Math.min(.05,Math.max(0,t-(S.lt||t)));S.lt=t;
+ /* V2.6-A: cánh năng lượng V2.4-A chỉ bung ở mốc +10 của Chiến Thần (mốc +0..+9 dùng rig thu gọn). Tắt: window.TIER26=false */
+ function tier26(){if(window.TIER26===false)return 2;if(window.__tier26!=null)return window.__tier26;try{const e=Math.max(0,Math.min(10,(activeRobot&&activeRobot.enhance)|0));return e<=2?0:e<=9?1:2;}catch{return 2;}}
+ function draw(g,i,x,y){if(tier26()<2){window.__rw26skip=(window.__rw26skip|0)+1;return;}const t=now()/1000,dt=Math.min(.05,Math.max(0,t-(S.lt||t)));S.lt=t;
   // vận tốc
   if(S.px||S.py){const vx=(x-S.px)/Math.max(.008,dt),vy=(y-S.py)/Math.max(.008,dt);S.vx+=(vx-S.vx)*.3;S.vy+=(vy-S.vy)*.3;}S.px=x;S.py=y;
   const B=boosting();if(B&&!S.bOn){S.surge=now();S.ring=now();}S.bOn=B;
