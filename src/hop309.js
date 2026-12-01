@@ -40,7 +40,7 @@ window.Hop309=(()=>{
  const bases={},cvs={};let sig='';
  const imgs={};function img(src){if(!imgs[src]){const im=new Image();im.onload=()=>{sig='';};im.src=src;imgs[src]=im;}return imgs[src];}
  function paint(name,src,s){const b=bases[name]||(bases[name]=img(src));if(!b.complete||!b.naturalWidth)return false;
-  const W=b.naturalWidth,H=b.naturalHeight,cw=W/7,ch=H/2,c=cvs[name]||(cvs[name]=document.createElement('canvas'));c.width=W;c.height=H;
+  const W=b.naturalWidth,H=b.naturalHeight,cw=W/(window.NCT||7),ch=H/2,c=cvs[name]||(cvs[name]=document.createElement('canvas'));c.width=W;c.height=H;
   c.naturalWidth=W;c.naturalHeight=H;c.complete=true;c.__h309=1;const g=c.getContext('2d');g.clearRect(0,0,W,H);g.drawImage(b,0,0);let ok=true;
   const E21=k=>(window.EVO21!==false&&window.EVO21IMG!==false&&window.EVO21_IMG&&EVO21_IMG[k])||null;/* V2.1: tranh GPT mới — chiến cơ ct<i>_f<m> (hàng trên) + robot ct<i>_r<m> (hàng dưới) theo mốc */
   s.split('').forEach((m,i)=>{const fs=E21('ct'+(i+1)+'_f'+m)||(m==='1'?null:HOP309_IMG['f'+i+'_b'+m]);if(fs){const im=img(fs);if(!im.complete||!im.naturalWidth){ok=false;}else{g.clearRect(i*cw,0,cw,ch);g.drawImage(im,i*cw,0,cw,ch);}}

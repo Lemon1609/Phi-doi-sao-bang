@@ -14,7 +14,7 @@ CLEAN = "()=>{document.getElementById('tutorial392')?.remove();window.RULE84=fal
 MIX = os.environ.get('MIX') == '1'
 def run(br, mix, off=False):
     s = D[K]; craft = s['crafts'][0]
-    pick = {'armor': s['normal']['armor'][0], 'missiles': (D[(K+1) % 7] if mix else s)['normal']['missiles'][0], 'sidearm': (D[(K+2) % 7] if mix else s)['normal']['sidearm'][0]}
+    pick = {'armor': s['normal']['armor'][0], 'missiles': (D[(K+1) % len(D)] if mix else s)['normal']['missiles'][0], 'sidearm': (D[(K+2) % len(D)] if mix else s)['normal']['sidearm'][0]}
     pg, errs, _o = setup(br, 'SS'); pg.add_init_script(RNG + ('window.SET26=false;window.LOOP26=false;' if off else '')); pg.reload(); pg.wait_for_timeout(4500); pg.evaluate(CLEAN)
     eq = pg.evaluate("""(a)=>{const [c,pk]=a;Progress.setLocked(false);try{Campaign36.acquire('craft',c,'','story')}catch{};const out={};
       for(const kd in pk){let S=Progress.getState();if(!S.items.some(i=>i.kind===kd&&i.variant===pk[kd]))try{Progress.grantChestGear(pk[kd],'','story')}catch(e){}

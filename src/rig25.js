@@ -16,10 +16,10 @@ const RIG25=(()=>{
  function glowSpr(col,stops){NCV++;const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);
   for(const [o,a] of stops)r.addColorStop(o,col.replace('A',a));g.fillStyle=r;g.fillRect(0,0,128,128);return c;}
  const GLOW={w:glowSpr('rgba(255,255,255,A)',[[0,1],[.25,.75],[1,0]]),o:glowSpr('rgba(255,170,70,A)',[[0,1],[.35,.55],[1,0]]),c:glowSpr('rgba(120,220,255,A)',[[0,1],[.3,.6],[1,0]])};
- const CTCOL=['#c4b5fd','#a78bfa','#fbbf24','#e879f9','#7dd3fc','#f87171','#f0abfc'];
+ const CTCOL=['#c4b5fd','#a78bfa','#fbbf24','#e879f9','#7dd3fc','#f87171','#f0abfc','#18e0ff'];
  const reactor={};function reactSpr(i){if(reactor[i])return reactor[i];NCV++;const col=CTCOL[i]||'#7dd3fc',c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);
   r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.18,col);r.addColorStop(.55,col+'55');r.addColorStop(1,col+'00');g.fillStyle=r;g.fillRect(0,0,128,128);return reactor[i]=c;}
- for(let i=0;i<7;i++)reactSpr(i);
+ for(let i=0;i<(window.NCT||7);i++)reactSpr(i);
  // bản nhuộm pha 2/3 cho 4 boss tấm GPT (1 lớp 'lighter' nhẹ trên lõi, không thêm ảnh gốc)
  const TINT={};function tinted(n,col){const k=n+col;if(TINT[k])return TINT[k];const s=im(n);if(!ok(s))return null;NCV++;const c=document.createElement('canvas');c.width=s.naturalWidth;c.height=s.naturalHeight;const g=c.getContext('2d');
   g.drawImage(s,0,0);g.globalCompositeOperation='source-atop';g.fillStyle=col;g.fillRect(0,0,c.width,c.height);return TINT[k]=c;}
@@ -55,7 +55,7 @@ function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;con
   const nowA=T(),armY=k=>{const v=recoilPx(S.arm[k],nowA);S.arm[k].x=v;return v*px;};/* px màn → lõi (trục y lõi = s px màn, không nhân sy/sc ảnh) */
   for(const z of R.z){if(st.only&&z!==st.only)continue;/* st.only: vẽ riêng 1 lớp (kiểm thử) */
    if(z==='core'){if((op>0||(st.react||0)>0)&&tier>0){const rs=(window.V24EAPI&&V24EAPI.core(i))/* V2.4-E: fx_reactor_core sau lưng */||reactSpr(i),a=Math.max(op,st.react||0),r0=C.w*(.34+.05*Math.sin(t*9));g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.42*a*(tier===1?.6:1.15);g.drawImage(rs,C.pivot[0]-r0,C.pivot[1]+C.h*.06-r0,r0*2,r0*2);g.restore();}
-    if(cA<1||cK<1){g.save();g.globalAlpha*=cA;g.translate(C.pivot[0],C.pivot[1]);g.scale(cK,cK);g.drawImage(cI,-C.pivot[0],-C.pivot[1],C.w,C.h);g.restore();}else g.drawImage(cI,0,0,C.w,C.h);}
+    if(cA<1||cK<1){g.save();g.globalAlpha*=cA;g.translate(C.pivot[0],C.pivot[1]);g.scale(cK,cK);g.drawImage(cI,-C.pivot[0],-C.pivot[1],C.w,C.h);g.restore();}else g.drawImage(cI,0,0,C.w,C.h);if(i===7&&window.BO8API&&BO8API.ct8)try{BO8API.ct8(g,C,tier,t,st);}catch(e){}/* V2.6-B CT8 chữ ký theo mốc */}
    else if(z==='wing_r'){const P=scP(R.wing,WT[tier]);for(const sd of [1,-1]){const ax=sd>0?P.anchor[0]+wSl+off:C.w-P.anchor[0]-wSl-off;piece(g,P,wI,ax,P.anchor[1],sd,sideAng(sd)+(P.rest||0)*D2R);}}
    else if(z==='arm_r'){const P=scP(R.arm,AT[tier]);for(const sd of [1,-1]){const k=sd>0?1:0,b=bank*sd,ax=sd>0?P.anchor[0]+off:C.w-P.anchor[0]-off,ay=P.anchor[1]+armY(k);piece(g,P,aI,ax,ay,sd,-b*4*D2R+(P.rest||0)*D2R);
      if(window.__r25arm){const M=g.getTransform(),q=(x,y)=>[M.a*x+M.c*y+M.e,M.b*x+M.d*y+M.f],sh=q(sd>0?P.anchor[0]:C.w-P.anchor[0],P.anchor[1]),rt=q(ax,ay);(ARM[i]||(ARM[i]=[null,null]))[k]={sx:sh[0],sy:sh[1],rx:rt[0],ry:rt[1],dy:rt[1]-sh[1],dx:rt[0]-sh[0],rec:S.arm[k].x,asm:asm,t:nowA};}}}}
@@ -68,7 +68,7 @@ function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;con
  function shot(i){/* gọi từ rob309 fire: 2 tay giật luân phiên 4–6 px theo trục bắn */const S=cst(i);S.ai^=1;{const a=S.arm[S.ai],n=T();a.a=Math.min(RECOIL_MAX,4+rnd()*2);a.ts=n;}/* đặt lại, không cộng */for(let k=0;k<4;k++)if(((k+S.ai)&1)===0)S.dr[k]=3;S.shots=(S.shots||0)+1;}
  // móc vào SSSGame.draw: thay lệnh vẽ hàng robot (atlas) bằng khối rig cùng ô
  let hk=0;function hookCT(){try{if(typeof SSSGame==='undefined'||!SSSGame.draw||SSSGame.draw.__r25)return;const od=SSSGame.draw;
-  const f=function(r,bank){if(!ON('RIG25CT')||typeof ctx==='undefined')return od.apply(this,arguments);let i=-1;try{i=SSSGame.indexFor(r);}catch{}if(i<0||i>6||!J.ct[String(i+1)])return od.apply(this,arguments);
+  const f=function(r,bank){if(!ON('RIG25CT')||typeof ctx==='undefined')return od.apply(this,arguments);let i=-1;try{i=SSSGame.indexFor(r);}catch{}if(i<0||i>=(window.NCT||7)||!J.ct[String(i+1)])return od.apply(this,arguments);
    const g=ctx,raw=g.drawImage;let done=false;const now=T(),S=cst(i),dt=Math.min(.05,Math.max(0,now-(S.lt||now)));S.lt=now;
    g.drawImage=function(img,sx,sy,sw,sh,dx,dy,dw,dh){try{if(arguments.length===9&&img&&(img===window.__hop309bay||img===window.__hop309atlas||(img.naturalWidth||img.width)>=1400)&&sy>=(img.naturalHeight||img.height)*.45&&dw>30){
      if(done)return;const R=J.ct[String(i+1)];if(now-S.seen>.35)S.t0=now;S.seen=now;
@@ -154,6 +154,6 @@ function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;con
  const CNT={ct:0,boss:0,bossOpen:0,det:0,ship:0,pod:0};
  function tick(){hookCT();hookDebris();hookShip();htScan();try{preTint();}catch{}}
  dg();setTimeout(preTint,800);setInterval(tick,700);setTimeout(tick,0);
- return {lastS:id=>LS[id],ncv:()=>NCV,drawDebris,pa:()=>({L:PA.L,R:PA.R}),drawCT,drawBoss,shot,podAng,prebake,WT,AT,arm:()=>ARM,recoil:i=>cst(i).arm.map(a=>a.x),cnt:()=>Object.assign({},CNT,{deb:DEB.length}),J,ok:()=>Object.keys(SRC).every(n=>ok(im(n))),htReplay:()=>{HT.t0=T();}};
+ return {img:nm=>im(nm),lastS:id=>LS[id],ncv:()=>NCV,drawDebris,pa:()=>({L:PA.L,R:PA.R}),drawCT,drawBoss,shot,podAng,prebake,WT,AT,arm:()=>ARM,recoil:i=>cst(i).arm.map(a=>a.x),cnt:()=>Object.assign({},CNT,{deb:DEB.length}),J,ok:()=>Object.keys(SRC).every(n=>ok(im(n))),htReplay:()=>{HT.t0=T();}};
 })();
 window.RIG25API=RIG25;

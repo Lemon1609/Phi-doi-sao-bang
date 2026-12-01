@@ -57,7 +57,7 @@ const Rob309=(()=>{
 // ---------- V309 bước 2: thời gian đứng theo bậc · +45 % sát thương dạng robot · tuyệt kỹ riêng 7 robot (vẽ canvas) ----------
 //  Tắt: window.ROBDUR309=false · window.ROBDPS309=false · window.ROBULT309=false
 const RobUlt309=(()=>{
- const TAU=Math.PI*2,DUR=[5,5.2,5.5,5.8,6.2,6.6,7,7.4,7.8,8.1,8.5],COL=[['#c026d3','#22d3ee'],['#f97316','#06b6d4'],['#facc15','#ef4444'],['#3b82f6','#a855f7'],['#38bdf8','#f8fafc'],['#dc2626','#fbbf24'],['#eab308','#9333ea']];if(window.HOP4309!==false){COL[1]=['#a855f7','#2dd4bf'];COL[3]=['#a855f7','#facc15'];}/* V309 Lượt 4: mẫu 1 Thời Không Thôn Tinh tím–ngọc, mẫu 3 Hư Không Đế Vương tím–vàng */
+ const TAU=Math.PI*2,DUR=[5,5.2,5.5,5.8,6.2,6.6,7,7.4,7.8,8.1,8.5],COL=[['#c026d3','#22d3ee'],['#f97316','#06b6d4'],['#facc15','#ef4444'],['#3b82f6','#a855f7'],['#38bdf8','#f8fafc'],['#dc2626','#fbbf24'],['#eab308','#9333ea'],['#18e0ff','#ffc82e']];if(window.HOP4309!==false){COL[1]=['#a855f7','#2dd4bf'];COL[3]=['#a855f7','#facc15'];}/* V309 Lượt 4: mẫu 1 Thời Không Thôn Tinh tím–ngọc, mẫu 3 Hư Không Đế Vương tím–vàng */
  let was=false,P=[];
  const robot=()=>{try{return activeRobot&&activeRobot.super?activeRobot:null;}catch{return null;}};
  const idx=r=>{try{return SSSGame.indexFor(r);}catch{return -1;}};
@@ -117,15 +117,15 @@ const RobUlt309=(()=>{
 //  Đạn thật (trúng quái / boss). Chủ dự án 20/11 09:57: BỎ tia MAX cũ (vệt trắng tỏa quạt, SSSGun.beams) → dồn sát thương tia (9 × unit/giây) vào đạn riêng: tổng ≈ 12 × unit/giây;
 //  để giữ mức "+45 % dạng robot", hệ số Combat.factor dạng robot hạ 1,45 → 1,35 khi bật đạn riêng (ước lượng, chưa đo bia).
 const RobGun309=(()=>{
- const TAU=Math.PI*2,DPS=12,MAX=180,COL=[['#e879f9','#22d3ee'],['#fb923c','#22d3ee'],['#fde047','#ef4444'],['#93c5fd','#c084fc'],['#bae6fd','#ffffff'],['#f87171','#fbbf24'],['#fde047','#a855f7']];if(window.HOP4309!==false){COL[1]=['#c084fc','#5eead4'];COL[3]=['#c084fc','#fde047'];}
- let P=[],acc=0,acc2=0,ang=0,last=-1,cur21=-1;
+ const TAU=Math.PI*2,DPS=12,MAX=180,COL=[['#e879f9','#22d3ee'],['#fb923c','#22d3ee'],['#fde047','#ef4444'],['#93c5fd','#c084fc'],['#bae6fd','#ffffff'],['#f87171','#fbbf24'],['#fde047','#a855f7'],['#18e0ff','#ffc82e']];if(window.HOP4309!==false){COL[1]=['#c084fc','#5eead4'];COL[3]=['#c084fc','#fde047'];}
+ let P=[],acc=0,acc2=0,ang=0,last=-1,cur21=-1,ZAP=[];
  const robot=()=>{try{return activeRobot&&activeRobot.super?activeRobot:null;}catch{return null;}};
  const unit=r=>{try{return allyDamageScale()*gear.damage*1.25*Workshop.factor(r.grade)*Workshop.levelFactor(r)*(typeof Meta407!=='undefined'?Meta407.sssMult():1);}catch{return 1;}};
  function near(x,y){let b=null,bd=1e9;for(const e of enemies){if(e.dead||e.rescue28||e.y<-30)continue;const d=(e.x-x)**2+(e.y-y)**2;if(d<bd){bd=d;b=e;}}if(boss&&!boss.defeatStarted){const d=(boss.x-x)**2+(boss.y-y)**2;if(d<bd)b=boss;}return b;}
  function shoot(x,y,a,v,o){if(P.length>=MAX)return;P.push(Object.assign({x,y,vx:Math.sin(a)*v,vy:-Math.cos(a)*v,a,t:0,life:1.6,r:6,hit:new Set()},o));}
  function hurt(e,d,q){if(typeof mode!=='undefined'&&mode!=='play')return;try{if(e===boss||e.bossPart){damageBoss(d,'sss',e);return;}if(e.dead||!Number.isFinite(e.hp))return;try{Report392.hit(Math.min(e.hp,d),'skill');}catch{}e.hp-=d;if(q&&q.freeze)e.frozen=Math.max(e.frozen||0,q.freeze);if(e.hp<=0)kill(e);}catch{}}
  // nhịp bắn từng mẫu: [chu kỳ s, số viên mỗi loạt] → sát thương mỗi viên = DPS·unit·chu kỳ / số viên
- const PAT=[[.12,6],[.14,7],[.16,5],[.2,6],[.42,2],[.13,9],[.18,9]];
+ const PAT=[[.12,6],[.14,7],[.16,5],[.2,6],[.42,2],[.13,9],[.18,9],[.16,5]];
  function fire(i,r,px,py,t){cur21=i;const [cd,n]=PAT[i],d=DPS*unit(r)*cd/n,[c1,c2]=COL[i];
   if(i===0){for(let k=0;k<6;k++){const a=(-50+20*k)*Math.PI/180+Math.sin(t*3+k)*.18;shoot(px,py-30,a,620,{d,k:'feather',c:k%2?c1:c2,curl:Math.sin(t*2+k)*1.2});}}
   else if(i===1){const ns=E21V([4,6,6,6],4);for(let k=0;k<n;k++){const a=(-30+60*k/(n-1))*Math.PI/180;shoot(px,py-34,a,700,{d,k:'heat',c:c1,split:ns,slow:E21M()>=2?1:0});}}
@@ -133,6 +133,7 @@ const RobGun309=(()=>{
   else if(i===3){for(let k=0;k<6;k++){const aa=ang+k*TAU/6,sx=px+Math.cos(aa)*70,sy=py-20+Math.sin(aa)*34,e=near(sx,sy),a=e?Math.atan2(e.x-sx,-(e.y-sy)):0;shoot(sx,sy,a,900,{d,k:'laser',c:k%2?c1:c2,slow:1});}}
   else if(i===4){for(const sd of [-1,1])shoot(px+sd*46,py-20,sd*.06,560,{d,k:'slash',c:c1,r:30,pierce:E21V([6,8,8,8],6),freeze:E21V([1.5,2,2,2],1.5),life:1.4});}
   else if(i===5){for(let k=0;k<8;k++){const a=(-60+120*k/7)*Math.PI/180;shoot(px,py-30,a,640,{d:d*.9,k:'fire',c:k%2?c1:c2});}shoot(px,py-44,0,980,{d:d*1.8,k:'lance',c:c2,r:9,pierce:E21V([8,12,12,12],8)});}
+  else if(i===7){/* V2.6-B CT8 Lôi Thần: giáo sét xuyên + Song Kích sét chuỗi; mốc +0/+3/+10: 3/4/5 giáo · chuỗi 2/3/4 mục tiêu (tổng sát thương giữ nguyên) */const m=E21M(),ns=E21V([3,4,5,5],3),nc=E21V([2,3,3,4],2),dd=DPS*unit(r)*cd/ns/(1+.25*nc);for(let k=0;k<ns;k++){const a=(k-(ns-1)/2)*.07;shoot(px+(k-(ns-1)/2)*14,py-40,a,1050,{d:dd,k:'spear',c:k%2?c2:c1,r:7,pierce:2,chain:nc,life:1.2});}}
   else{const bo=E21M()>=1;for(let k=0;k<9;k++){const a=(-40+80*k/8)*Math.PI/180;shoot(px,py-34,a,860,{d:bo?d/1.15:d,bounce:bo?1:0,k:'prism',c:['#ff5d5d','#ffb347','#fff35c','#5dff8a','#5dc8ff','#9d6bff','#ff6bd6','#fde047','#a855f7'][k]});}}}
  function step(dt,i,r){const px=player.x,py=player.y;ang+=dt*2.2;
   {const tn=performance.now()/1000;for(const e of enemies){if(e.slow21>tn){if(e.__s21x!=null){e.x-=(e.x-e.__s21x)*.2;e.y-=(e.y-e.__s21y)*.2;}e.__s21x=e.x;e.__s21y=e.y;}else if(e.__s21x!=null)e.__s21x=null;}}/* V2.1 #2 +6: quái trúng mảnh chậm 20 % trong 1 s */
@@ -140,15 +141,18 @@ const RobGun309=(()=>{
    if(q.dead)continue;const list=enemies;for(const e of list){if(e.dead||e.rescue28||q.hit.has(e))continue;const rr=(e.hitW||(e.large?40:24))/2+q.r;if((e.x-q.x)**2+(e.y-q.y)**2<rr*rr){q.hit.add(e);hurt(e,q.d,q);
      if(q.split){const ns=q.split===true||q.split===1?4:q.split;q.split=0;for(let k=0;k<ns;k++)shoot(q.x,q.y,k*TAU/ns+.4,460,{d:q.d*.35*4/ns,k:'shard',c:'#67e8f9',life:.5,r:4});if(q.slow)try{e.slow21=performance.now()/1000+1;}catch{}}/* V2.1: 4 → 6 mảnh (+3), chia lại sát thương; +6 làm chậm 20 % 1 s */
      if(q.bounce){q.bounce=0;let b2=null,bd=1e9;for(const o of list){if(o===e||o.dead||o.rescue28)continue;const dd=(o.x-q.x)**2+(o.y-q.y)**2;if(dd<bd&&dd<220*220){bd=dd;b2=o;}}if(b2){const a=Math.atan2(b2.x-q.x,-(b2.y-q.y));shoot(q.x,q.y,a,860,{d:q.d*.3,k:'prism',c:q.c,life:.5,hit:new Set([e])});}}/* V2.1: khúc xạ 1 lần (+3), sát thương gốc đã chia 1,15 */
+     if(q.chain){const nc=q.chain;q.chain=0;let from=e;const got=new Set([e]);for(let c=0;c<nc;c++){let b2=null,bd=1e9;for(const o of list){if(got.has(o)||o.dead||o.rescue28)continue;const dd=(o.x-from.x)**2+(o.y-from.y)**2;if(dd<bd&&dd<200*200){bd=dd;b2=o;}}if(!b2)break;got.add(b2);hurt(b2,q.d*.25,null);ZAP.push({x0:from.x,y0:from.y,x1:b2.x,y1:b2.y,t:0,s:Math.random()*99});from=b2;}if(ZAP.length>24)ZAP.splice(0,ZAP.length-24);}/* V2.6-B CT8 Song Kích */
      if(!q.pierce||--q.pierce<=0){q.dead=true;break;}}}
    if(!q.dead&&boss&&!boss.defeatStarted&&!q.hit.has(boss)){const parts=(boss.parts||[]).filter(p=>!p.dead);let tgt=null;for(const p2 of parts)if((p2.x-q.x)**2+(p2.y-q.y)**2<((p2.hitW||30)/2+q.r)**2){tgt=p2;break;}if(!tgt&&(boss.x-q.x)**2+(boss.y-q.y)**2<((boss.hitW||70)/2+q.r)**2)tgt=boss;
     if(tgt){q.hit.add(boss);hurt(tgt,q.d,q);if(!q.pierce||--q.pierce<=0)q.dead=true;}}}
   P=P.filter(q=>!q.dead&&q.t<q.life&&q.y>-60&&q.y<H+60&&q.x>-60&&q.x<W+60);
   // Thiên Vũ: mỗi 1,2 s sóng xung kích xóa đạn địch gần thân
   if(i===0){if(E21M()===3)try{bullets=bullets.filter(b=>Math.hypot(b.x-px,b.y-py)>72);}catch{}/* V2.1 +10: vòng lông vũ hộ thân */acc2+=dt;if(acc2>=E21V([1.2,1.0,.8,.8],1.2)){acc2=0;try{bullets=bullets.filter(b=>Math.hypot(b.x-px,b.y-py)>130);}catch{}P.push({x:px,y:py,vx:0,vy:0,t:0,life:.35,k:'ring',c:COL[0][1],r:0,hit:new Set(),dead:false,d:0,nohit:1});}}}
- function draw(g){if(!P.length)return;g.save();g.globalCompositeOperation='lighter';const E21=k=>{try{return window.Evo21?Evo21.rob(k):1;}catch{return 1;}},G21=E21('glow'),S9=(window.ROBDAN309===false?1:1.6)*E21('gun');/* V2.1: cỡ / quầng theo mốc +0..2/+3..5/+6..9/+10 (chỉ hình) *//* V309: đạn robot dày khối, bão hòa (chủ dự án 20/11 23:47). Tắt: window.ROBDAN309=false */
+ function drawZap(g,dt){if(!ZAP.length)return;g.save();g.globalCompositeOperation='lighter';g.lineCap='round';for(const z of ZAP){z.t+=dt;const u=z.t/.22;if(u>=1)continue;const n=6,pts=[];for(let k=0;k<=n;k++){const f=k/n,j=(k&&k<n)?(Math.sin(z.s+k*2.3+z.t*40)*12):0;pts.push([z.x0+(z.x1-z.x0)*f+j,z.y0+(z.y1-z.y0)*f-j*.4]);}
+   for(const [w,c,al] of [[4,'#18e0ff',.55],[1.4,'#fff4c2',.95]]){g.globalAlpha=al*(1-u);g.strokeStyle=c;g.lineWidth=w;g.beginPath();pts.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();}}g.restore();ZAP=ZAP.filter(z=>z.t<.22);}
+ function draw(g){drawZap(g,1/60);if(!P.length)return;g.save();g.globalCompositeOperation='lighter';const E21=k=>{try{return window.Evo21?Evo21.rob(k):1;}catch{return 1;}},G21=E21('glow'),S9=(window.ROBDAN309===false?1:1.6)*E21('gun');/* V2.1: cỡ / quầng theo mốc +0..2/+3..5/+6..9/+10 (chỉ hình) *//* V309: đạn robot dày khối, bão hòa (chủ dự án 20/11 23:47). Tắt: window.ROBDAN309=false */
   for(const q of P){const a=Math.atan2(q.vx,-q.vy);g.save();g.translate(q.x,q.y);g.rotate(a);g.fillStyle=q.c;g.strokeStyle=q.c;g.globalAlpha=Math.min(1,(q.life-q.t)*4);
-   {const sp=(q.k!=='ring'&&q.k!=='shard'&&cur21>=0&&window.Evo21)?Evo21.robDan(cur21):null;if(sp){/* V2.1: đạn robot tranh GPT theo mốc (chỉ hình; va chạm giữ q.r) */const S0={feather:34,heat:34,plasma:58,bolt:26,laser:40,slash:84,fire:30,lance:70,prism:36}[q.k]||32,k=G21*(E21M()===3?1.12:1),iw=sp.naturalWidth,ih=sp.naturalHeight,wide=iw>ih,h=wide?S0*k*ih/iw*1.25:S0*k,w=wide?S0*k*1.25:h*iw/ih;g.globalCompositeOperation='lighter';g.drawImage(sp,-w/2,-h/2,w,h);g.restore();g.globalCompositeOperation='lighter';continue;}}
+   {const sp=(q.k!=='ring'&&q.k!=='shard'&&cur21>=0&&window.Evo21)?Evo21.robDan(cur21):null;if(sp){/* V2.1: đạn robot tranh GPT theo mốc (chỉ hình; va chạm giữ q.r) */const S0={feather:34,heat:34,plasma:58,bolt:26,laser:40,slash:84,fire:30,lance:70,prism:36,spear:62}[q.k]||32,k=G21*(E21M()===3?1.12:1),iw=sp.naturalWidth,ih=sp.naturalHeight,wide=iw>ih,h=wide?S0*k*ih/iw*1.25:S0*k,w=wide?S0*k*1.25:h*iw/ih;g.globalCompositeOperation='lighter';g.drawImage(sp,-w/2,-h/2,w,h);g.restore();g.globalCompositeOperation='lighter';continue;}}
    if(S9>1&&q.k!=='ring'){const rr=(q.k==='slash'?44:q.k==='plasma'||q.k==='lance'?30:20)*G21;const gr=g.createRadialGradient(0,0,0,0,0,rr);gr.addColorStop(0,q.c);gr.addColorStop(1,'rgba(0,0,0,0)');const al=g.globalAlpha;g.globalAlpha=al*.45;g.fillStyle=gr;g.fillRect(-rr,-rr,rr*2,rr*2);g.globalAlpha=al;g.fillStyle=q.c;g.globalCompositeOperation='source-over';g.scale(S9,S9);if(q.k==='laser'||q.k==='prism')g.scale(1.6,1);}
    switch(q.k){case 'feather':g.beginPath();g.moveTo(0,-14);g.quadraticCurveTo(5,0,0,12);g.quadraticCurveTo(-5,0,0,-14);g.fill();g.fillStyle='#fff';g.fillRect(-1,-10,2,16);break;
     case 'heat':g.beginPath();g.ellipse(0,0,4,11,0,0,TAU);g.fill();g.fillStyle='#fff7d6';g.beginPath();g.ellipse(0,-2,2,6,0,0,TAU);g.fill();break;

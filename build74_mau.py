@@ -54,18 +54,19 @@ import glob as _gh,re as _rh,io as _ih,base64 as _bh
 _H4=os.environ.get('HOP4','1')!='0' and os.path.isdir('src/hop4309')  # V309 Lượt 4: 7 chiến thần mới (claude_tools/cat_l4309.py)
 if len(_gh.glob('src/hop129/hop*_*.png'))>=14:
     from PIL import Image as _IH
-    _A=_IH.new('RGBA',(7*512,1024),(0,0,0,0))
-    for _i in range(7):
+    _NCT=8 if (_H4 and os.path.exists('src/hop4309/hop8_tau.png')) else 7  # V2.6-B: cột 8 = CT8 Lôi Thần Phong Bạo (claude_tools/bo8_ct8_hinh.py)
+    _A=_IH.new('RGBA',(_NCT*512,1024),(0,0,0,0))
+    for _i in range(_NCT):
         for _r,_f in enumerate(['tau','toida']):
             _im=_IH.open(('src/hop4309/hop%d_tau.png'%(_i+1)) if _H4 else ('src/hop129/hop%d_%s.png'%(_i+1,_f))).convert('RGBA').resize((512,512),_IH.LANCZOS);_A.alpha_composite(_im,(_i*512,_r*512))
     _bay=None
     if len(_gh.glob('src/hop131/hop*_*.png'))>=14:
         # V131 (H3): menu = chân dung ngửa mặt · trong trận = bay úp mặt
         _B=_A.copy()
-        for _i in range(7):
+        for _i in range(_NCT):
             _A.paste((0,0,0,0),(_i*512,512,_i*512+512,1024));_B.paste((0,0,0,0),(_i*512,512,_i*512+512,1024))
             _A.alpha_composite(_IH.open(('src/hop4309/' if _H4 else 'src/hop131/')+'hop%d_chandung.png'%(_i+1)).convert('RGBA').resize((512,512),_IH.LANCZOS),(_i*512,512))
-            _bi=_IH.open(('src/hop4309/' if _H4 else 'src/hop131/')+'hop%d_bay.png'%(_i+1)).convert('RGBA');_bb=_bi.getchannel('A').getbbox();_bi=_bi.crop(_bb);_fr=([.30,.46,.32,.32,.28,.32,.30] if _H4 else [.31,.33,.32,.30,.30,.32,.29])[_i];_hh=int(254/.71);_k=min(_hh/_bi.height,500/_bi.width);_bi=_bi.resize((round(_bi.width*_k),round(_bi.height*_k)),_IH.LANCZOS)  # V196: tranh GPT mới (nữ chiến giáp kín), tâm lưng ≈ 44% chiều cao  # V309 (chủ dự án 20/11): tâm = LƯNG robot (đo 7 tranh robot_max: 29–33 % chiều cao), cùng cỡ 7 mẫu, cỡ vẽ bù ở SSSGame .16→.36
+            _bi=_IH.open(('src/hop4309/' if _H4 else 'src/hop131/')+'hop%d_bay.png'%(_i+1)).convert('RGBA');_bb=_bi.getchannel('A').getbbox();_bi=_bi.crop(_bb);_fr=([.30,.46,.32,.32,.28,.32,.30,.32] if _H4 else [.31,.33,.32,.30,.30,.32,.29])[_i];_hh=int(254/.71);_k=min(_hh/_bi.height,500/_bi.width);_bi=_bi.resize((round(_bi.width*_k),round(_bi.height*_k)),_IH.LANCZOS)  # V196: tranh GPT mới (nữ chiến giáp kín), tâm lưng ≈ 44% chiều cao  # V309 (chủ dự án 20/11): tâm = LƯNG robot (đo 7 tranh robot_max: 29–33 % chiều cao), cùng cỡ 7 mẫu, cỡ vẽ bù ở SSSGame .16→.36
             _B.alpha_composite(_bi,(_i*512+(512-_bi.width)//2,512+256-round(_fr*_bi.height)))  # V132: giữa lưng = tâm ô = tâm chiến cơ
         _bf=_ih.BytesIO();_B.save(_bf,'WEBP',quality=88);_bay='data:image/webp;base64,'+_bh.b64encode(_bf.getvalue()).decode()
     _bf=_ih.BytesIO();_A.save(_bf,'WEBP',quality=88);_new='data:image/webp;base64,'+_bh.b64encode(_bf.getvalue()).decode()
@@ -1150,7 +1151,7 @@ rep("{const k78=(window.Bal787&&Bal787.bossDrop)?Bal787.bossDrop(p.x,p.y,'wing')
 rep("</body>","<style id=\"l6309-css\">#auto6{position:absolute;z-index:30;white-space:nowrap;display:flex;align-items:center;gap:4px;height:24px;padding:0 9px 0 7px;border-radius:12px;border:1px solid rgba(125,211,252,.55);background:linear-gradient(180deg,rgba(15,30,52,.88),rgba(8,16,30,.88));color:#bfe6ff;font:800 10px/1 sans-serif;letter-spacing:.06em;pointer-events:auto;touch-action:none}#auto6 i{width:10px;height:10px;border-radius:50%;background:#334155;box-shadow:inset 0 0 0 1.5px #64748b}#auto6.on{border-color:#fbbf24;color:#ffe9a8;background:linear-gradient(180deg,rgba(66,42,6,.9),rgba(28,16,2,.9))}#auto6.on i{background:#fbbf24;box-shadow:0 0 6px #fbbf24}#auto6[hidden]{display:none}</style><script id=\"l6309-js\">"+open('src/l6309.js',encoding='utf-8').read()+"</script></body>")
 # ---- V309 Lượt 7 · môi trường động, bộ trang bị nhanh, Bách Khoa, nhiệm vụ mới ----
 CODEX7={}
-for _i in range(7):
+for _i in range(8):  # V2.6-B: CT8
     for _s,_f in (('f','chandung'),('b','bay')):
         _pp='src/hop4309/hop%d_%s.png'%(_i+1,_f)
         if os.path.exists(_pp):CODEX7['r%d%s'%(_i,_s)]=_w8(_pp,224)

@@ -24,14 +24,30 @@ PAIRS = [
  ("crafts:Array(13).fill(''),craftEnhancements:Array(13).fill(0),craftFragments:Array(13).fill(0),craftLevels:Array(13).fill(1)",
   "crafts:Array(NC14).fill(''),craftEnhancements:Array(NC14).fill(0),craftFragments:Array(NC14).fill(0),craftLevels:Array(NC14).fill(1)", None),
 ]
+CT8_MODEL = "{name:'Lôi Thần Phong Bạo',skills:'Phong Lôi + Song Kích',color:'#18e0ff',second:'#ffc82e',pair:[13,1],ult:'LÔI THẦN PHONG BẠO',\n  normal:'Chiến cơ Phong Bạo bạch kim–vàng, lõi sét cyan; giáo sét xuyên tốc độ cao.',\n  max:'Cơ khí giáp bạch kim–vàng, vòng 5 trống Lôi Công sau lưng, cánh pha lê sét; giáo sét + Song Kích sét chuỗi.'}"
+CT8_THEME = "{name:'PHONG BẠO',shapes:{a:['shard',['#ffffff','#18e0ff','#0a6fb8']],b:['shard',['#fffbe8','#ffc82e','#b07a10']]},\n  rig:[...sym([[1.1,196],[1.4,214],[1.7,204],[2.0,176],[2.3,140]],'a',0,.38,{ox:34,oy:-40}),...sym([[.5,146],[.82,126]],'b',1,.42,{ox:24,oy:-48})],\n  rays:{n:12,c:['#18e0ff','#ffc82e'],len:[280,190]},aura:['#f0fdff','#18e0ffaa','#ffc82e44'],stars:['#ffffff','#9ff4ff','#ffe08a'],ring:'#ffc82e',streak:'#c8f8ff',\n  cols:{list:[[0,56,270,1.1],[-40,20,190,.6],[40,20,190,.6]],tex:'streak',colors:['#18e0ff','#ffc82e','#ffffff']},motes:{dir:-1,speed:60,rate:36},extras:['halos','arcs'],arcs:{c:'#ffc82e',n:5,r:196}}"
+CT8_PAIRS = [
+ ("const pairs=[[5,8],[10,11],[7,9],[12,12],[2,6],[0,3],[1,4]];", "const pairs=[[5,8],[10,11],[7,9],[12,12],[2,6],[0,3],[1,4],[13,1]];", 1),
+ ("'Xích Diễm Long Thương','Tử Diệu Quang Hoàng'];", "'Xích Diễm Long Thương','Tử Diệu Quang Hoàng','Lôi Thần Phong Bạo'];", None),
+ ("'Xuyên Phá + Tán Xạ','Tán Xạ + Trảm Kích'];", "'Xuyên Phá + Tán Xạ','Tán Xạ + Trảm Kích','Phong Lôi + Song Kích'];", None),
+ ("const colors=['#ff79e7','#a78bfa','#ffb34c','#c084fc','#83eaff','#ff9655','#ffdd67'];", "const colors=['#ff79e7','#a78bfa','#ffb34c','#c084fc','#83eaff','#ff9655','#ffdd67','#18e0ff'];", 1),
+ ("/^sss:[0-6]$/", "/^sss:[0-7]$/", None),
+ ("chín tia tán xạ + hai lưỡi liềm ánh sáng.'}];", "chín tia tán xạ + hai lưỡi liềm ánh sáng.'}," + CT8_MODEL + "];", 1),
+ ("pods:{n:6,y:-120,span:1.1,r:90,color:'#d995ff',jet:'#ffdd67'}}];\n})();", "pods:{n:6,y:-120,span:1.1,r:90,color:'#d995ff',jet:'#ffdd67'}},\n " + CT8_THEME + "];\n})();", 1),
+ # atlas Chiến Thần 7 → NCT cột
+ ("naturalWidth/7,", "naturalWidth/NCT,", None),
+ ("(r.artIndex||0)%7", "(r.artIndex||0)%NCT", None),
+ ("cw=im.width/7,", "cw=im.width/NCT,", None),
+ ("const cw=im.naturalWidth/NCT,ch=im.naturalHeight/2;for(let i=0;i<7;i++)", "const cw=im.naturalWidth/NCT,ch=im.naturalHeight/2;for(let i=0;i<NCT;i++)", None),
+]
 SKIP_LOOP = "fillStyle='#d49b70';for(let i=0;i<13;i++)"   # vẽ thiên thạch, không phải vòng chiến cơ
 def apply_html(h, quick=False):
-    for a, b, n in PAIRS:
+    for a, b, n in PAIRS + CT8_PAIRS:
         c = h.count(a)
         assert (c == n) if n else c >= 1, (a[:90], c)
         h = h.replace(a, b)
     # số chiến cơ toàn cục, khai báo trước MỌI script (Workshop / Campaign36 dựng mảng theo nó lúc nạp)
-    i = h.find('<script'); h = h[:i] + '<script id="nc14-js">var NC14=14;</script>' + h[i:]
+    i = h.find('<script'); h = h[:i] + '<script id="nc14-js">var NC14=14,NCT=8;</script>' + h[i:]
     # vòng lặp cố định 13 chiến cơ → NC14 (trừ chỗ vẽ thiên thạch)
     h = h.replace(SKIP_LOOP, "fillStyle='#d49b70';for(let i=0;i<13;i+=1)")
     n1 = h.count('for(let i=0;i<13;i++)'); h = h.replace('for(let i=0;i<13;i++)', 'for(let i=0;i<NC14;i++)')

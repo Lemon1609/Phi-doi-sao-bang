@@ -21,7 +21,7 @@
  const ROBOT_DEF={W:340,sh:22,y:-12,down:14,openBT:10};
  const WING_CONFIG_BY_ID={ship:{},robot:{}};
  for(let i=0;i<13;i++){const k='s'+i,j=J[k]||{};WING_CONFIG_BY_ID.ship[i]=Object.assign({img:k,anchorX:j.ax,anchorY:j.ay,w:j.w,h:j.h,podColor:j.col||'#7fe8ff',mirror:true},SHIP_DEF,SHIP_OVR[i]||{});}
- for(let i=0;i<7;i++){const k='ct'+(i+1),j=J[k]||{};WING_CONFIG_BY_ID.robot[i]=Object.assign({img:k,anchorX:j.ax,anchorY:j.ay,w:j.w,h:j.h,podColor:j.col||'#ffd36b',mirror:i!==1},ROBOT_DEF,i===1?{W:520,y:-26}:{});}
+ for(let i=0;i<(window.NCT||7);i++){const k='ct'+(i+1),j=J[k]||{};WING_CONFIG_BY_ID.robot[i]=Object.assign({img:k,anchorX:j.ax,anchorY:j.ay,w:j.w,h:j.h,podColor:j.col||'#ffd36b',mirror:i!==1},ROBOT_DEF,i===1?{W:520,y:-26}:{});}
  window.WING_CONFIG_BY_ID=WING_CONFIG_BY_ID;
  const wingOn=()=>window.V24WING!==false&&!!J.s0;
  // ---------- trạng thái bung / thu ----------
@@ -61,7 +61,7 @@
  // ---------- Chiến Thần: nạp ảnh mới vào khuôn rw23 ----------
  function feedRW(){if(!wingOn()||!window.RW23_J||window.__rw24)return;window.__rw24=1;
   const RI=window.RW23_IMG=Object.assign({},window.RW23_IMG||{}),RJ=window.RW23_J;
-  for(let i=0;i<7;i++){const cfg=WING_CONFIG_BY_ID.robot[i],j=J[cfg.img];if(!j||!IMG[cfg.img])continue;const n='ct'+(i+1);
+  for(let i=0;i<(window.NCT||7);i++){const cfg=WING_CONFIG_BY_ID.robot[i],j=J[cfg.img];if(!j||!IMG[cfg.img])continue;const n='ct'+(i+1);
    if(!cfg.mirror){RI[n+'_O']=IMG[cfg.img];RJ[n]={O:{w:j.w,h:j.h,px:j.ax,py:j.ay,ox:0,oy:0,bw:1,v24:1}};continue;}
    const q={w:j.w,h:j.h,px:j.ax,py:j.ay,ox:0,oy:0,bw:.5*j.w/Math.max(40,j.w-j.ax),v24:1};
    RI[n+'_R']=IMG[cfg.img];RI[n+'_L']=IMG[cfg.img];RJ[n]={R:q,L:Object.assign({},q,{mir:1})};}
@@ -260,7 +260,7 @@
  function hookVFXC(){try{if(typeof VisualFX==='undefined'||VisualFX.__v24c)return;const od=VisualFX.draw;VisualFX.draw=function(){const r=od.apply(this,arguments);try{drawC();}catch{}return r;};VisualFX.__v24c=1;}catch{}}
  // ---------- dựng sẵn toàn bộ sprite NGOÀI trận (0 canvas mới trong trận) ----------
  function prewarm(){try{if(mode==='play')return false;}catch{}const cols=new Set(['#ffffff','#fff1b0','#7fe8ff','#ff4a6a','#ffb347','#ff6a1f','#bdefff','#67d7ff','#5be35b','#ff9f45','#9c7bff','#ffd36a','#c084fc']);
-  for(let i=0;i<13;i++){cols.add(pcol(i));const c=WING_CONFIG_BY_ID.ship[i];if(c)cols.add(c.podColor);}for(let i=0;i<7;i++){const c=WING_CONFIG_BY_ID.robot[i];if(c)cols.add(c.podColor);}
+  for(let i=0;i<13;i++){cols.add(pcol(i));const c=WING_CONFIG_BY_ID.ship[i];if(c)cols.add(c.podColor);}for(let i=0;i<(window.NCT||7);i++){const c=WING_CONFIG_BY_ID.robot[i];if(c)cols.add(c.podColor);}
   for(const c of cols){starSpr(c);ringSpr(c);glowSpr(c);beamSpr(c);bulSpr(c);trSpr(c);flashSpr(c);}
   for(let i=0;i<13;i++){const c=pcol(i);gridSpr(c);clockSpr(c);swirlSpr(c);fanSpr(c);}arcSpr('#9c7bff','#fff4c2');coreSpr();txtSpr();
   for(const k in POPDEF){const d=POPDEF[k];txt(k,d[0],d[1],d[2],d[3]);}txt('win','CHIẾN THẮNG','#fff3b0','#ffb000',46);

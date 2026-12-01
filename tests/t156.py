@@ -10,7 +10,7 @@ with sync_playwright() as p:
   pg.goto('file://'+f+'?nopop');pg.wait_for_function("()=>typeof Gear44==='object'",timeout=120000)
   pg.evaluate("(v)=>{localStorage.removeItem('saobang-gear-sss-v2');localStorage.setItem('saobang-gear-sss-v1',v)}",V1);pg.reload();pg.wait_for_function("()=>typeof Gear44==='object'",timeout=120000);pg.wait_for_timeout(2000)
   st=pg.evaluate("()=>Gear44.state()")
-  chk('21 công thức SSS (V309 Lượt 4) (%d)'%pg.evaluate("()=>Gear44.defs().length"),pg.evaluate("()=>Gear44.defs().length")==21)
+  chk('24 công thức SSS (V309 Lượt 4 + 3 SSS Bộ #8 V2.6-B) (%d)'%pg.evaluate("()=>Gear44.defs().length"),pg.evaluate("()=>Gear44.defs().length")==24)
   ow=sorted(st['owned']);chk('Chuyển v1: giữ aegis_mirror, 2 món bị bỏ đổi sang SSS chung món mẹ (%s) · bind %s'%(ow,st['bind']),'sss_aegis_mirror' in ow and len(ow)==3 and all(x in [d for d in ow] for x in ow) and 'sss_mirror_orbital' not in ow)
   chk('Khóa v1 không bị xóa',pg.evaluate("()=>!!localStorage.getItem('saobang-gear-sss-v1')"))
   # 2) tài khoản quản trị (đồ Tím +5), xóa SSS để thử hợp thể
@@ -18,7 +18,7 @@ with sync_playwright() as p:
   try:pg.click('[data-adm]',timeout=3000)
   except Exception:pass
   pg.wait_for_timeout(15000);pg.wait_for_function("()=>typeof Gear44==='object'",timeout=120000);pg.wait_for_timeout(2000)
-  chk('Quản trị: sở hữu đủ 21 SSS Lv5 (%d)'%len(pg.evaluate("()=>Gear44.state().owned")),len(pg.evaluate("()=>Gear44.state().owned"))==21)
+  chk('Quản trị: sở hữu đủ 24 SSS Lv5 (%d)'%len(pg.evaluate("()=>Gear44.state().owned")),len(pg.evaluate("()=>Gear44.state().owned"))==24)
   pg.evaluate("()=>{localStorage.setItem('saobang-gear-sss-v2',JSON.stringify({v:2,owned:{},bind:{},wk:{w:0,n:0},pay:null}))}");pg.reload();pg.wait_for_function("()=>typeof Gear44==='object'",timeout=120000);pg.wait_for_timeout(2500)
   pg.evaluate("()=>{for(const m of ['alloy3','crystal3','circuit3','plasma3'])V70.add(m,-(V70.have(m)|0));V70.add('sss_core',-(V70.have('sss_core')|0))}")
   c0=pg.evaluate("()=>Gear44.canFuse('sss_thunder_singularity')");chk('Thiếu nguyên liệu thì không hợp thể (%s)'%c0['why'],not c0['ok'] and 'Thiếu' in c0['why'])

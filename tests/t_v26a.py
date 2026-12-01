@@ -35,7 +35,7 @@ with sync_playwright() as p:
 
     # ---------- 0. nạp + móc
     inf = pg.evaluate("()=>({on:!!window.V26A,hk:window.V26A&&V26A.hooked(),n:window.V26A&&V26A.SETS.length,cfg:window.V26A&&V26A.SETS.map(s=>s.ten)})")
-    chk('V26A nạp, 7 bộ, móc ≥ 12 điểm', inf['on'] and inf['n'] == 7 and (inf['hk'] or 0) >= 12, inf)
+    chk('V26A nạp, %d bộ, móc ≥ 12 điểm' % len(json.load(open(ROOT + '/src/sets_v26.json', encoding='utf-8'))['sets']), inf['on'] and inf['n'] == len(json.load(open(ROOT + '/src/sets_v26.json', encoding='utf-8'))['sets']) and (inf['hk'] or 0) >= 12, inf)
     chk('7 tên bộ là tiếng Việt (không mã tiếng Anh)', all(t and not t.isascii() for t in (inf['cfg'] or [])), inf['cfg'])
 
     # ---------- 0b. tài sản HUD 93621 / 93622

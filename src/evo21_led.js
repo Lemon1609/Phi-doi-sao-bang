@@ -62,7 +62,7 @@
      ctx.save();ctx.translate(player.x,player.y);ctx.rotate((rot||0)*.6+bank);shipLED(ctx,id,tierOf(id),F,NOW(),sp,moveBoost());ctx.restore();}}catch(e){try{ctx.restore();}catch{}}return r;};
    for(const k of Object.keys(od))try{f[k]=od[k];}catch{}f.__led=1;SuperGame.drawShip=f;HK.ship=1;return true;}catch{return false;}}
  // ---------- Chiến Thần (chiến cơ / robot) ----------
- const CTC=[['#c026d3','#22d3ee'],['#a855f7','#2dd4bf'],['#facc15','#ef4444'],['#3b82f6','#a855f7'],['#38bdf8','#f8fafc'],['#dc2626','#fbbf24'],['#eab308','#9333ea']];
+ const CTC=[['#c026d3','#22d3ee'],['#a855f7','#2dd4bf'],['#facc15','#ef4444'],['#3b82f6','#a855f7'],['#38bdf8','#f8fafc'],['#dc2626','#fbbf24'],['#eab308','#9333ea'],['#18e0ff','#ffc82e']];
  const robM=()=>{try{return window.Evo21?Evo21.robM():0;}catch{return 0;}};
  const robOn=()=>{try{return !!(activeRobot&&activeRobot.super&&superTime>0);}catch{return false;}};
  function ctLED(g,i,x,y,t,robot,m,ultU,boost){const [c1,c2]=CTC[i]||CTC[0],tier=['lam','tim','tim','ss'][m]||'tim',S=robot?150:118,a=pulse(tier,t,0,robot,boost),a2=pulse(tier,t,1.3,robot,boost),run=robot?t*2.6:null,pk=ultU>0?1+1.2*ultU:1;

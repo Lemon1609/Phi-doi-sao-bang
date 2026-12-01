@@ -51,14 +51,14 @@ PURE = r"""async()=>{const A=RIG25API;for(let k=0;k<80&&!A.ok();k++)await new Pr
  const bb=(c)=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let x0=1e9,x1=-1,y0=1e9,y1=-1,n=0;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>40){n++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}return {w:x1-x0,h:y1-y0,y0,x0,n};};
  const diff=(a,b)=>{const p=a.getContext('2d').getImageData(0,0,360,380).data,q=b.getContext('2d').getImageData(0,0,360,380).data;let s=0;for(let k=3;k<p.length;k+=4)if(Math.abs(p[k]-q[k])>60)s++;return s;};
  const out={};let di=0;
- for(let i=0;i<7;i++){const r=(st)=>{const [c,g]=mk();const od=g.drawImage;let n=0;g.drawImage=function(){n++;return od.apply(this,arguments)};A.drawCT(g,i,180,190,300,st);g.drawImage=od;c.__n=n;return c;};
+ for(let i=0;i<(window.NCT||7);i++){const r=(st)=>{const [c,g]=mk();const od=g.drawImage;let n=0;g.drawImage=function(){n++;return od.apply(this,arguments)};A.drawCT(g,i,180,190,300,st);g.drawImage=od;c.__n=n;return c;};
   const c0=r({t:0}),c1=r({t:.6}),cb=r({t:0,bank:1}),co=r({t:0,open:1}),ca=r({t:0,asm:.12});
   A.shot(i);await new Promise(rr=>setTimeout(rr,30));const S0=performance.now();let cr=null;{const [c,g]=mk();A.drawCT(g,i,180,190,300,{t:0});cr=c;}
   const ta=r({t:0,only:'arm_r'}),tb=r({t:0,open:1,only:'arm_r'});
   out[i]={armLock:diff(ta,tb),idle:diff(c0,c1),bankW:bb(cb).w/bb(c0).w,openTop:bb(c0).y0-bb(co).y0,openW:bb(co).w-bb(c0).w,openDiff:diff(c0,co),asmN:bb(ca).n/bb(c0).n,n:c0.__n,nO:co.__n};}
  return out;}"""
 SNAP = r"""async()=>{const A=RIG25API;const sl=ms=>new Promise(r=>setTimeout(r,ms));const mk=w=>{const c=document.createElement('canvas');c.width=c.height=w;return [c,c.getContext('2d')];};const o={};
- for(let i=0;i<7;i++){const [c,g]=mk(512);A.drawCT(g,i,256,256,512,{t:0,still:1});o['ct'+(i+1)]=c.toDataURL();}
+ for(let i=0;i<(window.NCT||7);i++){const [c,g]=mk(512);A.drawCT(g,i,256,256,512,{t:0,still:1});o['ct'+(i+1)]=c.toDataURL();}
  window.__rig25still=true;window.RIG25ZOOM=false;for(const id of ['u_anh','bang_gia','loi_duc','tinh_van']){const b={x:384,y:384,hp:1,max:1,phase:0,parts:[{x:200,y:384,hp:1},{x:568,y:384,hp:1}]},m={id};let [c,g]=mk(768);
   window.__rig25ch=false;for(let f=0;f<30;f++){await sl(8);g.clearRect(0,0,768,768);A.drawBoss(g,b,m,0,384,384,768);}o[id+'_k']=c.toDataURL();
   window.__rig25ch=true;for(let f=0;f<45;f++){await sl(8);g.clearRect(0,0,768,768);A.drawBoss(g,b,m,0,384,384,768);}o[id+'_m']=c.toDataURL();window.__rig25ch=false;}
@@ -119,7 +119,7 @@ with sync_playwright() as p:
     pg.evaluate("()=>{try{End78.goLobby()}catch{}}"); pg.wait_for_timeout(800)
     # ---------- trận: robot ----------
     for i, adv in ((3, 10),):
-        pg.add_init_script("""(()=>{const i=%d,adv=%d;const PP=[[5,8],[10,11],[7,9],[12,12],[2,6],[0,3],[1,4]];localStorage.setItem('saobang-robots-v1',JSON.stringify({unlocked:[],selected:'sss:'+i,supers:[0,1,2,3,4,5,6].map(k=>({key:'sss:'+k,model:k,a:PP[k][0],b:PP[k][1],form:0})),fusionVersion:2}));localStorage.setItem('saobang-hop4309-v1','1');})()""" % (i, adv))
+        pg.add_init_script("""(()=>{const i=%d,adv=%d;const PP=[[5,8],[10,11],[7,9],[12,12],[2,6],[0,3],[1,4],[13,1]];localStorage.setItem('saobang-robots-v1',JSON.stringify({unlocked:[],selected:'sss:'+i,supers:[0,1,2,3,4,5,6,7].map(k=>({key:'sss:'+k,model:k,a:PP[k][0],b:PP[k][1],form:0})),fusionVersion:2}));localStorage.setItem('saobang-hop4309-v1','1');})()""" % (i, adv))
         pg.goto('file://' + f + '?nopop'); pg.wait_for_timeout(4000); pg.evaluate(PREP)
         pg.evaluate("(a)=>{window.__adv=a;Hop309.enh=function(){return window.__adv};try{Hop309.refreshAtlas()}catch(e){}}", adv)
         start(pg, 14); pg.evaluate("()=>{invuln=1e9;setInterval(()=>{try{hp=maxHp}catch(e){}},300)}"); pg.wait_for_timeout(2500)
@@ -139,8 +139,8 @@ with sync_playwright() as p:
         pg.evaluate("()=>{try{End78.goLobby()}catch{}}"); pg.wait_for_timeout(800)
     # ---------- T36c: tay 7 CT trong trận, Bạo Tẩu + bắn liên tục + nghiêng (sau 0,72 s) ----------
     ARMR = {}
-    for i in range(7):
-        pg.add_init_script("""(()=>{const i=%d;const PP=[[5,8],[10,11],[7,9],[12,12],[2,6],[0,3],[1,4]];localStorage.setItem('saobang-robots-v1',JSON.stringify({unlocked:[],selected:'sss:'+i,supers:[0,1,2,3,4,5,6].map(k=>({key:'sss:'+k,model:k,a:PP[k][0],b:PP[k][1],form:0})),fusionVersion:2}));localStorage.setItem('saobang-hop4309-v1','1');})()""" % i)
+    for i in range(int(os.environ.get('NCT','8'))):  # V2.6-B: 8 CT (CT8 Lôi Thần Phong Bạo)
+        pg.add_init_script("""(()=>{const i=%d;const PP=[[5,8],[10,11],[7,9],[12,12],[2,6],[0,3],[1,4],[13,1]];localStorage.setItem('saobang-robots-v1',JSON.stringify({unlocked:[],selected:'sss:'+i,supers:[0,1,2,3,4,5,6,7].map(k=>({key:'sss:'+k,model:k,a:PP[k][0],b:PP[k][1],form:0})),fusionVersion:2}));localStorage.setItem('saobang-hop4309-v1','1');})()""" % i)
         for _att in range(3):  # V2.6-A: trận có lúc không vào / Bạo Tẩu bị nuốt → nạp lại trang, tối đa 3 lượt, tới khi robot đứng + rig đã vẽ
             pg.goto('file://' + f + '?nopop'); pg.wait_for_timeout(4000); pg.evaluate(PREP)
             pg.evaluate("()=>{Hop309.enh=function(){return 10};try{Hop309.refreshAtlas()}catch(e){}}")
@@ -162,7 +162,7 @@ with sync_playwright() as p:
           for(const k of ['dyMin','dyMax','lr','dev','dx','rec'])R[k]=+R[k].toFixed(2);return R;}""", i)
         pg.evaluate("()=>{try{End78.goLobby()}catch{}}"); pg.wait_for_timeout(600)
     print('ARM T36c', json.dumps(ARMR))
-    chk('T36c trận Bạo Tẩu: đo đủ khung tay 7 CT (%s)' % {k: v['n'] for k, v in ARMR.items()}, all(v['n'] >= 25 and v['robot'] >= 25 for v in ARMR.values()), ARMR)
+    chk('T36c trận Bạo Tẩu: đo đủ khung tay %d CT' % len(ARMR) + ' (%s)' % {k: v['n'] for k, v in ARMR.items()}, all(v['n'] >= 25 and v['robot'] >= 25 for v in ARMR.values()), ARMR)
     chk('T36c: dy màn 2 tay ∈ [0, +6 px] — chỉ giật lùi xuống (%s)' % {k: (v['dyMin'], v['dyMax']) for k, v in ARMR.items()}, all(v['dyMin'] >= -0.01 and v['dyMax'] <= 6.01 for v in ARMR.values()), ARMR)
     chk('T36c: lệch cao tay trái – phải ≤ 6 px (%s)' % {k: v['lr'] for k, v in ARMR.items()}, all(v['lr'] <= 6.01 for v in ARMR.values()), ARMR)
     chk('T36c: gốc tay lệch tâm khớp vai ≤ 6 px khi nghiêng + bắn dồn, lệch ngang %s' % {k: (v['dev'], v['dx']) for k, v in ARMR.items()}, all(v['dev'] <= 6.01 and v['dx'] <= .01 for v in ARMR.values()), ARMR)

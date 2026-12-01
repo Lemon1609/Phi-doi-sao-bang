@@ -22,7 +22,8 @@
   {W:350,sh:18,y:-18,col:['#b46bff','#7c3aed','#e9d5ff']},    // CT4 cánh dơi
   {W:330,k:.86,y:-6,col:['#bdf6ff','#5fe8ff','#ffffff']},     // CT5 phễu
   {W:360,sh:14,y:-6,col:['#ffb14a','#ff5a1f','#ffe2a8']},     // CT6 lửa
-  {W:350,k:.82,y:-10,col:['#ff9fe8','#8be9ff','#ffe9a8','#c4a8ff']} // CT7 6 cánh
+  {W:350,k:.82,y:-10,col:['#ff9fe8','#8be9ff','#ffe9a8','#c4a8ff']}, // CT7 6 cánh
+  {W:380,sh:16,y:-14,col:['#18e0ff','#ffc82e','#e2f6ff']}  // CT8 Lôi Thần Phong Bạo (V2.6-B)
  ];
  // ---------- hạt + bóng mờ (dựng sẵn lúc tải) ----------
  function cv(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));return c;}

@@ -18,7 +18,7 @@
  const robOn=()=>{try{return !!(activeRobot&&activeRobot.super&&superTime>0);}catch{return false;}};
  const ctIdx=()=>{try{return SSSGame.indexFor(activeRobot)|0;}catch{return 0;}};
  const TEAL='#2dd4bf',WARN='#ff5a2a',GOLD='#ffd24d';
- const CTC=['#ff6ab8','#a78bfa','#fbbf24','#e879f9','#7dd3fc','#ff6a3a','#f0abfc'];/* CT1 hồng · CT2 tím hố đen · CT3 vàng plasma · CT4 tím điện · CT5 băng · CT6 lửa · CT7 lăng kính */
+ const CTC=['#ff6ab8','#a78bfa','#fbbf24','#e879f9','#7dd3fc','#ff6a3a','#f0abfc','#18e0ff'];/* CT1 hồng · CT2 tím hố đen · CT3 vàng plasma · CT4 tím điện · CT5 băng · CT6 lửa · CT7 lăng kính */
  const VKC={hunter:'#ff5252',web:'#ff5252',fortress:'#00e676',world:'#00e5ff'};/* màu hệ VKTT (vktt307: TẤN CÔNG / PHÒNG THỦ / ĐA DỤNG) */
  let NCV=0;const CNT={};const cnt=k=>{CNT[k]=(CNT[k]||0)+1;};
  const hex=(c,a)=>{const n=parseInt(c.slice(1),16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')';};
