@@ -43,6 +43,10 @@ Mọi mục trong yêu cầu bàn giao mà Claude không xác minh được đ�
   - DPS Bộ đo tất định 1 lần chạy (A/B 2 lần chạy dao động ±25 % trên máy không GPU).
   - Bản HTML đã dựng có nhiều khối bị `rep` → vá nhanh phải dùng so khớp chuỗi hoặc `claude_tools/vamod26.py <vào> <ra> <thư mục snapshot src lúc dựng> id=src/tệp …` (chỉ thay khối nếu khớp snapshot).
 
+- Repo tham chiếu ngoài (KHÔNG thuộc repo game, không commit vào đây) — danh mục đầy đủ trong `docs_claude/tham_chieu/REPO_THAM_CHIEU.md`:
+  - **Donchitos/Claude-Code-Game-Studios 1.3.0** (MIT) — bản sao cục bộ `/home/claude/donchitos/claude-code-game-studios` (origin `https://github.com/Donchitos/claude-code-game-studios`, commit abc0de7; phiên mới có thể không còn thư mục này → clone lại nếu cần). Chỉ đọc làm danh mục kiểm tra (`perf-profile`, `soak-test`, `balance-check`, `asset-audit`, `smoke-check`, `release-checklist`, `playtest-report`); kỹ thuật chạy lại tất định (đồng hồ ảo + mulberry32) đã áp vào `tests/so_anh.py`, cùng ý tưởng với `SEED` của `do_bo26.py` / `t_v24a2.py`. **KHÔNG** cài `.claude/settings.json`, hooks, agents của họ vào dự án; không chuyển game sang Vite/TypeScript.
+  - Hai repo tham chiếu khác (agent-sprite-forge, aseprite) xem cùng tệp trên.
+
 ## 4. Tài nguyên & pipeline ảnh
 
 - Thư mục nguồn ảnh [ĐÃ XÁC MINH số tệp / dung lượng]: `src/rig25` 65 tệp 1,5 MB (linh kiện rig CT1–CT8 + boss) · `src/evo21img` 611 tệp 22 MB (đạn / tàu con / tên lửa / CT theo bậc, gồm tau14_*, *storm*, ct8_*) · `src/wing24img` 23 tệp (cánh Bạo Tẩu, có `s13` tau14, `ct8`) · `src/hud26img` 8 webp (4 khung 93621 + 4 icon 93622) · `src/v26img` 1 (`fx_loi_cau.webp`) · `src/ship309` 169 (thân chiến cơ, gồm tau14) · `src/sss309` 24 icon SSS · `src/icon309` 29 icon · `src/ship118_cho` 292 tệp 312 MB (ảnh gốc ĐÃ CHỐT; 8 tệp V26_: 2 HUD + 6 Bộ #8 `V26_bo8_gpt_93562/93563/93564_2/93565_2/93567_2/93568_2`).
