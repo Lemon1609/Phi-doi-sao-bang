@@ -1,0 +1,1 @@
+window.BO8_IMG={"storm_a": "assets/a3a538db19f0.webp", "storm_m": "assets/7d9f8d01f258.webp", "storm_s": "assets/34dd211cad54.webp", "sss_storm_aegis": "assets/ba29457c473e.webp", "sss_storm_missile": "assets/c7f95f9e9061.webp", "sss_storm_pod": "assets/e23f80126129.webp", "fx_loi_cau": "assets/fx/fx_loi_cau.webp"};

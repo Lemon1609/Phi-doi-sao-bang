@@ -23,9 +23,10 @@ const G22={f:-1,n:0};function glow22(){if(window.GLOW22===false)return true;cons
   9:G([2,3,4,5,6,7],[8,14,22,30,36,42],1500,6,9,96,'#eef6ff'),
   10:G([1,2,3,3,4,5],[0,12,20,26,32,38],1300,5,5,104,'#f6e0ff'),
   11:G([2,3,4,5,6,7],[8,14,20,28,34,40],1700,6.5,10,112,'#fffbe8'),
-  12:G([1,2,3,4,5,6],[0,14,22,30,36,42],1400,5.5,7,100,'#f6e6ff')});
+  12:G([1,2,3,4,5,6],[0,14,22,30,36,42],1400,5.5,7,100,'#f6e6ff'),
+  13:G([2,2,3,3,4,5],[4,6,9,12,15,18],1650,6.5,7,100,'#e8fdff')}); /* V2.6-B tau14 Lôi Ưng: giáo sét xuyên, quạt hẹp, bay nhanh */
  // hệ số bù để sát thương trên bia cố định (15 bia) khớp bản cũ (đo 19/11: quạt rộng + xuyên/nổ trúng nhiều bia hơn)
- const DK={3:.90,5:.90,6:1.09,7:.72,8:.93,10:.77,12:.715};
+ const DK={3:.90,5:.90,6:1.09,7:.72,8:.93,10:.77,12:.715,13:1.1};
  const on=id=>window.DAN307B!==false&&(window.DAN307IDS||Object.keys(CFG).map(Number)).includes(id)&&CFG[id];
  const tierOf=id=>{try{return Dan299.tierOf(id)||'tim';}catch{return 'tim';}};
  const T=['thuong','luc','lam','tim','tim5','ss'];
@@ -70,13 +71,22 @@ const G22={f:-1,n:0};function glow22(){if(window.GLOW22===false)return true;cons
    g.putImageData(d,0,0);return RCC[key]=cv;}catch{return null;}}
  const TC={};function tinted(id,k,tier,alt){const im=IM[k];if(!im||!im.complete||!im.naturalWidth)return null;if(!alt&&tier!=='tim'){const rc=recolor(im,k,tier);if(rc)return rc;}let f=(TINT[id]||TG)[tier]||'none';if(alt)f=(f==='none'?'':f+' ')+'hue-rotate(165deg)';tier=tier+(alt?'_alt':'');if(!f||f==='none')return im;const key=k+'|'+tier;if(TC[key])return TC[key];
   try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');if(!('filter' in g))return TC[key]=im;g.filter=f;g.drawImage(im,0,0);return TC[key]=c;}catch{return TC[key]=im;}}
- function draw(g,s){let L=s.L307,a=Math.atan2(s.vy,s.vx)+Math.PI/2,sp=SPR[s.art28]||[],alt=s.art28===11&&(s.k307&1),im=(s.bt307&&window.CLEAN23===false)?(alt?tinted(11,sp[1],'ss',1):(window.DAN309!==false&&s.t307!=='tim'&&IM[sp[1]]&&IM[sp[1]].complete?(recolor(IM[sp[1]],sp[1],s.t307)||IM[sp[1]]):IM[sp[1]])):tinted(s.art28,sp[0],s.t307,alt);
+ // V2.6-A · đạn có nguồn tàu con (weaponSource:'pod') — vẽ đạn riêng của tàu con, 55–70 % cỡ đạn chính, tông màu tàu con; KHÔNG dùng sprite chiến cơ. Tắt: window.POD26=false
+ const PC26=new Map();
+ function podCol(s){try{const I=window.TB309&&TB309.info(s.podId,'sidearm');if(I&&I.pal)return I.pal[3]||I.pal[2]||'#7dd3fc';}catch{}return '#7dd3fc';}
+ function drawPod(g,s){window.__pod26n=(window.__pod26n|0)+1;const L=(s.L307||80)*.62,a=Math.atan2(s.vy,s.vx)+Math.PI/2,fa=Math.min(1,(s.age||0)/.07);let im=null,I=null;
+  try{if(s.podId&&window.TB309){I=TB309.info(s.podId,'sidearm');if(window.Evo21)im=Evo21.gearImg(false,I);}}catch{}
+  g.save();g.translate(s.x,s.y);g.rotate(a);
+  if(im&&(im.naturalWidth||im.width)){const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,h=L*.62,w=h*iw/ih;g.globalAlpha=.95*fa;g.drawImage(im,-w/2,-h/2,w,h);}
+  else{/* hình học 2 lượt nét: giáo mảnh */const c=PC26.get(s.podId)||podCol(s);PC26.set(s.podId,c);g.lineCap='round';g.globalAlpha=.9*fa;g.strokeStyle=c;g.lineWidth=4;g.beginPath();g.moveTo(0,L*.32);g.lineTo(0,-L*.32);g.stroke();g.strokeStyle='#ffffff';g.lineWidth=1.6;g.beginPath();g.moveTo(0,L*.22);g.lineTo(0,-L*.34);g.stroke();}
+  g.restore();}
+ function draw(g,s){if(s.weaponSource==='pod'&&window.POD26!==false){drawPod(g,s);return;}let L=s.L307,a=Math.atan2(s.vy,s.vx)+Math.PI/2,sp=SPR[s.art28]||[],alt=s.art28===11&&(s.k307&1),im=(s.bt307&&window.CLEAN23===false)?(alt?tinted(11,sp[1],'ss',1):(window.DAN309!==false&&s.t307!=='tim'&&IM[sp[1]]&&IM[sp[1]].complete?(recolor(IM[sp[1]],sp[1],s.t307)||IM[sp[1]]):IM[sp[1]])):tinted(s.art28,sp[0],s.t307,alt);
   let e21=null;try{e21=window.Evo21&&Evo21.dan(s.art28,s.bt307&&window.CLEAN23===false);if(e21)im=e21;}catch{}/* V2.1 Đợt 1: ảnh đạn GPT mới (EVO21_IMG) */
   if(im&&(im.width||im.naturalWidth)){const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,wd21=!!(e21&&iw>=ih*.9)/* V2.1: ảnh ngang / vuông (#07 trăng khuyết, #12 đĩa cưa) giữ tỉ lệ, vẽ quanh tâm */,h=wd21?L*(s.art28===11?.55:.8)*ih/Math.max(iw,ih):L*(s.bt307?1.05:1),w=(window.V24TW?V24TW(s,wd21):1)*(wd21?L*(s.art28===11?.55:.8)*iw/Math.max(iw,ih):e21?h*iw/ih*1.15:h*iw/ih*(window.DAN309===false?1:(iw/ih<.22?1.9:1.4)));
    if(e21){try{if(Evo21.spin(s.art28))a+=(s.age||0)*10;}catch{}}/* V2.1: đĩa cưa xoay tròn */
    try{const ot=window.SK8T&&window.SK8T();if(ot&&!alt&&!e21&&window.DAN309!==false){const kk=sp[s.bt307?1:0];if(IM[kk]&&IM[kk].complete){const r8=recolor(IM[kk],kk,ot);if(r8)im=r8;}}}catch{}/* V309 Lượt 8: trang phục chiến cơ đổi màu đạn chính (bảng sk8_<hạng> trong MAU309) */const fa=Math.min(1,(s.age||0)/.07);/* V307: hiện dần 0,07 s đầu để loạt đạn vừa bắn không chồng thành khối sát mũi tàu */
    g.save();g.translate(s.x,s.y);g.rotate(a);g.globalCompositeOperation='source-over';g.globalAlpha=(wd21&&s.art28===11?.85:.95)*fa;g.drawImage(im,-w/2,wd21?-h/2:-h*.12,w,h);
-   g.globalCompositeOperation='lighter';if(wd21){/* V2.1: đĩa / trăng khuyết không thêm quầng cộng sáng (chồng nhiều viên thành cục trắng) */}else if(window.MAU309B!==false&&window.DAN309!==false){/* V309b: chỉ quầng ngoài cộng sáng, alpha .35 (Gemini) */if(glow22()){g.globalAlpha=(s.bt307?.3:.35)*fa*(window.FXK42?FXK42():1);/* V2.1.42: −15 % khi FX dày */g.drawImage(im,-w*.62,-h*.18,w*1.24,h*1.08);}}else{g.globalAlpha=(s.bt307?.35:.22)*fa*(window.DAN309===false?1:2);g.drawImage(im,-w*.3,-h*.1,w*.6,h*.5);if(window.DAN309!==false){g.globalAlpha=.3*fa;g.drawImage(im,-w*.62,-h*.18,w*1.24,h*1.08);}}g.restore();return;}
+   g.globalCompositeOperation='lighter';if(wd21){/* V2.1: đĩa / trăng khuyết không thêm quầng cộng sáng (chồng nhiều viên thành cục trắng) */}else if(window.MAU309B!==false&&window.DAN309!==false){/* V309b: chỉ quầng ngoài cộng sáng, alpha .35 (Gemini) */if(glow22()){g.globalAlpha=(s.bt307?.3:.35)*fa*(window.FXK42?FXK42():1);/* V2.1.42: −15 % khi FX dày */if(window.HALO26!==false){/* V2.6-A: quầng ngoài hẹp 20 % (bè ngang 1,24 → 0,99 thân), lõi giữ nguyên */g.drawImage(im,-w*.495,-h*.16,w*.99,h*1.04);}else g.drawImage(im,-w*.62,-h*.18,w*1.24,h*1.08);}}else{g.globalAlpha=(s.bt307?.35:.22)*fa*(window.DAN309===false?1:2);g.drawImage(im,-w*.3,-h*.1,w*.6,h*.5);if(window.DAN309!==false){g.globalAlpha=.3*fa;g.drawImage(im,-w*.62,-h*.18,w*1.24,h*1.08);}}g.restore();return;}
   drawCode(g,s);}
  function drawCode(g,s){const L=s.L307,c=s.c307,w=s.bt307?6:4.5,a=Math.atan2(s.vy,s.vx)+Math.PI/2,fl=Math.sin((s.age||0)*40);
   g.save();g.translate(s.x,s.y);g.rotate(a);

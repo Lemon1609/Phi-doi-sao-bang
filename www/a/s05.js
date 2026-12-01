@@ -1,4 +1,4 @@
-const SSS_ATLAS="assets/5220693ce347.webp";const SSS_ATLAS_BAY="assets/edb824b30ff2.webp";
+const SSS_ATLAS="assets/2ac7753b6884.webp";const SSS_ATLAS_BAY="assets/d810ff693fd2.webp";
 'use strict';
 // Siêu Chiến Cơ V2 — 5 mẫu SSS hợp thể. Dùng chung bộ máy SuperForms V2 (kính trong suốt, glow, dư ảnh, lấp lánh),
 // thêm: hình thái MAX robot, tia sét, nhật miện, vũ khí Thường/MAX và tuyệt kỹ. Chỉ là hình ảnh, không đổi luật game.
@@ -23,7 +23,9 @@ const SSS_MODELS=[
   max:'Nam cơ khí giáp đỏ rực–đen, đôi cánh phượng cơ khí ba tầng lửa; đại thương xuyên phá + quạt lửa tán xạ 120°.'},
  {name:'Tử Diệu Quang Hoàng',skills:'Tán Xạ + Trảm Kích',color:'#ffdd67',second:'#d995ff',pair:[1,4],ult:'TỬ DIỆU VẠN QUANG',
   normal:'Tiêm kích vàng kim–tím hoàng gia; chùm laser lăng kính tán xạ.',
-  max:'Nữ cơ khí giáp vàng kim–tím, mũ giáp vương miện, bốn cánh lăng kính pha lê; chín tia tán xạ + hai lưỡi liềm ánh sáng.'}];
+  max:'Nữ cơ khí giáp vàng kim–tím, mũ giáp vương miện, bốn cánh lăng kính pha lê; chín tia tán xạ + hai lưỡi liềm ánh sáng.'},{name:'Lôi Thần Phong Bạo',skills:'Phong Lôi + Song Kích',color:'#18e0ff',second:'#ffc82e',pair:[13,1],ult:'LÔI THẦN PHONG BẠO',
+  normal:'Chiến cơ Phong Bạo bạch kim–vàng, lõi sét cyan; giáo sét xuyên tốc độ cao.',
+  max:'Cơ khí giáp bạch kim–vàng, vòng 5 trống Lôi Công sau lưng, cánh pha lê sét; giáo sét + Song Kích sét chuỗi.'}];
 
 const SSS_THEMES=(()=>{
  const sym=(list,key,inner,w=.85,extra={})=>{const out=[];for(const [a,l,d] of list){if(Math.abs(a)<1e-6||Math.abs(Math.abs(a)-Math.PI)<1e-6){out.push({k:key,a,l,w,d:d||0,inner,...extra,mirror:undefined});continue;}for(const s of [-1,1])out.push({k:key,a:s*a,l,w:w*(extra.mirror?s:1),d:d??Math.abs(a)*.06,inner,...extra,mirror:undefined});}return out;};
@@ -55,12 +57,16 @@ const SSS_THEMES=(()=>{
  {name:'TỬ DIỆU',shapes:{a:['shard',['#fffbe0','#ffdd67','#c08a20']],b:['feather',['#fbf0ff','#d995ff','#7a3cff']]},
   rig:[...sym([[1.2,196],[1.5,214],[1.8,206],[2.1,180],[2.4,146]],'a',0,.36,{ox:34,oy:-40}),...sym([[.5,150],[.82,130]],'b',1,.46,{mirror:true,ox:24,oy:-48})],
   rays:{n:14,c:['#ffdd67','#d995ff'],len:[280,190]},aura:['#fffbe8','#ffdd67aa','#7a3cff44'],stars:['#ffffff','#ffeaa0','#d995ff'],ring:'#ffeaa0',streak:'#fff0c0',
-  cols:{list:[[0,56,270,1.1],[-40,20,190,.6],[40,20,190,.6]],tex:'streak',colors:['#ffdd67','#d995ff','#ffffff']},motes:{dir:-1,speed:50,rate:30},extras:['sunring','orbit','pods'],pods:{n:6,y:-120,span:1.1,r:90,color:'#d995ff',jet:'#ffdd67'}}];
+  cols:{list:[[0,56,270,1.1],[-40,20,190,.6],[40,20,190,.6]],tex:'streak',colors:['#ffdd67','#d995ff','#ffffff']},motes:{dir:-1,speed:50,rate:30},extras:['sunring','orbit','pods'],pods:{n:6,y:-120,span:1.1,r:90,color:'#d995ff',jet:'#ffdd67'}},
+ {name:'PHONG BẠO',shapes:{a:['shard',['#ffffff','#18e0ff','#0a6fb8']],b:['shard',['#fffbe8','#ffc82e','#b07a10']]},
+  rig:[...sym([[1.1,196],[1.4,214],[1.7,204],[2.0,176],[2.3,140]],'a',0,.38,{ox:34,oy:-40}),...sym([[.5,146],[.82,126]],'b',1,.42,{ox:24,oy:-48})],
+  rays:{n:12,c:['#18e0ff','#ffc82e'],len:[280,190]},aura:['#f0fdff','#18e0ffaa','#ffc82e44'],stars:['#ffffff','#9ff4ff','#ffe08a'],ring:'#ffc82e',streak:'#c8f8ff',
+  cols:{list:[[0,56,270,1.1],[-40,20,190,.6],[40,20,190,.6]],tex:'streak',colors:['#18e0ff','#ffc82e','#ffffff']},motes:{dir:-1,speed:60,rate:36},extras:['halos','arcs'],arcs:{c:'#ffc82e',n:5,r:196}}];
 })();
 
 const makeSSS=(i)=>{
  const T=SSS_THEMES[i],M=SSS_MODELS[i],TAU=Math.PI*2;
- const eng=makeSuperV2(100+i,{theme:((window.RIG131===false||(typeof CANH132_ART!=='undefined'&&window.WING132!==false&&window.RIG131!==true))?{...T,rig:T.rig.map(p=>({...p,l:0})),wing:null}:{...T,rig:T.rig.map(p=>({...p,l:p.l*1.45,w:(p.w||.5)*1.25,ox:(p.ox||0)*1.2}))}),hullSize:250,revert:.55,cell:(im,form)=>{const w=im.naturalWidth/7,h=im.naturalHeight/2;return [i*w,form*h,w,h];},bake:{s:1.5,x0:-310,y0:-300,w:620,h:520}});
+ const eng=makeSuperV2(100+i,{theme:((window.RIG131===false||(typeof CANH132_ART!=='undefined'&&window.WING132!==false&&window.RIG131!==true))?{...T,rig:T.rig.map(p=>({...p,l:0})),wing:null}:{...T,rig:T.rig.map(p=>({...p,l:p.l*1.45,w:(p.w||.5)*1.25,ox:(p.ox||0)*1.2}))}),hullSize:250,revert:.55,cell:(im,form)=>{const w=im.naturalWidth/NCT,h=im.naturalHeight/2;return [i*w,form*h,w,h];},bake:{s:1.5,x0:-310,y0:-300,w:620,h:520}});
  let arcs=[],last=-1,arcAcc=0,seed=97+i*31;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
  function bolt(x0,y0,x1,y1,depth){const pts=[[x0,y0],[x1,y1]];for(let d=0;d<depth;d++){for(let k=pts.length-1;k>0;k--){const a=pts[k-1],b=pts[k],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,len=Math.hypot(b[0]-a[0],b[1]-a[1]);pts.splice(k,0,[mx+(rnd()-.5)*len*.45,my+(rnd()-.5)*len*.45]);}}return pts;}
  function drawArcs(ctx,cx,cy,S,dt,str,o){if(!T.arcs||str<=.05||o.reduced)return;arcAcc+=dt*(o.quality==='light'?3:7)*str;while(arcAcc>=1){arcAcc--;const a=rnd()*TAU,r=T.arcs.r*(.6+rnd()*.5);arcs.push({pts:bolt(0,-20,Math.cos(a)*r,Math.sin(a)*r*.85-20,4),t:0,life:.12+rnd()*.12});if(arcs.length>14)arcs.shift();}

@@ -16,7 +16,7 @@ window.AURA307_IMG={'celestial':'assets/15dad82a7867.webp','emperor':'assets/5a2
   try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');if(!('filter' in g))return CA[key]=im;g.filter=f;g.drawImage(im,0,0);return CA[key]=c;}catch{return CA[key]=im;}}
  const on=()=>window.AURA307!==false;
  const tierOf=(id,a)=>{if(a&&a.__f)return a.__f;try{return Dan299.tierOf(id)||'tim';}catch{return 'tim';}};
- const QB={};for(let i=0;i<13;i++)QB[i]={thuong:.893,luc:.893,lam:.893,tim:.893,tim5:.893,ss:.893};
+ const QB={};for(let i=0;i<NC14;i++)QB[i]={thuong:.893,luc:.893,lam:.893,tim:.893,tim5:.893,ss:.893};
  // tàu chỉ đổi bậc SS: các bậc khác giữ thân Bạo Tẩu cũ (để QBT cũ)
  for(const i of [1,2,3,5,6,7,10])QB[i]={ss:.893};
  window.QBT307=QB;

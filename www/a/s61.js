@@ -132,8 +132,9 @@ window.PKB25_IMG={"ast_1":"assets/39df6291ced5.webp","ast_2":"assets/62538efe3f3
   if(on('HUD25')&&P){if(!bs){bs=document.createElement('div');bs.id='bs25';}if(bs.parentNode!==host())host().appendChild(bs);bs.hidden=false;const L=[],n=now(),src=k2=>(window.PKB25_IMG&&PKB25_IMG[k2])||'';
    if(sOn())L.push(['orb_s',Math.ceil((R.sEnd-n)/1000)]);if(x2On())L.push(['orb_2',Math.ceil((R.x2End-n)/1000)]);
    try{if(superTime>0)L.push(['tx:BT',Math.ceil(superTime)]);}catch{}try{const sh=(typeof Shield78!=='undefined'&&Shield78.state().bub)||bulletShieldTime>0;if(sh)L.push(['tx:⬡',bulletShieldTime>0?Math.ceil(bulletShieldTime):'']);}catch{}
-   try{L.push(['orb_up','W'+power]);}catch{}
-   const h=L.map(([k2,v])=>k2.startsWith('tx:')?'<i class="tx">'+k2.slice(3)+(v!==''?'<b>'+v+'</b>':'')+'</i>':'<i style="background-image:url('+src(k2)+')"><b>'+v+'</b></i>').join('');if(bs.__h!==h){bs.__h=h;bs.innerHTML=h;}}else if(bs)bs.hidden=true;
+   const v26=window.BUF26!==false&&window.V26!==false;/* V2.6-A: cột buff 26×26 sát biên + viền chạy thời gian; cấp vũ khí W chuyển lên dải HUD trên (v26a) */if(!v26)try{L.push(['orb_up','W'+power]);}catch{}
+   const MX=R.mx26||(R.mx26={});for(const k0 in MX)if(!L.some(z=>z[0]===k0))delete MX[k0];const pf=(k2,v)=>{if(!v26||typeof v!=='number')return '';const m=MX[k2]=Math.max(v,(MX[k2]||0)*(v>(MX[k2]||0)?0:1)||v);return ' style="--p26:'+Math.max(0,Math.min(1,v/(m||1))).toFixed(2)+'"';};
+   const h=L.map(([k2,v])=>k2.startsWith('tx:')?'<i class="tx"'+pf(k2,v)+'>'+k2.slice(3)+(v!==''?'<b>'+v+'</b>':'')+'</i>':'<i'+(v26?' class="im"':'')+' style="background-image:url('+src(k2)+');'+(pf(k2,v).slice(8,-1))+'"><b>'+v+'</b></i>').join('');if(bs.__h!==h){bs.__h=h;bs.innerHTML=h;}}else if(bs)bs.hidden=true;
   // đua điểm Vô tận
   if(on('RV25')&&P&&endless()){if(!rv){rv=document.createElement('div');rv.id='rv25';}if(rv.parentNode!==host())host().appendChild(rv);rv.hidden=false;let s=0;try{s=score;}catch{}let best=0,tiers=[];try{best=V92.rank().best|0;tiers=V92.CFG.rank.tiers;}catch{}
    const nx=tiers.find(t=>t.min>s);let h;if(best>s)h='Kỷ lục <b>'+best.toLocaleString('vi-VN')+'</b> · còn <em>'+(best-s).toLocaleString('vi-VN')+'</em>';else if(best>0&&s>=best)h='<em>VƯỢT KỶ LỤC!</em> '+s.toLocaleString('vi-VN');else h='Điểm <b>'+s.toLocaleString('vi-VN')+'</b>';
