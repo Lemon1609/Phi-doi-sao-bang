@@ -46,7 +46,7 @@ with sync_playwright() as p:
   pg.evaluate("()=>{document.querySelectorAll('.m63').forEach(e=>e.hidden=true);mode='menu';Gear44.open('missiles')}");pg.wait_for_timeout(1500);pg.screenshot(path=O+'xuong_ten_lua.png')
   pg.click('#g44 [data-tab="armor"]');pg.wait_for_timeout(800);pg.screenshot(path=O+'xuong_giap.png')
   pg.click('#g44 [data-tab="items"]');pg.wait_for_timeout(800);pg.screenshot(path=O+'xuong_vat_pham.png')
-  chk('Giao diện: 7 dòng mỗi loại, thẻ vật phẩm hiện',pg.evaluate("()=>{Gear44.open('sidearm');return document.querySelectorAll('#g44 .g44-r').length}")==7)
+  chk('Giao diện: 8 dòng mỗi loại (24 SSS, V2.6-B), thẻ vật phẩm hiện',pg.evaluate("()=>{Gear44.open('sidearm');return document.querySelectorAll('#g44 .g44-r').length}")==8)
   pg.evaluate("()=>Gear44.close()")
   # 7) vào trận với SSS món Bộ 07–13 (judgement36 + swarm9) — không lỗi
   pg.evaluate("()=>{for(const id of ['sss_judgement_swarm','sss_aurora_void']){const d=Gear44.defs().find(x=>x.id===id);for(const v of d.parents){let it=Progress.getState().items.filter(i=>i.variant===v).sort((a,b)=>V70.nOf(b)-V70.nOf(a))[0];if(!it||V70.nOf(it)<7){try{Campaign36.acquire('gear',v,'SS','endless');it=Progress.getState().items.filter(i=>i.variant===v).slice(-1)[0];V70.setTier('gear',it.id,11);}catch(e){}}}}}")  # V191: tự cấp món mẹ thiếu (admin không có swarm9 → test trượt theo ngày)

@@ -5,6 +5,12 @@ Mọi mục trong yêu cầu bàn giao mà Claude không xác minh được đ�
 
 ---
 
+## 0. CẬP NHẬT 02/12 rạng sáng (đọc trước mục 1–8)
+- [ĐÃ XÁC MINH] Đã sửa 6 lỗi hiển thị Bộ #8 (tàu con sai hình/tụt đáy, đáy chiến cơ bị cắt, cụm nút + nút vàng góc phải, số ô buff, icon Kho giáp/tên lửa, chữ Kho) — chi tiết dòng "V2.6-B sửa 6 lỗi" trong CLAUDE.md. Dựng sạch đủ, bảng **`docs_claude/T40_v26b_bo8_phong_bao.jpg`** CHỜ DUYỆT. **Chưa dựng APK.**
+- [ĐO] t_v26b 21/21 · t_v26a 40/40 · t156 14/14 · t209 20/20 · t_v24d/p25/u4_v23/v24a2/b/c/v22 đạt hết · audit ×3 sạch · tau14 bia TB 748 ≈ tàu 4 755 (giữ DK 1,1) · Bộ #8 4/4 +11,7..+14,5 % (5 lần) · t_v25rig 42/42 · t_v24e 27/27 (1 lần trượt mục khóa khớp 0,72 s do khung đo rơi 0,84 s trên máy chậm, chạy lại đạt).
+- Mục 6.8 bên dưới (6 lỗi chủ dự án liệt kê) ĐÃ XỬ LÝ; các mục 6.2–6.7 khác (thang số viên tên lửa, cơ chế riêng Tụ Lôi / giáp xung sét, hoạt cảnh tàu con nhập cánh, Bách khoa…) vẫn CHƯA LÀM.
+- Nút vàng góc phải với chiến cơ chưa có kỹ năng S/SS là nút Bạo Tẩu (hiển thị nạp, Bạo Tẩu vẫn tự kích khi đầy) — cần chủ dự án xác nhận có muốn bấm tay hay không.
+
 ## 1. Tổng quan dự án & trạng thái Git
 
 - Dự án: game bắn máy bay dọc "Phi Đội Sao Băng" — 1 tệp HTML5 Canvas 2D chạy offline; bản Android = APK đóng gói từ thư mục `www/` (split.py + `claude_tools/ext22.py`) trên nhánh `build-apk-v198`, ký bằng 4 GitHub Actions Secrets (xem CLAUDE.md "Khóa cứng"). Chủ dự án: Bùi Doãn Bình.
@@ -93,9 +99,9 @@ Mọi mục trong yêu cầu bàn giao mà Claude không xác minh được đ�
 ## 8. Khởi động nhanh (dán sang phiên mới)
 
 ```
-Repo /home/claude/phi-doi-sao-bang · nhánh v26-set-synergy · HEAD = origin 6aa3965 (sạch, trừ opt15_bao.json không commit).
+Repo /home/claude/phi-doi-sao-bang · nhánh v26-set-synergy · HEAD = origin (xem git log; sạch, trừ opt15_bao.json không commit).
 Đọc: HANDOFF_NEXT_SESSION.md → CLAUDE.md (mục V2.6-B đầu "Trạng thái").
-Việc số 1: dựng sạch rồi chạy t_v26b lần đầu, sửa tới khi đạt; sau đó hồi quy + T40.
+Việc số 1: chờ chủ dự án duyệt T40 (docs_claude/T40_v26b_bo8_phong_bao.jpg) → dựng APK tổng hợp 8 Bộ.
   BAN_THU=1 python3 build74_mau.py            # ~25 phút
   H=$PWD/Phi_Doi_Sao_Bang_V74_mau.html
   python3 tests/t_v26b.py $H                  # DPS=0 để bỏ đo DPS

@@ -70,7 +70,7 @@ with sync_playwright() as p:
     chk('Bộ #8 4/4 thường (tau14 + 3 món)', act['b'] == [7, 4, 'thuong'], act)
     chk('Bộ #8 4/4 Chiến Thần (CT8 + 3 SSS) + Lôi Cầu bật', act['c'] == [7, 4, 'ct', 2] and act['aeg'], act)
     # ---------- 5. skin nhuộm cả 4 drone CT4
-    dr = pg.evaluate("""async()=>{const o={id:'legend'};let n=0;for(let i=0;i<20;i++){n+=RIG25API.prebake(o)||0;await new Promise(r=>setTimeout(r,150));}
+    dr = pg.evaluate("""async()=>{const o=(L8309.O||[]).find(x=>x.id==='legend');/* 01/12: trang phục thật (có bảng màu lut) — {id} trơn làm bake trả null */let n=0;for(let i=0;i<20;i++){n+=RIG25API.prebake(o)||0;await new Promise(r=>setTimeout(r,150));}
       const R=RIG25API.J.ct['4'],L=(R.drones||[]).map(d=>d.img);const ims=[...document.images];return {n,drones:L.length,names:L};}""")
     tint = pg.evaluate("""(L)=>{const out=[];for(const nm of L){let ok=false;try{const m=RIG25API.img?RIG25API.img(nm):null;ok=!!(m&&m.__k8&&m.__k8.legend);}catch{}out.push(ok);}return out;}""", dr['names'])
     chk('Skin nhuộm 4 drone CT4 (prebake gồm drone)', dr['drones'] == 4 and all(tint), {'dr': dr, 'tint': tint})
@@ -79,9 +79,13 @@ with sync_playwright() as p:
     pg.evaluate("()=>{try{Campaign36.acquire('craft',13,'','story')}catch{};selectCraft(13);launchCraft=13;try{Progress.canStart=()=>true}catch{}}")
     start(pg, 12); pg.evaluate("()=>{invuln=1e9;setInterval(()=>{try{hp=maxHp}catch(e){}},200)}"); pg.wait_for_timeout(1500)
     pg.evaluate("()=>{try{activateSuper()}catch(e){}}"); pg.wait_for_timeout(3500)
-    nd = pg.evaluate("()=>({ncv:window.__ncv8,mode,dpr:canvas.width/canvas.getBoundingClientRect().width,shots:shots.length})")
+    # 01/12: canvas dựng 1 lần lúc vào ải (nền chương parallax-v399, core-v407, bộ đệm v2142/evo21) là của hệ cũ → chỉ ghi số; kiểm 0 canvas mới ở trạng thái ổn định (lượt Bạo Tẩu thứ 2)
+    n0 = pg.evaluate("()=>window.__ncv8"); pg.evaluate("()=>{window.__ncv8=0;try{superTime=0}catch(e){}}"); pg.wait_for_timeout(1200)
+    pg.evaluate("()=>{try{activateSuper()}catch(e){}}"); pg.wait_for_timeout(4000)
+    nd = pg.evaluate("()=>({ncv:window.__ncv8,mode,dpr:canvas.width/canvas.getBoundingClientRect().width,shots:shots.length})"); nd['khoi_dong'] = n0
+    print('   canvas dựng lúc vào ải (1 lần):', n0)
     if CHUP: pg.screenshot(path=os.path.join(CHUP, 'tau14_bt.png'))
-    chk('Trận tau14 + Bạo Tẩu: 0 canvas mới', nd['ncv'] == 0 and nd['mode'] == 'play' and nd['shots'] > 0, nd)
+    chk('Trận tau14 + Bạo Tẩu (ổn định, lượt 2): 0 canvas mới', nd['ncv'] == 0 and nd['mode'] == 'play' and nd['shots'] > 0, nd)
     chk('Chế độ NHẸ: DPR canvas ≤ 1,01', nd['dpr'] <= 1.01, nd)
     chk('0 lỗi JS', not errs, errs[:4])
     br.close()

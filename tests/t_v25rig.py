@@ -47,6 +47,7 @@ CAP = ROOT + '/claude_tools/ui_audit/cap_ui.py'; __file__ = CAP; _a = sys.argv; 
 os.makedirs('/tmp/t25rig', exist_ok=True)
 exec(open(CAP).read().split("with sync_playwright() as p:")[0]); sys.argv = _a
 PURE = r"""async()=>{const A=RIG25API;for(let k=0;k<80&&!A.ok();k++)await new Promise(r=>setTimeout(r,100));
+ /* 02/12: đo cơ cấu rig (cánh / tay / lắp ráp / số lệnh vẽ) không kèm lớp chữ ký CT8 (BO8API.ct8 — trống, tháp, tia /\ có kiểm riêng trong t_v26b) */const b8ct=window.BO8CT;window.BO8CT=false;
  const mk=()=>{const c=document.createElement('canvas');c.width=360;c.height=380;return [c,c.getContext('2d')];};
  const bb=(c)=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let x0=1e9,x1=-1,y0=1e9,y1=-1,n=0;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>40){n++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}return {w:x1-x0,h:y1-y0,y0,x0,n};};
  const diff=(a,b)=>{const p=a.getContext('2d').getImageData(0,0,360,380).data,q=b.getContext('2d').getImageData(0,0,360,380).data;let s=0;for(let k=3;k<p.length;k+=4)if(Math.abs(p[k]-q[k])>60)s++;return s;};
@@ -56,7 +57,7 @@ PURE = r"""async()=>{const A=RIG25API;for(let k=0;k<80&&!A.ok();k++)await new Pr
   A.shot(i);await new Promise(rr=>setTimeout(rr,30));const S0=performance.now();let cr=null;{const [c,g]=mk();A.drawCT(g,i,180,190,300,{t:0});cr=c;}
   const ta=r({t:0,only:'arm_r'}),tb=r({t:0,open:1,only:'arm_r'});
   out[i]={armLock:diff(ta,tb),idle:diff(c0,c1),bankW:bb(cb).w/bb(c0).w,openTop:bb(c0).y0-bb(co).y0,openW:bb(co).w-bb(c0).w,openDiff:diff(c0,co),asmN:bb(ca).n/bb(c0).n,n:c0.__n,nO:co.__n};}
- return out;}"""
+ window.BO8CT=b8ct;return out;}"""
 SNAP = r"""async()=>{const A=RIG25API;const sl=ms=>new Promise(r=>setTimeout(r,ms));const mk=w=>{const c=document.createElement('canvas');c.width=c.height=w;return [c,c.getContext('2d')];};const o={};
  for(let i=0;i<(window.NCT||7);i++){const [c,g]=mk(512);A.drawCT(g,i,256,256,512,{t:0,still:1});o['ct'+(i+1)]=c.toDataURL();}
  window.__rig25still=true;window.RIG25ZOOM=false;for(const id of ['u_anh','bang_gia','loi_duc','tinh_van']){const b={x:384,y:384,hp:1,max:1,phase:0,parts:[{x:200,y:384,hp:1},{x:568,y:384,hp:1}]},m={id};let [c,g]=mk(768);

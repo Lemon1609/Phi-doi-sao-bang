@@ -47,7 +47,17 @@ def apply_html(h, quick=False):
         assert (c == n) if n else c >= 1, (a[:90], c)
         h = h.replace(a, b)
     # số chiến cơ toàn cục, khai báo trước MỌI script (Workshop / Campaign36 dựng mảng theo nó lúc nạp)
-    i = h.find('<script'); h = h[:i] + '<script id="nc14-js">var NC14=14,NCT=8;</script>' + h[i:]
+    # 01/12 · tàu con Bộ #8 lên ngang vai (bo8.js đặt window.POD8Y khi mặc Tụ Lôi Vệ Tinh)
+    a = "pods[i].y+=(player.y+((window.V22!==false&&window.FORM22!==false)?(window.POD26===false?40:18):window.FORM122!==false?26:12)+"
+    if a in h:
+        h = h.replace(a, a[:-1] + "-(window.POD8Y||0)+", 1)
+    else:
+        print('  CANH BAO: khong thay cho dat tau con (POD8Y)')
+    # 01/12 · biên đáy riêng: EDGE110 ép mọi mép 26 → đuôi lửa / cung khiên tau14 bị cắt. Đáy = max(pilotEdge, 92). Tắt: window.EDGEB26=false, số: window.EDGEB26N
+    nb = h.count('H-pilotEdge()'); assert nb >= 5, nb
+    h = h.replace('H-pilotEdge()', 'H-pilotBot26()')
+    print('   H-pilotEdge() ->', nb)
+    i = h.find('<script'); h = h[:i] + '<script id="nc14-js">var NC14=14,NCT=8;function pilotBot26(){const e=pilotEdge();return window.EDGEB26===false?e:Math.max(e,window.EDGEB26N||92);}</script>' + h[i:]
     # vòng lặp cố định 13 chiến cơ → NC14 (trừ chỗ vẽ thiên thạch)
     h = h.replace(SKIP_LOOP, "fillStyle='#d49b70';for(let i=0;i<13;i+=1)")
     n1 = h.count('for(let i=0;i<13;i++)'); h = h.replace('for(let i=0;i<13;i++)', 'for(let i=0;i<NC14;i++)')

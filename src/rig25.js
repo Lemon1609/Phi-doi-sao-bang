@@ -48,7 +48,7 @@ function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;con
   const F=C.fit2||{k:R.fit.h/R.bb.h,ox:R.fit.cx-R.bb.cx*R.fit.h/R.bb.h,oy:R.fit.cy-R.bb.cy*R.fit.h/R.bb.h},s=H*F.k,S=cst(i),t=st.t,px=1/s;/* px màn → toạ độ lõi */
   {const n=T(),d=Math.min(.05,Math.max(0,n-(S.ls||n)));S.ls=n;if(d>0)stepCT(i,d);}/* lò xo tay / drone theo đồng hồ thật */
   const bank=clamp(st.bank||0,-1,1),flap=st.still?0:Math.sin(t*2.6+i)*4*D2R,bob=st.still?0:Math.sin(t*2.6+i+.6)*2*px;/* still: tư thế nghỉ đúng ảnh gốc (đối chiếu) */
-  const op=st.open||0,wRot=op*14*D2R,wSl=op*7*px,asm=st.asm;
+  const op=st.open||0,wRot=op*(R.wing&&R.wing.openDeg!=null?R.wing.openDeg:14)*D2R,/* 02/12: góc mở Bạo Tẩu riêng từng CT (CT8 −14: cánh dựng tay rest 8°, xoay + làm quặp vào) */wSl=op*7*px,asm=st.asm;
   const ccx=C.w/2;g.save();g.translate(cx-H/2+H*F.ox+ccx*s,cy-H/2+H*F.oy);g.scale(s*(1-.06*Math.abs(bank)),s);g.translate(-ccx,bob);
   let off=0,cA=1,cK=1;if(asm!=null){const u=asm;cA=ease(u/.3);cK=.6+.4*ease(u/.3);off=u>=.7?0:(1-ease(clamp((u-.3)/.4,0,1)))*140*px;}
   const sideAng=sd=>{/* sd=1 phải: nghiêng sang phải → cánh phải khép, cánh trái mở */const b=bank*sd;return flap+wRot-b*6*D2R;};
