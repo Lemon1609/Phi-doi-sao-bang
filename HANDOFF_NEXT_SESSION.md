@@ -70,7 +70,7 @@ Mọi mục trong yêu cầu bàn giao mà Claude không xác minh được đ�
 1. Dựng sạch + chạy `t_v26b.py` lần đầu + toàn bộ hồi quy + audit ×3.
 2. DPS: tau14 bia 15 Tím đo **644** (tàu 2 941, tàu 4 785–845) → đã nâng `DK 13` từ 0,9 lên **1,1** nhưng CHƯA đo lại. DPS Bộ #8 4/4 (mục tiêu +12..+16 %) CHƯA đo.
 3. Thang số viên tên lửa / tàu con theo bậc cho Bộ #8 thường + SSS (2→3→4, 3→4→5) CHƯA cài; storm_m / storm_s / 3 SSS hiện mượn cơ chế món cũ (thunder / rail / reactive, thunder_singularity / rail_disc / aegis_mirror) chỉ đổi màu.
-4. "Tụ Lôi Vệ Tinh bắn giáo sét, ngang vai"; "giáp sạc khi sượt đạn"; "giáp phát xung sét nhẹ" Bộ 4/4: CHƯA làm đúng đặc tả (đang dùng cơ chế chung V26A).
+4. "Tụ Lôi Vệ Tinh bắn giáo sét, ngang vai"; "giáp phát xung sét nhẹ" Bộ 4/4 ("giáp sạc khi sượt đạn" ĐÃ BỎ theo chủ dự án 01/12): CHƯA làm đúng đặc tả (đang dùng cơ chế chung V26A).
 5. CT 4/4: khóa 0,72 s vòng cyan/vàng, 2 tàu con nhập đầu cánh thành tháp thu lôi — hiện chỉ có tháp + tia vẽ trong chữ ký rig (bo8 `ct8`), chưa có hoạt cảnh tàu con bay nhập.
 6. Cánh Bạo Tẩu tau14 (`wing24 s13`) đã thêm nhưng CHƯA chụp kiểm. Tia trắng cột giữa khi Bạo Tẩu là hiệu ứng chung V24 (mọi tàu), không riêng tau14.
 7. Bách khoa / truyện / dải chọn tàu cho tau14 và CT8: CHƯA kiểm. Màn Hợp Thể công thức tau14 + tau2: CHƯA kiểm bằng giao diện.
@@ -82,7 +82,7 @@ Mọi mục trong yêu cầu bàn giao mà Claude không xác minh được đ�
 
 - Trước mắt: chốt sạch V2.6-B (T40 / T40b) → 1 APK tổng hợp đủ 8 Bộ để thử máy thật.
 - V2.7 (`v27-skin-feel`): Skin riêng 8 Bộ (nhánh Cơ bản + nhánh Chiến Thần/SSS, phụ kiện + `skinPalette` + hiệu ứng riêng; sửa laser tím CT6) + cảm giác tay (WebAudio theo combo / khóa khớp, rung Haptics Android có công tắc, xóa đạn hóa mưa tinh thể). Bỏ Graze sạc Bạo Tẩu / phá bộ phận boss chiến thuật.
-  - Lưu ý mâu thuẫn cần chủ dự án xác nhận: đặc tả V2.6-B ghi giáp Lôi Hạch "sạc khi sượt đạn" (graze), lộ trình V2.7 lại bỏ Graze.
+  - ĐÃ CHỐT (chủ dự án 01/12 22:22): **bỏ hẳn Graze** — Lôi Hạch Hộ Giáp KHÔNG sạc khi sượt đạn (bỏ khỏi đặc tả V2.6-B), không làm Graze ở bất kỳ phiên bản nào.
 - V2.8: Vô Tận Roguelite chọn 1/3 Thẻ, Boss Rush tính giờ theo 8 Bộ, Cổng Biến Số Cực Hạn, Radio Phi Công 1 dòng, Thành tựu mở Skin Bậc 1.
 - V2.9: Skin Bậc 3 Truyền Thuyết (linh kiện mới) + nền parallax 2 tầng "2 vách cao – rãnh sâu".
 
