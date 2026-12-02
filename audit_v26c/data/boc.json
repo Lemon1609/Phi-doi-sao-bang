@@ -1,0 +1,305 @@
+{
+ "VisualFX.draw": {
+  "n": 43,
+  "mods": {
+   "nc14-js": 1,
+   "enemies-v2": 1,
+   "enemyfx-v404": 1,
+   "core-v407": 1,
+   "ui-v407": 1,
+   "meta-v407": 1,
+   "armor69": 1,
+   "gear44": 1,
+   "play-v47": 1,
+   "evo-v55": 1,
+   "play-v63": 1,
+   "pilot67": 1,
+   "trade67": 2,
+   "hud68": 1,
+   "stone71": 1,
+   "ult72": 1,
+   "b75-js": 1,
+   "fair76-js": 1,
+   "v77-js": 1,
+   "fest78-js": 1,
+   "bk78-js": 1,
+   "bal86-js": 1,
+   "kn147": 1,
+   "nt148": 1,
+   "c76-js": 1,
+   "codex77-js": 1,
+   "o78-js": 1,
+   "fx16": 1,
+   "dan299-js": 1,
+   "l5309-js": 1,
+   "l7309-js": 1,
+   "l8309-js": 1,
+   "evo21-js": 1,
+   "vfx23-js": 1,
+   "vfx23b-js": 1,
+   "vfx23c-js": 1,
+   "v24c-js": 1,
+   "v24d-js": 1,
+   "rig25-js": 1,
+   "v24e-js": 1,
+   "v26a-js": 1,
+   "fx26b-js": 1
+  }
+ },
+ "Combat.factor": {
+  "n": 16,
+  "mods": {
+   "play-v63": 1,
+   "v66": 1,
+   "stone71": 1,
+   "ult72": 2,
+   "chip72": 1,
+   "bk78-js": 1,
+   "cloud78-js": 1,
+   "bal787-js": 1,
+   "title84-js": 1,
+   "core307-js": 1,
+   "l7309-js": 1,
+   "l8309-js": 1,
+   "q10309-js": 1,
+   "v22-js": 1,
+   "v26a-js": 1
+  }
+ },
+ "Combat.stats": {
+  "n": 12,
+  "mods": {
+   "pilot67": 1,
+   "adv69": 1,
+   "stone71": 1,
+   "ult72": 1,
+   "chip72": 1,
+   "ux90-js": 1,
+   "v114-js": 1,
+   "codex77-js": 1,
+   "l7309-js": 1,
+   "l8309-js": 1,
+   "v22-js": 1,
+   "v26a-js": 1
+  }
+ },
+ "Combat.reset": {
+  "n": 0,
+  "mods": {}
+ },
+ "damageBoss": {
+  "n": 8,
+  "mods": {
+   "core-v407": 1,
+   "v66": 1,
+   "pilot67": 1,
+   "bk78-js": 1,
+   "c76-js": 1,
+   "o78-js": 1,
+   "pskill307-js": 1,
+   "co309-js": 1
+  }
+ },
+ "kill": {
+  "n": 19,
+  "mods": {
+   "v32-polish": 1,
+   "sss-e3": 1,
+   "play-v63": 2,
+   "v66": 1,
+   "v67": 2,
+   "stone71": 1,
+   "ult72": 1,
+   "fair76-js": 1,
+   "v77-js": 1,
+   "fest78-js": 1,
+   "bk78-js": 1,
+   "nt148": 1,
+   "c76-js": 1,
+   "codex77-js": 1,
+   "fx16": 1,
+   "v209": 1,
+   "pskill307-js": 1
+  }
+ },
+ "Feedback31.damage": {
+  "n": 14,
+  "mods": {
+   "core-v407": 1,
+   "ss90-js": 1,
+   "bal86-js": 1,
+   "wing87-js": 1,
+   "ch10-js": 1,
+   "fx16": 1,
+   "core307-js": 1,
+   "l8309-js": 1,
+   "evo21-js": 1,
+   "v2142-js": 1,
+   "vfx23-js": 1,
+   "v24-js": 1,
+   "snd24-js": 1,
+   "v26a-js": 1
+  }
+ },
+ "Equipment25.hit": {
+  "n": 4,
+  "mods": {
+   "nt148": 1,
+   "tb307-js": 1,
+   "co309-js": 1,
+   "evo21-js": 1
+  }
+ },
+ "Equipment25.draw": {
+  "n": 10,
+  "mods": {
+   "gear44": 2,
+   "sss-e3": 1,
+   "sss87-js": 1,
+   "wing87-js": 1,
+   "tut90-js": 1,
+   "v93-js": 1,
+   "skill81-js": 1,
+   "gear81-js": 1,
+   "tb307-js": 1
+  }
+ },
+ "SuperGame.drawShip": {
+  "n": 1,
+  "mods": {
+   "v118-js": 1
+  }
+ },
+ "SSSGame.draw": {
+  "n": 4,
+  "mods": {
+   "rob309-js": 3,
+   "a10309-js": 1
+  }
+ },
+ "Fighters28.draw": {
+  "n": 5,
+  "mods": {
+   "evo-v55": 1,
+   "trade67": 1,
+   "fx16": 1,
+   "dan299-js": 1,
+   "dan307-js": 1
+  }
+ },
+ "EnemyFleet.drawEnemy": {
+  "n": 7,
+  "mods": {
+   "enemies-v2": 1,
+   "boss78-js": 1,
+   "c76-js": 1,
+   "fx16": 1,
+   "v192-js": 1,
+   "l5309-js": 1,
+   "clean23-js": 1
+  }
+ },
+ "Bosses28.drawBoss": {
+  "n": 1,
+  "mods": {
+   "l6309-js": 1
+  }
+ },
+ "Bosses28.drawBeam": {
+  "n": 1,
+  "mods": {
+   "l6309-js": 1
+  }
+ },
+ "addEnemy": {
+  "n": 6,
+  "mods": {
+   "v66": 2,
+   "v67": 1,
+   "bk78-js": 1,
+   "ch10-js": 1,
+   "c76-js": 1
+  }
+ },
+ "shot": {
+  "n": 5,
+  "mods": {
+   "sss-e3": 1,
+   "v66": 2,
+   "chip72": 1,
+   "core307-js": 1
+  }
+ },
+ "damage": {
+  "n": 16,
+  "mods": {
+   "evo-v55": 1,
+   "play-v63": 1,
+   "v66": 2,
+   "pilot67": 1,
+   "stone71": 1,
+   "ult72": 2,
+   "fair76-js": 1,
+   "bk78-js": 1,
+   "shield78-js": 1,
+   "shake78-js": 1,
+   "c76-js": 1,
+   "codex77-js": 1,
+   "fx16": 1,
+   "pskill307-js": 1
+  }
+ },
+ "Threat30.draw": {
+  "n": 3,
+  "mods": {
+   "enemyfx-v404": 1,
+   "art86-js": 1,
+   "fx16": 1
+  }
+ },
+ "Arsenal30.fire": {
+  "n": 6,
+  "mods": {
+   "shots-v2": 1,
+   "c76-js": 1,
+   "o78-js": 1,
+   "fx16": 1,
+   "dan307-js": 1,
+   "vfx23-js": 1
+  }
+ },
+ "Pickup51.draw": {
+  "n": 2,
+  "mods": {
+   "l5309-js": 1,
+   "vfx23-js": 1
+  }
+ },
+ "NEN194.draw": {
+  "n": 4,
+  "mods": {
+   "haz208": 1,
+   "tran307-js": 1,
+   "l7309-js": 1,
+   "vfx23-js": 1
+  }
+ },
+ "Render27.projectile": {
+  "n": 1,
+  "mods": {
+   "tran307-js": 1
+  }
+ },
+ "Progress.art": {
+  "n": 3,
+  "mods": {
+   "gear44": 1,
+   "g36": 1,
+   "evo15-js": 1
+  }
+ },
+ "Battle28.support": {
+  "n": 0,
+  "mods": {}
+ }
+}

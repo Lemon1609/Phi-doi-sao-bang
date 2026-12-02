@@ -1,0 +1,254 @@
+[
+[
+"enemies-v2",
+1,
+126.9,
+"'use strict'; // EnemyV2 — đạn địch dạng sprite dễ đọc, tia laser boss có cảnh báo rõ, vụ nổ nhiều lớp, // luồng đẩy động cơ địch và 3 kỹ năng boss mớ"
+],
+[
+"enemyfx-v404",
+1,
+0,
+"'use strict'; // V40.6.1 · Hiệu ứng đạn & kỹ năng địch kiểu game gốc (lớp phủ trên EnemyV2): // - Đạn: chớp nòng khi vừa bắn, vệt dư ảnh cho đạn nhanh"
+],
+[
+"core-v407",
+1,
+2.2,
+"'use strict'; // V40.7 · Lớp trận đấu mới (chỉ móc vào API sẵn có, không đổi dữ liệu lưu): // T1.1 Thức Tỉnh Siêu Chiến Cơ: slow-mo 0,5 s, dải cut-in "
+],
+[
+"ui-v407",
+1,
+0,
+"'use strict'; // V40.7 · Buồng lái (T2.1–T2.3): vòng hồi chiêu quạt quay trên nút, chế độ tay trái, cỡ nút, dải thông số gọn ở góc trên. // Cài đặt lư"
+],
+[
+"meta-v407",
+1,
+0,
+"'use strict'; // V40.7 · Meta endgame (T3.5–T3.8). Lưu ở 'saobang-meta-v407' (khóa mới, save cũ giữ nguyên). // T3.5 Cộng hưởng bộ trang bị: 3 món cùn"
+],
+[
+"armor69",
+1,
+0,
+"'use strict'; // V69-E · GIÁP = MÀNG MỎNG (người dùng 22/10: \"bỏ đồ họa giáp, chỉ giữ tính năng & thông số; trong game giáp chỉ là màng mỏng bao quanh"
+],
+[
+"gear44",
+1,
+0,
+"'use strict'; // V45 · (giáp SSS ×1,35 máu + khiên) · V44 · HỆ TRANG BỊ SSS (tranh + GEAR_FX của GPT V3/V4, duyệt ở bản giám định V6) // • Tên lửa / T"
+],
+[
+"play-v47",
+1,
+11.9,
+"'use strict'; // V47 · Thanh máu boss gọn trên đầu boss (thay bảng to ở đầu màn). // • Đọc boss.hp/boss.max như #bossbar cũ; số \"ống máu\" giữ nguyên ("
+],
+[
+"evo-v55",
+1,
+35.6,
+"'use strict'; // V55 · TIẾN HÓA NGOẠI HÌNH theo mốc cường hóa (thay Rank52). Chỉ đổi HÌNH ẢNH, không đổi sát thương / cân bằng. // 5 mức: 0 GỐC · 1 NG"
+],
+[
+"play-v63",
+1,
+0,
+"'use strict'; // V63 · Lối chơi: (1) dải thông báo lớn trong trận · (2) Sao theo mục tiêu · (3) gợi ý Graze/Bạo Tẩu · (4) Sao lưu nhanh ở Kho · (5) Th"
+],
+[
+"nc14-js",
+1,
+0,
+"var NC14=14,NCRAFT=NC14,NCT=8;function DT26C(x){x=+x||0;return x<0?0:Math.min(window.DTMAX26C||.0334,x);}function FXHOOK26C(fn,tag){const L=window.__F"
+],
+[
+"pilot67",
+1,
+0,
+"'use strict'; // V67 · PHI CÔNG & TIỀM NĂNG — số liệu Gemini (GEMINI_TRA_LOI_PHI_CONG_SKIN.md) + Claude thêm ĐỘI 1 CHÍNH + 3 PHỤ (học từ clip game tha"
+],
+[
+"trade67",
+2,
+0,
+"'use strict'; // V67 · TRẠM GIAO DỊCH = CHỢ ĐEN (A2) + KHO SKIN — số liệu Gemini, Claude chỉnh cho khớp ví tài nguyên đang có. // • Skin CHỈ đổi hình "
+],
+[
+"hud68",
+1,
+0,
+"'use strict'; // V68-A · Giao diện trận đấu gọn theo game gốc (người dùng gửi video, duyệt 21/10/2026): // (1) Thông báo trong trận → hàng đợi chữ nổi"
+],
+[
+"stone71",
+1,
+0,
+"'use strict'; // V71 · HỆ ĐÁ KHẢM (Đá-1) — thay hệ Ngọc. Thiết kế: Gemini (GEMINI_TRA_LOI_DA_V70.md), Claude hiệu chỉnh theo thang CP thật (tối đa ≈ 3"
+],
+[
+"ult72",
+1,
+0,
+"'use strict'; // V72a · VŨ KHÍ TỐI THƯỢNG — thiết kế GPT (THIET_KE_GPT_DA_AB_VKTT.md, Việc 2), Claude lập trình 22/10/2026. // • 4 vũ khí: Pháo Đài · "
+],
+[
+"b75-js",
+1,
+0,
+"'use strict'; // B75 · Boss cuối chương 2, 4, 5, 6, 7, 8, 9 — 3 pha theo REVIEW75.BOSS_SPECIFICATIONS (Gemini 23/10). // Ải: 40 (CH2), 80 (CH4), 100 ("
+],
+[
+"fair76-js",
+1,
+0,
+"'use strict'; // FAIR76 · ROADMAP76 (Gemini 23/10) — công bằng khi trúng đòn + nhịp thở trong ải. // • Đệm bom 180 ms: đạn chạm tàu → chờ 180 ms (vòng"
+],
+[
+"v77-js",
+1,
+12.3,
+"'use strict'; // V77 · theo V77_SPEC (Gemini 23/10): Huy chương liên hoàn, Mid-Boss chương 4–9, Xếp hạng B/A/S/S+ cuối ải, Xu Tinh Anh, Tiệm Danh Dự. "
+],
+[
+"fest78-js",
+1,
+0,
+"'use strict'; // FEST78 · Lễ hội theo lịch thật (giờ VN), không cần mạng. Mỗi lễ hội: // • Quà lễ hội mỗi ngày (20 💎 + 3.000 ◈) · bảng QUÀ có dòng lễ "
+],
+[
+"bk78-js",
+1,
+0,
+"'use strict'; // BK78 · V78 theo FEATURES_V78 (Gemini 24/10) — 2 tính năng Gemini chọn cho V78: // A) PHÁ VÂY (roguelite 12 chặng, 0 thể lực, không th"
+],
+[
+"bal86-js",
+1,
+11.0,
+"// V86 · GHÉP REVIEW85 CỦA GEMINI (cân bằng theo số đo thật V85) // G1 SHIP_BAL85: nhân sát thương đạn chính theo chiến cơ (gắn 1 lần lên mỗi viên đạn"
+],
+[
+"kn147",
+1,
+0,
+"// V147 · ĐỢT 1b · HIỆU ỨNG THẬT cho nội tại 12 món tên lửa / tàu con Bộ 01–06 (gọi từ GEAR_FX qua window.KN146API). // Mô phỏng GEAR_FX chạy trên các"
+],
+[
+"nt148",
+1,
+0,
+"// V148 · NỘI TẠI ĐỢT 2 · 21 món Bộ 07–13 theo src/ky_nang_39_chot.json (cấp 1→5 = spec.rank+1, nội suy tuyến tính) // Trước bản này Bộ 07–13 mượn hiệ"
+],
+[
+"c76-js",
+1,
+1.0,
+"'use strict'; // V76 · ĐỘ SÂU TRẬN ĐẤU (Gemini 23/10): GRAZE COMBO · 4 QUÁI TINH ANH CÓ ẤN TỐ · MẪU ĐẠN 3 PHA BOSS CHƯƠNG 1 & 3. // Chỉnh cho đúng gam"
+],
+[
+"codex77-js",
+1,
+1.5,
+"'use strict'; // V77 · TỦ ĐỒ GIÁM + BỘ CỘNG HƯỞNG SSS + DANH HIỆU BỘ SKIN (Gemini COLLECTION_RESONANCE_V77, 23/10). // Chỉnh cho đúng game: // • Game "
+],
+[
+"o78-js",
+1,
+0,
+"'use strict'; // V78 · BOSS VƯỢT HẠN (Gemini OVERLIMIT_BOSS_V78, 23/10). Nội dung cuối game, mở sau ải 90. // Chỉnh cho đúng thang số của game: // • M"
+],
+[
+"fx16",
+1,
+25.0,
+"'use strict'; // V74 · FX16 — hiệu ứng chiến đấu theo bảng của Gemini (Đợt 16, bước 1–3, chỉ bằng code). // Chỉ thay phần VẼ. Va chạm, hitbox, sát thư"
+],
+[
+"dan299-js",
+1,
+0,
+"window.DAN299_IMG={\"tau1_cau_lua\":[\"D\",3],\"tau1_cau_lua_bt\":[\"D\",3],\"tau3_khoi_bang\":[\"D\",2],\"tau3_manh_bang\":[\"D\",2],\"tau4_vuot\":[\"D\",2],\"tau4_vuot_b"
+],
+[
+"l5309-js",
+1,
+4.2,
+"'use strict'; // V309 Lượt 5 · vật phẩm rơi mới (8 tranh GPT), quái tinh anh nổi bật, nổ quái mới. // • Vật phẩm: ảnh nền PICKUP51 đã đổi sang src/dro"
+],
+[
+"l7309-js",
+1,
+0,
+"'use strict'; // V309 Lượt 7 · môi trường động (ENV7), bộ trang bị nhanh (LOAD7), Bách Khoa (CODEX7), nhiệm vụ mới gắn vào hệ q77 (QUEST7: cờ đọc tron"
+],
+[
+"l8309-js",
+1,
+0,
+"'use strict'; // V309 Lượt 8 · TRANG PHỤC 4 HẠNG (SKIN8) — nâng cấp ngay trên Tủ skin cũ (Skin69.open mở màn mới; nút \"SKIN CHIẾN CƠ (MÀU THÂN)\" vẫn m"
+],
+[
+"evo21-js",
+1,
+0.3,
+"'use strict'; // V2.1 Đợt 1 · TIẾN HÓA CƠ CHẾ & HIỆU ỨNG THEO BẬC (chủ dự án 23/11). Tắt toàn bộ: window.EVO21=false (đặt trước khi trang tải hoặc bất"
+],
+[
+"vfx23-js",
+1,
+1.9,
+"window.VFX23_IMG={\"fx_hit_spark\":\"D\",\"orb_crystal\":\"D\",\"orb_heal\":\"D\",\"orb_power_p\":\"D\",\"orb_shield\":\"D\"};'use strict'; // V2.2.3 · VFX đợt 1 (chủ dự "
+],
+[
+"vfx23b-js",
+1,
+0,
+"'use strict'; // V2.2.3 · VFX đợt 2 (chủ dự án 25/11). Tắt toàn bộ: window.VFX23B=false (đặt trước khi trang tải). Cánh sống nằm ở rig23.js (window.CA"
+],
+[
+"vfx23c-js",
+1,
+0,
+"'use strict'; // V2.2.3 · VFX đợt 3 (chủ dự án 25/11). Tắt toàn bộ: window.VFX23C=false (đặt trước khi trang tải) // 1) Khiên tổ ong: 1 sprite 128×128"
+],
+[
+"v24c-js",
+1,
+1.0,
+"'use strict'; // V2.4-C · XUNG KÍCH SIÊU TỐC · CẢNH BÁO LASER DỌC ⚠ · LÕI TRẮNG ĐẠN BOSS · NGHI THỨC LẬT RƯƠNG // 0 đổi thời lượng / sát thương Xung K"
+],
+[
+"v24d-js",
+1,
+11.0,
+"'use strict'; // V2.4-D · TRANG BỊ & HIỆU ỨNG (chỉ hình + tiếng, 0 đổi sát thương / hitbox / kinh tế / tỉ lệ rơi / điểm Vô tận) // Ảnh: window.V24D_IM"
+],
+[
+"rig25-js",
+1,
+0,
+"// V2.5-Rig · MechaRig2D — khớp động cơ khí 2D cho 7 Chiến Thần (robot) + 10 boss boss82 + vi chuyển động chiến cơ / tàu con. // CHỈ HÌNH: không đổi s"
+],
+[
+"v24e-js",
+1,
+3.0,
+"'use strict'; // V2.4-E · HỢP THỂ · CHỮ KÝ 7 CHIẾN THẦN · CUT-IN · CẢNH BÁO CHIẾN TRƯỜNG · NGHI THỨC TIẾN HÓA // CHỈ HÌNH: 0 đổi DPS / hitbox / kinh t"
+],
+[
+"v26a-js",
+1,
+46.1,
+"'use strict'; // V2.6-A · HỆ THỐNG BỘ 4 MÓN (7 Bộ · 2 tầng Bộ Thường / Bộ Chiến Thần) + phản hồi trúng đạn + HUD trận + thẻ Bộ trong Kho. // Dữ liệu: "
+],
+[
+"fx26b-js",
+1,
+23.0,
+"// V2.6-A · cảm giác bắn + chiều sâu: chớp đầu nòng 2 khung · lửa đuôi giãn theo hướng kéo · bóng đổ chiến cơ / boss · 18–25 hạt tiền cảnh // Mọi spri"
+]
+]

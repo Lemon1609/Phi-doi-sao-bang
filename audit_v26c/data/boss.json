@@ -1,0 +1,53 @@
+{
+ "vao_boss_khong_bam": {
+  "wall": 10.121099999999627,
+  "game": 8.166666666666721,
+  "age": 5.166666666666654,
+  "y": 149.3791666666666,
+  "dlgFrames": 0,
+  "dlgFirst": null,
+  "entered": true
+ },
+ "vao_boss_bo_qua": {
+  "wall": 10.002400000000373,
+  "game": 8.216666666666733,
+  "age": 5.2166666666666535,
+  "y": 149.838125,
+  "dlgFrames": 0,
+  "dlgFirst": null,
+  "entered": true
+ },
+ "nhip_ban_craft0": {
+  "game_s": 6.01,
+  "per_s": {
+   "chinh": 61.94
+  }
+ },
+ "nhip_ban_craft13": {
+  "game_s": 6.01,
+  "per_s": {
+   "chinh": 23.98
+  }
+ },
+ "nhip_ban_craft4": {
+  "game_s": 6,
+  "per_s": {
+   "chinh": 107.1
+  }
+ },
+ "bat_4_ct8_robot": {
+  "entered": true
+ },
+ "bat_4_ct3_robot": {
+  "entered": true
+ },
+ "vfx_laser_boss": {
+  "entered": true
+ },
+ "vfx_hit_boss": {
+  "entered": true
+ },
+ "vfx_hit_boss_t13": {
+  "entered": true
+ }
+}

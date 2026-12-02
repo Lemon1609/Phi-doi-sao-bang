@@ -1,0 +1,602 @@
+[
+ {
+  "g": "A",
+  "name": "Sảnh chính",
+  "mod": "lob222 · l9b309 (#hdr9, .ck9) · lb68 · sanh307/b11307 · hangar-v41",
+  "file": "A_00.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "A",
+  "name": "Sảnh · bấm CHIẾN ĐẤU (mở thẳng Bản đồ)",
+  "mod": "l9b309 #cd9 / q10309 (mở Bản đồ)",
+  "file": "A_01.png",
+  "log": [
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "A",
+  "name": "Tiếp tế Vô Tận (VÔ TẬN)",
+  "mod": "l11309 EP11",
+  "file": "A_02.png",
+  "log": [
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "A",
+  "name": "Chọn Chương / Ải · Thường",
+  "mod": "fix22 · map222 · q10309 cs10 (chòm sao)",
+  "file": "A_03.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "A",
+  "name": "Chọn Ải · Anh Hùng",
+  "mod": "l11309 HERO11",
+  "file": "A_04.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "A",
+  "name": "Thẻ chọn ải",
+  "mod": "cs10p · l12309 .cm-sheet",
+  "file": "A_05.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "A",
+  "name": "Càn quét nhanh",
+  "mod": "q10309 .qs10",
+  "file": "A_06.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "B",
+  "name": "Kho đồ",
+  "mod": "l9b309 stg9 · l9309 · kho307 · v26a dải Bộ · v2142",
+  "file": "B_07.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "B",
+  "name": "Chọn Chiến cơ (ô tàu)",
+  "mod": "v2142 Pick42 #p42 (CT + thường)",
+  "file": "B_08.png",
+  "log": [
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "B",
+  "name": "Chọn Giáp",
+  "mod": "v2142 Pick42 (SSS + thường, KHỚP BỘ)",
+  "file": "B_09.png",
+  "log": [
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "B",
+  "name": "Chọn Tên lửa",
+  "mod": "v2142 Pick42",
+  "file": "B_10.png",
+  "log": [
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "B",
+  "name": "Chọn Tàu con",
+  "mod": "v2142 Pick42",
+  "file": "B_11.png",
+  "log": [
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "B",
+  "name": "Bảng trọn Bộ (MẶC NHANH)",
+  "mod": "v26a V26A.panel #set26",
+  "file": "B_12.png",
+  "log": [
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "B",
+  "name": "Túi đồ · Trang bị · Tất cả",
+  "mod": "kho307 bag · u2v23",
+  "file": "B_13.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "B",
+  "name": "Túi đồ · Chiến cơ (CT + thường)",
+  "mod": "kho307 kf=craft · ctRows",
+  "file": "B_14.png",
+  "log": [
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "B",
+  "name": "Túi đồ · Giáp",
+  "mod": "kho307 kf=armor · sssRows",
+  "file": "B_15.png",
+  "log": [
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "B",
+  "name": "Túi đồ · Tên lửa",
+  "mod": "kho307 kf=missiles",
+  "file": "B_16.png",
+  "log": [
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "B",
+  "name": "Túi đồ · Tàu con",
+  "mod": "kho307 kf=sidearm",
+  "file": "B_17.png",
+  "log": [
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "B",
+  "name": "Túi đồ · lọc Khớp Bộ",
+  "mod": "kho307 sf · v26a.setOf",
+  "file": "B_18.png",
+  "log": [
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "B",
+  "name": "Túi đồ · Tài nguyên",
+  "mod": "kho307 tab=res",
+  "file": "B_19.png",
+  "log": [
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "B",
+  "name": "Cải tạo (Hợp thành)",
+  "mod": "kho307 bag(\"cai\")",
+  "file": "B_20.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "B",
+  "name": "Cải tạo · Tách / Hoàn nguyên",
+  "mod": "kho307 tab=mel",
+  "file": "B_21.png",
+  "log": [
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "B",
+  "name": "Cường hóa · Nâng cấp",
+  "mod": "nc307 (mode up)",
+  "file": "B_22.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "B",
+  "name": "Cường hóa · Tiến bậc",
+  "mod": "nc307 (mode adv) · evo82",
+  "file": "B_23.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "B",
+  "name": "Cường hóa · Ép Xung",
+  "mod": "oc17 tab ÉP XUNG",
+  "file": "B_24.png",
+  "log": [
+   "ÉP XUNG"
+  ],
+  "errs": []
+ },
+ {
+  "g": "B",
+  "name": "Kho bản sao (Evo82)",
+  "mod": "evo82",
+  "file": "B_25.png",
+  "log": [
+   "KHO BẢN SAO"
+  ],
+  "errs": []
+ },
+ {
+  "g": "B",
+  "name": "Trang phục (Skin)",
+  "mod": "l8309 SKIN8",
+  "file": "B_26.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "C",
+  "name": "Đá khảm",
+  "mod": "stone71 · nt16 tab",
+  "file": "C_27.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "C",
+  "name": "Đá Nội Tại",
+  "mod": "nt16",
+  "file": "C_28.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "C",
+  "name": "Xưởng Hợp Thể (Chiến Thần)",
+  "mod": "v197 HT197 · hop309 · rig25 htFrame · sss307",
+  "file": "C_29.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "C",
+  "name": "Xưởng SSS (trang bị)",
+  "mod": "gear45 Gear44.open · evo21 sssIcon",
+  "file": "C_30.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "C",
+  "name": "Vũ Khí Tối Thượng (VKTT)",
+  "mod": "ult72 · vk24 · u4v23 · vktt307",
+  "file": "C_31.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "C",
+  "name": "VKTT · Mô-đun (save quản trị chưa chọn VKTT → vẫn màn chọn)",
+  "mod": "chip72 · u4v23",
+  "file": "C_32.png",
+  "log": [
+   false
+  ],
+  "errs": []
+ },
+ {
+  "g": "C",
+  "name": "Phi công (đội)",
+  "mod": "pilot67 · l11309 PL11 (.pl11)",
+  "file": "C_33.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "C",
+  "name": "Phi công · Cây tiềm năng",
+  "mod": "pilot67 .pl67",
+  "file": "C_34.png",
+  "log": [
+   "CÂY TIỀM NĂNG"
+  ],
+  "errs": []
+ },
+ {
+  "g": "C",
+  "name": "Lõi phi công",
+  "mod": "core307",
+  "file": "C_35.png",
+  "log": [
+   "CÂY TIỀM NĂNG",
+   false
+  ],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Nhiệm vụ · Ngày",
+  "mod": "q77 · l9309 hub9 (mis)",
+  "file": "D_36.png",
+  "log": [
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Nhiệm vụ · Tuần",
+  "mod": "q77 tab tuần",
+  "file": "D_37.png",
+  "log": [
+   true,
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Chiến Lệnh mùa giải",
+  "mod": "s77 · l11309 .sl11",
+  "file": "D_38.png",
+  "log": [
+   true,
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Phúc lợi · Điểm danh",
+  "mod": "l14309 Login14 · tranh307",
+  "file": "D_39.png",
+  "log": [
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Phúc lợi · Quà",
+  "mod": "nav74 page gifts / meta40",
+  "file": "D_40.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Phúc lợi · Quỹ Tiến Trình",
+  "mod": "q10309 quy10",
+  "file": "D_41.png",
+  "log": [
+   true,
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Thành tựu",
+  "mod": "l14309 ACH14",
+  "file": "D_42.png",
+  "log": [
+   true,
+   "THÀNH TỰU"
+  ],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Bộ sưu tập · Trang phục",
+  "mod": "l9309 hub9 (bst)",
+  "file": "D_43.png",
+  "log": [
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Bộ sưu tập · Cốt truyện",
+  "mod": "story80 journal",
+  "file": "D_44.png",
+  "log": [
+   true,
+   "CỐT TRUYỆN"
+  ],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Bách khoa (Đồ Giám)",
+  "mod": "l7309 CODEX7 · v24 DG24",
+  "file": "D_45.png",
+  "log": [
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Cửa hàng · Mở rương",
+  "mod": "l9309 hub9 shop · chest74 · l14309",
+  "file": "D_46.png",
+  "log": [
+   true,
+   "MỞ RƯƠNG"
+  ],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Cửa hàng · Vòng quay",
+  "mod": "wheel (nav74) · b11307",
+  "file": "D_47.png",
+  "log": [
+   true,
+   "VÒNG QUAY"
+  ],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Cửa hàng · Chợ Đen",
+  "mod": "trade67 · b2307",
+  "file": "D_48.png",
+  "log": [
+   true,
+   "CHỢ ĐEN"
+  ],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Tiệm Skin",
+  "mod": "skin69 / nav74 skinshop",
+  "file": "D_49.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Tiệm Danh Dự",
+  "mod": "v77",
+  "file": "D_50.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Tháp Boss",
+  "mod": "meta40 #m40",
+  "file": "D_51.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Thử thách (trang)",
+  "mod": "nav74 page challenge",
+  "file": "D_52.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Viễn chinh",
+  "mod": "expedition (nav74)",
+  "file": "D_53.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Khe Nứt Hư Không",
+  "mod": "rift307",
+  "file": "D_54.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Phó bản Vật liệu Hợp Thể",
+  "mod": "hop309 F.hopmat",
+  "file": "D_55.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Phó bản (Tiếp tế / Vàng)",
+  "mod": "dungeons · ui307b",
+  "file": "D_56.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "D",
+  "name": "Thám hiểm Tinh tế / Thẻ Kỳ Cựu",
+  "mod": "u3v23",
+  "file": "D_57.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "E",
+  "name": "Cài đặt · HỆ THỐNG (lưới)",
+  "mod": "set307 / gfx66 st66 · l6309 ĐIỀU KHIỂN · opt15",
+  "file": "E_58.png",
+  "log": [
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "E",
+  "name": "Cài đặt · Hình ảnh / Âm thanh",
+  "mod": "gfx66 .st66",
+  "file": "E_59.png",
+  "log": [
+   true,
+   "HÌNH ẢNH"
+  ],
+  "errs": []
+ },
+ {
+  "g": "E",
+  "name": "Trong trận · đợt thường",
+  "mod": "core loop · hud26b · vfx/pkc26",
+  "file": "E_60.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "E",
+  "name": "Tạm dừng",
+  "mod": "pause · l12309 .pz12",
+  "file": "E_61.png",
+  "log": [
+   true
+  ],
+  "errs": []
+ },
+ {
+  "g": "E",
+  "name": "Kết quả · Chiến thắng",
+  "mod": "pkb25 · kq307 · end22",
+  "file": "E_62.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "E",
+  "name": "Hồi sinh",
+  "mod": "revive393 · kq307",
+  "file": "E_63.png",
+  "log": [],
+  "errs": []
+ },
+ {
+  "g": "E",
+  "name": "Kết quả · Thất bại",
+  "mod": "p25 FAIL25 · fx68",
+  "file": "E_64.png",
+  "log": [
+   true
+  ],
+  "errs": []
+ }
+]

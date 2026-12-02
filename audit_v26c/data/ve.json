@@ -1,0 +1,649 @@
+{
+ "dot_thuong_bt": {
+  "frames": 21,
+  "mods": {
+   "pkc26-js": {
+    "drawImage": 84,
+    "_inVFX": 0
+   },
+   "tran307-js": {
+    "fillRect": 21,
+    "_inVFX": 0
+   },
+   "v2142-js": {
+    "drawImage": 1157,
+    "_inVFX": 713
+   },
+   "vfx23-js": {
+    "lineTo": 350,
+    "_inVFX": 40,
+    "stroke": 350,
+    "drawImage": 40
+   },
+   "parallax-v399": {
+    "fillRect": 26,
+    "_inVFX": 0
+   },
+   "core-v407": {
+    "createRadialGradient": 1,
+    "_inVFX": 46,
+    "fillRect": 1,
+    "drawImage": 36,
+    "arc": 21,
+    "stroke": 23,
+    "lineTo": 2
+   },
+   "(không id)": {
+    "fillRect": 1939,
+    "_inVFX": 3126,
+    "arc": 63,
+    "stroke": 42,
+    "drawImage": 7522,
+    "fill": 42
+   },
+   "tb309-js": {
+    "arc": 126,
+    "_inVFX": 0,
+    "stroke": 126,
+    "drawImage": 84
+   },
+   "plume22-js": {
+    "drawImage": 42,
+    "_inVFX": 0
+   },
+   "evo21-led-js": {
+    "drawImage": 84,
+    "_inVFX": 0
+   },
+   "sss-e3": {
+    "createLinearGradient": 42,
+    "_inVFX": 0,
+    "fillRect": 84
+   },
+   "fx16": {
+    "drawImage": 2226,
+    "_inVFX": 524,
+    "lineTo": 262,
+    "stroke": 262
+   },
+   "enemies-v2": {
+    "drawImage": 336,
+    "_inVFX": 2665,
+    "lineTo": 1168,
+    "stroke": 1168
+   },
+   "foes-v2": {
+    "drawImage": 124,
+    "_inVFX": 0
+   },
+   "v24-js": {
+    "drawImage": 141,
+    "_inVFX": 141
+   },
+   "codex77-js": {
+    "fillRect": 21,
+    "_inVFX": 28,
+    "fillText": 7
+   },
+   "perf88-js": {
+    "drawImage": 21,
+    "_inVFX": 21
+   },
+   "v24c-js": {
+    "stroke": 21,
+    "_inVFX": 21
+   },
+   "v24d-js": {
+    "drawImage": 219,
+    "_inVFX": 219
+   },
+   "v26a-js": {
+    "drawImage": 41,
+    "_inVFX": 969,
+    "lineTo": 696,
+    "stroke": 232
+   },
+   "fx26b-js": {
+    "drawImage": 462,
+    "_inVFX": 462
+   },
+   "rig25-js": {
+    "drawImage": 1927,
+    "_inVFX": 0
+   },
+   "hop4309-js": {
+    "createRadialGradient": 21,
+    "_inVFX": 0,
+    "fillRect": 21,
+    "arc": 607,
+    "stroke": 420,
+    "fill": 187
+   },
+   "superforms-v2": {
+    "lineTo": 24,
+    "_inVFX": 0,
+    "stroke": 24
+   },
+   "vfx23c-js": {
+    "arc": 126,
+    "_inVFX": 0,
+    "stroke": 126,
+    "drawImage": 42,
+    "lineTo": 504,
+    "fill": 84
+   },
+   "v115-js": {
+    "arc": 10,
+    "_inVFX": 20,
+    "fill": 10
+   },
+   "l5309-js": {
+    "drawImage": 88,
+    "_inVFX": 88
+   },
+   "v192-js": {
+    "arc": 434,
+    "_inVFX": 0,
+    "fill": 434
+   },
+   "sss-v40": {
+    "drawImage": 18,
+    "_inVFX": 0,
+    "lineTo": 336,
+    "stroke": 21
+   },
+   "pka24-js": {
+    "drawImage": 350,
+    "_inVFX": 0
+   },
+   "v77-js": {
+    "fillRect": 7,
+    "_inVFX": 259,
+    "lineTo": 196,
+    "fill": 28,
+    "stroke": 28
+   },
+   "v102-js": {
+    "fillText": 16,
+    "_inVFX": 20,
+    "strokeText": 4
+   },
+   "pickup-v51": {
+    "drawImage": 3,
+    "_inVFX": 0
+   }
+  },
+  "vfx_chain": [
+   "enemies-v2",
+   "enemyfx-v404",
+   "core-v407",
+   "ui-v407",
+   "meta-v407",
+   "armor69",
+   "gear44",
+   "play-v47",
+   "evo-v55",
+   "play-v63",
+   "nc14-js",
+   "pilot67",
+   "trade67",
+   "trade67",
+   "hud68",
+   "stone71",
+   "ult72",
+   "b75-js",
+   "fair76-js",
+   "v77-js",
+   "fest78-js",
+   "bk78-js",
+   "bal86-js",
+   "kn147",
+   "nt148",
+   "c76-js",
+   "codex77-js",
+   "o78-js",
+   "fx16",
+   "dan299-js",
+   "l5309-js",
+   "l7309-js",
+   "l8309-js",
+   "evo21-js",
+   "vfx23-js",
+   "vfx23b-js",
+   "vfx23c-js",
+   "v24c-js",
+   "v24d-js",
+   "rig25-js",
+   "v24e-js",
+   "v26a-js",
+   "fx26b-js"
+  ]
+ },
+ "boss": {
+  "frames": 44,
+  "mods": {
+   "pkc26-js": {
+    "drawImage": 190,
+    "_inVFX": 0
+   },
+   "tran307-js": {
+    "fillRect": 44,
+    "_inVFX": 0
+   },
+   "v2142-js": {
+    "drawImage": 1942,
+    "_inVFX": 42
+   },
+   "parallax-v399": {
+    "fillRect": 1092,
+    "_inVFX": 0
+   },
+   "(không id)": {
+    "fillRect": 4004,
+    "_inVFX": 0,
+    "arc": 132,
+    "stroke": 132,
+    "lineTo": 352,
+    "fillText": 12,
+    "drawImage": 88,
+    "fill": 88
+   },
+   "tb309-js": {
+    "arc": 324,
+    "_inVFX": 0,
+    "stroke": 3178,
+    "drawImage": 520,
+    "lineTo": 1457,
+    "fill": 60
+   },
+   "plume22-js": {
+    "drawImage": 88,
+    "_inVFX": 0
+   },
+   "evo21-led-js": {
+    "drawImage": 520,
+    "_inVFX": 0
+   },
+   "gear-fx-v3": {
+    "drawImage": 252,
+    "_inVFX": 0
+   },
+   "evo21-js": {
+    "drawImage": 350,
+    "_inVFX": 6
+   },
+   "fx309-js": {
+    "drawImage": 44,
+    "_inVFX": 192,
+    "lineTo": 196,
+    "stroke": 246
+   },
+   "sss-e3": {
+    "drawImage": 28,
+    "_inVFX": 0,
+    "lineTo": 217,
+    "stroke": 38,
+    "fill": 16
+   },
+   "fx26b-js": {
+    "drawImage": 1056,
+    "_inVFX": 1012
+   },
+   "rig25-js": {
+    "drawImage": 3839,
+    "_inVFX": 0
+   },
+   "core-v407": {
+    "arc": 44,
+    "_inVFX": 88,
+    "stroke": 44
+   },
+   "play-v47": {
+    "fill": 88,
+    "_inVFX": 488,
+    "stroke": 88,
+    "fillRect": 220,
+    "createLinearGradient": 44,
+    "strokeText": 24,
+    "fillText": 24
+   },
+   "perf88-js": {
+    "drawImage": 220,
+    "_inVFX": 220
+   },
+   "evo-v55": {
+    "drawImage": 1157,
+    "_inVFX": 1157
+   },
+   "bal86-js": {
+    "lineTo": 352,
+    "_inVFX": 484,
+    "stroke": 132
+   },
+   "c76-js": {
+    "strokeText": 12,
+    "_inVFX": 24,
+    "fillText": 12
+   },
+   "codex77-js": {
+    "fillRect": 44,
+    "_inVFX": 56,
+    "fillText": 12
+   },
+   "v24c-js": {
+    "stroke": 44,
+    "_inVFX": 44
+   },
+   "v24d-js": {
+    "drawImage": 44,
+    "_inVFX": 44
+   },
+   "l5309-js": {
+    "drawImage": 42,
+    "_inVFX": 0
+   },
+   "pickup-v51": {
+    "drawImage": 44,
+    "_inVFX": 0
+   },
+   "vfx23c-js": {
+    "arc": 264,
+    "_inVFX": 0,
+    "stroke": 264,
+    "drawImage": 88,
+    "lineTo": 1056,
+    "fill": 176
+   },
+   "vfx23-js": {
+    "drawImage": 7,
+    "_inVFX": 7
+   },
+   "v102-js": {
+    "strokeText": 96,
+    "_inVFX": 224,
+    "fillText": 128
+   }
+  },
+  "vfx_chain": [
+   "enemies-v2",
+   "enemyfx-v404",
+   "core-v407",
+   "ui-v407",
+   "meta-v407",
+   "armor69",
+   "gear44",
+   "play-v47",
+   "evo-v55",
+   "play-v63",
+   "nc14-js",
+   "pilot67",
+   "trade67",
+   "trade67",
+   "hud68",
+   "stone71",
+   "ult72",
+   "b75-js",
+   "fair76-js",
+   "v77-js",
+   "fest78-js",
+   "bk78-js",
+   "bal86-js",
+   "kn147",
+   "nt148",
+   "c76-js",
+   "codex77-js",
+   "o78-js",
+   "fx16",
+   "dan299-js",
+   "l5309-js",
+   "l7309-js",
+   "l8309-js",
+   "evo21-js",
+   "vfx23-js",
+   "vfx23b-js",
+   "vfx23c-js",
+   "v24c-js",
+   "v24d-js",
+   "rig25-js",
+   "v24e-js",
+   "v26a-js",
+   "fx26b-js"
+  ]
+ },
+ "ct_robot_boss": {
+  "frames": 27,
+  "mods": {
+   "pkc26-js": {
+    "drawImage": 134,
+    "_inVFX": 0
+   },
+   "tran307-js": {
+    "fillRect": 27,
+    "_inVFX": 0
+   },
+   "v2142-js": {
+    "drawImage": 1038,
+    "_inVFX": 270
+   },
+   "vfx23-js": {
+    "lineTo": 516,
+    "_inVFX": 18,
+    "stroke": 516,
+    "drawImage": 18
+   },
+   "parallax-v399": {
+    "fillRect": 156,
+    "_inVFX": 0
+   },
+   "core-v407": {
+    "createRadialGradient": 6,
+    "_inVFX": 54,
+    "fillRect": 6,
+    "drawImage": 216,
+    "arc": 27,
+    "stroke": 27
+   },
+   "(không id)": {
+    "fillRect": 2457,
+    "_inVFX": 0,
+    "arc": 81,
+    "stroke": 81,
+    "drawImage": 576,
+    "lineTo": 216,
+    "fillText": 13,
+    "fill": 54
+   },
+   "tb309-js": {
+    "arc": 215,
+    "_inVFX": 0,
+    "stroke": 3057,
+    "drawImage": 451,
+    "lineTo": 1447,
+    "fill": 52
+   },
+   "plume22-js": {
+    "drawImage": 54,
+    "_inVFX": 0
+   },
+   "evo21-led-js": {
+    "drawImage": 542,
+    "_inVFX": 0
+   },
+   "gear-fx-v3": {
+    "drawImage": 593,
+    "_inVFX": 0
+   },
+   "evo21-js": {
+    "drawImage": 349,
+    "_inVFX": 7
+   },
+   "fx309-js": {
+    "drawImage": 36,
+    "_inVFX": 256,
+    "lineTo": 304,
+    "stroke": 392
+   },
+   "sss-e3": {
+    "lineTo": 218,
+    "_inVFX": 0,
+    "stroke": 82,
+    "createLinearGradient": 34,
+    "fillRect": 68,
+    "fill": 14,
+    "drawImage": 14
+   },
+   "l11309-js": {
+    "lineTo": 988,
+    "_inVFX": 0,
+    "stroke": 340,
+    "fill": 216
+   },
+   "fx26b-js": {
+    "drawImage": 621,
+    "_inVFX": 594
+   },
+   "rig25-js": {
+    "drawImage": 4160,
+    "_inVFX": 0
+   },
+   "play-v47": {
+    "fill": 54,
+    "_inVFX": 322,
+    "stroke": 54,
+    "fillRect": 135,
+    "createLinearGradient": 27,
+    "strokeText": 26,
+    "fillText": 26
+   },
+   "perf88-js": {
+    "drawImage": 135,
+    "_inVFX": 135
+   },
+   "evo-v55": {
+    "drawImage": 961,
+    "_inVFX": 961
+   },
+   "v24-js": {
+    "drawImage": 54,
+    "_inVFX": 54
+   },
+   "bal86-js": {
+    "lineTo": 216,
+    "_inVFX": 297,
+    "stroke": 81
+   },
+   "c76-js": {
+    "strokeText": 13,
+    "_inVFX": 26,
+    "fillText": 13
+   },
+   "codex77-js": {
+    "fillRect": 27,
+    "_inVFX": 40,
+    "fillText": 13
+   },
+   "v24c-js": {
+    "stroke": 27,
+    "_inVFX": 27
+   },
+   "v24d-js": {
+    "drawImage": 297,
+    "_inVFX": 297
+   },
+   "v24e-js": {
+    "drawImage": 81,
+    "_inVFX": 81
+   },
+   "l5309-js": {
+    "drawImage": 6,
+    "_inVFX": 0
+   },
+   "pickup-v51": {
+    "drawImage": 27,
+    "_inVFX": 0
+   },
+   "hop4309-js": {
+    "createRadialGradient": 27,
+    "_inVFX": 0,
+    "fillRect": 27,
+    "arc": 723,
+    "stroke": 540,
+    "fill": 183
+   },
+   "sss-v40": {
+    "lineTo": 672,
+    "_inVFX": 0,
+    "stroke": 42
+   },
+   "armor69": {
+    "createRadialGradient": 27,
+    "_inVFX": 0,
+    "ellipse": 27,
+    "fill": 189,
+    "arc": 162
+   },
+   "vfx23c-js": {
+    "arc": 162,
+    "_inVFX": 0,
+    "stroke": 162,
+    "drawImage": 54,
+    "lineTo": 648,
+    "fill": 108
+   },
+   "superforms-v2": {
+    "lineTo": 36,
+    "_inVFX": 0
+   },
+   "v102-js": {
+    "strokeText": 42,
+    "_inVFX": 98,
+    "fillText": 56
+   }
+  },
+  "vfx_chain": [
+   "enemies-v2",
+   "enemyfx-v404",
+   "core-v407",
+   "ui-v407",
+   "meta-v407",
+   "armor69",
+   "gear44",
+   "play-v47",
+   "evo-v55",
+   "play-v63",
+   "nc14-js",
+   "pilot67",
+   "trade67",
+   "trade67",
+   "hud68",
+   "stone71",
+   "ult72",
+   "b75-js",
+   "fair76-js",
+   "v77-js",
+   "fest78-js",
+   "bk78-js",
+   "bal86-js",
+   "kn147",
+   "nt148",
+   "c76-js",
+   "codex77-js",
+   "o78-js",
+   "fx16",
+   "dan299-js",
+   "l5309-js",
+   "l7309-js",
+   "l8309-js",
+   "evo21-js",
+   "vfx23-js",
+   "vfx23b-js",
+   "vfx23c-js",
+   "v24c-js",
+   "v24d-js",
+   "rig25-js",
+   "v24e-js",
+   "v26a-js",
+   "fx26b-js"
+  ]
+ }
+}
