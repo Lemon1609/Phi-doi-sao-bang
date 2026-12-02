@@ -4,7 +4,7 @@ import sys, json
 from PIL import Image, ImageDraw, ImageFont
 T, S, JO, JN, OUT = sys.argv[1:6]
 F = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'; FR = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
-ft = ImageFont.truetype(F, 40); fh = ImageFont.truetype(F, 24); fs = ImageFont.truetype(FR, 20); fb = ImageFont.truetype(F, 20)
+ft = ImageFont.truetype(F, 30); fh = ImageFont.truetype(F, 24); fs = ImageFont.truetype(FR, 20); fb = ImageFont.truetype(F, 20)
 CW, CH = 300, 650
 def shot(d, n, crop=None):
     try: im = Image.open('%s/%s.png' % (d, n)).convert('RGB')
@@ -18,7 +18,7 @@ cols = [  # (tiêu đề, thư mục, ảnh, crop)
     ('Bảng CHỌN GIÁP', [('TRƯỚC', T, 'pick_armor'), ('SAU', S, 'pick_armor')]),
 ]
 cols2 = [
-    ('Mới: CHỌN CHIẾN CƠ', [('SAU', S, 'pick_ship')]), ('Túi đồ: CT + SSS + nhãn Bộ', [('SAU', S, 'tui')]), ('Bảng trọn Bộ 2 tầng', [('SAU', S, 'bo_panel')]),
+    ('Mới: CHỌN CHIẾN CƠ', [('SAU', S, 'pick_ship')]), ('Túi: CT + SSS + Bộ', [('SAU', S, 'tui')]), ('Bảng trọn Bộ', [('SAU', S, 'bo_panel')]),
     ('HUD boss · cảnh báo', [('TRƯỚC', T, 'hud_warn'), ('SAU', S, 'hud_warn')]),
 ]
 cols3 = [('HUD boss · đang đánh', [('TRƯỚC', T, 'hud_boss'), ('SAU', S, 'hud_boss')]), ('CT6 biến hình +0,3 s', [('TRƯỚC', T, 'ct6_300'), ('SAU', S, 'ct6_300')]), ('CT6 +0,5 s', [('TRƯỚC', T, 'ct6_500'), ('SAU', S, 'ct6_500')])]
@@ -51,12 +51,12 @@ lines = [
 tw = max(r.width for r in R); th = 64 + 36 + len(lines) * 34 + 20
 tab = Image.new('RGB', (tw, th), (10, 16, 30)); d = ImageDraw.Draw(tab)
 d.text((10, 8), 'SỐ ĐO (đo tự động bằng Playwright, máy không GPU — thời gian khung không đại diện điện thoại)', font=fh, fill=(255, 213, 106))
-xs = [10, 760, 1180, 1880]
+xs = [10, 620, 930, 1650]
 for i, h in enumerate(['Chỉ số', 'TRƯỚC (8e252be)', 'SAU (V2.6-C)', 'Mục tiêu']): d.text((xs[i], 52), h, font=fb, fill=(159, 192, 218))
 for j, l in enumerate(lines):
     y = 86 + j * 34
     for i, v in enumerate(l): d.text((xs[i], y), str(v), font=fs, fill=(255, 255, 255) if i != 2 else (110, 255, 180))
-head = Image.new('RGB', (tw, 70), (6, 10, 22)); ImageDraw.Draw(head).text((12, 12), 'T41 · V2.6-C ỔN ĐỊNH TOÀN DIỆN — Hợp Thể · Kho hợp nhất · 8 Bộ · HUD boss 3 tầng · 60 FPS', font=ft, fill=(255, 255, 255))
+head = Image.new('RGB', (tw, 70), (6, 10, 22)); ImageDraw.Draw(head).text((12, 12), 'T41 · V2.6-C ỔN ĐỊNH TOÀN DIỆN — Hợp Thể · Kho hợp nhất · 8 Bộ · HUD boss 3 tầng · 60 FPS (bản dựng sạch)', font=ft, fill=(255, 255, 255))
 H_ = head.height + sum(r.height for r in R) + tab.height
 out = Image.new('RGB', (tw, H_), (6, 10, 22)); y = 0
 for b in [head] + R + [tab]: out.paste(b, (0, y)); y += b.height
