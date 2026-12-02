@@ -99,11 +99,11 @@
   const fc=FC(),C=tint('fx_fusion_circle',fc?fc[0]:TEAL),X=tint('fx_fusion_cross',fc?fc[1]:TEAL),SW=tint('fx_mecha_shockwave',fc?fc[0]:TEAL),DM=(fc&&SP.domes&&SP.domes[fc[0]])||SP.dome;
   if(u<.72){const v=clamp(u/.68,0,1),vv=v*v;/* 2 vệt chiến cơ hội tụ (nhanh dần) + pháp trận xoay */add(g,.95*(u<.06?u/.06:1));
    for(const sd of [-1,1]){const sx=x+sd*Wd*.5*(1-vv),sy=y+150*(1-vv);spr(g,SP.streak,sx,sy,40,Math.atan2(x-sx,-(y-sy))||sd*.6);}
-   add(g,.8*Math.min(1,u/.2));spr(g,C,x,y,300+40*v,u*3.2);cnt('htc');}
+   /* V2.6-C: pháp trận / chữ thập / sóng / vòm gọn + trong suốt (α ≤ 0,30), vòm 0,30 W (trước 0,55 W ≈ 60 % màn, lòng tối che robot) */add(g,.3*Math.min(1,u/.2));spr(g,C,x,y,220+30*v,u*3.2);cnt('htc');}
   else{const w=u-.72;
-   if(w<.3){add(g,1-w/.3);spr(g,X,x,y,80+300*ease(w/.3),.12*w);}
-   if(w<.45){const v=ease(w/.45);add(g,.95*(1-v));spr(g,SW,x,y,120+(lt?420:520)*v);}
-   if(w<.7){const v=ease(w/.3),R=Wd*.55*v,a=w<.4?1:1-(w-.4)/.3;add(g,.9*a);g.drawImage(DM,x-R,y-R,R*2,R*2);cnt('dome');}}}
+   if(w<.3){add(g,.3*(1-w/.3));spr(g,X,x,y,80+180*ease(w/.3),.12*w);}
+   if(w<.45){const v=ease(w/.45);add(g,.3*(1-v));spr(g,SW,x,y,120+(lt?240:300)*v);}
+   if(w<.7){const v=ease(w/.3),R=Wd*.30*v,a=w<.4?1:1-(w-.4)/.3;add(g,.3*a);g.drawImage(DM,x-R,y-R,R*2,R*2);cnt('dome');}}}
  function drawDis(g,x,y,u){/* giải thể 0,45 s: vòng sáng co về chiến cơ */const v=u/.45,fc=FC(),C=tint('fx_fusion_circle',fc?fc[0]:TEAL);add(g,.9*(1-v*.7));spr(g,C,x,y,170-145*ease(v),-u*6);cnt('dis');}
  function drawSig(g,i,x,y,t,u){/* chữ ký Bạo Tẩu 7 Chiến Thần (sau khi khóa khớp) */const lt=lite(),c=CTC[i],a0=Math.min(1,(u-.72)/.25);if(a0<=0)return;cnt('sig'+i);
   if(i===0){/* CT1: vệt xoáy hồng ôm ngoài sải cánh */const n=lt?2:3;g.lineCap='round';for(let k=0;k<n;k++){const a=t*4.2+k*TAU/n;add(g,.9*a0);g.strokeStyle=c;g.lineWidth=11;g.beginPath();g.ellipse(x,y-10,236,108,0,a,a+1.4);g.stroke();
@@ -142,11 +142,11 @@
   if(T26){/* 1 dòng: ⚠ CẢNH BÁO · tên boss — tự thu chữ cho vừa bề ngang */const nm=S.bwName||(S.bwName=bossName())||'';let t1='⚠ CẢNH BÁO'+(nm?' · '+nm:'')+' ⚠',fs=Math.min(19,Math.round(bh*.56));g.font="900 "+fs+"px 'Be Vietnam Pro',Neo,sans-serif";while(fs>11&&g.measureText(t1).width>Wd-80){fs--;g.font="900 "+fs+"px 'Be Vietnam Pro',Neo,sans-serif";}if(g.measureText(t1).width>Wd-80)t1='⚠ CẢNH BÁO NGUY HIỂM ⚠';g.lineWidth=4;g.strokeStyle='#2a0006';g.strokeText(t1,xin+Wd/2,y0+bh/2+1);g.fillStyle='#fff1d6';g.fillText(t1,xin+Wd/2,y0+bh/2+1);g.restore();cnt('bwf');return;}
   g.font="900 22px 'Be Vietnam Pro',Neo,sans-serif";g.lineWidth=5;g.strokeStyle='#2a0006';g.strokeText('⚠ CẢNH BÁO NGUY HIỂM ⚠',xin+Wd/2,y0+30);g.fillStyle='#fff1d6';g.fillText('⚠ CẢNH BÁO NGUY HIỂM ⚠',xin+Wd/2,y0+30);
   const sub=[S.bwName||(S.bwName=bossName()),bossLv()].filter(Boolean).join(' · ');if(sub){g.font="800 13px 'Be Vietnam Pro',Neo,sans-serif";g.lineWidth=4;g.strokeText(sub,xin+Wd/2,y0+55);g.fillStyle='#ffd24d';g.fillText(sub,xin+Wd/2,y0+55);}g.restore();cnt('bwf');}
- function drawFx(g){const n=T();S.fx=S.fx.filter(q=>{const u=n-q.t;
+ function drawFx(g){/* V2.6-C: nhãn combo / BẠO TẨU… số đổi liên tục → maxWidth 999 để vẽ thẳng (không tạo canvas đệm chữ mới trong trận) */const n=T();S.fx=S.fx.filter(q=>{const u=n-q.t;
    if(q.k==='lvx'){if(u>.35)return false;let x=0,y=0;try{x=player.x;y=player.y;}catch{}add(g,1-u/.35);spr(g,im('fx_fusion_cross'),x,y-10,30+70*ease(u/.35),.2);return true;}
    if(q.k==='eult'){if(u>.6)return false;let x=0,y=0;try{x=player.x;y=player.y;}catch{}if(u<.3){add(g,1-u/.3);spr(g,tint('fx_fusion_cross',q.col),x,y-20,60+200*ease(u/.3),.1);}add(g,.9*(1-u/.6));spr(g,tint('fx_mecha_shockwave',q.col),x,y-20,80+360*ease(u/.6));return true;}
    if(q.k==='cmb'){if(u>.55)return false;const s=u<.1?.5+.85*(u/.1):1.35-.35*Math.min(1,(u-.1)/.14),a=u<.3?1:1-(u-.3)/.25;g.save();g.globalCompositeOperation='source-over';g.globalAlpha=a;g.translate(q.x,q.y-u*26);g.scale(s,s);
-    const tx=window.TXT102;window.TXT102=false;/* V102 chặn chữ '×N' trong trận → tạm mở khi vẽ nhãn combo (như play47) */try{g.textAlign='center';g.textBaseline='middle';g.font="900 31px 'Be Vietnam Pro',Neo,sans-serif";g.lineJoin='round';g.lineWidth=8;g.strokeStyle='#1a0a00';g.strokeText(q.txt,0,0);g.lineWidth=3;g.strokeStyle='#ff7a1a';g.strokeText(q.txt,0,0);g.fillStyle='#ffe04a';g.fillText(q.txt,0,0);}finally{window.TXT102=tx;}g.restore();return true;}
+    const tx=window.TXT102;window.TXT102=false;/* V102 chặn chữ '×N' trong trận → tạm mở khi vẽ nhãn combo (như play47) */try{g.textAlign='center';g.textBaseline='middle';g.font="900 31px 'Be Vietnam Pro',Neo,sans-serif";g.lineJoin='round';g.lineWidth=8;g.strokeStyle='#1a0a00';g.strokeText(q.txt,0,0,999);g.lineWidth=3;g.strokeStyle='#ff7a1a';g.strokeText(q.txt,0,0,999);g.fillStyle='#ffe04a';g.fillText(q.txt,0,0,999);}finally{window.TXT102=tx;}g.restore();return true;}
    return false;});}
  function draw(){if(!on()||!shown()||typeof ctx==='undefined')return;const g=ctx;let px=0,py=0;try{px=player.x;py=player.y;}catch{}const Wd=typeof W!=='undefined'?W:480,n=T();
   if(play())poll();if(!READY)return;g.save();

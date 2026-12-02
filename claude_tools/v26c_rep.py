@@ -6,6 +6,9 @@
 #     bước 1 %, nền / màu ống chỉ ghi khi đổi ống. Vệt trắng trễ dùng transition transform.
 import sys
 PAIRS = [
+ # nút kỹ năng robot: bản gốc ghi textContent rồi innerHTML MỖI KHUNG (2 lần ghi đè nhau) + --ready số thực → chỉ ghi khi đổi, --ready bước 2 %
+ ("b.textContent=robotCooldown>0?'HỒI '+Math.ceil(robotCooldown)+'s':'✦ KÍCH HOẠT / E';b.innerHTML='✦<small style=\"display:block;font-size:7px\">'+(robotCooldown>0?Math.ceil(robotCooldown)+'s':'KỸ NĂNG')+'</small>';b.style.setProperty('--ready',((1-robotCooldown/(activeRobot.skill.cd/BALANCE.allyStats))*100)+'%');}",
+  "{const h26='✦<small style=\"display:block;font-size:7px\">'+(robotCooldown>0?Math.ceil(robotCooldown)+'s':'KỸ NĂNG')+'</small>';if(b.__h26!==h26){b.__h26=h26;b.innerHTML=h26;}const rd26=Math.max(0,Math.round((1-robotCooldown/(activeRobot.skill.cd/BALANCE.allyStats))*50)*2)+'%';if(b.__r26!==rd26){b.__r26=rd26;b.style.setProperty('--ready',rd26);}}}", 1),
  ("if(mode==='play')accumulator393=Math.min(accumulator393+frameDtC,STEP393*4);",
   "if(mode==='play')accumulator393=Math.min(accumulator393+frameDtC,STEP393*(window.DT26C===false?4:2));", 1),
  ("while(mode==='play'&&steps<4&&accumulator393+1e-9>=STEP393){",
@@ -13,14 +16,14 @@ PAIRS = [
  ("function bossBar(){if(!bb)return;const b=boss;if(!b){lastBoss=null;return;}",
   "function bossBar(){if(!bb)return;const b=boss;if(!b){lastBoss=null;return;}{const n26=performance.now();if(b===lastBoss&&n26-(bb.t26||0)<300)return;bb.t26=n26;}/* V2.6-C: ≤ 3,3 Hz (vệt trắng + transition làm mượt) */", 1),
  ("key=left+'|'+Math.round(inTube*200)+'|'+wings+'|'+b.phase;if(key===lastKey)return;lastKey=key;\n  bb.back.style.cssText='width:100%;background:'+nxt;bb.fill.style.cssText='width:'+(inTube*100).toFixed(1)+'%;background:linear-gradient(180deg,#ffffff66,'+col+' 45%,'+col+')';bb.trail.style.width=(inTube*100).toFixed(1)+'%';",
-  "key=left+'|'+Math.round(inTube*100)+'|'+wings+'|'+b.phase;if(key===lastKey)return;lastKey=key;\n  const ck=col+'|'+nxt;if(bb.ck!==ck){bb.ck=ck;bb.back.style.background=nxt;bb.fill.style.background='linear-gradient(180deg,#ffffff66,'+col+' 45%,'+col+')';}bb.el.querySelector('.bb-tube').style.setProperty('--bb',String(Math.round(inTube*100)/100));/* V2.6-C: 1 biến CSS → fill + vệt trắng cùng scaleX (1 lần ghi, không reflow) */", 1),
- # #bossfill (ống cũ, đã display:none) bị ghi width mỗi khung → chỉ ghi khi đổi ≥ 1 %
+  "key=left+'|'+Math.round(inTube*100)+'|'+wings+'|'+b.phase;if(key===lastKey)return;lastKey=key;\n  {const css='--bb:'+(Math.round(inTube*100)/100)+';--bbc:'+col+';--bbn:'+nxt;const tb=bb.tb26||(bb.tb26=bb.el.querySelector('.bb-tube'));if(tb.__c26!==css){tb.__c26=css;tb.style.cssText=css;}}/* V2.6-C: 1 lần ghi cssText (tỉ lệ + màu ống hiện tại / ống kế) — fill + vệt trắng scaleX, nền / màu qua biến CSS */", 1),
+ # #bossfill (ống cũ, đã display:none) bị ghi width mỗi khung → không ghi khi đang ẩn; nếu hiện thì bước 5 %
  ("if(boss)$('bossfill').style.width=Math.max(0,boss.hp/boss.max*100)+'%';}",
-  "if(boss){const v=Math.max(0,Math.round(boss.hp/boss.max*20)*5)+'%',e=$('bossfill');if(e.__w26!==v){e.__w26=v;e.style.width=v;}}}", 1),
+  "if(boss){const e=$('bossfill');if(e.__hid26===undefined)e.__hid26=getComputedStyle(e).display==='none';if(!e.__hid26){const v=Math.max(0,Math.round(boss.hp/boss.max*20)*5)+'%';if(e.__w26!==v){e.__w26=v;e.style.width=v;}}}}", 1),
  (".bb-trail{background:#fff;opacity:.75;transition:width .45s ease-out}",
   ".bb-trail{background:#fff;opacity:.75;transition:transform .45s ease-out}", 1),
  (".bb-tube i{position:absolute;inset:0 auto 0 0;display:block}",
-  ".bb-tube i{position:absolute;inset:0 auto 0 0;display:block;width:100%;transform-origin:0 50%}.bb-tube>i:nth-child(2),.bb-tube>i:nth-child(3){transform:scaleX(var(--bb,1))}.bb-tube>i:nth-child(3){transition:transform .2s linear}", 1),
+  ".bb-tube i{position:absolute;inset:0 auto 0 0;display:block;width:100%;transform-origin:0 50%}.bb-tube>i:nth-child(1){background:var(--bbn,#0a0f1c)}.bb-tube>i:nth-child(2),.bb-tube>i:nth-child(3){transform:scaleX(var(--bb,1))}.bb-tube>i:nth-child(3){background:linear-gradient(180deg,#ffffff66,var(--bbc,#ff777c) 45%,var(--bbc,#ff777c))}", 1),
  # thanh thời gian Bạo Tẩu cũ (#super-buff-fill, đã ẩn): ghi width mỗi khung → bước 10 %
  ("$('super-buff-fill').style.width=Math.min(100,superTime/(Rank36.grade()==='SS'?9:6)*100)+'%'",
   "(()=>{const v=Math.round(Math.min(100,superTime/(Rank36.grade()==='SS'?9:6)*100)/10)*10+'%',e=$('super-buff-fill');if(e.__w26!==v){e.__w26=v;e.style.width=v;}})()", 1),

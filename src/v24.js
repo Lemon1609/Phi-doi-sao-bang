@@ -90,7 +90,7 @@
   const u=(t-st.ring)/.25;if(u>=0&&u<1){const R=24+150*(1-Math.pow(1-u,2.2));g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.9*(1-u);g.drawImage(ringSpr(st.ringC),px-R,py-R,R*2,R*2);g.restore();}
   const v=(t-st.ring)/.9;if(v>=0&&v<1&&window.V24TXT===true)/* chữ BẠO TẨU! đã có băng cam sẵn của game → mặc định không vẽ thêm */{const s=v<.18?.6+.55*Math.sin(v/.18*Math.PI/2):1.15-.15*Math.min(1,(v-.18)/.3),a=v<.7?1:1-(v-.7)/.3,im=txtSpr(),w=im.width*.62*s,h=im.height*.62*s;
    g.save();g.globalAlpha=a;g.drawImage(im,px-w/2,py-118-h/2-v*14,w,h);g.restore();}}
- function hookVFX(){try{if(typeof VisualFX==='undefined'||VisualFX.__v24)return;const od=VisualFX.draw;VisualFX.draw=function(){const r=od.apply(this,arguments);try{overlay();}catch{}return r;};VisualFX.__v24=1;}catch{}}
+ function hookVFX(){try{if(typeof VisualFX==='undefined'||VisualFX.__v24)return;FXHOOK26C(()=>{overlay();},'v241');/* V2.6-C: lớp bọc chung */VisualFX.__v24=1;}catch{}}
  // ================= B) HỎA LỰC · HIT-FEEDBACK · SÂN KHẤU BOSS (chỉ hình) =================
  const fxOn=()=>window.V24FX!==false;
  const playing=()=>{try{return mode==='play';}catch{return false;}};
@@ -190,7 +190,7 @@
   if(!pi){pi=document.createElement('img');pi.id='rv24p';pi.alt='';const h=document.getElementById('ovtitle')||ov.firstElementChild;if(h&&h.parentNode)h.parentNode.insertBefore(pi,h);else ov.appendChild(pi);}
   if(pi.getAttribute('src')!==src)pi.src=src;pi.hidden=false;}catch{}}
  setInterval(()=>{if(fxOn())revive24();},200);
- function hookVFXB(){try{if(typeof VisualFX==='undefined'||VisualFX.__v24b)return;const od=VisualFX.draw;VisualFX.draw=function(){const r=od.apply(this,arguments);try{drawB();}catch{}return r;};VisualFX.__v24b=1;}catch{}}
+ function hookVFXB(){try{if(typeof VisualFX==='undefined'||VisualFX.__v24b)return;FXHOOK26C(()=>{drawB();},'v242');/* V2.6-C: lớp bọc chung */VisualFX.__v24b=1;}catch{}}
  // ================= C) V2.4-A2 · ĐẠN 6 BẬC · CHỮ KÝ BẠO TẨU 13 TÀU · SÂN KHẤU ĐỒ GIÁM (chỉ hình) =================
  const a2On=()=>window.V24A2!==false;
  const TK=['thuong','luc','lam','tim','tim5','ss'],TL=['THƯỜNG','LỤC','LAM','TÍM','TÍM+5','SS · MAX'];
@@ -257,7 +257,7 @@
   try{ghost.hist.unshift([player.x,player.y]);if(ghost.hist.length>8)ghost.hist.length=8;}catch{}
   tierShots(ctx,id,L,t,{x:player.x,y:player.y-46});
   if(superLeft()>0){let pods=[];try{pods=Battle28.support()||[];}catch{}sig(ctx,id,{x:player.x,y:player.y,t,dt,shots:L,enemies:typeof enemies!=='undefined'?enemies:[],pods,W,H,S:110});}}
- function hookVFXC(){try{if(typeof VisualFX==='undefined'||VisualFX.__v24c)return;const od=VisualFX.draw;VisualFX.draw=function(){const r=od.apply(this,arguments);try{drawC();}catch{}return r;};VisualFX.__v24c=1;}catch{}}
+ function hookVFXC(){try{if(typeof VisualFX==='undefined'||VisualFX.__v24c)return;FXHOOK26C(()=>{drawC();},'v243');/* V2.6-C: lớp bọc chung */VisualFX.__v24c=1;}catch{}}
  // ---------- dựng sẵn toàn bộ sprite NGOÀI trận (0 canvas mới trong trận) ----------
  function prewarm(){try{if(mode==='play')return false;}catch{}const cols=new Set(['#ffffff','#fff1b0','#7fe8ff','#ff4a6a','#ffb347','#ff6a1f','#bdefff','#67d7ff','#5be35b','#ff9f45','#9c7bff','#ffd36a','#c084fc']);
   for(let i=0;i<NCRAFT;i++){cols.add(pcol(i));const c=WING_CONFIG_BY_ID.ship[i];if(c)cols.add(c.podColor);}for(let i=0;i<(window.NCT||7);i++){const c=WING_CONFIG_BY_ID.robot[i];if(c)cols.add(c.podColor);}

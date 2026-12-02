@@ -17,13 +17,13 @@
  function scale(f,on){if(!ON())return 1;let b=0;try{b=f.bloom();}catch{}const t=now();
   if(on&&!st.on)st.tOn=t;st.on=!!on;
   const KR=window.KR23||KR0;let k=KF*(1-b)+KR*b;if(b>.5)k*=1.015+.015*Math.sin(t*2.4);
-  const ta=t-st.tOn;if(on&&ta>=.15&&ta<.6)k*=1+.17*(1-eob((ta-.15)/.3));
+  const ta=t-st.tOn;if(on&&ta>=.15&&ta<.6&&!(window.RIG25!==false&&window.RIG25CT!==false&&!!window.RIG25API))k*=1+.17*(1-eob((ta-.15)/.3));/* V2.6-C: rig25 (MechaRig2D) tự lắp ráp → bỏ vọt 1,17× chồng lên (từng làm thân robot co/giật) */
   return k;}
  function col(i){try{return SSS_MODELS[i].color||'#c084fc';}catch{return '#c084fc';}}
  function nameOf(i){try{return SSS_MODELS[i].name;}catch{return '';}}
  function back(i,sp,t){const c=ctx,x=player.x,y=player.y,C=col(i),ta=t-st.tOn;
   // tối nền + tia hút vào tâm (pha tụ)
-  if(sp&&ta>=0&&ta<.28){const q=ta<.15?ta/.15:1-(ta-.15)/.13;c.save();c.fillStyle='rgba(0,0,0,'+(.45*q)+')';c.fillRect(-40,-40,(typeof W!=='undefined'?W:480)+80,(typeof H!=='undefined'?H:900)+80);
+  if(sp&&ta>=0&&ta<.28&&!(window.RIG25!==false&&window.RIG25CT!==false&&!!window.RIG25API)){/* V2.6-C: tối nền 0,45 toàn màn chỉ còn khi không có rig25 (đã có pháp trận v24e) */const q=ta<.15?ta/.15:1-(ta-.15)/.13;c.save();c.fillStyle='rgba(0,0,0,'+(.45*q)+')';c.fillRect(-40,-40,(typeof W!=='undefined'?W:480)+80,(typeof H!=='undefined'?H:900)+80);
    if(ta<.15){c.globalCompositeOperation='lighter';c.strokeStyle=rgba(C,.75);c.lineWidth=2;for(let k=0;k<12;k++){const a=k/12*6.283+t*2,r0=180*(1-q)+30,r1=r0+70*(1-q)+20;c.beginPath();c.moveTo(x+Math.cos(a)*r1,y+Math.sin(a)*r1);c.lineTo(x+Math.cos(a)*r0,y+Math.sin(a)*r0);c.stroke();}}c.restore();}
   // hào quang xoay sau lưng robot
   if(sp&&ta>.15){const R=78,a0=t*.8;c.save();c.globalCompositeOperation='lighter';const g=c.createRadialGradient(x,y-10,R*.2,x,y-10,R*1.15);g.addColorStop(0,rgba(C,.18));g.addColorStop(1,rgba(C,0));c.fillStyle=g;c.fillRect(x-R*1.2,y-10-R*1.2,R*2.4,R*2.4);

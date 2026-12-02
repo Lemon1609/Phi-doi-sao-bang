@@ -32,7 +32,7 @@ const Rob309=(()=>{
   parts=parts.filter(p=>{p.y+=p.vy*dt;p.a-=dt*.8;if(p.a<=0)return false;g.globalAlpha=p.a;g.fillStyle='#ffe9a8';g.beginPath();g.arc(p.x,p.y,p.r,0,TAU);g.fill();return true;});g.restore();}
  function drawFx(g,dt){if(!fx.length)return;g.save();g.globalCompositeOperation='lighter';
   fx=fx.filter(f=>{f.t+=dt;const x=player.x,y=player.y;
-   if(f.k==='in'){if(f.t<0)return true;if(f.t>.6)return false;const u=f.t/.6;
+   if(f.k==='in'){if(f.t<0)return true;if(f.t>.6)return false;if((window.RIG25!==false&&window.RIG25CT!==false&&!!window.RIG25API)&&window.V24E!==false&&window.HT24E!==false)return false;/* V2.6-C: vòng xung kích trùng với sóng Hợp Thể v24e → chỉ giữ 1 luồng (luật bất tử / xóa đạn vẫn chạy ở onTransform) */const u=f.t/.6;
     if(u<.35){const v=u/.35,r=65-50*v;g.globalAlpha=.5+.4*v;g.strokeStyle=f.c;g.lineWidth=3;g.beginPath();g.arc(x,y,r,0,TAU);g.stroke();}
     else{const v=(u-.35)/.65,r=(15+145*v)*(f.big?2.6:1);g.globalAlpha=.9*(1-v);g.strokeStyle='#ffffff';g.lineWidth=4*(1-v)+1;g.beginPath();g.arc(x,y,r,0,TAU);g.stroke();
      g.strokeStyle=f.c;g.lineWidth=2;for(let k=0;k<16;k++){const a=k*TAU/16+.2;g.beginPath();g.moveTo(x+Math.cos(a)*r*.35,y+Math.sin(a)*r*.35);g.lineTo(x+Math.cos(a)*r*1.05,y+Math.sin(a)*r*1.05);g.stroke();}

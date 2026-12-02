@@ -75,7 +75,7 @@ const Skin69=(()=>{
   const T117=window.SHOT117&&SHOT117.on;let CAP=140;if(T117){if(SHOT117.boss())return;let nm=0;for(const s of shots)if(!s.dead&&s.art28!=null&&!s.gearKind&&++nm>16)return;CAP=24;}
   const L=e>=5?30:e>=4?24:e>=3?19:14,A=T117?.28:e>=4?.5:.38;ctx.save();ctx.globalCompositeOperation='source-over';ctx.lineCap='round';let n=0;
   for(const s of shots){if(s.dead||s.ray28||!s.color)continue;const vx=s.vx||0,vy=s.vy||-600,v=Math.hypot(vx,vy)||1;ctx.globalAlpha=A;ctx.strokeStyle=s.color;ctx.lineWidth=e>=4?3:2;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.x-vx/v*L,s.y-vy/v*L);ctx.stroke();if(++n>CAP)break;}ctx.restore();}
- try{const vd=VisualFX.draw;VisualFX.draw=function(){const r=vd.apply(this,arguments);try{trails();}catch{}return r;};}catch{}
+ try{FXHOOK26C(()=>{trails();},'skin691');/* V2.6-C: lớp bọc chung */}catch{}
 
  // ---------- ĐẠN theo bậc đột phá (theo video game gốc: thân tàu giữ màu, ĐẠN đổi màu rõ theo bậc, bậc cao nhất vàng kim) ----------
  //  thang màu theo loại đạn (art id 0–9) = [hue +1/+2, hue +3/+4, hue +5]; độ dày đạn +4%/bậc; Bạo Tẩu có hào quang màu bậc, +5 thêm cánh sáng vàng.
@@ -98,7 +98,7 @@ const Skin69=(()=>{
   const rot=q?0:time*1.6;ctx.strokeStyle=`hsla(${hue},100%,72%,.55)`;ctx.lineWidth=2;for(let k=0;k<n;k++){const a=rot+k*Math.PI*2/n,r1=R*.7,r2=R*(1.05+.25*Math.sin(time*6+k));ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r1,y+Math.sin(a)*r1);ctx.lineTo(x+Math.cos(a)*r2,y+Math.sin(a)*r2);ctx.stroke();}
   if(e>=5){ctx.fillStyle=`hsla(${hue},100%,62%,.32)`;for(const sd of [-1,1]){ctx.beginPath();ctx.moveTo(x+sd*14,y+6);ctx.quadraticCurveTo(x+sd*92,y-70,x+sd*58,y-120);ctx.quadraticCurveTo(x+sd*70,y-40,x+sd*14,y+18);ctx.closePath();ctx.fill();}}
   ctx.restore();}
- try{const vd2=VisualFX.draw;VisualFX.draw=function(){const r=vd2.apply(this,arguments);try{aura();}catch{}return r;};}catch{}
+ try{FXHOOK26C(()=>{aura();},'skin692');/* V2.6-C: lớp bọc chung */}catch{}
  // ---------- nguồn skin ----------
  function giveShard(id,n){const k=byId(id);if(!k||S.own[id])return;S.sh[id]=(S.sh[id]|0)+n;if(k.shards&&S.sh[id]>=k.shards){S.own[id]=1;S.sh[id]=0;try{toast('✦ MỞ SKIN '+k.n.toUpperCase()+'!');}catch{}}save();}
  function giveOwn(id){if(!byId(id)||S.own[id])return;S.own[id]=1;save();try{toast('✦ NHẬN SKIN '+byId(id).n.toUpperCase());}catch{}}

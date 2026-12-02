@@ -106,7 +106,7 @@ const V26A=(()=>{
  function hookDraw(){try{if(typeof VisualFX==='undefined'||VisualFX.__v26)return false;const o=VisualFX.draw;VisualFX.draw=function(){const r=o.apply(this,arguments);try{draw();}catch{}return r;};VisualFX.__v26=1;return true;}catch{return false;}}
  // ---------- HUD trận: dải trên (Điểm · ◈ · Sóng · VK) + % nạp trên nút ----------
  let hud=null,pcS=null,pcU=null;const host=()=>{const p=document.getElementById('pause');return (p&&p.parentNode)||document.fullscreenElement||document.body;};
- function hudTick(){if(!on('HUD26')||!play()){if(hud)hud.hidden=true;document.documentElement.classList.remove('hud26');return;}document.documentElement.classList.add('hud26');
+ function hudTick(){if(document.documentElement.classList.contains('hud26b')&&play()){if(hud&&!hud.hidden)hud.hidden=true;document.documentElement.classList.add('hud26');return;}/* V2.6-C: HUD kim loại thay dải #hud26 → không dựng lại innerHTML dải ẩn */if(!on('HUD26')||!play()){if(hud)hud.hidden=true;document.documentElement.classList.remove('hud26');return;}document.documentElement.classList.add('hud26');
   if(!hud){hud=document.createElement('div');hud.id='hud26';hud.setAttribute('aria-hidden','true');}if(hud.parentNode!==host())host().appendChild(hud);hud.hidden=false;
   let sc=0,cr=0,w=0,wt=0,pw=1,end=false;try{sc=score|0;}catch{}try{cr=runCredits|0;}catch{}try{end=gameMode==='endless';}catch{}try{if(end)w=Waves30.state().wave|0;else{wt=Waves30.total()|0;w=Math.min(wt,(endlessWave|0)+1);}}catch{}try{pw=power|0;}catch{}
   const h='<span class="s">ĐIỂM <b>'+sc.toLocaleString('vi-VN')+'</b></span><span class="c">◈ <b>'+cr.toLocaleString('vi-VN')+'</b></span><span class="w">SÓNG <b>'+(wt?Math.min(w,wt)+'/'+wt:w)+'</b></span><span class="v">VK <b>'+pw+'</b></span>';if(hud.__h!==h){hud.__h=h;hud.innerHTML=h;}
@@ -129,22 +129,32 @@ const V26A=(()=>{
  const NM=['Chiến cơ','Giáp','Tên lửa','Tàu con'];
  function nameOf(kind,id){try{if(/^sss_/.test(id)){const d=Gear44.defs().find(x=>x.id===id);return d?d.name:id;}return gearSpec({kind,variant:id,rank:2,level:1,enhance:0}).name;}catch{return id;}}
  function craftName(i){try{return Fighters28.profiles[i].name;}catch{return 'Chiến cơ '+(i+1);}}
- function panel(){const st=state(true);const s=SETS[st.set];let p=document.getElementById('set26p');if(!p){p=document.createElement('div');p.id='set26p';document.body.appendChild(p);p.addEventListener('click',ev=>{const b=ev.target.closest('[data-s26]');if(!b){if(ev.target===p)p.hidden=true;return;}const a=b.dataset.s26;if(a==='x')p.hidden=true;else if(a==='eq'){quick(+b.dataset.k);panel();}});}
-  if(!s){p.innerHTML='<div class="c"><h3>HỆ THỐNG BỘ</h3><p>Chưa mặc món nào cùng Bộ. Mặc 2 món cùng Bộ để mở Đồng Điệu.</p><button data-s26="x">ĐÓNG</button></div>';p.hidden=false;return;}
-  const hs=st.hit||{},row=(lab,ok,txt)=>'<li class="'+(ok?'ok':'')+'"><b>'+(ok?'✓':'·')+'</b><span>'+lab+'</span><em>'+txt+'</em></li>';
-  const ctN=(()=>{try{return FusionBlueprints.names[s.ct];}catch{return 'Chiến Thần';}})();
-  const lvT=st.lv==='ct'?'BỘ CHIẾN THẦN 4/4':st.lv==='thuong'?'BỘ THƯỜNG 4/4':st.n>=2?'ĐỒNG ĐIỆU '+st.n+'/4':st.n+'/4';
-  p.innerHTML='<div class="c" style="--c1:'+s.col[0]+';--c2:'+s.col[1]+'"><h3>BỘ '+s.id+' · '+s.ten.toUpperCase()+'</h3><p class="lv">'+lvT+' · '+s.mau+'</p><ul>'+
-   row(NM[0],hs.ship,(st.ct===s.ct?ctN:s.crafts.map(craftName).join(' / ')+' hoặc '+ctN))+row(NM[1],hs.armor,nameOf('armor',s.normal.armor[0])+(s.normal.armor[1]?' / '+nameOf('armor',s.normal.armor[1]):'')+' · '+nameOf('armor',s.sss.armor))+
-   row(NM[2],hs.missiles,nameOf('missiles',s.normal.missiles[0])+(s.normal.missiles[1]?' / '+nameOf('missiles',s.normal.missiles[1]):'')+' · '+nameOf('missiles',s.sss.missiles))+
-   row(NM[3],hs.sidearm,nameOf('sidearm',s.normal.sidearm[0])+(s.normal.sidearm[1]?' / '+nameOf('sidearm',s.normal.sidearm[1]):'')+' · '+nameOf('sidearm',s.sss.sidearm))+'</ul>'+
-   '<p class="m"><b>2/4 Đồng Điệu:</b> +6 % '+(s.stat==='hp'?'Máu tối đa':'Sát thương')+'.</p><p class="m"><b>4/4 Bộ Thường:</b> Chiến cơ Gắn Ấn → Tàu con Kích Nổ → Tên lửa Truy Sát → Giáp Phản Công; Bạo Tẩu: 2 tàu con bung cánh mini.</p>'+
-   '<p class="m"><b>4/4 Bộ Chiến Thần</b> ('+ctN+' + 3 SSS): vòng lặp nâng cao (nổ lan, xóa đạn khi phản công); robot hóa: 2 tàu con nhập vai thành vệ tinh. '+s.noiTai+'.</p>'+
-   '<div class="b"><button class="go" data-s26="eq" data-k="'+st.set+'">MẶC NHANH CẢ BỘ</button><button data-s26="x">ĐÓNG</button></div></div>';p.hidden=false;}
+ function panel(k0){/* V2.6-C: sơ đồ trọn Bộ — 4 ô × 2 tầng (Thường | Chiến Thần + SSS), đã có / chưa có / đang mặc; chọn Bộ 1..8; MẶC NHANH CẢ BỘ */
+  const st=state(true);let K=k0!=null?k0:(st.set>=0?st.set:(()=>{try{const L=window.Loadout&&Loadout.ship();return L&&L.type==='ct'?SETS.findIndex(x=>x.ct===L.i):(SOF['c'+(L?L.i:0)]??0);}catch{return 0;}})());const s=SETS[K];
+  let p=document.getElementById('set26p');if(!p){p=document.createElement('div');p.id='set26p';document.body.appendChild(p);p.addEventListener('click',ev=>{const b=ev.target.closest('[data-s26]');if(!b){if(ev.target===p)p.hidden=true;return;}const a=b.dataset.s26;if(a==='x')p.hidden=true;else if(a==='eq'){quick(+b.dataset.k);panel(+b.dataset.k);}else if(a==='k')panel(+b.dataset.k);});}
+  if(!s){p.hidden=true;return;}
+  const own={craft:i=>{try{return Campaign36.ownsCraft(i);}catch{return false;}},ct:i=>{try{return (Fusion.getState().supers||[]).some(q=>(q.model|0)===i);}catch{return false;}},
+   item:v=>{try{return Progress.getState().items.some(x=>x.variant===v);}catch{return false;}},sss:id=>{try{return Gear44.owns(id);}catch{return false;}}};
+  const L=(()=>{try{return Loadout.ship();}catch{return {type:'craft',i:selected|0};}})(),A={};for(const kd of KINDS)A[kd]=act(kd);
+  const FORM=['thuong','luc','lam','lam','lam','lam','tim','tim','tim','tim','tim','tim5'];
+  const shipIm=i=>{try{const n=V70.craftN(i)|0,S=SHIP118[String(i)];return S[FORM[n]]||S.tim||S.thuong||'';}catch{return '';}};
+  const cell=(nm,im,o,eq)=>'<div class="s26c'+(o?' own':'')+(eq?' eq':'')+'">'+(im?'<img alt="" src="'+im+'">':'<i></i>')+'<b>'+nm+'</b><em>'+(eq?'ĐANG MẶC':o?'ĐÃ CÓ':'CHƯA CÓ')+'</em></div>';
+  const ctN=(()=>{try{return FusionBlueprints.names[s.ct];}catch{return 'Chiến Thần';}})(),ctIm=(()=>{try{return Loadout.ctSrc(s.ct);}catch{return '';}})();
+  const icoS=id=>{try{return (window.Evo21&&Evo21.sssIcon&&Evo21.sssIcon(id))||GEAR44_ASSETS[id+'_icon1']||'';}catch{return '';}};
+  const rowS='<div class="s26r"><span>'+NM[0]+'</span>'+'<div class="s26t">'+s.crafts.map(c=>cell(craftName(c),shipIm(c),own.craft(c),L.type==='craft'&&L.i===c)).join('')+'</div><div class="s26t ct">'+cell(ctN,ctIm,own.ct(s.ct),L.type==='ct'&&L.i===s.ct)+'</div></div>';
+  const rowK=kd=>'<div class="s26r"><span>'+NM[1+KINDS.indexOf(kd)]+'</span><div class="s26t">'+s.normal[kd].map(v=>cell(nameOf(kd,v),'',own.item(v),A[kd]===v)).join('')+'</div><div class="s26t ct">'+cell(nameOf(kd,s.sss[kd]),icoS(s.sss[kd]),own.sss(s.sss[kd]),A[kd]===s.sss[kd])+'</div></div>';
+  const lvT=st.set===K?(st.lv==='ct'?'BỘ CHIẾN THẦN 4/4':st.lv==='thuong'?'BỘ THƯỜNG 4/4':st.n>=2?'ĐỒNG ĐIỆU '+st.n+'/4':st.n+'/4'):'Chưa mặc Bộ này';
+  const tabs='<div class="s26k">'+SETS.map((x,k)=>'<button data-s26="k" data-k="'+k+'" class="'+(k===K?'on':'')+'" style="--b1:'+x.col[0]+';--b2:'+(x.col[1]||x.col[0])+'">'+x.id+'</button>').join('')+'</div>';
+  p.innerHTML='<div class="c" style="--c1:'+s.col[0]+';--c2:'+s.col[1]+'"><h3>BỘ '+s.id+' · '+s.ten.toUpperCase()+'</h3>'+tabs+'<p class="lv">'+lvT+' · '+s.mau+'</p>'+
+   '<div class="s26h"><span></span><b>TẦNG 1 · THƯỜNG</b><b class="ct">TẦNG 2 · CHIẾN THẦN + SSS</b></div>'+rowS+KINDS.map(rowK).join('')+
+   '<p class="m"><b>2/4 Đồng Điệu:</b> +6 % '+(s.stat==='hp'?'Máu tối đa':'Sát thương')+' · <b>4/4 Thường:</b> vòng lặp Gắn Ấn → Kích Nổ → Truy Sát → Phản Công · <b>4/4 Chiến Thần</b> ('+ctN+' + 3 SSS): vòng lặp nâng cao. '+s.noiTai+'.</p>'+
+   '<div class="b"><button class="go" data-s26="eq" data-k="'+K+'">MẶC NHANH CẢ BỘ</button><button data-s26="x">ĐÓNG</button></div></div>';p.hidden=false;}
  function quick(k){const s=SETS[k];if(!s)return false;let did=0;
   try{let ctOk=false;try{ctOk=(Fusion.getState().supers||[]).some(q=>(q.model|0)===s.ct);}catch{}const sssAll=KINDS.every(kd=>{try{return Gear44.owns(s.sss[kd]);}catch{return false;}});
-   if(ctOk&&sssAll){Fusion.select('sss:'+s.ct);did++;}else{const c=s.crafts.find(c=>{try{return Campaign36.ownsCraft(c);}catch{return false;}});if(c!=null){selectCraft(c);did++;}else if(ctOk){Fusion.select('sss:'+s.ct);did++;}}}catch{}
-  try{const S=Progress.getState();for(const kd of KINDS){const L=S.items.filter(i=>i.kind===kd&&s.normal[kd].includes(i.variant)).sort((a,b)=>((b.rank|0)-(a.rank|0))||((b.enhance|0)-(a.enhance|0)));if(L[0]&&S.equipped[kd]!==L[0].id){Progress.equip(L[0].id);did++;}try{if(Gear44.owns(s.sss[kd])){Gear44.equipSSS(kd,s.sss[kd]);did++;}}catch{}}}catch{}
+   const LO=window.Loadout&&Loadout.on();const setS=(t,i)=>LO?Loadout.setShip(t,i):(t==='ct'?Fusion.select('sss:'+i):(selectCraft(i),true));
+   const cs=s.crafts.filter(c=>{try{return Campaign36.ownsCraft(c);}catch{return false;}}).sort((a,b)=>{try{return (V70.craftN(b)|0)-(V70.craftN(a)|0)||(Workshop.craftProgress(b).level|0)-(Workshop.craftProgress(a).level|0);}catch{return 0;}});/* V2.6-C: chiến cơ mạnh nhất của Bộ */
+   if(ctOk&&(sssAll||!cs.length)){if(setS('ct',s.ct))did++;}else if(cs.length){if(setS('craft',cs[0]))did++;}}catch{}
+  try{const S=Progress.getState();for(const kd of KINDS){const L=S.items.filter(i=>i.kind===kd&&s.normal[kd].includes(i.variant)).sort((a,b)=>((b.rank|0)-(a.rank|0))||((b.enhance|0)-(a.enhance|0)));if(L[0]&&S.equipped[kd]!==L[0].id){Progress.equip(L[0].id);did++;}try{if(Gear44.owns(s.sss[kd])){if(window.Loadout)Loadout.setGear(kd,s.sss[kd]);else Gear44.equipSSS(kd,s.sss[kd]);did++;}}catch{}}}catch{}
   try{gear=Progress.stats();}catch{}Ct=-9;state(true);window.__q26=(window.__q26|0)+1;return did>0;}
  function khoTick(){if(!on('KHO26'))return;const hub=document.getElementById('hub40');const stg=hub&&!hub.hidden&&hub.querySelector('.stg9');if(!stg){H.mode=null;return;}
   let c=document.getElementById('set26');const anchor=stg.parentNode;if(!c){c=document.createElement('div');c.id='set26';c.addEventListener('click',ev=>{const b=ev.target.closest('[data-h26]');if(b){const m=b.dataset.h26;H.mode=H.mode===m?null:m;khoTick();ev.stopPropagation();return;}panel();});}

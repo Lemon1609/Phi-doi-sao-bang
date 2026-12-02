@@ -96,7 +96,7 @@ const Gate66=(()=>{
    if(!quiet)for(let k=0;k<5;k++){const a=time*3+k*TAU/5;ctx.fillStyle=k%2?'#ffe066':'#ffffff';ctx.beginPath();ctx.arc(b.x+Math.cos(a)*46,y+16+Math.sin(a)*9,3,0,TAU);ctx.fill();}}
   if(cores.length&&mode==='play'){let x=10;for(const k of cores)x+=pill(x,62,k)+6;}
   ctx.restore();}
- const ovd=VisualFX.draw;VisualFX.draw=function(){const r=ovd.apply(this,arguments);try{draw();}catch(e){}return r;};
+ FXHOOK26C(()=>{draw();},'v661');/* V2.6-C: lớp bọc chung */
  return {CORES,CHINH,cores:()=>[...cores],gates:()=>gates.map(g=>({...g})),has,
   rate:()=>has('BERSERK')&&superTime>0?CHINH.berserkRate:1,misRate:()=>has('TWIN_MISSILE')?CHINH.misRate:1,misExtra:()=>has('TWIN_MISSILE')?CHINH.misExtra:0,
   _spawn:spawn,_take:i=>{if(gates[i])take(gates[i]);},_give:k=>{if(!has(k))cores.push(k);},state:()=>({drops,lastWave,stageKey,stun:boss?boss.stun66||0:0})};
@@ -251,7 +251,7 @@ const Bullet66=(()=>{
    if(e.dv66&&time-e.dv66<.8){ctx.strokeStyle='#ff9a3c';ctx.lineWidth=2.5;ctx.globalAlpha=.5+.5*Math.sin((time-e.dv66)*40);ctx.beginPath();ctx.arc(e.x,e.y,22,0,Math.PI*2);ctx.stroke();}
    if(e.sh66&&time-e.sh66<.25){ctx.strokeStyle='#9fd8ff';ctx.lineWidth=3;ctx.globalAlpha=.8;ctx.beginPath();ctx.arc(e.x,e.y,32,Math.PI*.15,Math.PI*.85);ctx.stroke();}}
   ctx.restore();}
- const ovd=VisualFX.draw;VisualFX.draw=function(){const r=ovd.apply(this,arguments);try{if(mode==='play'||mode==='pause')draw();}catch{}return r;};
+ FXHOOK26C(()=>{if(mode==='play'||mode==='pause')draw();},'v662');/* V2.6-C: lớp bọc chung */
  return {at,cur,table:BULLET66};
 })();
 
@@ -379,6 +379,6 @@ const Crit66=(()=>{
  function draw(){if(!pops.length)return;const dt=1/60;ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.globalCompositeOperation='source-over';
   for(const p of pops){p.t+=dt;const u=p.t/.75,s=(p.big?17:14)*(u<.15?.7+u*2:1);ctx.globalAlpha=Math.max(0,1-Math.max(0,u-.55)/.45);ctx.font=`italic 900 ${s}px sans-serif`;ctx.lineWidth=3.5;ctx.strokeStyle='#3a1400';const y=p.y-u*26;ctx.strokeText('X'+CRIT66.mult,p.x,y);const g=ctx.createLinearGradient(0,y-s/2,0,y+s/2);g.addColorStop(0,'#fff6b0');g.addColorStop(1,'#ffae1f');ctx.fillStyle=g;ctx.fillText('X'+CRIT66.mult,p.x,y);}
   ctx.restore();for(let i=pops.length-1;i>=0;i--)if(pops[i].t>.75)pops.splice(i,1);}
- const ovd=VisualFX.draw;VisualFX.draw=function(){const r=ovd.apply(this,arguments);try{if(mode==='play'||mode==='pause')draw();}catch{}return r;};
+ FXHOOK26C(()=>{if(mode==='play'||mode==='pause')draw();},'v663');/* V2.6-C: lớp bọc chung */
  return {pops:()=>pops.length};
 })();

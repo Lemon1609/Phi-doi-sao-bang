@@ -37,7 +37,7 @@ window.HUD26BS=(()=>{
   // điểm · tinh thể · 4 LED P (thay P 0/4) · nháy VK +1 1,5 s khi vũ khí lên cấp
   let sc=0,cr=0,pw=1,pn=0;try{sc=score|0;}catch{}try{cr=runCredits|0;}catch{}try{pw=power|0;}catch{}
   try{const t=(document.querySelector('#tele07 .t7-pw')||{}).textContent||'';const mm=t.match(/(\d+)\s*\/\s*(\d+)/);if(mm)pn=+mm[1];}catch{}
-  const s=scE.querySelector('.s'),st=sc.toLocaleString('vi-VN');if(s.textContent!==st){s.textContent=st;s.dataset.t=st;}T(scE.querySelector('.c'),'◈ '+cr.toLocaleString('vi-VN'));
+  const s=scE.querySelector('.s'),st=sc.toLocaleString('vi-VN');{const nw=performance.now();if(s.dataset.t!==st&&nw-(s.__t26||0)>=700){s.__t26=nw;s.dataset.t=st;s.textContent=st;}}/* V2.6-C: điểm ≤ 1,4 lần/giây (chữ + viền data-t cùng nhịp; trước data-t ghi mỗi 0,1 s khi chữ đang bị hoãn) */T(scE.querySelector('.c'),'◈ '+cr.toLocaleString('vi-VN'));
   scE.querySelectorAll('.led i').forEach((e,i)=>cls(e,'on',i<pn||pw>=5));
   const now=performance.now();if(lastPw>=0&&pw>lastPw){vkT=now+1500;CNT.vk++;T(scE.querySelector('.vk'),'VK +'+(pw-lastPw));}lastPw=pw;cls(scE.querySelector('.vk'),'on',now<vkT);
   // SÓNG X/Y: rõ 1,5 s đầu mỗi sóng rồi mờ .40

@@ -38,3 +38,22 @@ html.hud26 #bs25 i[style*="--p26"]::after{content:'';position:absolute;inset:-2p
 #set26p .b{display:flex;gap:8px;justify-content:center;margin-top:10px}
 #set26p .b button{font:900 12px/1 'Be Vietnam Pro',sans-serif;padding:9px 14px;border-radius:7px;border:1px solid rgba(200,225,255,.6);background:linear-gradient(180deg,#2a4f8f,#14305f);color:#fff;cursor:pointer}
 #set26p .b button.go{background:linear-gradient(180deg,#ffe58a,#f0b429);color:#2b1300;border-color:#fff1b8}
+/* V2.6-C · sơ đồ trọn Bộ: thanh chọn Bộ 1..8 + lưới 4 ô × 2 tầng */
+#set26p .s26k{display:flex;gap:4px;margin:4px 0 6px;overflow-x:auto;scrollbar-width:none}
+#set26p .s26k::-webkit-scrollbar{display:none}
+#set26p .s26k button{flex:0 0 32px;height:24px;border:0;border-radius:4px;font:900 11px/24px system-ui,sans-serif;color:#cfe4fb;background:linear-gradient(#1b3156,#0c1a33);box-shadow:inset 0 0 0 1px var(--b1)}
+#set26p .s26k button.on{color:#061224;background:linear-gradient(90deg,var(--b1),var(--b2))}
+#set26p .s26h,#set26p .s26r{display:grid;grid-template-columns:52px 1fr 1fr;gap:5px;align-items:stretch;margin:0 0 5px}
+#set26p .s26h b{font:900 9px/1.2 system-ui,sans-serif;color:#9fc0da;text-align:center;letter-spacing:.03em}
+#set26p .s26h b.ct{color:#ffd56a}
+#set26p .s26r>span{font:800 10px/1.2 system-ui,sans-serif;color:#cfe4fb;align-self:center}
+#set26p .s26t{display:flex;flex-direction:column;gap:4px}
+#set26p .s26c{display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;column-gap:5px;align-items:center;padding:3px 5px;border-radius:5px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(160,190,230,.25);opacity:.55}
+#set26p .s26c.own{opacity:1;box-shadow:inset 0 0 0 1px var(--c1)}
+#set26p .s26c.eq{box-shadow:inset 0 0 0 2px #46ffb2;background:rgba(70,255,178,.08)}
+#set26p .s26c img,#set26p .s26c i{grid-row:1/3;width:30px;height:30px;object-fit:contain;display:block}
+#set26p .s26c i{border-radius:4px;background:linear-gradient(135deg,var(--c1),var(--c2));opacity:.35}
+#set26p .s26c b{font:800 9.5px/1.15 system-ui,sans-serif;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#set26p .s26c em{font:900 8px/1.1 system-ui,sans-serif;font-style:normal;color:#9fc0da}
+#set26p .s26c.own em{color:#ffd56a}#set26p .s26c.eq em{color:#46ffb2}
+#set26p .s26t.ct .s26c.own{box-shadow:inset 0 0 0 1px #ffd56a}

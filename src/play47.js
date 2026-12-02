@@ -17,14 +17,14 @@
   const col=B13?cur13:(V?((left-1)%2?'#7ccbff':G3.core):TUBE[(left-1)%TUBE.length]),nxt=B13?(left>1?C13[left%2]:G3.track):(left>1?(V?((left-2)%2?'#3a87bd':G3.coreDim):TUBE[(left-2)%TUBE.length]):(V?G3.track:'#0a0f1c'));
   trail+= (inTube-trail)*.08;if(inTube>trail)trail=inTube;
   const T26=window.HUDT26C&&HUDT26C.on()&&V;/* V2.6-C: thanh máu boss nằm cố định ở TẦNG 2 (48–74 px dưới mép an toàn): tên trên, ống dưới — không chạm điểm / AUTO / II */
-  const w=V?150:124,h=V?(T26?8:10):7,x=Math.max(B13?124:8,Math.min(W-w-38,b.x-w/2)),y=T26?Math.round(HUDT26C.y(2,.84)-h/2):Math.max(V?96:84,b.y-(b.major36?92:58));
+  const w=V?150:124,h=V?(T26?8:10):7,x=Math.max(B13?124:8,Math.min(W-w-38,b.x-w/2)),y=T26?Math.round(HUDT26C.y(2,.80)-h/2):Math.max(V?96:84,b.y-(b.major36?92:58));
   const g=ctx;g.save();g.globalAlpha=1;g.globalCompositeOperation='source-over';g.shadowBlur=0;
   rr(g,x-2,y-2,w+4,h+4,4);g.fillStyle=V?G3.panel:'rgba(4,7,16,.82)';g.fill();g.strokeStyle=V?'rgba(166,205,255,.45)':'rgba(255,255,255,.35)';g.lineWidth=1;g.stroke();
   rr(g,x,y,w,h,3);g.save();g.clip();g.fillStyle=nxt;g.fillRect(x,y,w,h);
   g.fillStyle='rgba(255,255,255,.7)';g.fillRect(x,y,w*trail,h);
   const lg=g.createLinearGradient(0,y,0,y+h);lg.addColorStop(0,'#ffffffaa');lg.addColorStop(.45,col);lg.addColorStop(1,col);g.fillStyle=lg;g.fillRect(x,y,w*inTube,h);g.restore();
   g.font="800 "+(V?12:11)+"px 'Be Vietnam Pro',Neo,sans-serif";g.textAlign='left';g.textBaseline='middle';g.lineWidth=3;g.strokeStyle='#04070e';
-  const cnt='×'+left,t102=window.TXT102;if(B13)window.TXT102=false;/* V102 chặn chữ «×n» trong trận → mở riêng cho số ống máu boss */try{if(B13){/* L15: chữ ×N to hơn 2 px + viền tối dày để không chìm trên giáp trắng của boss */g.font="900 14px 'Be Vietnam Pro',Neo,sans-serif";g.lineWidth=4;g.lineJoin='round';g.strokeStyle='#02050c';}g.strokeText(cnt,x+w+6,y+h/2);g.fillStyle='#fff';g.fillText(cnt,x+w+6,y+h/2);}finally{if(B13)window.TXT102=t102;}
+  const cnt='×'+left,t102=window.TXT102;if(B13)window.TXT102=false;/* V102 chặn chữ «×n» trong trận → mở riêng cho số ống máu boss */try{if(B13){/* L15: chữ ×N to hơn 2 px + viền tối dày để không chìm trên giáp trắng của boss */g.font="900 14px 'Be Vietnam Pro',Neo,sans-serif";g.lineWidth=4;g.lineJoin='round';g.strokeStyle='#02050c';}g.strokeText(cnt,x+w+6,y+h/2,999);g.fillStyle='#fff';g.fillText(cnt,x+w+6,y+h/2,999);/* V2.6-C: tham số maxWidth → vẽ thẳng, không tạo canvas đệm chữ perf88 cho mỗi số ống mới */}finally{if(B13)window.TXT102=t102;}
   const parts=b.parts||[];for(let i=0;i<parts.length;i++){const px=T26?x-10-i*11:x+7+i*12,py=T26?y+h/2:y-(V?8:7),z=V?(T26?3.5:4):3;g.save();g.translate(px,py);g.rotate(Math.PI/4);g.fillStyle=parts[i].dead?'#4b5563':(V?G3.wing:'#ffd27a');g.fillRect(-z,-z,2*z,2*z);if(V){g.strokeStyle='#04070e';g.lineWidth=1;g.strokeRect(-z,-z,2*z,2*z);}g.restore();}
   // V66.6: luôn ghi CẤP + tên boss (3 giây đầu sáng rõ, sau đó mờ nhẹ)
   {const age=time-born,nm=(document.getElementById('bossname')||{}).textContent||'';let lv=level;try{if(Dungeons.active())lv=20+Dungeons.bossIndex()*20;}catch{}const tag='LV.'+lv+(nm?' · '+nm:'');
