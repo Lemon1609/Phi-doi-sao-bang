@@ -53,7 +53,7 @@
  // ---------- móc: Evo21.drawWing — điểm vẽ cánh đầu tiên của wing309 ở CẢ 2 đường (v118 qua BtFx218.back, đã được rig23 hoãn
  //  xuống dưới đạn ta · tàu không có thân Evo53 qua SuperGame.drawShip). Trả true = đã vẽ → wing309 không gọi xuống aura307 /
  //  lửa BtFx218 cũ (cánh + lửa Bạo Tẩu cũ tắt hẳn). Ctx đã ở tâm tàu, đã nghiêng theo hướng bay.
- function trackV(){const t=nowS(),dt=Math.min(.05,Math.max(.001,t-(st.lt||t)));st.lt=t;try{const vx=(player.x-st.px)/dt;st.vx+=(vx-st.vx)*.25;st.px=player.x;}catch{}}
+ function trackV(){const t=nowS(),dt=DT26C(Math.max(.001,t-(st.lt||t)));st.lt=t;try{const vx=(player.x-st.px)/dt;st.vx+=(vx-st.vx)*.25;st.px=player.x;}catch{}}
  function hookWing(){try{if(!window.Evo21||!Evo21.drawWing||Evo21.drawWing.__v24)return;const od=Evo21.drawWing;
   const f=function(g,id,size,isOn,now){if(!wingOn())return od.apply(this,arguments);const cfg=WING_CONFIG_BY_ID.ship[id];if(!cfg)return od.apply(this,arguments);
    if(st.id!==id){st.id=id;st.on=false;st.fold=false;}trackV();const k=openK(!!isOn);
@@ -253,7 +253,7 @@
  function mainShots(){const L=[];try{for(const s of shots){if(s.dead||s.gearKind||s.gearItem||s.ally||s.escort40||s.type==='drone'||s.drone309)continue;L.push(s);}}catch{}return L;}
  let lastT=0;
  function drawC(){if(!a2On())return;let pl=false;try{pl=mode==='play'||mode==='pause';}catch{}if(!pl)return;let rob=false;try{rob=!!activeRobot;}catch{}if(rob)return;
-  let id=0;try{id=selected;if(typeof launchCraft==='number')id=launchCraft;}catch{}const t=nowS(),dt=Math.min(.05,lastT?t-lastT:.016);lastT=t;const L=mainShots();
+  let id=0;try{id=selected;if(typeof launchCraft==='number')id=launchCraft;}catch{}const t=nowS(),dt=DT26C(lastT?t-lastT:.016);lastT=t;const L=mainShots();
   try{ghost.hist.unshift([player.x,player.y]);if(ghost.hist.length>8)ghost.hist.length=8;}catch{}
   tierShots(ctx,id,L,t,{x:player.x,y:player.y-46});
   if(superLeft()>0){let pods=[];try{pods=Battle28.support()||[];}catch{}sig(ctx,id,{x:player.x,y:player.y,t,dt,shots:L,enemies:typeof enemies!=='undefined'?enemies:[],pods,W,H,S:110});}}
@@ -283,7 +283,7 @@
  function dgFrame(){const c=DG.c,box=DG.box;const vis=c&&c.isConnected&&box&&!box.closest('[hidden]')&&!!c.offsetParent;let pl=false;try{pl=mode==='play';}catch{}
   if(!vis||pl||document.hidden){DG.raf=0;DG.on=false;return;}DG.raf=requestAnimationFrame(dgFrame);const n=performance.now();if(n-DG.l30<31)return;DG.l30=n;
   const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;const dpr=Math.min(1.5,window.devicePixelRatio||1);if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);}
-  const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);const t=nowS(),dt=Math.min(.05,DG.lt?t-DG.lt:.016);DG.lt=t;const id=DG.id,ti=DG.ti,x=W/2,y=H*.68,S=Math.min(W*.34,H*.4);
+  const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);const t=nowS(),dt=DT26C(DG.lt?t-DG.lt:.016);DG.lt=t;const id=DG.id,ti=DG.ti,x=W/2,y=H*.68,S=Math.min(W*.34,H*.4);
   // nền lưới radar
   g.fillStyle='#081C44';g.fillRect(0,0,W,H);g.strokeStyle='#38e4ff';g.lineWidth=1;for(let k=1;k<=4;k++){g.globalAlpha=.16+.05*(k===2);g.beginPath();g.arc(x,y,S*.55*k,0,TAU);g.stroke();}
   g.globalAlpha=.22;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.moveTo(x,0);g.lineTo(x,H);g.stroke();

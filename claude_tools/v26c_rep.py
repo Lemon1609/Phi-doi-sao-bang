@@ -1,0 +1,38 @@
+# V2.6-C · dọn gốc trong bản gốc (base/…V42.html) — chỉ những chỗ không có tệp src riêng.
+#  Build gọi: h = v26c_rep.apply_html(h)  (sau v26b_rep)
+#  1) Bước thời gian: vòng lặp chính chạy bước cố định 1/60 s, trước cho dồn tối đa 4 bước/khung (0,067 s → máy rớt khung thì tàu/đạn nhảy cóc);
+#     nay tối đa 2 bước = 0,033 s/khung (chủ dự án 02/12: dưới 30 FPS thì chạy chậm có kiểm soát). Tắt: window.DT26C=false
+#  2) Thanh máu boss nhiều ống (lobby-v397): ghi width % mỗi 0,5 % máu + viết lại cả gradient mỗi lần → đổi sang transform:scaleX (không reflow),
+#     bước 1 %, nền / màu ống chỉ ghi khi đổi ống. Vệt trắng trễ dùng transition transform.
+import sys
+PAIRS = [
+ ("if(mode==='play')accumulator393=Math.min(accumulator393+frameDtC,STEP393*4);",
+  "if(mode==='play')accumulator393=Math.min(accumulator393+frameDtC,STEP393*(window.DT26C===false?4:2));", 1),
+ ("while(mode==='play'&&steps<4&&accumulator393+1e-9>=STEP393){",
+  "while(mode==='play'&&steps<(window.DT26C===false?4:2)&&accumulator393+1e-9>=STEP393){", 1),
+ ("function bossBar(){if(!bb)return;const b=boss;if(!b){lastBoss=null;return;}",
+  "function bossBar(){if(!bb)return;const b=boss;if(!b){lastBoss=null;return;}{const n26=performance.now();if(b===lastBoss&&n26-(bb.t26||0)<300)return;bb.t26=n26;}/* V2.6-C: ≤ 3,3 Hz (vệt trắng + transition làm mượt) */", 1),
+ ("key=left+'|'+Math.round(inTube*200)+'|'+wings+'|'+b.phase;if(key===lastKey)return;lastKey=key;\n  bb.back.style.cssText='width:100%;background:'+nxt;bb.fill.style.cssText='width:'+(inTube*100).toFixed(1)+'%;background:linear-gradient(180deg,#ffffff66,'+col+' 45%,'+col+')';bb.trail.style.width=(inTube*100).toFixed(1)+'%';",
+  "key=left+'|'+Math.round(inTube*100)+'|'+wings+'|'+b.phase;if(key===lastKey)return;lastKey=key;\n  const ck=col+'|'+nxt;if(bb.ck!==ck){bb.ck=ck;bb.back.style.background=nxt;bb.fill.style.background='linear-gradient(180deg,#ffffff66,'+col+' 45%,'+col+')';}bb.el.querySelector('.bb-tube').style.setProperty('--bb',String(Math.round(inTube*100)/100));/* V2.6-C: 1 biến CSS → fill + vệt trắng cùng scaleX (1 lần ghi, không reflow) */", 1),
+ # #bossfill (ống cũ, đã display:none) bị ghi width mỗi khung → chỉ ghi khi đổi ≥ 1 %
+ ("if(boss)$('bossfill').style.width=Math.max(0,boss.hp/boss.max*100)+'%';}",
+  "if(boss){const v=Math.max(0,Math.round(boss.hp/boss.max*20)*5)+'%',e=$('bossfill');if(e.__w26!==v){e.__w26=v;e.style.width=v;}}}", 1),
+ (".bb-trail{background:#fff;opacity:.75;transition:width .45s ease-out}",
+  ".bb-trail{background:#fff;opacity:.75;transition:transform .45s ease-out}", 1),
+ (".bb-tube i{position:absolute;inset:0 auto 0 0;display:block}",
+  ".bb-tube i{position:absolute;inset:0 auto 0 0;display:block;width:100%;transform-origin:0 50%}.bb-tube>i:nth-child(2),.bb-tube>i:nth-child(3){transform:scaleX(var(--bb,1))}.bb-tube>i:nth-child(3){transition:transform .2s linear}", 1),
+ # thanh thời gian Bạo Tẩu cũ (#super-buff-fill, đã ẩn): ghi width mỗi khung → bước 10 %
+ ("$('super-buff-fill').style.width=Math.min(100,superTime/(Rank36.grade()==='SS'?9:6)*100)+'%'",
+  "(()=>{const v=Math.round(Math.min(100,superTime/(Rank36.grade()==='SS'?9:6)*100)/10)*10+'%',e=$('super-buff-fill');if(e.__w26!==v){e.__w26=v;e.style.width=v;}})()", 1),
+]
+def apply_html(h):
+    for a, b, n in PAIRS:
+        c = h.count(a)
+        assert (c == n) if n else c >= 1, ('v26c_rep', a[:80], c)
+        h = h.replace(a, b)
+    print('v26c_rep:', len(PAIRS), 'cho')
+    return h
+if __name__ == '__main__':
+    h = open(sys.argv[1], encoding='utf-8').read()
+    h = apply_html(h)
+    open(sys.argv[2] if len(sys.argv) > 2 else sys.argv[1], 'w', encoding='utf-8').write(h)

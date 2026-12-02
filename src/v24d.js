@@ -129,10 +129,11 @@
  // ---------- nút hồi chiêu: số đếm lớn + quét sáng khi sẵn sàng · ô kỹ năng phi công dưới nút Pause ----------
  const $=id=>document.getElementById(id);
  function badge(el,cls){let b=el.querySelector(':scope>b.'+cls);if(!b){b=document.createElement('b');b.className=cls;b.setAttribute('aria-hidden','true');el.appendChild(b);}return b;}
- function cdTick(){const st=shown()&&on('CD24D');
+ function cdTick(){const hb=document.documentElement.classList.contains('hud26b');const st=shown()&&on('CD24D')&&!hb;/* V2.6-C: HUD kim loại (hud26b) có số hồi chiêu riêng, số V2.4-D bị CSS ẩn → không ghi nữa */
   const fmt=v=>v>=3?String(Math.ceil(v)):(Math.ceil(v*10)/10).toFixed(1);
-  const set=(el,v)=>{if(!el)return;const s=st&&v>0.05?fmt(v):'';if(el.dataset.cd24===s)return;if(s)el.dataset.cd24=s;else delete el.dataset.cd24;const b=badge(el,'cd24');b.textContent=s;b.hidden=!s;
-   if(!s&&st){const w=badge(el,'sw24');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');}};
+  /* V2.6-C: so sánh với '' khi không hồi chiêu (trước: dataset bị xóa → undefined !== '' → MỖI 0,1 s gỡ/gắn lớp 'go' + ép reflow offsetWidth ≈ 20 ms/lần trên 2 nút). Quét sáng chỉ chạy khi vừa hết hồi chiêu. */
+  const set=(el,v)=>{if(!el)return;const s=st&&v>0.05?fmt(v):'';const was=el.dataset.cd24||'';if(was===s)return;if(s)el.dataset.cd24=s;else delete el.dataset.cd24;const b=badge(el,'cd24');b.textContent=s;b.hidden=!s;
+   if(!s&&was&&st){const w=badge(el,'sw24');w.classList.remove('go');requestAnimationFrame(()=>w.classList.add('go'));}};
   try{let v=0;if(typeof activeRobot!=='undefined'&&activeRobot)v=robotCooldown;else{v=(Rank36.state().cool)||0;}set($('robot-skill'),v);}catch{}
   try{set($('missile-action'),Equipment25.cooldown());}catch{}
   try{const bm=$('bomb');if(bm){const s=st?String(bombs):'';if(bm.dataset.n24!==s){bm.dataset.n24=s;const b=badge(bm,'n24');b.textContent=s;b.hidden=!s;b.classList.toggle('z',st&&bombs<=0);}}}catch{}

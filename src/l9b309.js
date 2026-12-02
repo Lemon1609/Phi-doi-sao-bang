@@ -82,7 +82,7 @@ const L9B309=(()=>{
  function shipCol(i){try{return Fighters28.profiles[i].color||'#7dd3fc';}catch{return '#7dd3fc';}}
  function loop(){const c=K.c;if(!c||!c.isConnected||!vis($('#hub40'))||!on()){K.raf=0;return;}K.raf=requestAnimationFrame(loop);
    const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;const dpr=Math.min(2,window.devicePixelRatio||1);if(c.width!==Math.round(W*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);}
-   const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);const t=performance.now()/1000,dt=Math.min(.05,K.lt?t-K.lt:.016);K.lt=t;
+   const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);const t=performance.now()/1000,dt=DT26C(K.lt?t-K.lt:.016);K.lt=t;
    if(!K.st)K.st=Array.from({length:46},()=>({x:Math.random(),y:Math.random(),v:.03+Math.random()*.09,a:.25+Math.random()*.6,s:Math.random()<.2?2:1}));
    for(const s of K.st){s.y+=s.v*dt;if(s.y>1)s.y=0;g.fillStyle=`rgba(205,228,255,${s.a})`;g.fillRect(s.x*W,s.y*H,s.s,s.s);}
    const lc=lcOf(),src=shipSrc(lc);if(src!==K.src){K.src=src;K.im=new Image();K.im.src=src;K.pod=gearIm('sidearm');K.mis=gearIm('missiles');}

@@ -74,7 +74,7 @@
   try{if(lastM>1&&multiplier()<=1)lastM=1;}catch{}}
  // ---------- vẽ: sau thân tàu, trước đạn địch ----------
  let lf=0;
- let FG=0;function frame(){{const pn=performance.now();if(pn-FG<3)return;FG=pn;}/* 1 lần mỗi khung */if(!ON()||!play()){if(!play()){for(const p of CP)p.on=0;for(const p of XP)p.on=0;}return;}const n=now();let dt=lf?(n-lf)/1000:.016;lf=n;if(!(dt>0))dt=.016;dt=Math.min(.05,dt);
+ let FG=0;function frame(){{const pn=performance.now();if(pn-FG<3)return;FG=pn;}/* 1 lần mỗi khung */if(!ON()||!play()){if(!play()){for(const p of CP)p.on=0;for(const p of XP)p.on=0;}return;}const n=now();let dt=lf?(n-lf)/1000:.016;lf=n;if(!(dt>0))dt=.016;dt=DT26C(dt);
   try{scanBeams();watchBoss();step(dt);drawTel(ctx);drawC(ctx);drawX(ctx);}catch{}}
  function hookOver(){try{if(typeof BloomQualityC==='undefined'||!BloomQualityC.draw||BloomQualityC.draw.__p24)return;const o=BloomQualityC.draw;const f=function(){const r=o.apply(this,arguments);frame();return r;};f.__p24=1;BloomQualityC.draw=cp(o,f);}catch{}}
  function all(){hookShots();hookHostile();hookKill();hookOver();}

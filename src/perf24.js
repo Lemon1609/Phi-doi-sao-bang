@@ -18,11 +18,23 @@
   if(hid&&hid.set)Object.defineProperty(HTMLElement.prototype,'hidden',{configurable:true,enumerable:hid.enumerable,get:hid.get,
    set(v){if((v===true||v===false||v==null||v===0||v===1)&&!!v===this.hasAttribute('hidden'))return;hid.set.call(this,v);}});
   const tc=P(Node.prototype,'textContent');
+  // V2.6-C · GOV26C: chữ HUD trong trận tối đa ~3 lần/giây mỗi phần tử (đồng hồ đếm 0,1 s của nhiều mô-đun từng ghi 10 lần/giây × ~10 ô).
+  //  Giá trị mới nhất luôn được ghi (trễ ≤ 300 ms; ô đang ẩn ≤ 2 s), chỉ gộp các lần ghi dồn. Áp cho phần tử nằm trong khung HUD trận. Tắt: window.GOV26C=false
+  const GV=new Map();let gT=0;const GSEL='#tele07,#hud,#bossbar,#missile-action,#robot-skill,#bomb,#bt26,#hp26,#sc26,#wv26,#bs25,#combat-mini,#power,#shield,#super-buff-time,#super-buff,#ck26,#pb24,#auto6';
+  const inHud=el=>{if(el.__g26c===undefined){let e=el.nodeType===1?el:el.parentElement;el.__g26c=!!(e&&e.closest&&e.closest(GSEL));}return el.__g26c;};
+  const gFlush=()=>{gT=0;const n=performance.now();for(const [el,o] of GV){if(o.p!==undefined&&n-o.t>=(o.vis?300:2000)){const v=o.p;o.p=undefined;o.t=n;tc.set.call(el,v);}}for(const [el,o] of GV)if(o.p!==undefined){gT=setTimeout(gFlush,60);break;}};
+  window.GOV26CS={n:()=>GV.size};
   if(tc&&tc.set)Object.defineProperty(Node.prototype,'textContent',{configurable:true,enumerable:tc.enumerable,get:tc.get,
    set(v){const s=v==null?'':String(v);const t=this.nodeType;
     if(t===3||t===8){if(this.data===s)return;}
     else if(t===1||t===11){const f=this.firstChild;if(f){if(f===this.lastChild&&f.nodeType===3&&f.data===s)return;}else if(s==='')return;}
+    if(window.GOV26C!==false&&t===1&&play()&&inHud(this)){const n=performance.now();let o=GV.get(this);if(!o){o={t:0,p:undefined,vt:-1e9,vis:true};GV.set(this,o);}
+     if(n-o.vt>1000){o.vt=n;o.vis=this.isConnected&&(this.checkVisibility?this.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}):this.getClientRects().length>0);}/* ô HUD cũ đang ẩn (bị HUD kim loại thay) → tối đa 1 lần / 2 giây */
+     if(n-o.t<(o.vis?300:2000)){o.p=s;if(!gT)gT=setTimeout(gFlush,60);return;}o.t=n;o.p=undefined;}
     tc.set.call(this,v);}});
+  // title: ghi trùng không chạm DOM (hud68 ghi title mỗi khung)
+  const ti=P(HTMLElement.prototype,'title');
+  if(ti&&ti.set)Object.defineProperty(HTMLElement.prototype,'title',{configurable:true,enumerable:ti.enumerable,get:ti.get,set(v){if(this.getAttribute('title')===String(v))return;ti.set.call(this,v);}});
   const cn=P(Element.prototype,'className');
   if(cn&&cn.set)Object.defineProperty(Element.prototype,'className',{configurable:true,enumerable:cn.enumerable,get:cn.get,
    set(v){if(this.getAttribute('class')===String(v))return;cn.set.call(this,v);}});

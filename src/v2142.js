@@ -64,7 +64,7 @@
  // 3a) 2 lớp vệt sao tốc độ — vẽ ngay sau nền chương (dưới quái / đạn)
  const ST=[];function seed(){ST.length=0;for(let i=0;i<22;i++)ST.push({x:Math.random(),y:Math.random(),l:i<15?0:1,s:.7+Math.random()*.6});}seed();
  let lastT=0,spd=1;
- function stars(){if(!F()||!play())return;let W0=480,H0=854;try{W0=W;H0=H;}catch{}const t=NOW(),dt=Math.min(.05,lastT?t-lastT:0);lastT=t;const tg=sup()?1.8:1;spd+=(tg-spd)*Math.min(1,dt*4);const q=reduced(),g=ctx;
+ function stars(){if(!F()||!play())return;let W0=480,H0=854;try{W0=W;H0=H;}catch{}const t=NOW(),dt=DT26C(lastT?t-lastT:0);lastT=t;const tg=sup()?1.8:1;spd+=(tg-spd)*Math.min(1,dt*4);const q=reduced(),g=ctx;
    g.save();g.globalCompositeOperation='lighter';for(const s of ST){if(q&&s.l===0&&(s.s>1))continue;const v=(s.l?1500:760)*s.s*spd,len=(s.l?34:13)*s.s*(.6+.4*spd);s.y+=v*dt/H0;if(s.y>1.08){s.y=-.08;s.x=Math.random();}
      g.globalAlpha=(s.l?.26:.15)*(sup()?1.15:1);g.drawImage(line(s.l?'#bfe6ff':'#8fb8ff'),s.x*W0-1,s.y*H0-len,s.l?2:1.4,len);}g.restore();}
  function hookBg(){try{if(typeof NEN194==='undefined'||!NEN194.draw||NEN194.draw.__f42)return typeof NEN194!=='undefined'&&NEN194.draw&&NEN194.draw.__f42;const od=NEN194.draw;const f=function(){const r=od.apply(this,arguments);try{stars();}catch{}return r;};for(const k of Object.keys(od))try{f[k]=od[k];}catch{}f.__f42=1;NEN194.draw=f;return true;}catch{return false;}}
@@ -75,7 +75,7 @@
    let col=tone();try{if(s&&(s.gearKind||s.gearItem))col=s.rail||/rail|lance|thunder/.test(String(s.gearItem||''))?'#7df9ff':'#ffd27a';}catch{}
    const r=Math.min(30,(e.r||e.radius||18)),x=e.x+(Math.random()-.5)*r*.8,y=e.y+r*.45,k=reduced()?2:4;for(let i=0;i<k;i++){const a=-Math.PI/2+(Math.random()-.5)*2.4;SP.push({x,y,vx:Math.cos(a)*(160+Math.random()*180),vy:Math.sin(a)*(160+Math.random()*180),t:0,d:.13+Math.random()*.07,col});}
    SP.push({x,y,vx:0,vy:0,t:0,d:.09,col,f:1});}
- function drawFx(){if(!F()||!play())return;const g=ctx,t=NOW(),dt=Math.min(.05,t-(drawFx.t||t));drawFx.t=t;const FK=window.FXK42();
+ function drawFx(){if(!F()||!play())return;const g=ctx,t=NOW(),dt=DT26C(t-(drawFx.t||t));drawFx.t=t;const FK=window.FXK42();
    if(SP.length){g.save();g.globalCompositeOperation='lighter';for(let i=SP.length-1;i>=0;i--){const p=SP[i];p.t+=dt;if(p.t>=p.d){SP.splice(i,1);continue;}const u=p.t/p.d;
      if(p.f){const R=7+12*u;g.globalAlpha=(1-u)*.9*FK;g.drawImage(flare(p.col),p.x-R,p.y-R,R*2,R*2);continue;}
      p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.9;p.vy*=.9;const L=9*(1-u)+3;g.save();g.translate(p.x,p.y);g.rotate(Math.atan2(p.vy,p.vx)+Math.PI/2);g.globalAlpha=(1-u)*FK;g.drawImage(line(p.col),-1,-L,2,L);g.restore();}g.restore();}
@@ -111,7 +111,7 @@
      const sc=dist*(d.type==='power'?.8:1)*(d.type==='heal'&&typeof hp==='number'&&typeof maxHp==='number'&&hp<maxHp*.6?.6:1);if(sc<bs&&!danger(d.x,d.y,24)){bs=sc;best=d;}}}catch{}
    if(!best)return;const dx=best.x-px,dy=best.y-py,L=Math.hypot(dx,dy);if(L<4)return;const v=Math.min(L,340*dt),nx=px+dx/L*v,ny=py+dy/L*v;if(danger(nx,ny,20))return;
    try{player.x=Math.max(20,Math.min(W0-20,nx));player.y=Math.max(H0*.3,Math.min(H0-30,ny));AU.n++;}catch{}}
- let aT=0;function aLoop(t){requestAnimationFrame(aLoop);const dt=Math.min(.05,aT?(t-aT)/1000:0);aT=t;try{autoStep(dt);}catch{}}requestAnimationFrame(aLoop);
+ let aT=0;function aLoop(t){requestAnimationFrame(aLoop);const dt=DT26C(aT?(t-aT)/1000:0);aT=t;try{autoStep(dt);}catch{}}requestAnimationFrame(aLoop);
 
  // ======================= 5) Kho không nháy =======================
  const KH={busy:false,t:0};

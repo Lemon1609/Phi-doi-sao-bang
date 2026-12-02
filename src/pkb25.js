@@ -82,7 +82,7 @@
  // ---------- vẽ + cập nhật: sau thân tàu, trước đạn địch ----------
  let lf=0;
  let FG=0;function frame(){{const pn=performance.now();if(pn-FG<3)return;FG=pn;}/* 1 lần mỗi khung */let m='';try{m=mode;}catch{}if(m==='play'&&lastMode!=='play'&&lastMode!=='pause')newRun();lastMode=m;if(!ON()||!play()){lf=0;return;}
-  const n=now();let dt=lf?(n-lf)/1000:.016;lf=n;if(!(dt>0))dt=.016;dt=Math.min(.05,dt);
+  const n=now();let dt=lf?(n-lf)/1000:.016;lf=n;if(!(dt>0))dt=.016;dt=DT26C(dt);
   try{R.maxM=Math.max(R.maxM,multiplier());}catch{}
   try{stepX2();schedule(dt);stepAst(dt);stepOrbs(dt);stepSurge();stepX2();}catch{}
   try{drawSurge(ctx);drawAst(ctx);drawOrbs(ctx);}catch{}}
@@ -134,7 +134,15 @@
    try{if(superTime>0)L.push(['tx:BT',Math.ceil(superTime)]);}catch{}try{const sh=(typeof Shield78!=='undefined'&&Shield78.state().bub)||bulletShieldTime>0;if(sh)L.push(['tx:⬡',bulletShieldTime>0?Math.ceil(bulletShieldTime):'']);}catch{}
    const v26=window.BUF26!==false&&window.V26!==false;/* V2.6-A: cột buff 26×26 sát biên + viền chạy thời gian; cấp vũ khí W chuyển lên dải HUD trên (v26a) */if(!v26)try{L.push(['orb_up','W'+power]);}catch{}
    const MX=R.mx26||(R.mx26={});for(const k0 in MX)if(!L.some(z=>z[0]===k0))delete MX[k0];const pf=(k2,v)=>{if(!v26||typeof v!=='number')return '';const m=MX[k2]=Math.max(v,(MX[k2]||0)*(v>(MX[k2]||0)?0:1)||v);return ' style="--p26:'+Math.max(0,Math.min(1,v/(m||1))).toFixed(2)+'"';};
-   const h=L.map(([k2,v])=>k2.startsWith('tx:')?'<i class="tx"'+pf(k2,v)+'>'+k2.slice(3)+(v!==''?'<b>'+v+'</b>':'')+'</i>':'<i'+(v26?' class="im"':'')+' style="background-image:url('+src(k2)+');'+(pf(k2,v).slice(8,-1))+'"><b>'+v+'</b></i>').join('');if(bs.__h!==h){bs.__h=h;bs.innerHTML=h;}}else if(bs)bs.hidden=true;
+   /* V2.6-C: ô buff là nút CỐ ĐỊNH theo khóa — chỉ cập nhật biến --p26 (bước 0,1) + số giây; khung kim loại span.f26 dựng sẵn trong ô.
+      Trước: dựng lại innerHTML mỗi 0,12 s (--p26 2 chữ số) → hud26b chèn khung sau 1 nhịp → khung chớp mất, nhất là lúc đếm về cuối. */
+   const IT=bs.__it||(bs.__it=new Map()),keep=new Set();let prev=null;
+   for(const [k2,v] of L){keep.add(k2);let o=IT.get(k2);const tx=k2.startsWith('tx:');
+    if(!o){const el=document.createElement('i');if(tx)el.className='tx';else{if(v26)el.className='im';el.style.backgroundImage='url('+src(k2)+')';}el.innerHTML='<span class="f26"></span>'+(tx?k2.slice(3):'')+'<b></b>';o={el,b:el.querySelector('b'),v:null,p:null};IT.set(k2,o);}
+    const want=prev?prev.el.nextSibling:bs.firstChild;if(want!==o.el)bs.insertBefore(o.el,want);prev=o;
+    const vs=String(v);if(o.v!==vs){o.v=vs;o.b.textContent=vs;o.b.hidden=vs==='';}
+    const ps=pf(k2,v);const pv=ps?(Math.round(parseFloat(ps.slice(14))*10)/10).toFixed(2):'';if(o.p!==pv){o.p=pv;if(pv)o.el.style.setProperty('--p26',pv);else o.el.style.removeProperty('--p26');}}
+   for(const [k2,o] of IT)if(!keep.has(k2)){o.el.remove();IT.delete(k2);}}else if(bs)bs.hidden=true;
   // đua điểm Vô tận
   if(on('RV25')&&P&&endless()){if(!rv){rv=document.createElement('div');rv.id='rv25';}if(rv.parentNode!==host())host().appendChild(rv);rv.hidden=false;let s=0;try{s=score;}catch{}let best=0,tiers=[];try{best=V92.rank().best|0;tiers=V92.CFG.rank.tiers;}catch{}
    const nx=tiers.find(t=>t.min>s);let h;if(best>s)h='Kỷ lục <b>'+best.toLocaleString('vi-VN')+'</b> · còn <em>'+(best-s).toLocaleString('vi-VN')+'</em>';else if(best>0&&s>=best)h='<em>VƯỢT KỶ LỤC!</em> '+s.toLocaleString('vi-VN');else h='Điểm <b>'+s.toLocaleString('vi-VN')+'</b>';

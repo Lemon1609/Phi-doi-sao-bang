@@ -57,7 +57,7 @@
   arcs=arcs.filter(a=>a.life>0);
   for(const f of frost){f.life-=dt;const q=1-f.life/.55;ctx.globalAlpha=Math.max(0,f.life/.55)*.55;const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,28);g.addColorStop(0,'#e8fdffcc');g.addColorStop(1,'#7fe8ff00');ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.x,f.y,14+14*q,0,6.283);ctx.fill();}frost=frost.filter(f=>f.life>0);ctx.restore();}
  let lastT=0;
- function frame(){if(off('x')||typeof mode==='undefined'||(mode!=='play'&&mode!=='pause'))return;const t=now(),dt=Math.min(.05,Math.max(0,t-(lastT||t)));lastT=t;
+ function frame(){if(off('x')||typeof mode==='undefined'||(mode!=='play'&&mode!=='pause'))return;const t=now(),dt=DT26C(Math.max(0,t-(lastT||t)));lastT=t;
   const on=shieldOn();const T9=window.TB309&&TB309.on()&&window.TB309SH!==false;if(T9){try{TB309.armor(t,dt,on,mode==='play');}catch(e){}}else if(!off('TB307ARMOR')&&on)drawShield(t);if(wasOn&&!on&&mode==='play'&&!off('TB307BREAK'))doBreak(t);wasOn=on;stepBreak(t);
   if(!off('TB307MIS'))missiles(dt,t);if(!off('TB307SIDE'))side(t);fxDraw(dt,t);}
  function hookHit(){const oh=Equipment25.hit;Equipment25.hit=function(s,e){const r=oh.apply(this,arguments);try{if(off('x')||!s||!e||s.gearKind!=='sidearm')return r;const sd=item('sidearm'),b=sd?beh(sd):'';

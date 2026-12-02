@@ -59,7 +59,7 @@
   c.restore();}
  function hookDraw(){try{if(typeof SuperGame==='undefined'||!SuperGame.drawShip||!SuperGame.drawShip.__w309)return false;if(SuperGame.drawShip.__l3)return true;const od=SuperGame.drawShip;
   const f=function(id,rot){if(!on()||!Number.isInteger(id)||!BB[id]||typeof player==='undefined')return od.apply(this,arguments);
-   const now=(typeof time==='number'?time:performance.now()/1000),dt=Math.min(.05,Math.max(0,now-(st.last||now)));st.last=now;
+   const now=(typeof time==='number'?time:performance.now()/1000),dt=DT26C(Math.max(0,now-(st.last||now)));st.last=now;
    let sp=false;try{sp=superTime>0;}catch{}if(st.id!==id){st.id=id;st.on=sp;st.tOn=sp?now-1:-9;st.parts=[];}if(sp&&!st.on)st.tOn=now;st.on=sp;
    const tf=tierOf(id),F=(76+(sp?12:0))*1.4,bank=(()=>{try{return V118.state().bank||0;}catch{return 0;}})();
    try{ctx.save();ctx.translate(player.x,player.y);ctx.rotate((rot||0)*.6+bank);back(id,tf,sp,F,now);ctx.restore();}catch(e){try{ctx.restore();}catch{}}

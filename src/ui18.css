@@ -84,7 +84,7 @@ html body.res78 .ux75d{display:none!important}
 #r79 .r79r.cur .r79a{border-image-source:var(--u18-sec);color:#e8e4d9}
 #r79 .r79r.lk .r79a{border-image-source:var(--u18-dis);color:#8aa0b8;font-size:16px}
 /* V79 · banner mục tiêu đầu trận (objective_banner) */
-#obj79{position:fixed;left:50%;top:18%;transform:translate(-50%,-14px);width:min(369px,92vw);min-height:64px;box-sizing:border-box;padding:2px 4px;border-style:solid;border-width:8px 42.67px;border-image:var(--u18-banner) 24 128 24 128 fill / 8px 42.67px stretch;text-align:center;z-index:2147483150;pointer-events:none;opacity:0;transition:opacity .35s,transform .35s}
+#obj79{position:fixed;left:50%;top:calc(var(--sat42,env(safe-area-inset-top,0px)) + 118px);transform:translate(-50%,-14px);/* V2.6-C: dưới tầng 3 (băng cảnh báo 80–112) */width:min(369px,92vw);min-height:64px;box-sizing:border-box;padding:2px 4px;border-style:solid;border-width:8px 42.67px;border-image:var(--u18-banner) 24 128 24 128 fill / 8px 42.67px stretch;text-align:center;z-index:2147483150;pointer-events:none;opacity:0;transition:opacity .35s,transform .35s}
 #obj79 b{display:block;font-size:14px;line-height:19px;color:#f3d48a;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #obj79 small{display:block;font-size:12.5px;line-height:18px;color:#e8e4d9}
 #obj79.open{opacity:1;transform:translate(-50%,0)}

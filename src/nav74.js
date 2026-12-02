@@ -148,6 +148,6 @@ const Nav74=(()=>{
   else if($('#cmap:not([hidden])')&&cur!=='combat'){cur='combat';sub='map';}
   const k=cur+sub+TABS.map(tabDot).join()+(sub&&F[sub].chips?1:0)+TABS.map(t=>(t.sub||[]).map(s=>visible(s)+''+open_(s)+hasDot(s)).join()).join('|');if(k!==lastP){lastP=k;paint();}
   lobby();mapPatrol();if(!P.intro&&cur==='home'&&cleared()>=3&&typeof Guide74!=='undefined'&&!document.querySelector('.m63:not([hidden]),#g74:not([hidden]),#tutorial392,#st66:not([hidden]),[id^=st66]:not([hidden])')){P.intro=1;save();setTimeout(()=>{try{(Guide74.banner||Guide74.show)('nav');}catch{}},600);}}
- setInterval(()=>{try{tick();}catch(e){}},500);
+ setInterval(()=>{if(window.GATE26C_API&&GATE26C_API.busy())return;/* V2.6-C screenGate */try{tick();}catch(e){}},500);
  return {tab,sub:subGo,page,F,TABS,state:()=>({cur,sub,P:JSON.parse(JSON.stringify(P))}),closeAll};
 })();

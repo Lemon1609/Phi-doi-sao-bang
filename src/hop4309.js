@@ -43,7 +43,7 @@
    c.fillStyle='#ffffff';c.font="900 22px 'Neo',sans-serif";c.textAlign='right';c.fillText(nameOf(i).toUpperCase(),WW-24,by+bh*.45);c.font="700 12px 'Neo',sans-serif";c.fillStyle='#fde047';c.fillText('CHIẾN THẦN HỢP THỂ · KHAI HỎA',WW-24,by+bh*.45+20);c.restore();}}
  function hook(){try{if(typeof SSSGame==='undefined'||!SSSGame.draw||SSSGame.draw.__h4)return !!(typeof SSSGame!=='undefined'&&SSSGame.draw&&SSSGame.draw.__h4);const od=SSSGame.draw;
   const f=function(r,bank){if(!ON())return od.apply(this,arguments);let i=-1;try{i=SSSGame.indexFor(r);}catch{}if(i<0||typeof player==='undefined')return od.apply(this,arguments);
-   const t=now(),dt=Math.min(.05,Math.max(0,t-(st.last||t)));st.last=t;let sp=false;try{sp=superTime>0;}catch{}if(st.i!==i){st.i=i;st.parts=[];}
+   const t=now(),dt=DT26C(Math.max(0,t-(st.last||t)));st.last=t;let sp=false;try{sp=superTime>0;}catch{}if(st.i!==i){st.i=i;st.parts=[];}
    try{back(i,sp,t);}catch{}const res=od.apply(this,arguments);try{front2(i,sp,t,dt);}catch{}return res;};
   f.__h4=1;SSSGame.draw=f;return true;}catch{return false;}}
  // hoàn hợp kim tiến bậc của 2 robot bị bỏ (đổi dữ liệu ở lúc tải Fusion, khóa saobang-hop4309-v1)

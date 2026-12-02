@@ -36,7 +36,7 @@
  function preview(cv,it){const g=cv.getContext('2d'),W=280,H=180,DPR=Math.min(2,window.devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;g.scale(DPR,DPR);
   const T=window.TB309;if(!T)return;const kind=it.kind,v=it.variant,I=T.info(v,kind);const S={b:[],t0:performance.now()/1000,last:0,acc:0,sh:0};
   const ship=T.img&&T.img('c_s_mini_drone');
-  function frame(){if(!cv.isConnected){RAF=0;return;}RAF=requestAnimationFrame(frame);const t=performance.now()/1000,dt=Math.min(.05,t-(S.last||t));S.last=t;
+  function frame(){if(!cv.isConnected){RAF=0;return;}RAF=requestAnimationFrame(frame);const t=performance.now()/1000,dt=DT26C(t-(S.last||t));S.last=t;
    g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);g.fillStyle='#04101c';g.fillRect(0,0,W,H);
    g.strokeStyle='rgba(34,211,238,.10)';g.lineWidth=1;for(let x=10;x<W;x+=20){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();}for(let y=10;y<H;y+=20){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
    g.strokeStyle='rgba(34,211,238,.18)';for(const r of [40,80,120]){g.beginPath();g.arc(140,150,r,Math.PI,2*Math.PI);g.stroke();}

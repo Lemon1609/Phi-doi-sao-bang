@@ -139,7 +139,7 @@
  const SPR9={};
  const QS={};
  function pod(c,i,p,sp,demo){if(!on('TB309POD')||!i)return false;const sss=sssOf('sidearm');const v=sss?sss.parents[0]:i.variant,own=ok(IM['pod_'+v])?IM['pod_'+v]:null,key=POD[v];if(!key&&!own)return false;
-  if(window.SPRING309!==false&&!demo){/* V309 Lượt 2: bám trễ lò xo lerp .2 + nhấp nhô ±3 px + giật lùi 2,5 px mỗi nhịp bắn (chỉ hình). Tắt: window.SPRING309=false */const sdk=p.x<(typeof player!=='undefined'?player.x:240)?'L':'R',S=SPR9[sdk]||(SPR9[sdk]={x:p.x,y:p.y}),tn=performance.now()/1000,dt=Math.min(.05,Math.max(0,tn-(S.t||tn)));S.t=tn;
+  if(window.SPRING309!==false&&!demo){/* V309 Lượt 2: bám trễ lò xo lerp .2 + nhấp nhô ±3 px + giật lùi 2,5 px mỗi nhịp bắn (chỉ hình). Tắt: window.SPRING309=false */const sdk=p.x<(typeof player!=='undefined'?player.x:240)?'L':'R',S=SPR9[sdk]||(SPR9[sdk]={x:p.x,y:p.y}),tn=performance.now()/1000,dt=DT26C(Math.max(0,tn-(S.t||tn)));S.t=tn;
    const k=1-Math.pow(.8,dt*60);S.x+=(p.x-S.x)*k;S.y+=(p.y-S.y)*k;if(Math.abs(p.x-S.x)>90||Math.abs(p.y-S.y)>90){S.x=p.x;S.y=p.y;}
    let n=0;try{for(const q of shots)if(q.gearKind==='sidearm'&&(q.age||0)<.03)n++;}catch{}if(n>(S.n||0)){S.kick=2.5;S.f=tn;if(window.EvoSFX&&sdk==='L')try{EvoSFX.pod(sss?sss.id:v,!!sss,!!sp);}catch{}}/* EVO21_LED: mốc chớp nòng */S.n=n;S.kick=(S.kick||0)*Math.pow(.02,dt);
    p={x:S.x,y:S.y+Math.sin(tn*2.4+(sdk==='L'?0:1.6))*3+S.kick};}

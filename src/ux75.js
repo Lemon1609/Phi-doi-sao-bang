@@ -28,8 +28,8 @@ const UX75=(()=>{
  function install(){
   try{const oe=end;end=function(win){const r=oe.apply(this,arguments);try{if(!win&&card)card.hidden=true;if(!win)setTimeout(hint,350);}catch{}return r;};}catch{}
   try{const ors=reset;reset=function(){if(card)card.hidden=true;return ors.apply(this,arguments);};}catch{}
-  setInterval(()=>{try{abbr();}catch{}},300);
-  setInterval(()=>{try{tabs();if(card&&!card.hidden&&typeof mode!=='undefined'&&mode==='play')card.hidden=true;}catch{}},800);}
+  setInterval(()=>{if(window.GATE26C_API&&GATE26C_API.busy())return;/* V2.6-C screenGate */try{abbr();}catch{}},300);
+  setInterval(()=>{try{if(card&&!card.hidden&&typeof mode!=='undefined'&&mode==='play')card.hidden=true;}catch{}if(window.GATE26C_API&&GATE26C_API.busy())return;/* V2.6-C screenGate */try{tabs();}catch{}},800);}
  setTimeout(()=>{try{install();}catch(e){console.warn('UX75',e);}},0);
  return {sweep5,tabs,hint,GATE};
 })();

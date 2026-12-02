@@ -377,9 +377,9 @@ ${P}.as22h{display:block;margin-top:6px;font:600 10px/1 inherit;color:#7f93ad}`;
  function init(){if(!on())return;const h=document.documentElement;h.classList.add('v22');if(on('V22MODAL'))h.classList.add('v22m');
   const st=document.createElement('style');st.id='v22-css';st.textContent=css;document.head.appendChild(st);
   hookBonus();setTimeout(hookBonus,1500);
-  setInterval(()=>{try{lobby();}catch{}try{kho();}catch{}},350);
+  setInterval(()=>{if(window.GATE26C_API&&GATE26C_API.busy())return;/* V2.6-C screenGate */try{lobby();}catch{}try{kho();}catch{}},350);
   setInterval(()=>{try{autoUnlock();}catch{}},4000);
-  setInterval(()=>{try{asWatch();}catch{}},500);}
+  setInterval(()=>{if(window.GATE26C_API&&GATE26C_API.busy())return;/* V2.6-C screenGate */try{asWatch();}catch{}},500);}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
  return {asShow,S,ST,FR,hsOpen,frOpen,hsClose,frClose,kho,lobby,bonus:curB,_save:save};
 })();

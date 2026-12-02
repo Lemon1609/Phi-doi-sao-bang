@@ -115,9 +115,9 @@ const L8309=(()=>{
    for(let i=L.length-1;i>=0;i--)if(L[i].t>=L[i].l)L.splice(i,1);g.restore();}
  // ---------- trong trận ----------
  const BT=Trail(),BF=[];let lt=0;
- function battleBack(){if(!on()||!play())return;const t=now()/1000,dt=Math.min(.05,lt?t-lt:.016);lt=t;const o=wear('ship');if(o.id==='def')return;
+ function battleBack(){if(!on()||!play())return;const t=now()/1000,dt=DT26C(lt?t-lt:.016);lt=t;const o=wear('ship');if(o.id==='def')return;
    let x=0,y=0;try{x=player.x;y=player.y+24;}catch{return;}trailStep(BT,o,x,y,dt);trailDraw(ctx,BT,o,x,y,t);}
- let lf=0;function battleFront(){if(!on())return;const t=now()/1000,dt=Math.min(.05,lf?t-lf:.016);lf=t;if(!play()){BF.length=0;return;}fxDraw(ctx,BF,dt);}
+ let lf=0;function battleFront(){if(!on())return;const t=now()/1000,dt=DT26C(lf?t-lf:.016);lf=t;if(!play()){BF.length=0;return;}fxDraw(ctx,BF,dt);}
  const hcd=new WeakMap();
  // thân chiến cơ: nhuộm ảnh atlas lớn (vẽ 9 tham số) ngay trong SuperGame.drawShip; các lớp hào quang / cánh / lửa giữ nguyên
  const DI=CanvasRenderingContext2D.prototype.drawImage;let inShip=0,shipO=null;
@@ -176,7 +176,7 @@ const L8309=(()=>{
    const hx=a=>'#'+a.map(v=>(v|0).toString(16).padStart(2,'0')).join('');g.globalCompositeOperation='lighter';g.globalAlpha=.55;g.drawImage(dot(hx(b[1])),x-8,y-len*.6,16,len*1.2);
    const gr=g.createLinearGradient(x,y-len/2,x,y+len/2);gr.addColorStop(0,rgb(b[0]));gr.addColorStop(.35,rgb(b[1]));gr.addColorStop(1,rgb(b[2]).replace('rgb','rgba').replace(')',',0)'));
    g.globalAlpha=.95;g.fillStyle=gr;g.beginPath();g.ellipse(x,y,3.6,len/2,0,0,TAU);g.fill();g.fillStyle='#ffffff';g.globalAlpha=.9;g.beginPath();g.ellipse(x,y-len*.18,1.4,len*.22,0,0,TAU);g.fill();}
- function loop(){if(!el||el.hidden){raf=0;return;}raf=requestAnimationFrame(loop);if(window.V2142!==false){const n42=performance.now();if(n42-(pv.l42||0)<31)return;pv.l42=n42;}/* V2.1.42: xem trước 30 FPS */const c=pv.c,g=c.getContext('2d'),W2=c.width,H2=c.height,t=now()/1000,dt=Math.min(.05,pv.lt?t-pv.lt:.016);pv.lt=t;
+ function loop(){if(!el||el.hidden){raf=0;return;}raf=requestAnimationFrame(loop);if(window.V2142!==false){const n42=performance.now();if(n42-(pv.l42||0)<31)return;pv.l42=n42;}/* V2.1.42: xem trước 30 FPS */const c=pv.c,g=c.getContext('2d'),W2=c.width,H2=c.height,t=now()/1000,dt=DT26C(pv.lt?t-pv.lt:.016);pv.lt=t;
    g.globalCompositeOperation='source-over';g.globalAlpha=1;const bg=g.createLinearGradient(0,0,0,H2);bg.addColorStop(0,'#05081a');bg.addColorStop(1,'#0b1a33');g.fillStyle=bg;g.fillRect(0,0,W2,H2);
    for(const s of pv.st){s.y+=s.v*dt;if(s.y>H2)s.y=0;g.fillStyle=`rgba(200,225,255,${s.a})`;g.fillRect(s.x,s.y,s.s,s.s);}
    const sel=k=>oget((tab===k?pick[k]:null)||S.o[k]);const oS=tab==='av'?wear('ship'):sel('ship'),oP=sel('pod'),oM=sel('mis');const okS=oS.id==='def'||oOwned(oS)||tab==='ship';
@@ -228,6 +228,6 @@ const L8309=(()=>{
    try{const g=document.querySelector('#hgr41 .gem74 [data-gem74]');if(g)r.querySelector('.dm8 b').textContent=g.textContent;const e=document.querySelector('#hgr41 .gem74 [data-en75]');if(e)r.querySelector('.en8 b').textContent=e.textContent+'/120';}catch{}}
  function rankHook(){try{if(typeof RankArt==='undefined'||RankArt.__l8)return;RankArt.__l8=1;const od=RankArt.draw;RankArt.draw=function(c,i){try{if(sOn()&&typeof mode!=='undefined'&&mode!=='play'&&mode!=='pause'&&i&&!i.kind)return;}catch{}return od.apply(this,arguments);};}catch{}}
  rankHook();setTimeout(rankHook,0);setTimeout(rankHook,1500);setTimeout(rankHook,4000);
- setInterval(()=>{try{lobby();res8();}catch{}},600);
+ setInterval(()=>{if(window.GATE26C_API&&GATE26C_API.busy())return;/* V2.6-C screenGate */try{lobby();res8();}catch{}},600);
  return {S,P,O,D,open,close,owned,oOwned,cur,wear,setInfo,bonus,save,lobby,render,bake,_pv:()=>pv};
 })();

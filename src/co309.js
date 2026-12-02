@@ -67,7 +67,7 @@
      tàu 12 0,85 → ×1,12 (phần cưa hao trên boss) · tàu 4 (sau khi cho xuyên cánh + lõi) 1,07 → ×0,93 · tàu 10 1,38–1,45 → đạn hộ tống ×0,42 (2/3 viên hội tụ trúng boss, bản gốc tỏa trượt; ×0,6 còn 1,14–1,23). Quái thường / bia không đổi. Tắt: window.BK13=false */
   try{const BK={2:1.13,3:.93,11:1.12},mul=src=>{try{if(window.BK13!==false&&src&&typeof src==='object'&&src.co309!=null&&!off(src.co309)){const id=src.co309;if(BK[id])return BK[id];if(id===9&&src.drone309)return .42;}}catch(e){}return 1;},odb=damageBoss;damageBoss=function(a,src,p){if(Number.isFinite(a))a*=mul(src);return odb.call(this,a,src,p);};CO309.BK=BK;CO309.bkMul=mul;}catch(e){}
   const oh=Equipment25.hit;Equipment25.hit=function(s,e){const r=oh.apply(this,arguments);try{if(s&&s.co309!=null)onHit(s,e);}catch(err){}return r;};
-  const vd=VisualFX.draw;const nd=function(){const r=vd.apply(this,arguments);try{const t=performance.now()/1000,dt=Math.min(.05,Math.max(0,t-(lastT||t)));lastT=t;if(window.CO309B!==false){step(dt);if(mode==='play'||mode==='pause')draw(ctx,mode==='play'?dt:0);}}catch(err){}return r;};VisualFX.draw=nd;return true;}
+  const vd=VisualFX.draw;const nd=function(){const r=vd.apply(this,arguments);try{const t=performance.now()/1000,dt=DT26C(Math.max(0,t-(lastT||t)));lastT=t;if(window.CO309B!==false){step(dt);if(mode==='play'||mode==='pause')draw(ctx,mode==='play'?dt:0);}}catch(err){}return r;};VisualFX.draw=nd;return true;}
  if(!hook()){const iv=setInterval(()=>{if(hook())clearInterval(iv);},300);}
  window.CO309=Object.assign(window.CO309||{},{C,DK,decor,state:()=>({fx:FXL.length})});
 })();

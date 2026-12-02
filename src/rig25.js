@@ -69,7 +69,7 @@ function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;con
  // móc vào SSSGame.draw: thay lệnh vẽ hàng robot (atlas) bằng khối rig cùng ô
  let hk=0;function hookCT(){try{if(typeof SSSGame==='undefined'||!SSSGame.draw||SSSGame.draw.__r25)return;const od=SSSGame.draw;
   const f=function(r,bank){if(!ON('RIG25CT')||typeof ctx==='undefined')return od.apply(this,arguments);let i=-1;try{i=SSSGame.indexFor(r);}catch{}if(i<0||i>=(window.NCT||7)||!J.ct[String(i+1)])return od.apply(this,arguments);
-   const g=ctx,raw=g.drawImage;let done=false;const now=T(),S=cst(i),dt=Math.min(.05,Math.max(0,now-(S.lt||now)));S.lt=now;
+   const g=ctx,raw=g.drawImage;let done=false;const now=T(),S=cst(i),dt=DT26C(Math.max(0,now-(S.lt||now)));S.lt=now;
    g.drawImage=function(img,sx,sy,sw,sh,dx,dy,dw,dh){try{if(arguments.length===9&&img&&(img===window.__hop309bay||img===window.__hop309atlas||(img.naturalWidth||img.width)>=1400)&&sy>=(img.naturalHeight||img.height)*.45&&dw>30){
      if(done)return;const R=J.ct[String(i+1)];if(now-S.seen>.35)S.t0=now;S.seen=now;
      let vx=0;try{if(typeof player!=='undefined'){if(S.lx!=null&&dt>0)vx=(player.x-S.lx)/dt;S.lx=player.x;}}catch{}S.vx+=(vx-S.vx)*Math.min(1,dt*10);
@@ -86,7 +86,7 @@ function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;con
  // b: boss · m: meta boss82 (m.id) · ph: pha 0..2 · (x,y,S): khung boss82 đã tính
  function drawBoss(g,b,m,ph,x,y,S){if(!ON('RIG25BOSS'))return false;const R=J.boss[m&&m.id];if(!R)return false;
   const kind=R.kind,ci=R.core.img[Math.min(2,ph)]||R.core.img[0],cI=im(ci),wI=im(R.wing.img);if(!ok(cI)||!ok(wI))return false;
-  const st=bst(b),now=T(),dt=Math.min(.05,Math.max(0,now-(st.lt||now)));st.lt=now;LS[m.id]=S;/* khung S boss82 (P0-3) */
+  const st=bst(b),now=T(),dt=DT26C(Math.max(0,now-(st.lt||now)));st.lt=now;LS[m.id]=S;/* khung S boss82 (P0-3) */
   st.open+=((charging()?1:0)-st.open)*Math.min(1,dt*7);
   if(st.ph!==ph){if(st.ph>=0){st.prev=st.ci;st.fade=0;}st.ph=ph;}st.ci=ci;st.fade=Math.min(1,st.fade+dt*3);
   // cánh: còn sống? (theo part trái / phải)
@@ -109,7 +109,7 @@ function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;con
  function detach(b,R,wI,ox,oy,s,sd,ang,sl,opA){const P=R.wing,C=R.core,ax=sd>0?P.anchor[0]+sl:C.w-P.anchor[0]-sl;const jx=ox+ax*s,jy=oy+P.anchor[1]*s;
   DEB.push({im:wI,P,s,sd,x:jx,y:jy,ang,opA:opA||0,va:sd*.9,vx:sd*150,vy:30,t:0,boom:[0,.08,.17,.27,.38].map((d,k)=>({d,x:jx+sd*(k*14+rnd()*10),y:jy+(rnd()-.5)*30,r:18+rnd()*16}))});CNT.det++;
   if(DEB.length>6)DEB.shift();try{if(window.L6309&&L6309.shk)L6309.shk(4);}catch{}}
- function drawDebris(g){if(!DEB.length)return;const now=T();for(let k=DEB.length-1;k>=0;k--){const d=DEB[k],dt=Math.min(.05,Math.max(0,now-(d.lt||now)));d.lt=now;d.t+=dt;if(d.t>1.3){DEB.splice(k,1);continue;}
+ function drawDebris(g){if(!DEB.length)return;const now=T();for(let k=DEB.length-1;k>=0;k--){const d=DEB[k],dt=DT26C(Math.max(0,now-(d.lt||now)));d.lt=now;d.t+=dt;if(d.t>1.3){DEB.splice(k,1);continue;}
   d.x+=d.vx*dt;d.y+=d.vy*dt;d.vx*=1+dt*.6;d.ang+=d.va*dt;const a=d.t<.8?1:1-(d.t-.8)/.5;
   g.save();g.globalAlpha=a;g.translate(d.x,d.y);g.scale(d.s,d.s);piece(g,d.P,d.im,0,0,d.sd,d.ang,d.opA);g.restore();
   g.save();g.globalCompositeOperation='lighter';for(const e of d.boom){const u=(d.t-e.d)/.32;if(u<0||u>1)continue;const r=e.r*(.5+u);g.globalAlpha=(1-u)*.9;g.drawImage(u<.35?GLOW.w:GLOW.o,e.x-r,e.y-r,r*2,r*2);}g.restore();}}
@@ -118,7 +118,7 @@ function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;con
  const SH={k:0,dip:-9,lsup:0,ln:0};
  function hookShip(){try{if(typeof SuperGame==='undefined'||!SuperGame.drawShip||SuperGame.drawShip.__r25)return;const od=SuperGame.drawShip;
   const f=function(id,rot){if(!ON('RIG25SHIP')||typeof ctx==='undefined'||typeof player==='undefined'||(typeof mode!=='undefined'&&mode!=='play'))return od.apply(this,arguments);
-   const now=T(),dt=Math.min(.05,Math.max(0,now-(SH.lt||now)));SH.lt=now;let n=0;try{for(const q of shots)if(!q.gearKind&&(q.age||0)<.03)n++;}catch{}
+   const now=T(),dt=DT26C(Math.max(0,now-(SH.lt||now)));SH.lt=now;let n=0;try{for(const q of shots)if(!q.gearKind&&(q.age||0)<.03)n++;}catch{}
    if(n>=4&&n>SH.ln)SH.k=Math.min(2,1.5+n*.05);SH.ln=n;SH.k*=Math.pow(.0008,dt);
    let sup=0;try{sup=superTime>0?1:0;}catch{}if(sup&&!SH.lsup)SH.dip=now;SH.lsup=sup;const u=now-SH.dip,dip=u<.3?Math.sin(u/.3*Math.PI):0;
    if(SH.k<.05&&dip<=0)return od.apply(this,arguments);
@@ -127,7 +127,7 @@ function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;con
   f.__r25=1;for(const k in od)try{f[k]=od[k];}catch{}SuperGame.drawShip=f;}catch{}}
  // ---------- TÀU CON: mũi xoay về mục tiêu ±16° (đường đạn / hitbox giữ nguyên) ----------
  const PA={L:0,R:0},PT={};
- function podAng(sdk,x,y){if(!ON('RIG25POD'))return 0;const now=T(),dt=Math.min(.05,Math.max(0,now-(PT[sdk]||now)));PT[sdk]=now;let best=null,bd=1e9;
+ function podAng(sdk,x,y){if(!ON('RIG25POD'))return 0;const now=T(),dt=DT26C(Math.max(0,now-(PT[sdk]||now)));PT[sdk]=now;let best=null,bd=1e9;
   try{if(typeof boss!=='undefined'&&boss&&boss.hp>0&&boss.y<y){best=boss;bd=0;}}catch{}
   if(!best)try{const E=typeof enemies!=='undefined'?enemies:[];const n=Math.min(E.length,40);for(let k=0;k<n;k++){const e=E[k];if(!e||e.dead||e.y>=y-10)continue;const d=(e.x-x)*(e.x-x)+(e.y-y)*(e.y-y);if(d<bd){bd=d;best=e;}}}catch{}
   const tg=best?clamp(Math.atan2(best.x-x,y-best.y),-16*D2R,16*D2R)/* T38b: ±16° */:0;PA[sdk]+=(tg-PA[sdk])*Math.min(1,dt*8);if(Math.abs(PA[sdk])>.02)CNT.pod++;return PA[sdk];}

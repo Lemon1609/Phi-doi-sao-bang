@@ -31,7 +31,7 @@ window.FX26BS=(()=>{
  function spawn(p,W,H,z,init){p.z=z;p.x=Math.random()*W;p.y=init?Math.random()*H:-40-Math.random()*60;p.s=.7+Math.random()*.6;p.a=.18+Math.random()*.17;p.ph=Math.random()*6.28;
   p.vx=z==='lava'?-40-Math.random()*40:z==='valley'?-14+Math.random()*10:z==='ice'?-10+Math.random()*20:-90-Math.random()*60;}
  function size(){try{return (window.Rig23&&Rig23.last&&Rig23.last.size)||60;}catch{return 60;}}
- function layer(){if(!play()||!on())return;let tm=0;try{tm=time;}catch{}const dt=Math.min(.05,Math.max(0,tm-lt));lt=tm;if(!dt)return;const g=ctx;let Wd=480,Hd=900;try{Wd=W;Hd=H;}catch{}
+ function layer(){if(!play()||!on())return;let tm=0;try{tm=time;}catch{}const dt=DT26C(Math.max(0,tm-lt));lt=tm;if(!dt)return;const g=ctx;let Wd=480,Hd=900;try{Wd=W;Hd=H;}catch{}
   let x=240,y=700;try{x=player.x;y=player.y;}catch{}const S=size(),now=performance.now();
   // lửa đuôi: vận tốc dọc của tay kéo (âm = đẩy lên) → dài rực / thu gọn
   if(py!=null){const vy=(y-py)/dt;vyS+=(vy-vyS)*Math.min(1,dt*10);}py=y;

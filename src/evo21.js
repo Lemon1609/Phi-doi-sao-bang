@@ -76,7 +76,7 @@
   const l=hitT.get(e)||0;if(t-l<90)return;hitT.set(e,t);skT=t;const V=VK[tierOf(id)]??1;sparks(e.x,e.y,colRnd(id),2+Math.round(4*V),140+120*V,.22+.1*V);}
  const waves=[];
  let lastT=0;
- function render(g){const now=performance.now()/1000,dt=Math.min(.05,Math.max(0,now-(lastT||now)));lastT=now;try{if(playing()){gearFlush(g);hazDraw(g);}}catch{}if(!on('EVO21FX'))return;
+ function render(g){const now=performance.now()/1000,dt=DT26C(Math.max(0,now-(lastT||now)));lastT=now;try{if(playing()){gearFlush(g);hazDraw(g);}}catch{}if(!on('EVO21FX'))return;
   const live=playing();if(!live&&!P.length&&!flash.length&&!waves.length)return;if(live)skillTick();
   g.save();g.globalCompositeOperation='lighter';
   // vệt đuôi đạn chính

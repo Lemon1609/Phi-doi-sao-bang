@@ -35,7 +35,7 @@
  // hạt văng ở điểm chạm (bể hạt dùng lại, tối đa 80 — Gemini mục E)
  const POOL=[];for(let k=0;k<80;k++)POOL.push({on:0});let pi=0;
  function sparks(x,y,t,n){const c=PAL[tk(t)];for(let k=0;k<(n||4);k++){const p=POOL[pi=(pi+1)%80];const a=Math.random()*6.283,v=120+Math.random()*160;p.on=1;p.x=x;p.y=y;p.vx=Math.cos(a)*v;p.vy=Math.sin(a)*v;p.life=.15;p.c=c[k%2?0:1];}}
- let lastT=0;function drawSparks(g){const t=now(),dt=Math.min(.05,t-(lastT||t));lastT=t;g.save();g.globalCompositeOperation='lighter';for(const p of POOL){if(!p.on)continue;p.life-=dt;if(p.life<=0){p.on=0;continue;}p.x+=p.vx*dt;p.y+=p.vy*dt;g.globalAlpha=p.life/.15;g.strokeStyle=p.c;g.lineWidth=2;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-p.vx*.03,p.y-p.vy*.03);g.stroke();}g.restore();}
+ let lastT=0;function drawSparks(g){const t=now(),dt=DT26C(t-(lastT||t));lastT=t;g.save();g.globalCompositeOperation='lighter';for(const p of POOL){if(!p.on)continue;p.life-=dt;if(p.life<=0){p.on=0;continue;}p.x+=p.vx*dt;p.y+=p.vy*dt;g.globalAlpha=p.life/.15;g.strokeStyle=p.c;g.lineWidth=2;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-p.vx*.03,p.y-p.vy*.03);g.stroke();}g.restore();}
  // tô lại sprite theo bậc (ảnh alpha=max: cường độ = sáng × alpha); Tím giữ nguyên màu GPT
  const TN={};function tint(k,t){const i=im(k);if(!i||t==='tim'||!PAL[t])return i;const key=k+'|'+t;if(TN[key])return TN[key];
   try{const h=x=>[1,3,5].map(j=>parseInt(x.slice(j,j+2),16)),B=PAL[t].map(h),mx=(a,b,f)=>[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f];const W=i.naturalWidth,H=i.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(i,0,0);const d=g.getImageData(0,0,W,H),p=d.data;
