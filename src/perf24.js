@@ -27,7 +27,7 @@
   if(tc&&tc.set)Object.defineProperty(Node.prototype,'textContent',{configurable:true,enumerable:tc.enumerable,get:tc.get,
    set(v){const s=v==null?'':String(v);const t=this.nodeType;
     if(t===3||t===8){if(this.data===s)return;}
-    else if(t===1||t===11){const f=this.firstChild;if(f){if(f===this.lastChild&&f.nodeType===3&&f.data===s)return;}else if(s==='')return;}
+    else if(t===1||t===11){const f=this.firstChild;if(f){if(f===this.lastChild&&f.nodeType===3&&f.data===s){const o=GV.get(this);if(o)o.p=undefined;/* V3.0-A: DOM đã đúng giá trị mới → bỏ giá trị cũ đang chờ (trước: chờ cũ ghi đè lên tên boss đúng) */return;}}else if(s==='')return;}
     if(window.GOV26C!==false&&t===1&&play()&&inHud(this)){const n=performance.now();let o=GV.get(this);if(!o){o={t:0,p:undefined,vt:-1e9,vis:true};GV.set(this,o);}
      if(n-o.vt>1000){o.vt=n;o.vis=this.isConnected&&(this.checkVisibility?this.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}):this.getClientRects().length>0);}/* ô HUD cũ đang ẩn (bị HUD kim loại thay) → tối đa 1 lần / 2 giây */
      if(n-o.t<(o.vis?400:2000)){o.p=s;if(!gT)gT=setTimeout(gFlush,60);return;}o.t=n;o.p=undefined;}

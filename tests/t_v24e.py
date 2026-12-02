@@ -75,8 +75,10 @@ with sync_playwright() as p:
     c1 = pg.evaluate(C)
     early = [v for u, v in a['asm'] if .05 < u < .9]; late = [v for u, v in a['asm'] if u > 1.05]
     chk('Hợp Thể đồng bộ rig: robot lắp ráp 0→1,0 s (asm có %d khung) rồi thôi (%d khung sau 1,05 s đều null)' % (len(early), len(late)), a['rb'] and len(early) >= 20 and all(v is not None for v in early) and late and all(v is None for v in late), a['asm'][:5])
-    chk('Khóa khớp 0,72 s (khung đầu tiên ≥ 0,72 s): rung 3 px (đo %s px, khóa lúc %.2f s) + chữ thập + sóng + vòm' % (a['kick'], a['lockAt'] or -1), a['lockAt'] is not None and .7 <= a['lockAt'] <= max(.8, min([u for u, v in a['asm'] if u >= .72] or [.8]) + .001) and a['kick'] >= 3 and d(c0, c1, 'dome') >= 3, (a, c1))
-    chk('Trước 0,72 s: 2 vệt chiến cơ hội tụ + pháp trận xoay (%d khung)' % d(c0, c1, 'htc'), d(c0, c1, 'htc') >= 10, c1)
+    chk('Khóa khớp 0,72 s (khung đầu tiên ≥ 0,72 s): rung 3 px (đo %s px, khóa lúc %.2f s) + chữ thập + sóng + vòm' % (a['kick'], a['lockAt'] or -1), a['lockAt'] is not None and .7 <= a['lockAt'] <= max(.8, min([u for u, v in a['asm'] if u >= .72] or [.8]) + .001) and a['kick'] >= 3 and (d(c0, c1, 'dome') >= 3 or (pg.evaluate("()=>window.V30A?V30A.cnt().tf2:0") or 0) >= 3), (a, c1))
+    v30 = pg.evaluate("()=>window.V30A&&window.V30TF!==false?V30A.cnt():null")
+    if v30: chk('Trước 0,72 s (V3.0-A biến hình 3 pha): tụ sáng vào lõi + lóe ngang / vòng rỗng (%d / %d khung)' % (v30['tf0'], v30['tf1']), v30['tf0'] >= 5 and v30['tf1'] >= 5, v30)
+    else: chk('Trước 0,72 s: 2 vệt chiến cơ hội tụ + pháp trận xoay (%d khung)' % d(c0, c1, 'htc'), d(c0, c1, 'htc') >= 10, c1)
     chk('Nhãn HỢP THỂ BẠO TẨU trên tàu + cut-in chân dung (%d / %d)' % (d(c0, c1, 'lbl_ht'), d(c0, c1, 'cutf')), d(c0, c1, 'lbl_ht') == 1 and d(c0, c1, 'cutf') >= 10, c1)
     chk('Cut-in cũ hop4309 tắt để không chồng (CUTIN4309=%s)' % pg.evaluate("()=>window.CUTIN4309"), pg.evaluate("()=>window.CUTIN4309") is False)
     if CHUP:

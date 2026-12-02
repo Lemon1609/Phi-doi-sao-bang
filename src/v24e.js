@@ -86,7 +86,7 @@
   // cấp vũ khí trong trận
   let pw=0;try{pw=power|0;}catch{}if(S.pw&&pw>S.pw){if(!rb)fx('lvx',{});if(pw>=5)label('max');}S.pw=pw;
   // cảnh báo boss
-  let pd=false;try{pd=!!Feedback31.state().pending;}catch{}if(pd&&!S.pend&&on('BW24E')){const A26=window.V26!==false&&window.ARR26!==false;S.arr=A26?n:-9;S.bw=n+(A26?.4:0);S.bwName=bossName();cnt('bw');if(A26)cnt('arr');}S.pend=pd;
+  let pd=false;try{pd=!!Feedback31.state().pending;}catch{}if(pd&&!S.pend&&on('BW24E')){const A26=window.V26!==false&&window.ARR26!==false;S.arr=A26?n:-9;S.bw=n+(A26?(window.V30BOSS===false?.4:.6):0);/* V3.0-A: 0,6 s mũi tên VVV + 1,6 s băng = 2,2 s */S.bwName=bossName();cnt('bw');if(A26)cnt('arr');}S.pend=pd;
   try{document.documentElement.classList.toggle('v24ebw',on('BW24E')&&n-S.bw<1.7);}catch{}
   // tuyệt kỹ E VKTT (đọc mức sạc: ≥ 1 rồi rơi về thấp = vừa dùng)
   let ch=0;try{ch=Ult72.charge()||0;}catch{}if(ch>=.99)S.chArm=true;else if(S.chArm&&ch<.5){S.chArm=false;if(on('E24E')){let id='hunter';try{id=Ult72.mainW()||id;}catch{}fx('eult',{col:VKC[id]||TEAL});shake(3,.12);}}
@@ -105,7 +105,8 @@
    if(w<.45){const v=ease(w/.45);add(g,.3*(1-v));spr(g,SW,x,y,120+(lt?240:300)*v);}
    if(w<.7){const v=ease(w/.3),R=Wd*.30*v,a=w<.4?1:1-(w-.4)/.3;add(g,.3*a);g.drawImage(DM,x-R,y-R,R*2,R*2);cnt('dome');}}}
  function drawDis(g,x,y,u){/* giải thể 0,45 s: vòng sáng co về chiến cơ */const v=u/.45,fc=FC(),C=tint('fx_fusion_circle',fc?fc[0]:TEAL);add(g,.9*(1-v*.7));spr(g,C,x,y,170-145*ease(v),-u*6);cnt('dis');}
- function drawSig(g,i,x,y,t,u){/* chữ ký Bạo Tẩu 7 Chiến Thần (sau khi khóa khớp) */const lt=lite(),c=CTC[i],a0=Math.min(1,(u-.72)/.25);if(a0<=0)return;cnt('sig'+i);
+ function drawSig(g,i,x,y,t,u){const u30=(window.V30A&&V30A.dimOn)?V30A.dimOn(g,'sig',i):null;try{drawSig0(g,i,x,y,t,u);}finally{if(u30)u30();}}
+ function drawSig0(g,i,x,y,t,u){/* chữ ký Bạo Tẩu 7 Chiến Thần (sau khi khóa khớp) */const lt=lite(),c=CTC[i],a0=Math.min(1,(u-.72)/.25);if(a0<=0)return;cnt('sig'+i);
   if(i===0){/* CT1: vệt xoáy hồng ôm ngoài sải cánh */const n=lt?2:3;g.lineCap='round';for(let k=0;k<n;k++){const a=t*4.2+k*TAU/n;add(g,.9*a0);g.strokeStyle=c;g.lineWidth=11;g.beginPath();g.ellipse(x,y-10,236,108,0,a,a+1.4);g.stroke();
     add(g,a0);g.strokeStyle='#fff0f8';g.lineWidth=3.6;g.beginPath();g.ellipse(x,y-10,236,108,0,a+.7,a+1.4);g.stroke();spr(g,SP.dot[c],x+Math.cos(a+1.4)*236,y-10+Math.sin(a+1.4)*108,30);}}
   else if(i===1){/* CT2: vòng ct2_O quay nhanh + sóng hố đen */const O=(window.WING24_IMG&&WING24_IMG.ct2)?(IMG.ct2O||(IMG.ct2O=Object.assign(new Image(),{src:WING24_IMG.ct2}))):null;
@@ -131,11 +132,11 @@
   g.textAlign='left';g.textBaseline='middle';g.font="900 22px 'Be Vietnam Pro',Neo,sans-serif";g.lineJoin='round';g.lineWidth=4;g.strokeStyle='#041a22';g.strokeText(c.txt,Wd*.48,y0+bh*.42);g.fillStyle='#bff9f0';g.fillText(c.txt,Wd*.48,y0+bh*.42);
   if(c.nm){g.font="700 13px 'Be Vietnam Pro',Neo,sans-serif";g.fillStyle='#ffd24d';g.fillText(c.nm,Wd*.48,y0+bh*.72);}g.restore();cnt('cutf');}
  /* V2.6-A: 3 mũi tên V đỏ chớp 0,4 s ngay trước băng cảnh báo boss. Tắt: window.ARR26=false */
- function drawArr(g,Wd){const u=T()-(S.arr==null?-9:S.arr);if(u<0||u>.4)return;const y0=Math.round((typeof H!=='undefined'?H:900)*.16)+4,cx=Wd/2;g.save();g.globalCompositeOperation='source-over';g.lineJoin='miter';g.lineCap='butt';
-  for(let k=0;k<3;k++){const ph=u*3-k*.28,al=Math.max(0,Math.min(1,ph*4))*(.55+.45*Math.abs(Math.sin(u*TAU*5)))*(u>.32?1-(u-.32)/.08:1);if(al<=0)continue;const y=y0+k*24;g.globalAlpha=al;
+ function drawArr(g,Wd){const u=T()-(S.arr==null?-9:S.arr);const A3=window.V30BOSS===false?1:1.5;if(u<0||u>.4*A3)return;const y0=Math.round((typeof H!=='undefined'?H:900)*.16)+4,cx=Wd/2;g.save();g.globalCompositeOperation='source-over';g.lineJoin='miter';g.lineCap='butt';
+  for(let k=0;k<3;k++){const ph=u/A3*3-k*.28,al=Math.max(0,Math.min(1,ph*4))*(.55+.45*Math.abs(Math.sin(u*TAU*5)))*(u>.32*A3?1-(u-.32*A3)/(.08*A3):1);if(al<=0)continue;const y=y0+k*24;g.globalAlpha=al;
    g.beginPath();g.moveTo(cx-34,y);g.lineTo(cx,y+20);g.lineTo(cx+34,y);g.strokeStyle='#2a0006';g.lineWidth=12;g.stroke();g.strokeStyle='#ff2a3a';g.lineWidth=7;g.stroke();g.strokeStyle='#ffd0d4';g.lineWidth=1.6;g.stroke();}
   g.restore();}
- function drawBW(g,Wd){const u=T()-S.bw;if(u<0||u>1.5)return;/* 1,5 s (chủ dự án 29/11) */const T26=window.HUDT26C&&HUDT26C.on(),y0=T26?Math.round(HUDT26C.y(3,0)):Math.round((typeof H!=='undefined'?H:900)*.16),bh=T26?Math.max(30,Math.round(HUDT26C.y(3,1)-y0)):80;/* V2.6-C: băng cảnh báo gọn 1 dòng ở tầng 3 (80–112 px) */const xin=u<.16?-Wd*(1-ease(u/.16)):u>1.3?Wd*ease((u-1.3)/.2):0;
+ function drawBW(g,Wd){const u=T()-S.bw;const B3=window.V30BOSS===false?1.5:1.6;if(u<0||u>B3)return;/* 1,5 s (chủ dự án 29/11) · V3.0-A 1,6 s */const T26=window.HUDT26C&&HUDT26C.on(),y0=T26?Math.round(HUDT26C.y(3,0)):Math.round((typeof H!=='undefined'?H:900)*.16),bh=T26?Math.max(30,Math.round(HUDT26C.y(3,1)-y0)):80;/* V2.6-C: băng cảnh báo gọn 1 dòng ở tầng 3 (80–112 px) */const xin=u<.16?-Wd*(1-ease(u/.16)):u>B3-.2?Wd*ease((u-(B3-.2))/.2):0;
   g.save();g.globalCompositeOperation='source-over';g.globalAlpha=1;g.drawImage(SP.band,xin,y0,Wd,bh);window.__bw26c={r:[0,y0,Wd,bh],t:performance.now()};
   const fl=.35+.35*Math.abs(Math.sin(u*TAU*2.2));g.globalAlpha=fl;{const ey=T26?y0-6:y0-60,eh=T26?bh+12:200;g.drawImage(SP.edge,0,ey,34,eh);g.save();g.translate(Wd,0);g.scale(-1,1);g.drawImage(SP.edge,0,ey,34,eh);g.restore();}
   g.globalAlpha=1;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
@@ -150,7 +151,7 @@
    return false;});}
  function draw(){if(!on()||!shown()||typeof ctx==='undefined')return;const g=ctx;let px=0,py=0;try{px=player.x;py=player.y;}catch{}const Wd=typeof W!=='undefined'?W:480,n=T();
   if(play())poll();if(!READY)return;g.save();
-  try{if(on('HT24E')){const u=n-S.ht.t0;if(S.ht.was&&u>=0&&u<1.45)drawHT(g,px,py,u,Wd);const v=n-S.ht.end;if(v>=0&&v<.45)drawDis(g,px,py,v);}
+  try{if(on('HT24E')){const u=n-S.ht.t0;if(S.ht.was&&u>=0&&u<1.45){if(window.V30A&&window.V30TF!==false)V30A.tf(g,px,py,u,S.ht.i);else drawHT(g,px,py,u,Wd);}const v=n-S.ht.end;if(v>=0&&v<.45)drawDis(g,px,py,v);}
    if(on('SIG24E')&&S.ht.was){const u=n-S.ht.t0;if(u>.72)drawSig(g,S.ht.i,px,py,n,u);}
    drawFx(g);
    if(on('LBL24E'))drawLbl(g,px,py);
