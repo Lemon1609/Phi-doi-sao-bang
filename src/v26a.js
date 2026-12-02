@@ -11,7 +11,8 @@
 const V26A=(()=>{
  const D=window.SETS26||{sets:[]},SETS=D.sets||[],VL=D.vongLap||{};
  const on=k=>window.V26!==false&&(!k||window[k]!==false);
- const T=()=>performance.now()/1000;
+ /* V2.6-C: đồng hồ = THỜI GIAN TRẬN (biến time, đã kẹp ≤ 0,033 s/khung), đơn điệu khi sang ải mới — trước dùng performance.now nên máy rớt khung thì vòng lặp Bộ bắn theo giây thật, lệch nhịp với sát thương chính */
+ let tOff=0,tPrev=0;const T=()=>{let t;try{t=typeof time==='number'?time:NaN;}catch{t=NaN;}if(!isFinite(t))return performance.now()/1000;if(t<tPrev)tOff+=tPrev-t;tPrev=t;return t+tOff;};
  const play=()=>{try{return mode==='play';}catch{return false;}};
  const KINDS=['armor','missiles','sidearm'];
  const SOF={};SETS.forEach((st,k)=>{for(const c of st.crafts)SOF['c'+c]=k;for(const kd of KINDS){for(const v of st.normal[kd])SOF[v]=k;SOF[st.sss[kd]]=k;}});

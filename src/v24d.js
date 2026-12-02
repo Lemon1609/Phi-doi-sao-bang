@@ -129,16 +129,16 @@
  // ---------- nút hồi chiêu: số đếm lớn + quét sáng khi sẵn sàng · ô kỹ năng phi công dưới nút Pause ----------
  const $=id=>document.getElementById(id);
  function badge(el,cls){let b=el.querySelector(':scope>b.'+cls);if(!b){b=document.createElement('b');b.className=cls;b.setAttribute('aria-hidden','true');el.appendChild(b);}return b;}
- function cdTick(){const hb=document.documentElement.classList.contains('hud26b');const st=shown()&&on('CD24D')&&!hb;/* V2.6-C: HUD kim loại (hud26b) có số hồi chiêu riêng, số V2.4-D bị CSS ẩn → không ghi nữa */
+ function cdTick(){const hb=document.documentElement.classList.contains('hud26b');const st0=shown()&&on('CD24D'),st=st0&&!hb;/* V2.6-C: số hồi chiêu lớn trên 2 nút: HUD kim loại (hud26b) có số riêng, số V2.4-D bị CSS ẩn → không ghi nữa. Số Bom + ô kỹ năng phi công vẫn chạy (st0). */
   const fmt=v=>v>=3?String(Math.ceil(v)):(Math.ceil(v*10)/10).toFixed(1);
   /* V2.6-C: so sánh với '' khi không hồi chiêu (trước: dataset bị xóa → undefined !== '' → MỖI 0,1 s gỡ/gắn lớp 'go' + ép reflow offsetWidth ≈ 20 ms/lần trên 2 nút). Quét sáng chỉ chạy khi vừa hết hồi chiêu. */
   const set=(el,v)=>{if(!el)return;const s=st&&v>0.05?fmt(v):'';const was=el.dataset.cd24||'';if(was===s)return;if(s)el.dataset.cd24=s;else delete el.dataset.cd24;const b=badge(el,'cd24');b.textContent=s;b.hidden=!s;
    if(!s&&was&&st){const w=badge(el,'sw24');w.classList.remove('go');requestAnimationFrame(()=>w.classList.add('go'));}};
   try{let v=0;if(typeof activeRobot!=='undefined'&&activeRobot)v=robotCooldown;else{v=(Rank36.state().cool)||0;}set($('robot-skill'),v);}catch{}
   try{set($('missile-action'),Equipment25.cooldown());}catch{}
-  try{const bm=$('bomb');if(bm){const s=st?String(bombs):'';if(bm.dataset.n24!==s){bm.dataset.n24=s;const b=badge(bm,'n24');b.textContent=s;b.hidden=!s;b.classList.toggle('z',st&&bombs<=0);}}}catch{}
+  try{const bm=$('bomb');if(bm){const s=st0?String(bombs):'';if(bm.dataset.n24!==s){bm.dataset.n24=s;const b=badge(bm,'n24');b.textContent=s;b.hidden=!s;b.classList.toggle('z',st0&&bombs<=0);}}}catch{}
   // ô kỹ năng phi công
-  try{let sk=null;if(st)sk=Combat26.state().skill;let el=$('pb24');const f=$('game-field');
+  try{let sk=null;if(st0)sk=Combat26.state().skill;let el=$('pb24');const f=$('game-field');
    if(sk&&sk.left>0&&f){if(!el){el=document.createElement('div');el.id='pb24';el.innerHTML='<b></b><i><em></em></i><small></small>';f.appendChild(el);}
     const nm=sk.name||sk.label||'KỸ NĂNG PHI CÔNG',sx=sk.left.toFixed(1)+'s';if(el.firstChild.textContent!==nm)el.firstChild.textContent=nm;if(el.lastChild.textContent!==sx)el.lastChild.textContent=sx;
     const mx=Math.max(sk.left,sk.max||sk.dur||sk.total||sk.left);el.__mx=Math.max(el.__mx||0,mx);const w=(sk.left/Math.max(.1,el.__mx)*100).toFixed(1)+'%';const em=el.querySelector('em');if(em.style.width!==w)em.style.width=w;

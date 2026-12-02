@@ -26,7 +26,7 @@ PAIRS = [
   ".bb-tube i{position:absolute;inset:0 auto 0 0;display:block;width:100%;transform-origin:0 50%}.bb-tube>i:nth-child(1){background:var(--bbn,#0a0f1c)}.bb-tube>i:nth-child(2),.bb-tube>i:nth-child(3){transform:scaleX(var(--bb,1))}.bb-tube>i:nth-child(3){background:linear-gradient(180deg,#ffffff66,var(--bbc,#ff777c) 45%,var(--bbc,#ff777c))}", 1),
  # thanh thời gian Bạo Tẩu cũ (#super-buff-fill, đã ẩn): ghi width mỗi khung → bước 10 %
  ("$('super-buff-fill').style.width=Math.min(100,superTime/(Rank36.grade()==='SS'?9:6)*100)+'%'",
-  "(()=>{const v=Math.round(Math.min(100,superTime/(Rank36.grade()==='SS'?9:6)*100)/10)*10+'%',e=$('super-buff-fill');if(e.__w26!==v){e.__w26=v;e.style.width=v;}})()", 1),
+  "(()=>{const e=$('super-buff-fill'),bx=$('super-buff'),n26=performance.now();if(n26-(e.__vt26||0)>1000){e.__vt26=n26;e.__vis26=!!(bx&&(!bx.checkVisibility||bx.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})));}if(!e.__vis26)return;const v=Math.round(Math.min(100,superTime/(Rank36.grade()==='SS'?9:6)*100)/10)*10+'%';if(e.__w26!==v){e.__w26=v;e.style.width=v;}})()", 1),
 ]
 def apply_html(h):
     for a, b, n in PAIRS:

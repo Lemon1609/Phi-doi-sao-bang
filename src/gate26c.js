@@ -10,7 +10,7 @@
  // hop309 phó bản vật liệu, l7309 sự kiện môi trường, l11309 Anh Hùng, oc17 Ép Xung, kq307 màn kết quả, l8309 vệt trang phục …)
  const MENU=new Set(['lobby68','lobby74','hangar-v41','hub-v405','chapmap-v398','ccht-lobby-v43','nav74-js','nav79-js','tut90-js','chest74','map78-js','holo212','v197-js','sanh307-js',
   'tranh307-js','hop307-js','set307-js','b9307-js','b10307-js','b11307-js','ui307-js','ui307b-js','ui307c-js','tut307-js','kho307-js','cot307-js','l9309-js','l9b309-js','l14309-js',
-  'ui17-js','u22-js','lob222-js','map222-js','u1v23-js','u2v23-js','u3v23-js','u4v23-js','ui19-js']);
+  'ui17-js','u22-js','lob222-js','map222-js','u1v23-js','u2v23-js','u3v23-js','ui19-js']);
  const st={total:0,menu:0,skipped:0,by:{}};
  const busy=()=>{try{return mode==='play'||mode==='pause'||mode==='reward';}catch{return false;}};
  const si=window.setInterval.bind(window);
