@@ -46,7 +46,8 @@ const Title84=(()=>{
   if(!b||!id){if(el)el.remove();lastTxt='';return;}
   if(!el){el=document.createElement('button');el.id='tt84';el.type='button';el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();picker();});b.after(el);}
   const it=C.items[id],n=list().length,st=[it.dmg?'+'+Math.round(it.dmg*100)+'% sát thương':'',it.hp?'+'+Math.round(it.hp*100)+'% máu':''].filter(Boolean).join(' · ');
-  const txt='✦ ['+it.title+'] '+st+' · '+left(until(id))+' · chạm để chọn';
+  /* V2.6-C: chữ gọn trong 1 dòng (trước dài hơn màn 390 px, căn giữa bằng translateX(-50%) → cắt cả 2 mép); thời hạn + "chạm để chọn" chuyển vào title */
+  const txt='✦ '+it.title+(st?' · '+st:'');el.title=left(until(id))+' · chạm để chọn';
   if(force||txt!==lastTxt){el.textContent=txt;el.style.setProperty('--tc',it.c1);lastTxt=txt;}
   const low=!!document.getElementById('tt79');el.style.top=Math.max(4,b.offsetTop-(low?76:50))+'px';}catch{}}
  // ---------- chỉ số ----------

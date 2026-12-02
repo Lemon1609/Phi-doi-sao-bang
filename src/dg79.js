@@ -15,7 +15,7 @@ const Dg79=(()=>{
  function leastType(tier){let best=null,bn=1e9;try{for(const t of MAT69.types){const n=V70.have(t.id+tier);if(n<bn||(n===bn&&Math.random()<.5)){bn=n;best=t.id;}}}catch{}return best||MAT69.types[0].id;}
  function matsBonus(){try{const T=MATS79[Math.max(0,Math.min(3,diff))];for(let [tier,p] of T){if(tier<0)tier=window.MATTIM79===false?2:3;if(Math.random()<p)V70.add(leastType(tier)+tier,1);}}catch{}}
  function snapshot(){const P=Progress.getState(),W=Workshop.getState();
-  return {cr:P.credits|0,exp:W.exp|0,aux:W.aux|0,items:new Set((P.items||[]).map(i=>i.id)),m:{...(jget('saobang-adv69-v1').m||{})},ph:{...(jget('saobang-tier70-v1').ph||{})},crafts:(()=>{const o=[];for(let i=0;i<13;i++){try{o.push(Campaign36.ownsCraft(i));}catch{o.push(false);}}return o;})()};}
+  return {cr:P.credits|0,exp:W.exp|0,aux:W.aux|0,items:new Set((P.items||[]).map(i=>i.id)),m:{...(jget('saobang-adv69-v1').m||{})},ph:{...(jget('saobang-tier70-v1').ph||{})},crafts:(()=>{const o=[];for(let i=0;i<NCRAFT;i++){try{o.push(Campaign36.ownsCraft(i));}catch{o.push(false);}}return o;})()};}
  const shipName=i=>{try{return Fighters28.profiles[i].name;}catch{try{return crafts[i].name;}catch{return 'Chiến cơ';}}};
  const phLabel=k=>{const [a,col]=k.split(/:(?=[0-3]$)/);let nm='';try{nm=a[0]==='c'?shipName(+a.slice(1)):GearCatalog[a.slice(2)].name;}catch{}return 'Phôi '+(COL[+col]||'Lam')+(nm?' · '+nm:'');};
  function lines(s0){const s1=snapshot(),out=[];
@@ -23,7 +23,7 @@ const Dg79=(()=>{
   const de=(s1.exp-s0.exp)+5*(s1.aux-s0.aux);if(de>0)out.push('+'+de+' đá nâng cấp');
   for(const k in s1.m){const d=(s1.m[k]|0)-(s0.m[k]|0);if(d>0){let nm=k;try{nm=V70.matName(k);}catch{}out.push('+'+d+' '+nm);}}
   for(const k in s1.ph){const d=(s1.ph[k]|0)-(s0.ph[k]|0);if(d>0)out.push('+'+d+' '+phLabel(k));}
-  try{for(let i=0;i<13;i++)if(!s0.crafts[i]&&Campaign36.ownsCraft(i))out.push('CHIẾN CƠ MỚI: '+shipName(i));}catch{}
+  try{for(let i=0;i<NCRAFT;i++)if(!s0.crafts[i]&&Campaign36.ownsCraft(i))out.push('CHIẾN CƠ MỚI: '+shipName(i));}catch{}
   try{for(const it of (Progress.getState().items||[]))if(!s0.items.has(it.id)){let nm='Trang bị';try{nm=Progress.title(it);}catch{try{nm=GearCatalog[it.variant].name;}catch{}}out.push('TRANG BỊ MỚI: '+nm);}}catch{}
   try{if(last&&kind==='gems'){const L0=String(last.loot||'');const m=L0.match(/(\d+)\s*mảnh ngọc\s*([^·<]+)/);const gr=(L0.match(/cấp ngọc\s*([DCBAS])/)||[])[1]||'';if(m)out.push('+'+m[1]+' mảnh ngọc '+m[2].trim()+(gr?' ('+gr+')':''));}}catch{}
   return out;}

@@ -39,6 +39,9 @@ CT8_PAIRS = [
  ("(r.artIndex||0)%7", "(r.artIndex||0)%NCT", None),
  ("cw=im.width/7,", "cw=im.width/NCT,", None),
  ("const cw=im.naturalWidth/NCT,ch=im.naturalHeight/2;for(let i=0;i<7;i++)", "const cw=im.naturalWidth/NCT,ch=im.naturalHeight/2;for(let i=0;i<NCT;i++)", None),
+ # V2.6-C · ô ảnh Chiến Thần (.hb-sss) trong bản gốc cố định 7 cột → NCT cột (CT8 từng hiện hình CT7)
+ ("background-image:var(--sss-atlas);background-size:700% 200%", "background-image:var(--sss-atlas);background-size:calc(var(--nct,8)*100%) 200%", None),
+ ('<span class="hb-sss" style="background-position:${i*100/6}% 0">', '<span class="hb-sss" style="background-position:${i*100/(NCT-1)}% 0">', None),
 ]
 SKIP_LOOP = "fillStyle='#d49b70';for(let i=0;i<13;i++)"   # vẽ thiên thạch, không phải vòng chiến cơ
 def apply_html(h, quick=False):
@@ -57,7 +60,7 @@ def apply_html(h, quick=False):
     nb = h.count('H-pilotEdge()'); assert nb >= 5, nb
     h = h.replace('H-pilotEdge()', 'H-pilotBot26()')
     print('   H-pilotEdge() ->', nb)
-    i = h.find('<script'); h = h[:i] + '<script id="nc14-js">var NC14=14,NCT=8;function pilotBot26(){const e=pilotEdge();return window.EDGEB26===false?e:Math.max(e,window.EDGEB26N||92);}</script>' + h[i:]
+    i = h.find('<script'); h = h[:i] + '<script id="nc14-js">var NC14=14,NCRAFT=NC14,NCT=8;try{document.documentElement.style.setProperty('--nct',NCT);}catch(e){}function pilotBot26(){const e=pilotEdge();return window.EDGEB26===false?e:Math.max(e,window.EDGEB26N||92);}</script>' + h[i:]
     # vòng lặp cố định 13 chiến cơ → NC14 (trừ chỗ vẽ thiên thạch)
     h = h.replace(SKIP_LOOP, "fillStyle='#d49b70';for(let i=0;i<13;i+=1)")
     n1 = h.count('for(let i=0;i<13;i++)'); h = h.replace('for(let i=0;i<13;i++)', 'for(let i=0;i<NC14;i++)')
@@ -96,6 +99,7 @@ def bo8_data():
 def modules(quick):
     s = ''
     if quick: s += quick_data()
+    s += '<script id="loadout26c-js">' + rd('src/loadout26c.js') + '</script>'   # V2.6-C: 1 nguồn chiến cơ / trang bị đang mặc
     s += '<script id="bo8-img-js">window.BO8_IMG=' + json.dumps(bo8_data()) + ';</script>'
     s += '<script id="bo8-js">' + rd('src/bo8.js') + '</script>'
     return s

@@ -133,8 +133,9 @@ function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;con
   const tg=best?clamp(Math.atan2(best.x-x,y-best.y),-16*D2R,16*D2R)/* T38b: ±16° */:0;PA[sdk]+=(tg-PA[sdk])*Math.min(1,dt*8);if(Math.abs(PA[sdk])>.02)CNT.pod++;return PA[sdk];}
  // ---------- Hợp Thể: lắp ráp 1,0 s trên vòng ma trận + chờ thở ----------
  const HT={cv:null,i:-1,t0:-9,raf:0,fx:[]};
- function htIdx(pic){try{const bp=getComputedStyle(pic).backgroundPositionX||'';const v=parseFloat(bp);if(!isNaN(v))return clamp(Math.round(v/100*6),0,6);}catch{}return -1;}
- function htFrame(){HT.raf=0;const cv=HT.cv;if(!cv||!cv.isConnected||document.hidden){if(cv&&cv.isConnected)HT.raf=requestAnimationFrame(htFrame);return;}HT.raf=requestAnimationFrame(htFrame);
+ /* V2.6-C: chỉ số Chiến Thần đọc thẳng data-ct do v197 ghi (trước suy từ background-position, kẹp 0..6 → CT8 ra hình CT7) */
+ function htIdx(pic){const v=parseInt(pic&&pic.dataset?pic.dataset.ct:'',10);return isNaN(v)?-1:clamp(v,0,(window.NCT||7)-1);}
+ function htFrame(){HT.raf=0;const cv=HT.cv;/* V2.6-C screenGate: màn Hợp thể ẩn / rời DOM → dừng hẳn vòng vẽ (trước vẫn chạy rAF suốt trận) */if(!cv||!cv.isConnected||document.hidden||!cv.offsetParent)return;HT.raf=requestAnimationFrame(htFrame);
   const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;const dpr=lite()?1:Math.min(1.5,window.devicePixelRatio||1);if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
   const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);const now=T(),u=now-HT.t0,i=HT.i;if(i<0)return;
   const asm=u>=0&&u<1?u:null,op=u>=.7&&u<1.6?ease((u-.7)/.2)*(1-clamp((u-1.1)/.5,0,1)*.6):(u>=1.6?.4:0);
@@ -143,17 +144,18 @@ function drawCT(g,i,cx,cy,H,st){const R=J.ct[String(i+1)];if(!R)return false;con
   if(window.V24EAPI&&V24EAPI.htDraw(g,W,H,u,i)){/* V2.4-E: pháp trận / chữ thập / sóng / vòm */}
   else if(u>=.7&&u<1.15){const v=(u-.7)/.45;g.save();g.globalCompositeOperation='lighter';g.strokeStyle=CTCOL[i];g.lineWidth=4*(1-v)+1;g.globalAlpha=1-v;g.beginPath();g.ellipse(W/2,H*.5,20+W*.5*v,(20+W*.5*v)*.55,0,0,Math.PI*2);g.stroke();
    for(let k=0;k<8;k++){const a=k/8*Math.PI*2+.3,r=30+v*90;g.globalAlpha=(1-v)*.9;g.drawImage(GLOW.o,W/2+Math.cos(a)*r*1.2-6,H*.36+Math.sin(a)*r*.5-6,12,12);}g.restore();}}
- function htScan(){try{if(!ON('RIG25HT'))return;const hero=document.querySelector('.ht197 .ht-hero');if(!hero)return;const pic=hero.querySelector('.ht-pic');if(!pic)return;const i=htIdx(pic);if(i<0||!J.ct[String(i+1)])return;
+ /* V2.6-C: htMount do v197 gọi ĐỒNG BỘ ngay sau khi dựng màn (bỏ quét 0,7 s → hết chớp ảnh atlas cũ rồi mới nhảy sang rig) */
+ function htScan(){try{if(!ON('RIG25HT'))return false;const hero=document.querySelector('.ht197 .ht-hero');if(!hero)return false;const pic=hero.querySelector('.ht-pic');if(!pic)return false;const i=htIdx(pic);if(i<0||!J.ct[String(i+1)])return false;
   let cv=hero.querySelector('canvas.r25cv');if(!cv){NCV++;cv=document.createElement('canvas');cv.className='r25cv';hero.appendChild(cv);}
   cv.style.cssText=`position:absolute;pointer-events:none;left:${pic.offsetLeft}px;top:${pic.offsetTop}px;width:${pic.offsetWidth}px;height:${pic.offsetHeight}px;z-index:3`;pic.style.opacity='0';
-  if(HT.cv!==cv||HT.i!==i){HT.cv=cv;if(HT.i!==i&&HT.i>=0)HT.t0=T();HT.i=i;if(HT.t0<0)HT.t0=T();}
+  if(HT.cv!==cv||HT.i!==i){HT.cv=cv;if(HT.i!==i){HT.t0=-9;}HT.i=i;}/* V2.6-C: đổi chọn = hiện ngay dạng đã lắp, chỉ bấm HỢP THỂ mới chạy lắp ráp 1 s */
   const mx=document.getElementById('ht-x');if(mx&&!mx.__r25){mx.__r25=1;mx.addEventListener('click',()=>{if(/HỢP THỂ|CƯỜNG HÓA/i.test(mx.textContent))HT.t0=T();},true);}
-  if(!HT.raf)HT.raf=requestAnimationFrame(htFrame);}catch{}}
+  if(!HT.raf)HT.raf=requestAnimationFrame(htFrame);return true;}catch{return false;}}
  // ---------- Đồ Giám (Bách khoa): ảnh ghép sạch lõi + cánh + tay cho CT2/3/5/6 ----------
  function dg(){try{if(!ON('RIG25DG')||typeof CODEX7_IMG==='undefined')return;for(const i of [2,3,5,6]){const k='ct'+i+'_full';if(SRC[k])CODEX7_IMG['r'+(i-1)+'b']=SRC[k];}}catch{}}
  const CNT={ct:0,boss:0,bossOpen:0,det:0,ship:0,pod:0};
- function tick(){hookCT();hookDebris();hookShip();htScan();try{preTint();}catch{}}
+ function tick(){hookCT();hookDebris();hookShip();try{preTint();}catch{}}
  dg();setTimeout(preTint,800);setInterval(tick,700);setTimeout(tick,0);
- return {img:nm=>im(nm),lastS:id=>LS[id],ncv:()=>NCV,drawDebris,pa:()=>({L:PA.L,R:PA.R}),drawCT,drawBoss,shot,podAng,prebake,WT,AT,arm:()=>ARM,recoil:i=>cst(i).arm.map(a=>a.x),cnt:()=>Object.assign({},CNT,{deb:DEB.length}),J,ok:()=>Object.keys(SRC).every(n=>ok(im(n))),htReplay:()=>{HT.t0=T();}};
+ return {img:nm=>im(nm),lastS:id=>LS[id],ncv:()=>NCV,drawDebris,pa:()=>({L:PA.L,R:PA.R}),drawCT,drawBoss,shot,podAng,prebake,WT,AT,arm:()=>ARM,recoil:i=>cst(i).arm.map(a=>a.x),cnt:()=>Object.assign({},CNT,{deb:DEB.length}),J,ok:()=>Object.keys(SRC).every(n=>ok(im(n))),htReplay:()=>{HT.t0=T();},htMount:htScan,htI:()=>HT.i};
 })();
 window.RIG25API=RIG25;

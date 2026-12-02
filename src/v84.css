@@ -1,5 +1,5 @@
 /* V84 · thẻ danh hiệu + luật tuần */
-#tt84{position:absolute;left:50%;transform:translateX(-50%);top:0;z-index:6;white-space:nowrap;font:800 11px system-ui,sans-serif;letter-spacing:.03em;color:#fff;padding:3px 10px;border-radius:10px;background:#101d30e6;border:1px solid var(--tc,#b45cff);box-shadow:0 0 10px color-mix(in srgb,var(--tc,#b45cff) 50%,transparent);cursor:pointer;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#tt84{position:absolute;left:50%;transform:translateX(-50%);top:0;z-index:6;white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;font:800 11px system-ui,sans-serif;letter-spacing:.03em;color:#fff;padding:3px 10px;border-radius:10px;background:#101d30e6;border:1px solid var(--tc,#b45cff);box-shadow:0 0 10px color-mix(in srgb,var(--tc,#b45cff) 50%,transparent);cursor:pointer;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 .ev84r{border:1px dashed color-mix(in srgb,var(--ec,#7fd8ff) 70%,transparent);border-radius:10px;padding:8px 10px;background:#0b1626cc}
 .ev84r b{color:var(--ec,#7fd8ff)}
 /* V86 · bảng chọn hào quang */

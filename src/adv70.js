@@ -56,7 +56,7 @@ const V70=(()=>{
  // ---------- đồng bộ với lõi (tự quy đổi save cũ / dữ liệu ngoài như chế độ quản trị) ----------
  let syncing=false;
  function sync(){if(syncing)return;syncing=true;let changed=false;const notes=[];
-  try{const W=Workshop.getState();for(let i=0;i<13;i++){const E=W.craftEnhancements[i]|0,L=W.craftLevels[i]|0||1,r=S.c[i];
+  try{const W=Workshop.getState();for(let i=0;i<NCRAFT;i++){const E=W.craftEnhancements[i]|0,L=W.craftLevels[i]|0||1,r=S.c[i];
     if((!r||r.n<2)&&!(r&&r.sg)&&['S','SS'].includes(W.crafts[i])&&!E&&L<=1){S.c[i]={n:2,sg:1};changed=true;continue;}
     if(!r||Eof(r.n)!==E||L>T.cap[r.n]){const m=migN(E,L);S.c[i]={n:m.n};changed=true;if(m.l!==L||Eof(m.n)!==E)Workshop.set70(i,{level:m.l,enhance:Eof(m.n)});if(E||L>25)notes.push({c:i,from:'+'+E+' Lv'+L,to:T.name[m.n]+' Lv'+m.l});}}}catch(e){}
   try{const items=Progress.v70.items(),ids=new Set();for(const it of items){ids.add(it.id);const E=it.enhance|0,L=it.level|0||1,r=S.g[it.id];
@@ -139,7 +139,7 @@ const V70=(()=>{
  function dropMats(stage,k,ecl){const boss=stage%10===0,mini=!boss&&stage%5===0,p=ecl?T.ecl:bandOf(stage);let picks=0;
   if(boss||mini){/* V78.3: lần đầu 2 · đánh lại mini 1, boss 1 (+50% cái thứ 2) · càn quét 1 chắc chắn */if(k<1)picks=1;else if(firstFlag)picks=2;else picks=mini?1:1+(Math.random()<.5?1:0);}else for(let i=0;i<T.picks.normal[0];i++)if(Math.random()<T.picks.normal[1])picks++;const got={};
   /* V78.2: mỗi ải mini boss/boss chỉ rơi 1 loại cố định: ◆5 Lõi Hợp Kim · ♛10 Tinh Thể · ◆15 Mạch Lượng Tử · ♛20 Sợi Plasma · lặp lại */const fx=MAT69.types[matIdx(stage)].id;/* V78.7: màu cố định = màu phổ biến nhất của dải ải (khớp huy hiệu bản đồ và gợi ý càn quét) */const tf=ecl?0:p.reduce((b,v,i)=>v>p[b]?i:b,0)+1;for(let i=0;i<picks;i++){const id=mid(fx,tf||roll(p));got[id]=(got[id]||0)+1;}for(const id in got)add(id,got[id]);return got;}
- function ownedCrafts(){const L=[];for(let i=0;i<13;i++)try{if(Campaign36.ownsCraft(i))L.push(i);}catch{}return L.length?L:[0];}
+ function ownedCrafts(){const L=[];for(let i=0;i<NCRAFT;i++)try{if(Campaign36.ownsCraft(i))L.push(i);}catch{}return L.length?L:[0];}
  function ownedModels(){try{return Campaign36.getState().models.slice();}catch{return [];}}
  function pickModel(){const ship=Math.random()<.5;if(ship){const own=ownedCrafts();let m=own[Math.floor(Math.random()*own.length)];try{if(Math.random()<(window.SMART79||.5)&&Campaign36.ownsCraft(selected))m=selected;}catch{}return {kind:'craft',model:m};}
   const ms=ownedModels();if(!ms.length)return {kind:'craft',model:ownedCrafts()[0]};let m=ms[Math.floor(Math.random()*ms.length)];

@@ -59,7 +59,7 @@
    tintOf('fx_fusion_circle',TEAL);tintOf('fx_fusion_cross',TEAL);for(const p of SETC){tintOf('fx_fusion_circle',p[0]);tintOf('fx_fusion_cross',p[1]);tintOf('fx_mecha_shockwave',p[0]);}tintOf('fx_mecha_shockwave',TEAL);tintOf('fx_mecha_shockwave',CTC[1]);tintOf('fx_mecha_shockwave',CTC[4]);
    for(const c of new Set(Object.values(VKC))){tintOf('fx_fusion_cross',c);tintOf('fx_mecha_shockwave',c);}
    for(const c of CTC){tintOf('fx_reactor_core',c,96);tintOf('fx_fusion_cross',c,96);}tintOf('fx_fusion_cross','#fde68a',96);
-   const SC=window.SHIP309COL||{};for(let i=0;i<13;i++)tintOf('fx_reactor_core',SC[i]||SC[String(i)]||'#7dd3fc',96);tintOf('fx_reactor_core',TEAL,96);
+   const SC=window.SHIP309COL||{};for(let i=0;i<NCRAFT;i++)tintOf('fx_reactor_core',SC[i]||SC[String(i)]||'#7dd3fc',96);tintOf('fx_reactor_core',TEAL,96);
    READY=true;}catch(e){window.__v24eErr=String(e);}return READY;}
  (function pre(){if(!prebuild())setTimeout(pre,300);})();
  // ---------- trạng thái / sự kiện ----------

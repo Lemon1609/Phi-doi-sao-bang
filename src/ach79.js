@@ -14,7 +14,7 @@ const Ach79=(()=>{
   tim5:{credits:[5000,12000,25000,50000],stones:[80,180,400,900],ph:[['tim',1,'main'],['tim',1,'main'],['tim',1,'main'],['tim',2,'main']]},
   bossrun:{credits:[2000,5000,12000,25000],stones:[40,100,250,500],mat:[0,2,3,3]}};
  function star3(){try{const o=Campaign36.getState().stars||{};let n=0;for(const k in o)if((o[k]|0)>=3)n++;return n;}catch{return 0;}}
- function tim5(){let n=0;try{for(let i=0;i<13;i++)if(V70.craftN(i)>=11)n++;}catch{}try{for(const it of Progress.getState().items||[])if((V70.nOf(it)|0)>=11)n++;}catch{}return n;}
+ function tim5(){let n=0;try{for(let i=0;i<NCRAFT;i++)if(V70.craftN(i)>=11)n++;}catch{}try{for(const it of Progress.getState().items||[])if((V70.nOf(it)|0)>=11)n++;}catch{}return n;}
  const bossRuns=()=>S.boss|0;
  const ROWS=[['star3','Chinh phục tinh tú',[15,45,90,130],star3,'Đạt 3★ tại {n} ải chiến dịch'],
   ['tim5','Thợ rèn tối thượng',[1,2,4,8],tim5,'Nâng {n} chiến cơ / trang bị lên Tím +5'],

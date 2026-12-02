@@ -30,7 +30,7 @@ const Codes78=(()=>{
   tr(()=>{const hd=document.querySelector('#hgr41 .h1-head');if(hd&&!hd.querySelector('.adm78')){const b=document.createElement('span');b.className='adm78';b.textContent='VÔ HẠN';b.style.cssText='margin-left:8px;padding:2px 7px;border-radius:9px;background:#ffb43a;color:#201000;font:900 10px system-ui';hd.appendChild(b);}});}
  // mảnh đồ/mảnh chiến cơ: cộng qua Workshop.grant theo mẫu sở hữu
  function frags(){if(!S.res||(typeof mode!=='undefined'&&['play','pause'].includes(mode)))return;tr(()=>{let st=null;try{st=JSON.parse(localStorage.getItem('saobang-workshop-v1')||'null');}catch{}if(!st)return;
-  for(let i=0;i<13;i++)tr(()=>{if(Campaign36.ownsCraft(i)){const h=(st.craftFragments||[])[i]|0;if(h<5000)Workshop.grant({craft:i,fragments:9999-h});}});
+  for(let i=0;i<NCRAFT;i++)tr(()=>{if(Campaign36.ownsCraft(i)){const h=(st.craftFragments||[])[i]|0;if(h<5000)Workshop.grant({craft:i,fragments:9999-h});}});
   for(const m of Object.keys(GearCatalog))tr(()=>{if(Campaign36.ownsModel(m)){const h=(st.gearFragments||{})[m]|0;if(h<5000)Workshop.grant({model:m,kind:GearCatalog[m].kind,gearFragments:9999-h});}});});}
  function tryCode(code){const c=String(code||'').trim().toUpperCase().replace(/\s+/g,'');
   if(NEWBIE.includes(c)){if(S.newbie)return 'Mã tân thủ đã được dùng trên máy này.';S.newbie=Date.now();save();newbie();return '🎁 Đã nhận QUÀ TÂN THỦ! Kiểm tra kho và Xưởng.';}

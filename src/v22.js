@@ -22,7 +22,7 @@ const V22=(()=>{
   endless:()=>g(()=>V92.rank().best|0,0),
   stars3:()=>g(()=>Object.values(Campaign36.getState().stars||{}).filter(v=>v>=3).length,0),
   bosses:()=>Math.max(g(()=>+Progress.getState().bosses||0,0),S.bk|0),
-  ships:()=>g(()=>[...Array(13).keys()].filter(i=>Campaign36.ownsCraft(i)).length,0),
+  ships:()=>g(()=>[...Array(NCRAFT).keys()].filter(i=>Campaign36.ownsCraft(i)).length,0),
   sss:()=>g(()=>{const o=Gear44.state().owned||{};return Object.keys(o).filter(k=>o[k]).length;},0),
   gods:()=>g(()=>robots().length,0),
   god10:()=>g(()=>robots().some(r=>{try{return Hop309.enh(r)>=10;}catch{return false;}}),false),
@@ -99,7 +99,7 @@ const V22=(()=>{
  function kho(){const d=document.querySelector('#hub40 .hb-doll.d9');const hub=document.getElementById('hub40');if(!d||!hub||hub.hidden){return;}
   if(!on('V22KHO')){d.classList.remove('k22');return;}
   d.classList.add('k22');d.classList.toggle('tb22B',tabB);
-  const kh=d.querySelector('.kh42');if(kh){const sm=kh.querySelector('.cp42 small');if(sm&&sm.textContent!=='TỔNG LỰC CHIẾN')sm.textContent='TỔNG LỰC CHIẾN';
+  const kh=d.querySelector('.kh42');if(kh){/* V2.6-C: bỏ ghi chữ vào .cp42 (ô bị ẩn; lực chiến Kho chỉ ghi ở u1v23) */
    if(!kh.querySelector('.bk22')){const b=document.createElement('button');b.type='button';b.className='bk22';b.textContent='← TRỞ LẠI';b.setAttribute('aria-label','Trở lại sảnh');b.addEventListener('click',e=>{e.stopPropagation();try{Nav74.tab('home');}catch{}});kh.appendChild(b);}
    const tp=d.querySelector('.c9tp');if(tp&&tp.parentElement!==kh)kh.appendChild(tp);}
   // dải CÔNG / MÁU / GIÁP

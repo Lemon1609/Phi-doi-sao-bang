@@ -58,9 +58,9 @@ const L9309=(()=>{
  const fgo=id=>{try{const f=Nav74.F[id];if(!f)return;if(f.lk&&!f.lk()){toastS(f.n+' MỞ Ở ẢI '+f.lv);return;}f.go();}catch{}};
  let lastK='';
  function kho(){if(!uOn())return;const body=document.getElementById('hb-body');if(!body||!body.classList.contains('k307'))return;const doll=body.querySelector(':scope>.hb-doll');if(!doll)return;
-   doll.classList.add('d9');let lc=0;try{lc=typeof launchCraft==='number'?launchCraft:0;}catch{}
+   doll.classList.add('d9');/* V2.6-C: ô Chiến cơ đọc Loadout (Chiến Thần hoặc chiến cơ thường) — trước đọc launchCraft = tàu của trận trước */const LS=window.Loadout&&Loadout.on()?Loadout.ship():{type:'craft',i:(()=>{try{return typeof launchCraft==='number'?launchCraft:0;}catch{return 0;}})()};let lc=LS.type==='craft'?LS.i:(()=>{try{return Loadout.craftOf();}catch{return 0;}})();
    let cs=doll.querySelector('.c9ship');if(!cs){cs=document.createElement('button');cs.type='button';cs.className='hb-slot c9ship';doll.appendChild(cs);
-     cs.addEventListener('click',e=>{e.stopPropagation();const sh=doll.querySelector('.hb-ship');if(sh)sh.click();});}
+     /* V2.6-C: chạm ô Chiến cơ = CHỌN CHIẾN CƠ (v2142 Pick42, bắt ở pha capture) */}
    let sc=doll.querySelector('.c9sc');if(!sc){sc=document.createElement('div');sc.className='c9sc';
      sc.innerHTML=[['ult','VŨ KHÍ TỐI THƯỢNG','ic_vu_khi_tt','✸'],['sss','CHIẾN THẦN','ic_sanh_sss','◆'],['stones','ĐÁ KHẢM','ic_da_kham','◆']].map(([id,n,ic,fb])=>`<button type="button" data-c9g="${id}"><i>${IC(ic,fb)}</i><small>${n}</small></button>`).join('');
      sc.addEventListener('click',e=>{const b=e.target.closest('[data-c9g]');if(!b)return;e.stopPropagation();fgo(b.dataset.c9g);});doll.appendChild(sc);}
@@ -70,7 +70,8 @@ const L9309=(()=>{
    let n=0,nm='Chiến cơ',lv=1;try{n=V70.craftN(lc)|0;}catch{}try{nm=Fighters28.profiles[lc].name;}catch{}try{lv=Workshop.craftProgress(lc).level|0;}catch{}
    const sel=!!(doll.querySelector('.hb-ship.k307-on'));cs.classList.toggle('k307-on',sel);
    let tn='';try{tn=TIER70.name[n]||'';}catch{}let src='';try{const S=SHIP118[String(lc)];src=S[FORM[n]]||S.tim||S.thuong||'';}catch{}
-   const k=lc+'|'+n+'|'+lv+'|'+sel;if(k!==lastK||!cs.firstChild){lastK=k;cs.innerHTML=`<span class="c9art">${src?`<img src="${src}" alt="">`:''}</span><b>${nm} · ${tn}</b><small>Lv ${lv}/${(()=>{try{return Workshop.cap(Workshop.craftProgress(lc));}catch{return 100;}})()}</small>`;}
+   if(LS.type==='ct'){try{nm=SSS_MODELS[LS.i].name;}catch{}let a=0;try{a=Hop309.adv(LS.i)|0;}catch{}tn='CHIẾN THẦN +'+a;try{src=Loadout.ctSrc(LS.i)||src;}catch{}try{lv=Fusion.resolve(Fusion.getState().supers.find(q=>q.model===LS.i).key).level|0;}catch{}}
+   const k=LS.type+LS.i+'|'+n+'|'+lv+'|'+sel+'|'+tn;if(k!==lastK||!cs.firstChild){lastK=k;cs.classList.toggle('ct26c',LS.type==='ct');cs.innerHTML=`<span class="c9art">${src?`<img src="${src}" alt="">`:''}</span><b>${nm} · ${tn}</b><small>Lv ${lv}${LS.type==='ct'?'':'/'+(()=>{try{return Workshop.cap(Workshop.craftProgress(lc));}catch{return 100;}})()}</small>`;}
    try{const s=Combat.stats();let aux={};try{for(const i of (Progress.stats().auxiliary||[]))aux[i.kind]=(aux[i.kind]||0)+i.auxDamage*i.spec.count/i.interval;}catch{}const am=(aux.missiles||0)*.81,as=(aux.sidearm||0)*.81,f=v=>v>=100?Math.round(v).toLocaleString('vi-VN'):v.toFixed(1);
      const t=`<span>CÔNG TÀU<b>${f(Math.max(0,s.attack-am-as))}</b></span><span>MÁU · GIÁP<b>${Math.round(s.hp)} · ${Math.round(s.armor)}</b></span><span>CÔNG TÊN LỬA<b>${f(am)}</b></span><span>CÔNG TÀU CON<b>${f(as)}</b></span>`;if(st.dataset.k!==t){st.dataset.k=t;st.innerHTML=t;}}catch{}
    let bar=body.querySelector(':scope>.c9bar');if(!bar){bar=document.createElement('div');bar.className='c9bar';

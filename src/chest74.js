@@ -20,7 +20,7 @@ function Chest81(c){const A=['A','C'].includes(c.grade),ev=(window.Evo82&&Evo82.
  const grp=(k,m)=>{let si=-1;if(k==='craft')si=m|0;else{try{Campaign36.sets.forEach((st,i)=>{if(st&&st.includes(m))si=i;});}catch{}}return si>=10?'APEX':si>=7?'SS':si>=5?'S':'';};
  const owns=(k,m)=>{try{return k==='craft'?Campaign36.ownsCraft(m):Campaign36.ownsModel(m)&&(Progress.getState().items||[]).some(x=>x.variant===m);}catch{return false;}};
  let first=null;
- for(let r=0;r<rolls;r++){const all=[];for(let i=0;i<13;i++)all.push(['craft',i]);try{for(const v of Object.keys(GearCatalog))all.push(['gear',v]);}catch{}
+ for(let r=0;r<rolls;r++){const all=[];for(let i=0;i<NCRAFT;i++)all.push(['craft',i]);try{for(const v of Object.keys(GearCatalog))all.push(['gear',v]);}catch{}
   let g='';if(ev){const R=D.rare[A?'A':'B'],x=Math.random(),ap=R.APEX||0;g=x<ap?'APEX':x<ap+R.SS?'SS':x<ap+R.SS+R.S?'S':'';}
   let pool=ev?all.filter(([k,m])=>grp(k,m)===g):all;if(!pool.length)pool=all.filter(([k,m])=>grp(k,m)==='');
   let pick=null;
@@ -36,7 +36,7 @@ function Chest81(c){const A=['A','C'].includes(c.grade),ev=(window.Evo82&&Evo82.
  if(!first){try{toast('ĐÃ ĐỦ '+EL81.CAP+' CHIẾN CƠ / TRANG BỊ VÔ TẬN HÔM NAY · RƯƠNG CHỈ CÒN HỢP KIM');}catch{}first={kind:'gear',model:'aegis'};}
  return {type:first.kind==='craft'?'craft':'gear',v70:true,kind:first.kind,model:first.model,index:first.kind==='craft'?first.model:undefined,out,got,fragments:0,cr,mats:[]};}
 function Chest74V70(c){if(window.ENDLESS81!==false)return Chest81(c);const A=['A','C'].includes(c.grade),w=A?CHEST74.A:CHEST74.B,rolls=A?2:1,out=[];let kind='gear',model=null;
- try{if(c.type==='craft'){kind='craft';const own=[];for(let i=0;i<13;i++)if(Campaign36.ownsCraft(i))own.push(i);model=own.length?own[Math.floor(Math.random()*own.length)]:0;if(Math.random()<(window.SMART79||.5)&&Campaign36.ownsCraft(selected))model=selected;}
+ try{if(c.type==='craft'){kind='craft';const own=[];for(let i=0;i<NCRAFT;i++)if(Campaign36.ownsCraft(i))own.push(i);model=own.length?own[Math.floor(Math.random()*own.length)]:0;if(Math.random()<(window.SMART79||.5)&&Campaign36.ownsCraft(selected))model=selected;}
   else{const ms=Campaign36.getState().models||[];model=ms[Math.floor(Math.random()*ms.length)];try{if(Math.random()<(window.SMART79||.5)){const eq=Progress.v70.equipped(),its=Object.values(eq).map(id=>Progress.v70.get(id)).filter(Boolean);if(its.length)model=its[Math.floor(Math.random()*its.length)].variant;}}catch{}}}catch{}
  if(model===null||model===undefined)return null;
  for(let r=0;r<rolls;r++){const s=w.reduce((a,b)=>a+b,0);let x=Math.random()*s,f=0;for(;f<2;f++){if(x<w[f])break;x-=w[f];}try{V70.phAdd(kind,model,f,1);}catch{}out.push({ph:f});}

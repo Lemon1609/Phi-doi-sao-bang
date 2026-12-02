@@ -38,7 +38,7 @@ const NC307=(()=>{
  const copies=()=>{if(!cpOn())return [];try{return Evo82.list().map(c=>copyObj(c.u)).filter(Boolean);}catch{return [];}};
  const get=id=>isC(id)?craftObj(+id.slice(6)):isCp(id)?copyObj(id.slice(5)):items().find(i=>i.id===id);
  const shipName=i=>{try{return Fighters28.profiles[i].name;}catch{return 'Chiến cơ '+(i+1);}};
- const ships=()=>{const L=[];for(let i=0;i<13;i++){try{if(Campaign36.ownsCraft(i)){const o=craftObj(i);if(o)L.push(o);}}catch{}}return L;};
+ const ships=()=>{const L=[];for(let i=0;i<NCRAFT;i++){try{if(Campaign36.ownsCraft(i)){const o=craftObj(i);if(o)L.push(o);}}catch{}}return L;};
  const eqIds=()=>{try{return Object.values(Progress.v70.equipped()||{});}catch{return [];}};
  const nOf=it=>{if(it&&it.copy)return it.copy.t|0;if(it&&it.kind==='craft'){try{return V70.craftN(it.idx);}catch{return 0;}}try{const t=V70T(it);const k=TIER70.name.indexOf(t);return k<0?0:k;}catch{return 0;}};
  const capOf=it=>{try{return Workshop.cap(it&&it.kind==='craft'?it._v:it);}catch{return 100;}};

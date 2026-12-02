@@ -18,7 +18,7 @@ const Thu100=(()=>{
   setStep({id,phase:1,cl:c.cleared});location.reload();}
  function phase1(id){const c=THU100_CFG[id];document.getElementById('tutorial392')?.remove();Progress.setLocked(false);Progress.grantCredits(5e8);try{Workshop.exp70(1e8);}catch{}try{V75.addEn(500);}catch{}
   if(!c.grade){setStep(null);T('🧪 ĐÃ NẠP: '+c.n);return;}
-  for(let i=0;i<13;i++)try{Campaign36.acquire('craft',i,'','story');}catch{}
+  for(let i=0;i<NCRAFT;i++)try{Campaign36.acquire('craft',i,'','story');}catch{}
   for(const sh of c.ships)try{V70.setTier('craft',sh-1,FR[c.sf]);}catch{}
   const ids=[];for(const m of Campaign36.sets[c.set]){try{Campaign36.acquire('gear',m,'','story');const it=Progress.getState().items.filter(x=>x.variant===m).slice(-1)[0];V70.setTier('gear',it.id,FR[c.gf]);Progress.equip(it.id);ids.push(it.id);
    for(let k=0;k<200;k++){const g=Progress.v70.get(it.id);if(!g||g.level>=c.gl)break;if(Progress.upgrade(it.id)===false)break;}}catch{}}

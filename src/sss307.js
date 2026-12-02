@@ -17,8 +17,9 @@
    else{const g=ctx.createLinearGradient(b.x,b.y-22,b.x,b.y+10);g.addColorStop(0,'#ffffff00');g.addColorStop(.5,COL[b.id]||'#7fdcff');g.addColorStop(1,'#ffffff');ctx.fillStyle=g;ctx.fillRect(b.x-2.5,b.y-22,5,32);}}
   bul=bul.filter(b=>b.y>-40);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}
  function fuse(hero){hero.classList.remove('u7s-fuse');void hero.offsetWidth;hero.classList.add('u7s-fuse');setTimeout(()=>hero.classList.remove('u7s-fuse'),900);}
- function tick(){const on=window.SSS307!==false;document.documentElement.classList.toggle('sss307',on);if(!on)return;let m='';try{m=mode;}catch{}if(m==='play')return;
-  const root=document.querySelector('.ht197');if(!root||!root.offsetParent)return;const hero=root.querySelector('.ht-hero'),rec=root.querySelector('.ht-rec');if(!hero)return;
+ /* V2.6-C: mount(root) do v197 gọi ĐỒNG BỘ sau khi dựng màn (bỏ quét 0,4 s — từng làm hàng công thức / vòng / canvas bật ra sau 1 nhịp) */
+ function tick(root0){const on=window.SSS307!==false;document.documentElement.classList.toggle('sss307',on);if(!on)return;let m='';try{m=mode;}catch{}if(m==='play')return;
+  const root=root0||document.querySelector('.ht197');if(!root)return;const hero=root.querySelector('.ht-hero'),rec=root.querySelector('.ht-rec');if(!hero)return;
   if(!root.querySelector(':scope>.u7s-dim')){const d=document.createElement('div');d.className='u7s-dim';root.prepend(d);}
   if(!hero.querySelector('.u7s-ring')){const r=document.createElement('div');r.className='u7s-ring';r.innerHTML=RING;hero.prepend(r);}{const pic=hero.querySelector('.ht-pic');if(pic)hero.style.setProperty('--u7s-ry',(pic.offsetTop+pic.offsetHeight*.93-125)+'px');}
   if(!hero.querySelector('canvas.u7s-cv')){cv=document.createElement('canvas');cv.className='u7s-cv';hero.appendChild(cv);ctx=cv.getContext('2d');bul=[];}else{cv=hero.querySelector('canvas.u7s-cv');ctx=cv.getContext('2d');}
@@ -27,4 +28,4 @@
   const mx=document.getElementById('ht-x');if(mx&&!mx.__u7s){mx.__u7s=1;mx.addEventListener('click',()=>{if(/HỢP THỂ|CƯỜNG HÓA/i.test(mx.textContent))fuse(hero);},true);}
   const more=root.querySelector(':scope>details.ht-more'),tb=root.querySelector(':scope>.tb200-btn');if(more&&tb&&!root.querySelector(':scope>.u7s-row')){const row=document.createElement('div');row.className='u7s-row';more.before(row);row.append(more,tb);}
   if(!raf)raf=requestAnimationFrame(loop);}
- tick();setInterval(tick,400);})();
+ document.documentElement.classList.toggle('sss307',window.SSS307!==false);window.SSS307M={mount:tick};})();

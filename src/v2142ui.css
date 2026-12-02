@@ -90,3 +90,18 @@
 #p42 .p42f .p42b{flex:1}
 /* ---------- Mục 15: bỏ sao trên thẻ trang bị (chiến cơ / giáp / tên lửa / tàu con / SSS) — bậc = màu khung + "+1/+2/+3" ---------- */
 @V :is(.c309 i.c9s,i.u17s,.c309 .c9s){display:none!important}
+/* V2.6-C · bảng CHỌN hợp nhất: lọc Chiến Thần | Thường, huy hiệu Bộ, KHỚP BỘ ghim đầu, chênh lệch lực chiến thật */
+#p42 .p42ql{display:flex;gap:6px;margin:0 0 6px}
+#p42 .p42q{flex:1;height:30px;border:0;clip-path:var(--cham42);--c42:6px;background:linear-gradient(#1e3a66,#0e1f3d);color:#cfe4fb;font:800 11px/30px system-ui,sans-serif;letter-spacing:.03em;box-shadow:inset 0 0 0 1px #3b82f6aa}
+#p42 .p42q.on{background:linear-gradient(#ffd56a,#d99a1a);color:#2b1300;box-shadow:inset 0 0 0 1px #fff3}
+#p42 .p42hint{margin:0 0 6px;font:700 10.5px/1.35 system-ui,sans-serif;color:#9fc0da}
+#p42 .p42hint .bo26c{vertical-align:middle}
+#p42 .p42i img{max-width:52px;max-height:52px;object-fit:contain}
+#p42 .p42t{min-width:0}
+#p42 .p42c .p42t i.bo26c,#p42 .p42hint i.bo26c{display:inline-block!important;margin:3px 4px 0 0!important;padding:0 6px!important;height:15px!important;font:900 9px/15px system-ui,sans-serif!important;font-style:normal!important;letter-spacing:.02em!important;text-transform:none!important;color:#061224!important;-webkit-text-fill-color:#061224!important;border-radius:3px!important;background:linear-gradient(90deg,var(--b1),var(--b2))!important;white-space:nowrap!important;transform:none!important}
+.bo26c{font-style:normal}
+#p42 .p42t .kb26c{display:inline-block;margin:3px 4px 0 0;padding:0 6px;height:15px;font:900 8.5px/15px system-ui,sans-serif;font-style:normal;color:#2b1300;background:#ffd56a;border-radius:3px;white-space:nowrap}
+#p42 .p42c.kb{box-shadow:inset 0 0 0 2px #ffd56a,0 0 0 1px #ffd56a55}
+#p42 .p42c.ct .p42t small{color:#ffd56a}
+#p42 .p42c.sss .p42t small{color:#ff8fa3}
+#p42 .p42z{font:800 10px/1 system-ui,sans-serif;font-style:normal;color:#46ffb2;white-space:nowrap}

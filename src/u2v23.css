@@ -60,3 +60,13 @@
 @U2 #k307 .k307-row.u2c{padding-top:9px!important;padding-bottom:9px!important}
 @U2 .m63.pl67 .pl67-st span.u2mk{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 2px 0 0!important;font-size:inherit!important;color:#FFD54F!important;font-weight:800!important;border-radius:0!important}
 @U2 #k307 .k307-row.u2c:has(.u2eq){padding-bottom:11px!important}
+/* ---------- V2.6-C · nhãn ĐANG DÙNG ở góc cột phải (hết đè tên) · huy hiệu Bộ · lọc Bộ · thẻ Chiến Thần / SSS ---------- */
+@U2 #k307 .k307-row.u2c .k307-rr{display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:3px!important}
+@U2 #k307 .k307-row.u2c .k307-rr>em.u2eq{order:-1!important;margin:0!important;font-style:normal!important}
+@U2 #k307 .k307-row.u2c .u2l3{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:2px 6px!important}
+@U2 #k307 .k307-row.u2c i.bo26c{display:inline-block!important;padding:0 6px!important;height:14px!important;font:900 8.5px/14px system-ui,sans-serif!important;font-style:normal!important;letter-spacing:.02em!important;color:#061224!important;-webkit-text-fill-color:#061224!important;border-radius:3px!important;background:linear-gradient(90deg,var(--b1),var(--b2))!important;white-space:nowrap!important}
+@U2 #k307 .k307-sets{display:flex!important;gap:5px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:2px 2px 6px!important;margin:0 0 4px!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;max-width:100%!important}
+@U2 #k307 .k307-sets::-webkit-scrollbar{display:none!important}
+@U2 #k307 .k307-sets>button{flex:0 0 auto!important;height:24px!important;padding:0 9px!important;border:0!important;border-radius:4px!important;font:800 10px/24px system-ui,sans-serif!important;color:#cfe4fb!important;background:linear-gradient(#1b3156,#0c1a33)!important;box-shadow:inset 0 0 0 1px var(--b1,#3b82f6aa)!important;white-space:nowrap!important;min-width:0!important;width:auto!important}
+@U2 #k307 .k307-sets>button.on{color:#061224!important;background:linear-gradient(90deg,var(--b1,#ffd56a),var(--b2,#d99a1a))!important}
+@U2 #k307 .k307-sets>button.cur:not(.on){box-shadow:inset 0 0 0 2px #ffd56a!important}

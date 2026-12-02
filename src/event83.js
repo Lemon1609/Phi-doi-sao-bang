@@ -117,7 +117,7 @@ const Event83=(()=>{
  let RD=null;// {t,dmg,shards,stun,openT,hits,lv}
  const attLeft=()=>{roll();return Math.max(0,R.free-S.raid.att.n);};
  // V307 · ĐUA SÁT THƯƠNG 3 TÀU × 30 s (học boss phi đội game gốc; chủ dự án chọn 17/11). Tắt: window.RACE307=false
- function team307(){let main=0;try{main=typeof launchCraft==='number'?launchCraft:selected;}catch{}const own=[];for(let i=0;i<13;i++){try{if(i!==main&&Campaign36.ownsCraft(i))own.push(i);}catch{}}
+ function team307(){let main=0;try{main=typeof launchCraft==='number'?launchCraft:selected;}catch{}const own=[];for(let i=0;i<NCRAFT;i++){try{if(i!==main&&Campaign36.ownsCraft(i))own.push(i);}catch{}}
   const pw=i=>{try{const v=Workshop.craftProgress(i);return Workshop.index(v.grade)*1000+(v.level|0);}catch{return 0;}};own.sort((a,b)=>pw(b)-pw(a));return [main,...own.slice(0,2)];}
  function nm307(i){try{return craftProfile(i).name;}catch{return 'Chiến cơ '+(i+1);}}
  function race307(rd){if(!rd||!rd.team||!rd.by)return '';const k=rd.k||1,tot=rd.by.reduce((a,b)=>a+b,0)||1,mv=rd.by.indexOf(Math.max(...rd.by));

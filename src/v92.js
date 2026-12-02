@@ -32,7 +32,7 @@ const V92=(()=>{
  const TN=['Trắng','Lục','Lam','','','','Tím'];
  // ---------- bản sao ngẫu nhiên: 50% chiến cơ đã có, 50% trang bị bộ theo tiến độ ----------
  function giveCopy(t){try{if(!(window.Evo82&&Evo82.on()))return '';let cl=0;try{cl=Progress.getState().cleared.length;}catch{}
-   if(Math.random()<.5){const own=[];for(let i=0;i<13;i++)try{if(Campaign36.ownsCraft(i))own.push(i);}catch{}const m=own.length?own[Math.floor(Math.random()*own.length)]:0;
+   if(Math.random()<.5){const own=[];for(let i=0;i<NCRAFT;i++)try{if(Campaign36.ownsCraft(i))own.push(i);}catch{}const m=own.length?own[Math.floor(Math.random()*own.length)]:0;
     Evo82.addCopy('craft',m,t,1,true);let nm='chiến cơ';try{nm=crafts[m].name;}catch{}return 'Bản sao '+TN[t]+' Lv1 · '+nm;}
    const si=Math.max(1,Math.min(12,Math.ceil(cl/20)||1));const set=Campaign36.sets[si]||Campaign36.sets[1];const m=set[Math.floor(Math.random()*set.length)];
    Evo82.addCopy('gear',m,t,1,true);let nm=m;try{nm=GearCatalog[m].name;}catch{}return 'Bản sao '+TN[t]+' Lv1 · '+nm;}catch{return '';}}

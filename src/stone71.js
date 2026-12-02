@@ -105,7 +105,7 @@ const Stone71=(()=>{
   return 'Chuyên dụng: '+modelName(s.pos,s.m)+' · '+(isOff(s.pos)?'+'+pct(v)+' tấn công của món':'+'+pct(v)+' máu & giáp');}
  const tier=s=>C.tn[s.t];
  // ---------- tạo đá ----------
- function ownedModels(pos){if(pos==='ship'){const L=[];for(let i=0;i<13;i++)try{if(Campaign36.ownsCraft(i))L.push(i);}catch{}return L.length?L:[0];}try{return Campaign36.getState().models.filter(m=>GearCatalog[m]&&GearCatalog[m].kind===pos);}catch{return [];}}
+ function ownedModels(pos){if(pos==='ship'){const L=[];for(let i=0;i<NCRAFT;i++)try{if(Campaign36.ownsCraft(i))L.push(i);}catch{}return L.length?L:[0];}try{return Campaign36.getState().models.filter(m=>GearCatalog[m]&&GearCatalog[m].kind===pos);}catch{return [];}}
  const pick=a=>a[Math.floor(Math.random()*a.length)];
  function effPool(pos,t){return Object.keys(C.eff).filter(k=>C.eff[k].pos===pos&&C.eff[k].v[t-2]!=null);}
  function make(t,pos,o={}){t=Math.max(0,Math.min(4,t|0));pos=C.pos.includes(pos)?pos:pick(C.pos);let ty=o.ty;

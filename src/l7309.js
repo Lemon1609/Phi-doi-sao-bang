@@ -88,7 +88,7 @@ const L7309=(()=>{
  // =============== CODEX7 ===============
  const IMG=typeof CODEX7_IMG!=='undefined'?CODEX7_IMG:{};
  const cOn=()=>window.CODEX7!==false;
- function owned(){const o={ship:[],rob:[],sss:[]};try{for(let i=0;i<13;i++)if(Campaign36.ownsCraft(i))o.ship.push(i);}catch{}
+ function owned(){const o={ship:[],rob:[],sss:[]};try{for(let i=0;i<NCRAFT;i++)if(Campaign36.ownsCraft(i))o.ship.push(i);}catch{}
    try{const sup=Fusion.getState().supers||[];for(let i=0;i<(window.NCT||7);i++)if(sup.some(q=>q.model===i))o.rob.push(i);}catch{}
    try{for(const d of Gear44.defs())if(Gear44.owns(d.id))o.sss.push(d.id);}catch{}return o;}
  let BC=null,BT=0;function bonus(){const n=now();if(BC&&n-BT<2000)return BC;const o=owned();BC={atk:o.ship.length*.005+o.rob.length*.01,hp:o.rob.length*.01+o.sss.length*.005,o};/* L10B 22/11: chủ dự án chốt giảm một nửa */BT=n;return BC;}

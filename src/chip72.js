@@ -87,7 +87,7 @@ const Chip72=(()=>{
    all:{n:'TỔNG',b:1,sup:0,minQ:6,w:4,cat:{ships:[.8,1.4],missiles:[2.5,4.0],sidearms:[2.5,4.0],armors:[2.5,4.0],vktt:[3.5,5.5]}}}};
  const CATN={ships:'mọi chiến cơ',missiles:'mọi tên lửa',sidearms:'mọi vũ khí phụ',armors:'mọi giáp (hiệu lực nội tại)',vktt:'mọi vũ khí tối thượng'};
  const SETS36=()=>{try{return Campaign36.sets||[];}catch{return [];}};
- const tgts=()=>{const T=[];for(let i=0;i<13;i++)T.push('s'+i);for(const s of SETS36()){T.push('m:'+s[1]);T.push('d:'+s[2]);if(V195())T.push('a:'+s[0]);}return T;};
+ const tgts=()=>{const T=[];for(let i=0;i<NCRAFT;i++)T.push('s'+i);for(const s of SETS36()){T.push('m:'+s[1]);T.push('d:'+s[2]);if(V195())T.push('a:'+s[0]);}return T;};
  const V195=()=>window.CHIP195!==false;
  const pickT=()=>{const g=pick(V195()?['s','m:','d:','a:']:['s','m:','d:']),L=tgts().filter(t=>g==='s'?t[1]!==':':t.startsWith(g));return pick(L);};
  const vKey=v=>{for(const s of SETS36()){if(s[0]===v)return 'a:'+v;if(s[1]===v)return 'm:'+v;if(s[2]===v)return 'd:'+v;}return null;};

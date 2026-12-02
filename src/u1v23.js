@@ -86,7 +86,7 @@ const U1V23=(()=>{
   const stg=doll.querySelector('.stg9');if(!stg)return;
   let p=stg.querySelector(':scope>.u1st');if(!p){p=document.createElement('div');p.className='u1st';stg.appendChild(p);}
   const now=performance.now();if(now-kT>600){kT=now;try{const s=stats();const h=`<p class="u1cp"><small>TỔNG LỰC CHIẾN</small><b>${Math.round(s.cp).toLocaleString('vi-VN')}</b></p><p class="u1oc"><small>Cộng điểm (Siêu Tần Tuần)</small><b>+${s.oc}%</b></p>`+
-     `<ul><li>${ICO.atk}<small>Công Chiến cơ</small><b>${f(s.atk)}</b></li><li>${ICO.hp}<small>Máu · Giáp</small><b>${Math.round(s.hp)} · ${Math.round(s.ar)}</b></li><li>${ICO.am}<small>Công Tên lửa</small><b>${f(s.am)}</b></li><li>${ICO.as}<small>Công Tàu con</small><b>${f(s.as)}</b></li></ul>`;if(h!==kLast){kLast=h;p.innerHTML=h;}}catch{}}
+     `<ul><li>${ICO.atk}<small>Công Chiến cơ</small><b>${f(s.atk)}</b></li><li>${ICO.hp}<small>Máu · Giáp</small><b>${Math.round(s.hp)} · ${Math.round(s.ar)}</b></li><li>${ICO.am}<small>Công Tên lửa</small><b>${f(s.am)}</b></li><li>${ICO.as}<small>Công Tàu con</small><b>${f(s.as)}</b></li></ul>`;if(h!==p.__k26c){p.__k26c=h;p.innerHTML=h;}}catch{}}/* V2.6-C: bộ đệm gắn theo ô (trước dùng biến chung kLast: Kho dựng lại sân khấu → ô mới rỗng mà chuỗi trùng bộ đệm → không ghi → TỔNG LỰC CHIẾN biến mất) */
   // hàng lối tắt: VKTT hiện lại + TRANG PHỤC
   const sc=doll.querySelector('.c9sc');if(sc){sc.classList.add('u1sc');for(const o of sc.querySelectorAll('[data-c9g=tp23]'))o.remove();
    if(!sc.querySelector('[data-c9g=pc23]')){const b=document.createElement('button');b.type='button';b.dataset.c9g='pc23';b.innerHTML='<i class="u1ic"></i><small>PHI CÔNG</small>';

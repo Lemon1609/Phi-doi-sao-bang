@@ -20,7 +20,7 @@ const L8309=(()=>{
  const P={tower:()=>{try{return Meta40.state().S.tower.best|0;}catch{return 0;}},
   rob:()=>{try{const s=new Set((Fusion.getState().supers||[]).map(q=>q.model));return s.size;}catch{return 0;}},
   sss:()=>{try{return Gear44.defs().filter(d=>Gear44.owns(d.id)).length;}catch{return 0;}},
-  tim3:()=>{try{let n=0;for(let i=0;i<13;i++)if((V70.craftN(i)|0)>=9)n++;return n;}catch{return 0;}},
+  tim3:()=>{try{let n=0;for(let i=0;i<NCRAFT;i++)if((V70.craftN(i)|0)>=9)n++;return n;}catch{return 0;}},
   esc:()=>{try{return V92.rank().best|0;}catch{return 0;}}};
  const U={tower:'tầng Tháp Boss',rob:'Chiến Thần',sss:'SSS',tim3:'chiến cơ Tím+3',esc:'điểm Vô Tận (hạng Vàng)'};
  const fmt=n=>Math.round(n).toLocaleString('vi-VN');

@@ -16,7 +16,7 @@
     for(const v of Object.keys(GearCatalog)){if(have.has(v)||String(v).startsWith('sss_'))continue;const d=GearCatalog[v];if(!d||!d.kind)continue;hg.items.push({id:'adm-'+v,kind:d.kind,rarity:'legendary',level:120,variant:v,enhance:5,grade:'SS',rank:'SS'});}
     const ws=read('saobang-workshop-v1');for(const k of ['crafts','craftEnhancements','craftLevels','craftFragments']){if(Array.isArray(ws[k]))while(ws[k].length<13)ws[k].push(k==='crafts'?'SS':k==='craftEnhancements'?5:k==='craftLevels'?120:999);}
     localStorage.setItem('saobang-campaign-v36',JSON.stringify(c));localStorage.setItem('saobang-hangar-v1',JSON.stringify(hg));localStorage.setItem('saobang-workshop-v1',JSON.stringify(ws));
-    try{for(let i=0;i<13;i++)V70.setTier('craft',i,11);}catch{}
+    try{for(let i=0;i<NCRAFT;i++)V70.setTier('craft',i,11);}catch{}
     try{for(const it of hg.items)V70.setTier('gear',it.id,11);}catch{}
     try{const s=SSS87.state?SSS87.state():{};SSS87._set({done:{...(s.done||{}),10:1,11:1,12:1}});}catch{}
     localStorage.setItem(FLAG,'p1');

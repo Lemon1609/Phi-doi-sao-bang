@@ -147,7 +147,7 @@
  const items=()=>{try{return Progress.v70.items();}catch{try{return Progress.getState().items;}catch{return [];}}};
  const equipped=()=>{try{return Progress.v70.equipped()||Progress.getState().equipped||{};}catch{try{return Progress.getState().equipped||{};}catch{return {};}}};
  function sc(i){try{const s=Progress.stat(i),sp=gearSpec(i);return i.kind==='armor'?(s.armor+s.hp):(s.auxDamage/sp.interval)*sp.count;}catch{return 0;}}
- function stOf(i){try{const s=Progress.stat(i),sp=gearSpec(i);return i.kind==='armor'?{hp:s.hp||0,ar:s.armor||0}:{atk:(s.auxDamage/sp.interval)*sp.count};}catch{return {};}}
+
  const lvUp=i=>{try{return Workshop.canLevel(i)&&Progress.cost(i)<=Progress.balance();}catch{return false;}};
  function badges(){const E=equipped(),all=items();for(const sl of document.querySelectorAll('#hub40 .hb-slot')){const k=sl.dataset.k307k;let t='';
    if(k){const id=E[k],cur=all.find(x=>x.id===id),cs=cur?sc(cur):-1;if(all.some(x=>x.kind===k&&x.id!==id&&!String(x.variant||'').startsWith('sss_')&&sc(x)>cs+1e-6))t='up';
@@ -157,26 +157,61 @@
  function khoDeck(){if(!UIB()||play())return;const doll=document.querySelector('#hub40 #hb-body>.hb-doll.d9b');if(!doll)return;const sg=doll.querySelector('.stg9');if(!sg)return;
    let kh=sg.querySelector('.kh42');if(!kh){kh=document.createElement('div');kh.className='kh42';kh.innerHTML='<div class="l42"><span class="n42"></span><span class="s42"></span></div><div class="r42"><div class="cp42"><small>LỰC CHIẾN</small><b></b></div></div>';sg.appendChild(kh);}
    const np=sg.querySelector('.np9'),nm=(np&&np.textContent)||'';const n=kh.querySelector('.n42');if(n.textContent!==nm)n.textContent=nm;
-   let cp=0;try{cp=Combat.stats().cp;}catch{}const cps=Math.round(cp).toLocaleString('vi-VN'),cb=kh.querySelector('.cp42 b');if(cb.textContent!==cps)cb.textContent=cps;
-   let tn='';try{const lc=typeof launchCraft==='number'?launchCraft:0,v=Workshop.craftProgress(lc);tn='Lv.'+(v.level|0);}catch{}const s2=kh.querySelector('.s42');if(s2.textContent!==tn)s2.textContent=tn;
+   /* V2.6-C: .cp42 ẩn → không tính / ghi lực chiến ở đây nữa */
+   let tn='';try{const L=window.Loadout&&Loadout.on()?Loadout.ship():{type:'craft',i:typeof launchCraft==='number'?launchCraft:0};if(L.type==='ct'){tn='Chiến Thần +'+(Hop309.adv(L.i)|0);}else{const v=Workshop.craftProgress(L.i);tn='Lv.'+(v.level|0);}}catch{}const s2=kh.querySelector('.s42');if(s2.textContent!==tn)s2.textContent=tn;
    const st=sg.querySelector('.c9st');let sb=sg.querySelector('.st42');if(st){if(!sb){sb=document.createElement('div');sb.className='st42';sg.appendChild(sb);}
      const L=['CÔNG','MÁU · GIÁP','TÊN LỬA','TÀU CON'],v=[...st.querySelectorAll(':scope>span')].map(x=>(x.querySelector('b')||{}).textContent||'');const h=v.map((x,i)=>`<span><small>${L[i]||''}</small><b>${esc(x)}</b></span>`).join('');if(sb.dataset.k!==h){sb.dataset.k=h;sb.innerHTML=h;}}
    const scb=doll.querySelector('.c9sc');if(scb&&!scb.querySelector('[data-c9g=ssss]')){const b=document.createElement('button');b.type='button';b.dataset.c9g='ssss';b.innerHTML='<small>XƯỞNG SSS</small>';
      b.addEventListener('click',e=>{e.stopPropagation();try{Gear44.open();}catch{}},true);const ref=scb.querySelector('[data-c9g=stones]');scb.insertBefore(b,ref||null);}
    badges();}
  setInterval(()=>{try{if(window.__hub42)khoDeck();}catch{}},500);
- // ngăn chọn trang bị: chạm ô Giáp / Tên lửa / Tàu con ở Kho → danh sách món cùng loại (khung màu bậc, chênh lệch +CÔNG / +MÁU), TRANG BỊ hoặc CƯỜNG HÓA
- let P42=null;const KN={armor:'GIÁP',missiles:'TÊN LỬA',sidearm:'TÀU CON'};
- function pick(kind){const E=equipped(),cur=items().find(x=>x.id===E[kind]),c0=cur?stOf(cur):{},L=items().filter(x=>x.kind===kind).sort((a,b)=>(b.id===E[kind])-(a.id===E[kind])||sc(b)-sc(a));
-   const fmt=v=>Math.abs(v)>=100?Math.round(v).toLocaleString('vi-VN'):(Math.round(v*10)/10).toLocaleString('vi-VN');
-   const dl=x=>{if(x.id===E[kind])return '<em class="z">Đang trang bị</em>';const s=stOf(x);const P=[];if(kind==='armor'){const a=(s.hp||0)-(c0.hp||0),b=(s.ar||0)-(c0.ar||0);P.push(`<em class="${a>0?'u':a<0?'d':'z'}">${a>=0?'+':'−'}MÁU ${fmt(Math.abs(a))}</em>`,`<em class="${b>0?'u':b<0?'d':'z'}">${b>=0?'+':'−'}GIÁP ${fmt(Math.abs(b))}</em>`);}else{const a=(s.atk||0)-(c0.atk||0);P.push(`<em class="${a>0?'u':a<0?'d':'z'}">${a>=0?'+':'−'}CÔNG ${fmt(Math.abs(a))}</em>`);}return P.join(' ');};
+ // ngăn chọn (V2.6-C viết lại): chạm 1 trong 4 ô ở Kho → CHỌN CHIẾN CƠ / GIÁP / TÊN LỬA / TÀU CON.
+ //  · Chiến cơ: Chiến Thần (đã hợp thể) + chiến cơ thường cùng 1 danh sách, lọc Tất cả | Chiến Thần | Thường, đổi qua Loadout.setShip (1 nguồn).
+ //  · Trang bị: món thường + trang bị SSS đã mở cùng loại; món cùng Bộ với chiến cơ đang xuất chiến ghim đầu + viền + nhãn KHỚP BỘ.
+ //  · Mọi thẻ có huy hiệu BỘ n · tên ngắn (sets_v26.json). Chênh lệch = LỰC CHIẾN thật khi thay (Progress.cpWith202) — trước đọc hệ số thô
+ //    (Máu 0,5 · Giáp 1,2) rồi làm tròn 0,1 nên gần như mọi món hiện "+MÁU 0 · +GIÁP 0".
+ let P42=null,F42='all';const KN={ship:'CHIẾN CƠ',armor:'GIÁP',missiles:'TÊN LỬA',sidearm:'TÀU CON'};
+ const SETS=()=>{try{return V26A.SETS||[];}catch{return [];}};
+ const setIdx=key=>{try{const k=V26A.setOf(key);return k==null?-1:k;}catch{return -1;}};
+ const setOfShip=s=>s.type==='ct'?SETS().findIndex(x=>x.ct===s.i):setIdx('c'+s.i);
+ const SHORT=['Thiên Vũ','Phệ Tinh','Viêm Hoàng','Đế Vương','Hàn Phong','Long Thương','Quang Hoàng','Phong Bạo'];
+ function badge(k){const st=SETS()[k];if(!st)return '';return `<i class="bo26c" style="--b1:${st.col[0]};--b2:${st.col[1]||st.col[0]}">BỘ ${st.id} · ${SHORT[k]||st.ten}</i>`;}
+ const LS=()=>{try{return window.Loadout&&Loadout.on()?Loadout.ship():{type:'craft',i:typeof launchCraft==='number'?launchCraft:0};}catch{return {type:'craft',i:0};}};
+ const cpNow=()=>{try{return Combat.stats().cp;}catch{return 0;}};
+ const fmtCP=v=>(v>0?'+':v<0?'−':'±')+Math.abs(Math.round(v)).toLocaleString('vi-VN');
+ function shipRows(){const cur=LS(),L=(window.Loadout?Loadout.owned():[]);const FORM=['thuong','luc','lam','lam','lam','lam','tim','tim','tim','tim','tim','tim5'];
+   const rows=L.filter(x=>F42==='all'||(F42==='ct')===(x.type==='ct')).map(x=>{const on=Loadout.same(x,cur);let src='',nm='',sub='',col='#94a3b8';
+     if(x.type==='ct'){src=Loadout.ctSrc(x.i);nm=Loadout.name(x);let a=0;try{a=Hop309.adv(x.i)|0;}catch{}sub='CHIẾN THẦN · +'+a;col='#ffd56a';}
+     else{let n=0;try{n=V70.craftN(x.i)|0;}catch{}try{const S=SHIP118[String(x.i)];src=S[FORM[n]]||S.tim||S.thuong;}catch{}nm=Loadout.name(x);let lv=1;try{lv=Workshop.craftProgress(x.i).level|0;}catch{}sub=((()=>{try{return TIER70.name[n];}catch{return '';}})()||'')+' · Lv.'+lv;try{col=V70C('craft:'+x.i)||col;}catch{}try{col=TIER70.col?TIER70.col[n]:col;}catch{}}
+     const k=setOfShip(x);return {s:(on?1e9:0)+(x.type==='ct'?1e6:0),h:`<div class="p42c${on?' on':''}${x.type==='ct'?' ct':''}" style="--rc:${col}"><div class="p42i">${src?`<img alt="" src="${src}">`:''}</div><div class="p42t"><b>${esc(nm)}</b><small>${esc(sub)}</small>${badge(k)}</div>${on?'<button type="button" class="p42b gd" data-p42s="up:'+x.type+':'+x.i+'">CƯỜNG HÓA</button>':'<button type="button" class="p42b st" data-p42s="eq:'+x.type+':'+x.i+'">XUẤT CHIẾN</button>'}</div>`};});
+   rows.sort((a,b)=>b.s-a.s);
+   const chips=[['all','Tất cả'],['ct','Chiến Thần'],['cr','Thường']].map(([k,n])=>`<button type="button" class="p42q${F42===k?' on':''}" data-p42f="${k}">${n}</button>`).join('');
+   return `<div class="p42ql">${chips}</div>`+rows.map(r=>r.h).join('');}
+ function gearRows(kind){const E=equipped(),cur=LS(),sk=setOfShip(cur),cp0=cpNow();const act=(()=>{try{return Gear44.activeId(kind);}catch{return null;}})();
    const col=x=>{try{return V70C(x);}catch{return '#94a3b8';}},tl=x=>{try{return Progress.title(x);}catch{return x.id;}},art=x=>{try{return String(Progress.art(x));}catch{return '';}};
-   const rows=L.map(x=>`<div class="p42c${x.id===E[kind]?' on':''}" style="--rc:${col(x)}"><div class="p42i">${art(x)}</div><div class="p42t"><b>${esc(tl(x))}</b><small>Lv.${x.level|0}</small>${dl(x)}</div>${x.id===E[kind]?`<button type="button" class="p42b gd" data-p42u="${esc(x.id)}">CƯỜNG HÓA</button>`:`<button type="button" class="p42b st" data-p42e="${esc(x.id)}">TRANG BỊ</button>`}</div>`).join('')||'<p style="color:#9fc0da;text-align:center">Chưa có món nào.</p>';
-   if(!P42){P42=document.createElement('div');P42.id='p42';P42.hidden=true;document.body.appendChild(P42);P42.addEventListener('click',e=>{if(e.target===P42||e.target.closest('.p42x')){P42.hidden=true;return;}const eb=e.target.closest('[data-p42e]'),ub=e.target.closest('[data-p42u]');
-     if(eb){try{Progress.equip(eb.dataset.p42e);}catch{}try{toast('ĐÃ TRANG BỊ');}catch{}const k=P42.dataset.k;try{KHO307.patch();L9B309.kho();}catch{}pick(k);try{khoDeck();}catch{}}
+   const R=[];
+   // trang bị SSS đã mở (dạng thức tỉnh của món mẹ) — cùng danh sách với món thường
+   let defs=[];try{defs=Gear44.defs().filter(d=>d.kind===kind&&Gear44.owns(d.id));}catch{}
+   for(const d of defs){const on=act===d.id,k=setIdx(d.id),m=k>=0&&k===sk;let ic='';try{ic=(window.Evo21&&Evo21.sssIcon&&Evo21.sssIcon(d.id))||GEAR44_ASSETS[d.id+'_icon1']||'';}catch{}
+     let mul='';try{mul='SSS ×'+Gear44.sssM(kind).toFixed(2).replace('.',',');}catch{}
+     R.push({s:(on?1e12:0)+(m?1e9:0)+5e8,h:`<div class="p42c sss${on?' on':''}${m?' kb':''}" style="--rc:#ff4d6d"><div class="p42i">${ic?`<img alt="" src="${ic}">`:''}</div><div class="p42t"><b>${esc(d.name)}</b><small>Trang bị SSS · +${(()=>{try{return Gear44.sssEnh(d.id)|0;}catch{return 0;}})()}${on&&mul?' · '+mul:''}</small>${m?'<i class="kb26c">KHỚP BỘ</i>':''}${badge(k)}</div>${on?'<em class="p42z">ĐANG MẶC</em>':`<button type="button" class="p42b st" data-p42e="${esc(d.id)}">TRANG BỊ</button>`}</div>`});}
+   for(const x of items().filter(x=>x.kind===kind&&!String(x.variant||'').startsWith('sss_'))){const on=x.id===E[kind]&&!(act&&/^sss_/.test(act)),k=setIdx(x.variant),m=k>=0&&k===sk;
+     let d='';if(!on){let c1=null;try{c1=Progress.cpWith202(x.id);}catch{}if(typeof c1==='number'&&isFinite(c1)){const v=c1-cp0;d=`<em class="${v>0.5?'u':v<-0.5?'d':'z'}">LỰC CHIẾN ${fmtCP(v)}</em>`;}}
+     else d='<em class="z">Đang trang bị</em>';
+     R.push({s:(on?1e12:0)+(m?1e9:0)+((()=>{try{return Progress.cpWith202(x.id)|0;}catch{return 0;}})()),h:`<div class="p42c${on?' on':''}${m?' kb':''}" style="--rc:${col(x)}"><div class="p42i">${art(x)}</div><div class="p42t"><b>${esc(tl(x))}</b><small>Lv.${x.level|0}</small>${d}${m?'<i class="kb26c">KHỚP BỘ</i>':''}${badge(k)}</div>${on?`<button type="button" class="p42b gd" data-p42u="${esc(x.id)}">CƯỜNG HÓA</button>`:`<button type="button" class="p42b st" data-p42e="${esc(x.id)}">TRANG BỊ</button>`}</div>`});}
+   R.sort((a,b)=>b.s-a.s);return R.map(r=>r.h).join('');}
+ function pick(kind){
+   if(!P42){P42=document.createElement('div');P42.id='p42';P42.hidden=true;document.body.appendChild(P42);P42.addEventListener('click',e=>{if(e.target===P42||e.target.closest('.p42x')){P42.hidden=true;return;}
+     const k=P42.dataset.k,fb=e.target.closest('[data-p42f]'),sb=e.target.closest('[data-p42s]'),eb=e.target.closest('[data-p42e]'),ub=e.target.closest('[data-p42u]');
+     if(fb){F42=fb.dataset.p42f;pick(k);return;}
+     if(sb){const [a,t,i]=sb.dataset.p42s.split(':');if(a==='eq'){if(window.Loadout&&Loadout.setShip(t,+i)){try{toast('✦ XUẤT CHIẾN · '+Loadout.name({type:t,i:+i}).toUpperCase());}catch{}}pick(k);}
+       else{P42.hidden=true;setTimeout(()=>{try{if(t==='ct')Hub40.open('fusion');else NC307.open('craft:'+i);}catch{}},20);}return;}
+     if(eb){const id=eb.dataset.p42e;if(window.Loadout)Loadout.setGear(k,id);else try{Progress.equip(id);}catch{}try{toast('ĐÃ TRANG BỊ');}catch{}pick(k);try{khoDeck();}catch{}}
      else if(ub){P42.hidden=true;setTimeout(()=>{try{NC307.open(ub.dataset.p42u);}catch{}},20);}});}
-   P42.dataset.k=kind;P42.innerHTML=`<div class="p42"><div class="p42h"><b>CHỌN ${KN[kind]||''}</b><button type="button" class="p42x" aria-label="Đóng">✕</button></div><div class="p42l">${rows}</div></div>`;P42.hidden=false;}
- document.addEventListener('click',e=>{try{if(!UIB()||window.PICK42===false)return;const s=e.target.closest&&e.target.closest('#hub40 .hb-doll.d9b .hb-slot[data-k307k]');if(!s)return;e.stopPropagation();e.preventDefault();pick(s.dataset.k307k);}catch{}},true);
+   P42.dataset.k=kind;const body=kind==='ship'?shipRows():gearRows(kind);
+   const sk=setOfShip(LS()),st=SETS()[sk];const hint=kind!=='ship'&&st?`<div class="p42hint">Chiến cơ đang xuất chiến thuộc ${badge(sk)} — món cùng Bộ ghim lên đầu</div>`:'';
+   P42.innerHTML=`<div class="p42"><div class="p42h"><b>CHỌN ${KN[kind]||''}</b><button type="button" class="p42x" aria-label="Đóng">✕</button></div>${hint}<div class="p42l">${body}</div></div>`;P42.hidden=false;}
+ document.addEventListener('click',e=>{try{if(!UIB()||window.PICK42===false)return;const s=e.target.closest&&e.target.closest('#hub40 .hb-doll.d9b .hb-slot');if(!s)return;const k=s.classList.contains('c9ship')?'ship':s.dataset.k307k;if(!k)return;e.stopPropagation();e.preventDefault();pick(k);}catch{}},true);
  window.Pick42=pick;
  // ======================= 7) giải mã trước ảnh V2.1 của chiến cơ / Chiến Thần đang dùng (tránh khựng 1 khung lúc vào trận / biến hình) =======================
  const WARM=[];let warmK='';

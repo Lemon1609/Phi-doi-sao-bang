@@ -17,8 +17,9 @@ const U2V23=(()=>{
  const oc=()=>{try{return Q10309.oc();}catch{return null;}};
  const shipLinked=i=>{try{const S=Fusion.getState();return (S.supers||[]).some(q=>(FusionBlueprints.pairs[q.model]||[]).includes(i));}catch{return false;}};
  // ---------- 1. thẻ Túi đồ (chiến cơ + 3 loại trang bị) ----------
- function info(r){const ship=r.dataset.k==='ship',id=r.dataset.id,rr=r.querySelector('.k307-rr');const eq=!!(rr&&rr.querySelector(':scope>s'));
-  const o={ship,eq,skill:'',grade:'',lnk:false,oc:false,sss:''};
+ function info(r){const ship=r.dataset.k==='ship',id=r.dataset.id,rr=r.querySelector('.k307-rr');const eq=!!(rr&&rr.querySelector(':scope>s'));const SK=+(r.dataset.set??-1);
+  const o={ship,eq,skill:'',grade:'',lnk:false,oc:false,sss:'',set:SK};
+  if(r.dataset.k==='ct'||r.dataset.k==='sssv'){o.grade='SSS';return o;}
   if(ship){const i=+id;try{o.skill=Fighters28.profiles[i].weapon||'';}catch{}o.grade=grpIdx(i);const w=oc();o.oc=!!w&&w.ship===i;o.lnk=shipLinked(i);}
   else{let it=null;try{it=Progress.v70.get(id);}catch{}if(it){try{o.skill=(GearCatalog[it.variant]||{}).skill||'';}catch{}o.grade=grpGear(it.variant);const w=oc();o.oc=!!w&&w[it.kind]===it.variant;
     try{const s=Gear44.sssFor(it.variant,it.kind);if(s&&eq){o.lnk=true;o.sss=s;o.grade='SSS';}}catch{}}}
@@ -29,13 +30,17 @@ const U2V23=(()=>{
   const n=tierN(tl);const lb=rr.querySelector(':scope>b');const lv=lb?lb.textContent.trim().replace(/^Lv\.?/i,'Lv.'):'';const I=info(r);
   ic.querySelectorAll(':scope>.u2x').forEach(x=>x.remove());
   ic.insertAdjacentHTML('beforeend',`<i class="u2x u2st" style="--sc:${fcol(n<0?0:n)}">${'★'.repeat(n>=0?FR(n)+1:1)}</i>`+(I.grade?`<i class="u2x u2gr g${I.grade}">${I.grade}</i>`:'')+(n===11?'<i class="u2x u2pl mx">MAX</i>':PL(n)?`<i class="u2x u2pl">+${PL(n)}</i>`:''));
-  ri.innerHTML=`<p class="u2l1">${I.eq?'<em class="u2eq">ĐANG DÙNG</em>':''}<b>${esc(name)}</b><small>${esc(tl)}</small></p>`+
+  /* V2.6-C: nhãn ĐANG DÙNG chuyển lên góc cột phải (trước chen đầu dòng tên → đè tiêu đề thẻ); huy hiệu Bộ ở dòng cuối */
+  const ST=(()=>{try{return V26A.SETS[I.set];}catch{return null;}})(),SHORT=['Thiên Vũ','Phệ Tinh','Viêm Hoàng','Đế Vương','Hàn Phong','Long Thương','Quang Hoàng','Phong Bạo'];
+  const BG=ST?`<i class="bo26c" style="--b1:${ST.col[0]};--b2:${ST.col[1]||ST.col[0]}">BỘ ${ST.id} · ${SHORT[I.set]||ST.ten}</i>`:'';
+  if(I.eq&&!rr.querySelector(':scope>.u2eq')){const s0=rr.querySelector(':scope>s');if(s0)s0.remove();rr.insertAdjacentHTML('afterbegin','<em class="u2eq">ĐANG DÙNG</em>');}
+  ri.innerHTML=`<p class="u2l1"><b>${esc(name)}</b><small>${esc(tl)}</small></p>`+
    `<p class="u2l2"><span class="u2s">${esc(stat)}</span><span class="u2lv">${I.lnk?`<i class="u2ln" title="Đang cấp sức cho Chiến Thần${I.sss?' ('+esc(I.sss)+')':''}"></i>`:''}${esc(lv)}</span>${I.oc?'<span class="u2oc">ϟ Cộng điểm +10%</span>':''}</p>`+
-   (I.skill?`<p class="u2l3">Đặc kỹ: <b>${esc(I.skill)}</b></p>`:'');
+   ((I.skill||BG)?`<p class="u2l3">${BG}${I.skill?`Đặc kỹ: <b>${esc(I.skill)}</b>`:''}</p>`:'');
   r.classList.add('u2c');if(I.lnk)r.classList.add('u2lk');
   for(const m of rr.querySelectorAll('.k9a.m'))if(m.textContent!=='ĐÃ TỐI ĐA')m.textContent='ĐÃ TỐI ĐA';
   r.dataset.u2=1;}
- function bag(){for(const r of document.querySelectorAll('#k307 .k307-row[data-k=item]:not([data-u2]),#k307 .k307-row[data-k=ship]:not([data-u2])'))try{card(r);}catch{}}
+ function bag(){for(const r of document.querySelectorAll('#k307 .k307-row:is([data-k=item],[data-k=ship],[data-k=ct],[data-k=sssv]):not([data-u2])'))try{card(r);}catch{}}
  // ---------- 2. danh sách phi công: sao dọc, Lv, mảnh thật, nút trạng thái + chấm đỏ khi làm được ngay ----------
  const LAB={rec:'CHIÊU MỘ',lv:'NÂNG CẤP',tier:'ĐỘT PHÁ',max:'MAX'};
  function ready(id){try{return Pilot67.ready(id);}catch{return null;}}
@@ -52,9 +57,9 @@ const U2V23=(()=>{
    let p=c.querySelector(':scope>.u2rule');if(!p||p.nextElementSibling!==btns){if(p)p.remove();p=document.createElement('p');p.className='u2rule';btns.before(p);}if(p.textContent!==txt){p.textContent=txt;p.style.removeProperty('font-size');p.style.whiteSpace='nowrap';}let fs=parseFloat(getComputedStyle(p).fontSize)||9.5;while(p.clientWidth&&p.scrollWidth>p.clientWidth+1&&fs>7.5){fs-=.5;p.style.setProperty('font-size',fs+'px','important');}if(p.scrollWidth>p.clientWidth+1)p.style.whiteSpace='normal';}
   // dòng chỉ số: gắn nhãn "Mảnh" trước biểu tượng mảnh (hết số "0" lẻ không tên)
   for(const st of document.querySelectorAll('.m63.pl67 .pl67-st')){const im=st.querySelector('img.r307i.pc');if(im&&!(im.previousElementSibling&&im.previousElementSibling.classList.contains('u2mk')))im.insertAdjacentHTML('beforebegin','<span class="u2mk">Mảnh</span>');}}
- function tick(){if(!on()||inB())return;try{bag();}catch{}try{roster();}catch{}}
+ function tick(){if(!on()||inB())return;try{roster();}catch{}}/* V2.6-C: Túi đồ do kho307 gọi bag() đồng bộ */
  let busy=false;const mo=new MutationObserver(()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{busy=false;tick();});});
- setInterval(()=>{if(!on()||inB())return;for(const el of document.querySelectorAll('#k307,.m63.pl67,.m63.pl11'))if(!el.__u2){el.__u2=1;mo.observe(el,{childList:true,subtree:true});}tick();},400);
+ setInterval(()=>{if(!on()||inB())return;for(const el of document.querySelectorAll('.m63.pl67,.m63.pl11'))if(!el.__u2){el.__u2=1;mo.observe(el,{childList:true,subtree:true});}tick();},400);
  return {bag,roster,info,tick};
 })();
 window.U2V23S=U2V23;

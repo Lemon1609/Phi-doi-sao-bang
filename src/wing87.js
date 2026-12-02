@@ -59,7 +59,7 @@ const Wing87=(()=>{
  let el=null;
  function render(){if(!el){el=document.createElement('div');el.className='m63 wing87';el.hidden=true;document.body.appendChild(el);
    el.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(!t)return;const k=t.dataset.k;if(k==='close'){el.hidden=true;return;}if(k==='pick'){S.id=t.dataset.v==='none'?null:+t.dataset.v;save();}if(k==='side'){S.side=-S.side;save();}render();});}
-  const me=cur(),L=[];for(let i=0;i<13;i++)if(owns(i)&&i!==me)L.push(i);
+  const me=cur(),L=[];for(let i=0;i<NCRAFT;i++)if(owns(i)&&i!==me)L.push(i);
   el.innerHTML=`<div class="m63-card"><div class="m63-eye">ĐỒNG ĐỘI · KHÔNG CẦN MẠNG</div><h3>Chọn chiến cơ bay kèm</h3>
    ${unlocked()?`<p style="font-size:12px;color:#bcd6ec;margin:4px 0 8px">Đồng đội bay sau tàu chính, tự bắn bằng <b>${Math.round(D.ratio*100)}%</b> sát thương đạn chính của bạn (<b>${Math.round(D.bond*100)}%</b> nếu 2 tàu cùng công thức hợp thể). Không bị trúng đạn.</p>
    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px">

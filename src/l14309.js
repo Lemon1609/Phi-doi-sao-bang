@@ -30,7 +30,7 @@ const L14309=(()=>{
   boss:{n:'RƯƠNG BOSS',img:'ruong_boss',type:'gear',grade:'A',kinds:['gear','craft'],w:[0,75,25],vip:.20,vw:[.5,.5]}};
  const isSSS=v=>/^sss|_sss|^hop/i.test(String(v));
  function grp(kind,m){let si=-1;if(kind==='craft')si=m|0;else{try{Campaign36.sets.forEach((st,i)=>{if(st&&st.includes(m))si=i;});}catch{}}return si>=5?'VIP':si>=0?'':'X';}
- function pool(kind,vip){const out=[];if(kind==='craft'){for(let i=0;i<13;i++)if((grp('craft',i)==='VIP')===vip)out.push(['craft',i]);}
+ function pool(kind,vip){const out=[];if(kind==='craft'){for(let i=0;i<NCRAFT;i++)if((grp('craft',i)==='VIP')===vip)out.push(['craft',i]);}
   else{try{for(const v of Object.keys(GearCatalog)){if(isSSS(v))continue;const g=grp('gear',v);if(g==='X')continue;if((g==='VIP')===vip)out.push(['gear',v]);}}catch{}}return out;}
  const owns=(k,m)=>{try{return k==='craft'?Campaign36.ownsCraft(m):Campaign36.ownsModel(m)&&(Progress.getState().items||[]).some(x=>x.variant===m);}catch{return false;}};
  // trao 1 món ở bậc f (0 Trắng · 1 Lục · 2 Lam). Chưa có → mở khóa + đặt bậc · đã có → 1 bản sao bậc f. f bị kẹp ≤ 2 (không Tím).
@@ -112,7 +112,7 @@ const L14309=(()=>{
   ['boss','Thợ săn boss',[10,50,150],[10,50,150,300,500],()=>g0(()=>Progress.getState().bosses),'Hạ {n} boss'],
   ['kill','Phi công át chủ',[500,3000,15000],[500,3000,15000,50000,150000],()=>g0(()=>Progress.getState().totalKills),'Hạ {n} địch'],
   ['star','Sao băng',[30,150,480],[30,150,300,400,480],sumStars,'Thu {n} sao'],
-  ['ss','Huyền thoại SS',[1,5],[1,3,5,9,13],()=>g0(()=>{let n=0;for(let i=0;i<13;i++)if(Workshop.craftProgress(i).grade==='SS')n++;return n;}),'{n} chiến cơ bậc SS'],
+  ['ss','Huyền thoại SS',[1,5],[1,3,5,9,13],()=>g0(()=>{let n=0;for(let i=0;i<NCRAFT;i++)if(Workshop.craftProgress(i).grade==='SS')n++;return n;}),'{n} chiến cơ bậc SS'],
   ['robot','Kỹ sư hợp thể',[2,5,10],[2,4,6,8,10],()=>g0(()=>Array.from({length:10},(_,i)=>i).filter(i=>Fusion.componentReady(i)).length),'Có {n} chiến cơ thành phần đạt +1'],
   ['sss','Chiến thần SSS',[1,4,7],[1,2,4,6,7],()=>g0(()=>Fusion.getState().supers.length),'{n} siêu chiến cơ SSS'],
   ['tower','Chinh phục tháp',[5,15,32],[5,10,15,25,32],()=>g0(()=>Meta40.state().S.tower.best),'Đạt tầng {n} Tháp Boss'],

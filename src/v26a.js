@@ -148,13 +148,13 @@ const V26A=(()=>{
   try{gear=Progress.stats();}catch{}Ct=-9;state(true);window.__q26=(window.__q26|0)+1;return did>0;}
  function khoTick(){if(!on('KHO26'))return;const hub=document.getElementById('hub40');const stg=hub&&!hub.hidden&&hub.querySelector('.stg9');if(!stg){H.mode=null;return;}
   let c=document.getElementById('set26');const anchor=stg.parentNode;if(!c){c=document.createElement('div');c.id='set26';c.addEventListener('click',ev=>{const b=ev.target.closest('[data-h26]');if(b){const m=b.dataset.h26;H.mode=H.mode===m?null:m;khoTick();ev.stopPropagation();return;}panel();});}
-  if(c.parentNode!==anchor)anchor.insertBefore(c,stg.nextSibling);const tp=Math.round(stg.offsetTop+stg.offsetHeight-32)+'px';if(c.style.top!==tp)c.style.top=tp;const st=state(),s=SETS[st.set];
+  if(c.parentNode!==anchor)anchor.insertBefore(c,stg.nextSibling);const tp=Math.round(stg.offsetTop+stg.offsetHeight+4)+'px';/* V2.6-C: dải Bộ nằm DƯỚI sân khấu (trước chồng 32 px vào đáy sân khấu → chiến cơ cỡ lớn đè lên) */if(c.style.top!==tp)c.style.top=tp;const st=state(),s=SETS[st.set];
   const lab=!s||st.n<2?(st.n|0)+'/4':(st.lv==='ct'?'BỘ CHIẾN THẦN 4/4':st.lv==='thuong'?'BỘ THƯỜNG 4/4':'ĐỒNG ĐIỆU '+st.n+'/4');
   const h='<span class="t" style="--c1:'+(s?s.col[0]:'#7dd3fc')+'"><i></i>'+(s?'BỘ '+s.id:'BỘ')+'</span><b class="l'+(st.lv||'0')+'">'+lab+'</b><button data-h26="pod" class="'+(H.mode==='pod'?'on':'')+'">◎ TÀU CON</button><button data-h26="mis" class="'+(H.mode==='mis'?'on':'')+'">◎ TÊN LỬA</button>';if(c.__h!==h){c.__h=h;c.innerHTML=h;}}
  // ---------- khởi động ----------
  function prebakeSkin(){if(play())return;try{if(window.RIG25API&&RIG25API.prebake&&typeof L8309!=='undefined'){const o=L8309.wear('ship');if(o&&o.id!=='def')RIG25API.prebake(o);}}catch{}}
  let hooked=0;(function boot(){const a=hookStats(),b=hookLoop(),c=hookPods(),d=hookDraw();hooked=(a?1:0)+(b?2:0)+(c?4:0)+(d?8:0);if(hooked<15)setTimeout(boot,400);})();
  setInterval(()=>{try{hudTick();}catch{}},200);setInterval(()=>{try{if(!play())khoTick();}catch{}try{prebakeSkin();}catch{}},500);
- return {state,calc,bonus,quick,panel,H,holoImg,stage,cnt:()=>Object.assign({},CNT),ncv:()=>NCV,SETS,SOF,hooked:()=>hooked,satActive,unit:()=>unit,mdps:()=>mdps};
+ return {state,calc,bonus,quick,panel,H,holoImg,stage,SETS,setOf:k=>SOF[k],cnt:()=>Object.assign({},CNT),ncv:()=>NCV,SETS,SOF,hooked:()=>hooked,satActive,unit:()=>unit,mdps:()=>mdps};
 })();
 window.V26A=V26A;

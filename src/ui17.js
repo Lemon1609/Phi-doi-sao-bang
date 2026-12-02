@@ -43,7 +43,7 @@ const UI17=(()=>{
  function frameOn(host,f,cls){if(!host)return;const u=IMG()[FK[f]];if(!u)return;let x=host.querySelector(':scope > i.f17x');if(!x){x=document.createElement('i');x.className='f17x';host.appendChild(x);}if(x.dataset.f!==String(f)){x.dataset.f=f;x.style.backgroundImage='url("'+u+'")';}/* V2.2.1: chỉ ghi khi đổi (add/ghi dataset luôn sinh mutation → tính lại style mỗi 700 ms) */const cl=host.classList;if(!cl.contains('f17h'))cl.add('f17h');if(cls&&!cl.contains(cls))cl.add(cls);if(host.dataset.f17!==String(f))host.dataset.f17=f;}
  const itemOf=id=>{try{return Progress.v70.get(id);}catch{return null;}};
  const isSSS=it=>!!(it&&(it.super||it.sss||it.grade==='SSS'));
- function curShip(){try{const t=(document.querySelector('.np9')||{}).textContent||'';for(let i=0;i<13;i++){try{if(t.startsWith(Fighters28.profiles[i].name))return i;}catch{}}}catch{}try{return Hub40.cur307();}catch{}try{return launchCraft;}catch{return 0;}}
+ function curShip(){try{const t=(document.querySelector('.np9')||{}).textContent||'';for(let i=0;i<NCRAFT;i++){try{if(t.startsWith(Fighters28.profiles[i].name))return i;}catch{}}}catch{}try{return Hub40.cur307();}catch{}try{return launchCraft;}catch{return 0;}}
  function frames(){
   // Kho đồ: 4 ô (3 trang bị + chiến cơ)
   for(const s of document.querySelectorAll('#hb-body .hb-slot')){if(!s.getClientRects().length)continue;let f=0,k=null,sss=false;

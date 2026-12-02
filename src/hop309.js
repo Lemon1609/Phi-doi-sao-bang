@@ -47,7 +47,7 @@ window.Hop309=(()=>{
    const rs=E21('ct'+(i+1)+'_r'+m);if(rs){const im=img(rs);if(!im.complete||!im.naturalWidth){ok=false;}else{g.clearRect(i*cw,ch,cw,ch);g.drawImage(im,i*cw,ch,cw,ch);}}});
   return ok;}
  function refreshAtlas(){if(!ON()||typeof HOP309_IMG==='undefined'||typeof SSS_ATLAS==='undefined'){window.__hop309atlas=window.__hop309bay=null;return;}
-  const s=[0,1,2,3,4,5,6].map(i=>{try{const r=Fusion.resolve('sss:'+i);return r?mark(r.enhance|0):1;}catch{return 1;}}).join('');
+  const s=[...Array(window.NCT||7).keys()].map(i=>{try{const r=Fusion.resolve('sss:'+i);return r?mark(r.enhance|0):1;}catch{return 1;}}).join('');
   if(s===sig)return;if(!/[23]/.test(s)&&!(window.EVO21!==false&&window.EVO21_IMG&&EVO21_IMG.ct1_f1)){window.__hop309atlas=window.__hop309bay=null;sig=s;return;}
   const a=paint('a',SSS_ATLAS,s),b=typeof SSS_ATLAS_BAY==='undefined'||paint('b',SSS_ATLAS_BAY,s);
   if(!a||!b){setTimeout(refreshAtlas,300);return;}
@@ -83,7 +83,8 @@ window.Hop309=(()=>{
 .h309-m div{padding:6px 4px;border:1px solid #b388ff55;border-radius:8px;background:#160f33cc;text-align:center;font-size:11px;line-height:1.3}
 .h309-m b{display:block;font-size:16px;color:#e6d3ff}.h309-m i{font-style:normal;font-size:18px;color:#c9a2ff}
 .h309-res{margin:6px 0;padding:8px 10px;border:1px solid #46ffb266;border-radius:8px;background:#0d2a22cc;font-size:12px}
-div.h309-adv.h309-adv{display:block;margin:10px 0 6px;padding:9px 11px;border:1px solid #ffd56a77;border-radius:10px;background:linear-gradient(#2a2009e6,#170f04e6);font-size:12px;line-height:1.45;color:#f4e6c4;text-align:left}
+.ht197 .ht-advbox{height:124px;margin:8px 0 4px;overflow:hidden;contain:layout}/* V2.6-C: ô cố định → đổi Chiến Thần không xô màn */
+div.h309-adv.h309-adv{display:block;margin:0;height:124px;box-sizing:border-box;padding:9px 11px;border:1px solid #ffd56a77;border-radius:10px;background:linear-gradient(#2a2009e6,#170f04e6);font-size:12px;line-height:1.45;color:#f4e6c4;text-align:left}
 div.h309-adv.h309-adv b.t{display:block;color:#ffd56a;font-size:14px;letter-spacing:.5px;margin-bottom:2px}
 div.h309-adv.h309-adv small{display:block;opacity:.88;font-size:11.5px}div.h309-adv.h309-adv small b{color:#fff}
 div.h309-adv.h309-adv .row{display:flex;gap:8px;align-items:stretch;margin-top:7px}
@@ -115,14 +116,13 @@ div.h309-adv.h309-adv .row button.g{flex:0 0 auto;padding:0 12px;background:#2a2
    ${a<10?`<small>Cần <b>${c.sets} bộ</b> (đang có ${sets()} bộ) + <b>${fmt(c.cr)} ◈</b></small>`:''}
    <div class="row">${a<10?`<button type="button" data-h309p="${i}" ${w?'disabled':''}>${w||'TIẾN BẬC +'+nx}</button>`:''}<button type="button" class="g" data-h309o="1">VẬT LIỆU</button></div></div>`;}
  try{const st=document.createElement('style');st.id='hop309-css';st.textContent=css;document.head.appendChild(st);}catch{}
- function decorate(){if(!ON())return;document.querySelectorAll('.ht197').forEach(box=>{
+ /* V2.6-C: khối TIẾN BẬC dựng ĐỒNG BỘ trong ô cố định .ht-advbox do v197 gọi mount(box) — bỏ chèn theo nhịp 0,5 s (từng đẩy tụt cả màn) */
+ function decorate(root){if(!ON())return;(root?[root]:document.querySelectorAll('.ht197')).forEach(box=>{
    const nm=box.querySelector('.ht-name b');if(!nm)return;let i=-1;try{i=SSS_MODELS.findIndex(m=>m.name===nm.textContent);}catch{}if(i<0)return;
-   const k=i+':'+adv(i)+':'+sets()+':'+limit(i);if(box.__h309===k)return;box.__h309=k;box.querySelectorAll('.h309-adv').forEach(e=>e.remove());
-   const h=document.createElement('div');h.innerHTML=panel(i);const p=h.firstElementChild;if(!p)return;
-   const at=box.querySelector('.ht-main');(at?at.parentNode:box).insertBefore(p,at?at.nextSibling:null);
-   p.querySelector('[data-h309p]')?.addEventListener('click',()=>{if(promote(i)){box.__h309='';const sm=box.querySelector('.ht-name small');if(sm)sm.textContent=sm.textContent.replace(/\+\d+/,'+'+adv(i));decorate();}});
+   const slot=box.querySelector('.ht-advbox');if(!slot)return;const k=i+':'+adv(i)+':'+sets()+':'+limit(i);if(slot.__h309===k)return;slot.__h309=k;
+   slot.innerHTML=panel(i)||'<div class="h309-adv h309-none"><b class="t">TIẾN BẬC</b><small>Sở hữu Chiến Thần này để tiến bậc +1 → +10.</small></div>';const p=slot.firstElementChild;
+   p.querySelector('[data-h309p]')?.addEventListener('click',()=>{if(promote(i)){slot.__h309='';const sm=box.querySelector('.ht-name small');if(sm)sm.textContent=sm.textContent.replace(/\+\d+/,'+'+adv(i));decorate();}});
    p.querySelector('[data-h309o]')?.addEventListener('click',open);});}
- setInterval(()=>{try{decorate();}catch{}},500);
- return {enh,adv,limit,cost,why,promote,add,addK,sets,mark,open,close,start,sweep,refreshAtlas,dot:()=>{roll();return tierOpen(0)&&S.used<D.free;},open_:()=>tierOpen(0),
+ return {enh,adv,limit,cost,why,promote,add,addK,sets,mark,open,close,start,sweep,refreshAtlas,mount:decorate,dot:()=>{roll();return tierOpen(0)&&S.used<D.free;},open_:()=>tierOpen(0),
   state:()=>JSON.parse(JSON.stringify(S)),_set:o=>{Object.assign(S,o);save();sig='';refreshAtlas();},_run:()=>run,C};
 })();
