@@ -1,10 +1,10 @@
 {
- "files": 70,
- "refs": 3296,
- "uniq": 3245,
- "bytes_b64": 88384776,
- "bytes_bin": 65669031,
- "kept_small": 146,
- "code_before": 95054979,
- "code_after": 6674191
+ "files": 66,
+ "refs": 3123,
+ "uniq": 3073,
+ "bytes_b64": 80894816,
+ "bytes_bin": 60085477,
+ "kept_small": 336,
+ "code_before": 87674750,
+ "code_after": 6783749
 }

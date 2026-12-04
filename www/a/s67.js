@@ -1,1 +1,0 @@
-window.VK24_IMG={"stage_vktt_hangar_v2":"assets/ui/stage_vktt_hangar_v2.webp"};

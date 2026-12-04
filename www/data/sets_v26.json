@@ -70,7 +70,7 @@
     "#f5f3ff"
    ],
    "mau": "Hồng–Tím Neon / Trắng Ngọc",
-   "noiTai": "Quang Ấn · Bóng ảnh Graze",
+   "noiTai": "Quang Ấn · Bóng ảnh khi bật Khiên / Bạo Tẩu",
    "stat": "atk"
   },
   {
@@ -214,11 +214,10 @@
   },
   {
    "id": 6,
-   "ten": "Xích Diễm Long Thương",
+   "ten": "Siêu Nghiệm U Linh",
    "ct": 5,
    "crafts": [
-    0,
-    3
+    0
    ],
    "sss": {
     "armor": "sss_reactive_nanite",
@@ -227,23 +226,21 @@
    },
    "normal": {
     "armor": [
-     "reactive",
-     "nanite"
+     "reactive"
     ],
     "missiles": [
      "monarch12_m"
     ],
     "sidearm": [
-     "lance36",
-     "orbit36"
+     "lance36"
     ]
    },
    "col": [
-    "#ef233c",
-    "#a3e635"
+    "#00f0ff",
+    "#ff2ae6"
    ],
-   "mau": "Đỏ Huyết Long / Vàng–Lục Nano",
-   "noiTai": "Long Hỏa xuyên sâu · Hồi nhẹ khi hạ mục tiêu",
+   "mau": "Bạch Kim–Tím Than / Cyan–Hồng Hologram",
+   "noiTai": "Ấn U Linh xuyên sâu · Hồi nhẹ khi hạ mục tiêu",
    "stat": "hp"
   },
   {
