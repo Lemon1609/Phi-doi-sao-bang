@@ -107,7 +107,7 @@ with sync_playwright() as p:
     chk('CT8 Lôi Thần Phong Bạo không ra ảnh CT7 (atlas %s, vị trí %s)' % (c8.get('bs'), c8.get('bp')), c8.get('bp') == '100%' and str(c8.get('bs', '')).startswith('800%') and c8.get('rig') == 7, c8)
     # Sảnh ↔ Kho: không xê dịch + ô TỔNG LỰC CHIẾN không mất
     ls = pg.evaluate("""async()=>{try{Hub40.close()}catch{};let sh=0;new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)sh+=e.value;}).observe({type:'layout-shift',buffered:false});const cp=[];
-       for(let i=0;i<3;i++){Nav74.tab('home');await new Promise(r=>setTimeout(r,900));Nav74.tab('equip');await new Promise(r=>setTimeout(r,1400));const e=document.querySelector('#hub40 .u1st .u1cp b');cp.push(e?e.textContent:'');}
+       for(let i=0;i<3;i++){Nav74.tab('home');await new Promise(r=>setTimeout(r,900));Nav74.tab('equip');await new Promise(r=>setTimeout(r,1400));const e=document.querySelector('#hub40 .u1st .u1cp b, #hub40 .u1st ul.k30 li.cp b')/* V3.0-B: Kho 4 tầng dùng dòng LỰC CHIẾN */;cp.push(e?e.textContent:'');}
        const before=sh;await new Promise(r=>setTimeout(r,1500));return {cls_after_settle:+(sh-before).toFixed(4),cp};}""")
     chk('Sảnh ↔ Kho ×3: ô TỔNG LỰC CHIẾN luôn có số (%s)' % ls['cp'], all(x and x.strip() for x in ls['cp']), ls)
     chk('Kho đứng yên sau khi chuyển: CLS = %s' % ls['cls_after_settle'], ls['cls_after_settle'] == 0, ls)
