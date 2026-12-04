@@ -4,7 +4,7 @@ import sys,os,json
 src=open('claude_tools/do_dac/t193.py').read().split('# ---------------- V190')[0]
 HTML=sys.argv[1];sys.argv=['x',HTML,'160'];exec(src)
 t209=open('tests/v203_v212/t209.py').read();exec(t209[t209.find('def start'):t209.find('with sync_playwright')])
-PP=[[5,8],[10,11],[7,9],[12,12],[2,6],[0,3],[1,4]]
+PP=[[5,8],[10,11],[7,9],[12,12],[2,6],[0,0],[1,4]]
 R=[]
 def ck(n,ok,d=None):R.append(ok);print(('ĐẠT ' if ok else 'TRƯỢT ')+n,'' if d is None else json.dumps(d,ensure_ascii=False))
 with sync_playwright() as p:

@@ -120,7 +120,7 @@ with sync_playwright() as p:
     pg.evaluate("()=>{try{End78.goLobby()}catch{}}"); pg.wait_for_timeout(800)
     # ---------- trận: robot ----------
     for i, adv in ((3, 10),):
-        pg.add_init_script("""(()=>{const i=%d,adv=%d;const PP=[[5,8],[10,11],[7,9],[12,12],[2,6],[0,3],[1,4],[13,1]];localStorage.setItem('saobang-robots-v1',JSON.stringify({unlocked:[],selected:'sss:'+i,supers:[0,1,2,3,4,5,6,7].map(k=>({key:'sss:'+k,model:k,a:PP[k][0],b:PP[k][1],form:0})),fusionVersion:2}));localStorage.setItem('saobang-hop4309-v1','1');})()""" % (i, adv))
+        pg.add_init_script("""(()=>{const i=%d,adv=%d;const PP=[[5,8],[10,11],[7,9],[12,12],[2,6],[0,0],[1,4],[13,1]];localStorage.setItem('saobang-robots-v1',JSON.stringify({unlocked:[],selected:'sss:'+i,supers:[0,1,2,3,4,5,6,7].map(k=>({key:'sss:'+k,model:k,a:PP[k][0],b:PP[k][1],form:0})),fusionVersion:2}));localStorage.setItem('saobang-hop4309-v1','1');})()""" % (i, adv))
         pg.goto('file://' + f + '?nopop'); pg.wait_for_timeout(4000); pg.evaluate(PREP)
         pg.evaluate("(a)=>{window.__adv=a;Hop309.enh=function(){return window.__adv};try{Hop309.refreshAtlas()}catch(e){}}", adv)
         start(pg, 14); pg.evaluate("()=>{invuln=1e9;setInterval(()=>{try{hp=maxHp}catch(e){}},300)}"); pg.wait_for_timeout(2500)
@@ -141,7 +141,7 @@ with sync_playwright() as p:
     # ---------- T36c: tay 7 CT trong trận, Bạo Tẩu + bắn liên tục + nghiêng (sau 0,72 s) ----------
     ARMR = {}
     for i in range(int(os.environ.get('NCT','8'))):  # V2.6-B: 8 CT (CT8 Lôi Thần Phong Bạo)
-        pg.add_init_script("""(()=>{const i=%d;const PP=[[5,8],[10,11],[7,9],[12,12],[2,6],[0,3],[1,4],[13,1]];localStorage.setItem('saobang-robots-v1',JSON.stringify({unlocked:[],selected:'sss:'+i,supers:[0,1,2,3,4,5,6,7].map(k=>({key:'sss:'+k,model:k,a:PP[k][0],b:PP[k][1],form:0})),fusionVersion:2}));localStorage.setItem('saobang-hop4309-v1','1');})()""" % i)
+        pg.add_init_script("""(()=>{const i=%d;const PP=[[5,8],[10,11],[7,9],[12,12],[2,6],[0,0],[1,4],[13,1]];localStorage.setItem('saobang-robots-v1',JSON.stringify({unlocked:[],selected:'sss:'+i,supers:[0,1,2,3,4,5,6,7].map(k=>({key:'sss:'+k,model:k,a:PP[k][0],b:PP[k][1],form:0})),fusionVersion:2}));localStorage.setItem('saobang-hop4309-v1','1');})()""" % i)
         for _att in range(3):  # V2.6-A: trận có lúc không vào / Bạo Tẩu bị nuốt → nạp lại trang, tối đa 3 lượt, tới khi robot đứng + rig đã vẽ
             pg.goto('file://' + f + '?nopop'); pg.wait_for_timeout(4000); pg.evaluate(PREP)
             pg.evaluate("()=>{Hop309.enh=function(){return 10};try{Hop309.refreshAtlas()}catch(e){}}")

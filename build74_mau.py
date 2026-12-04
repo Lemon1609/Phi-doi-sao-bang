@@ -1302,6 +1302,7 @@ import v26_rep as _v26;_v26.apply_build(rep)
 import v26b_rep as _v26b;h=_v26b.apply_html(h)  # V2.6-B Bộ #8 Lôi Thần Phong Bạo (tau14, CT8)
 import v26c_rep as _v26c;h=_v26c.apply_html(h)  # V2.6-C dọn gốc bản gốc: bước thời gian ≤ 0,033 s, thanh máu boss transform
 import v30a_rep as _v30a;h=_v30a.apply_html(h)  # V3.0-A Chặng 1 Bản vẽ Tổng: atlas VFX, bỏ Graze, hitbox 3,0, boss vào ≤ 3,5 s, bỏ nén v66, ngân sách đạn, cắt ảnh chết
+import set06_rep as _s06;h=_s06.apply_html(h)  # V3.0 Bộ #6 Siêu Nghiệm U Linh: mig30 (quy đổi save) đầu trang, set06 + odw30 (cánh Bạo Tẩu theo Bộ) cuối, đổi tên khe
 open('Phi_Doi_Sao_Bang_V74_mau.html','w',encoding='utf-8').write(h)
 # V309 Lượt 15 · giảm dung lượng sau khi dựng: PNG→WebP q90 + gộp ảnh trùng (claude_tools/opt15_assets.py). Bỏ qua: OPT15_ANH=0
 if os.environ.get('OPT15_ANH','1')!='0':

@@ -360,7 +360,7 @@
    "kind": "armor",
    "parents": [
     "reactive",
-    "nanite"
+    "reactive"
    ],
    "name": "Long Mạch Tái Sinh",
    "cost": {
@@ -2638,7 +2638,7 @@
    "kind": "sidearm",
    "parents": [
     "lance36",
-    "orbit36"
+    "lance36"
    ],
    "name": "Chân Trời Quang Thương",
    "cost": {

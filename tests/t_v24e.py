@@ -37,7 +37,7 @@ from playwright.sync_api import sync_playwright
 CAP = ROOT + '/claude_tools/ui_audit/cap_ui.py'; __file__ = CAP; _a = sys.argv; sys.argv = ['x', HTML, '/tmp/t24e']
 os.makedirs('/tmp/t24e', exist_ok=True)
 exec(open(CAP).read().split("with sync_playwright() as p:")[0]); sys.argv = _a
-ROB = """(()=>{const i=%d;const PP=[[5,8],[10,11],[7,9],[12,12],[2,6],[0,3],[1,4]];localStorage.setItem('saobang-robots-v1',JSON.stringify({unlocked:[],selected:'sss:'+i,supers:[0,1,2,3,4,5,6].map(k=>({key:'sss:'+k,model:k,a:PP[k][0],b:PP[k][1],form:0})),fusionVersion:2}));localStorage.setItem('saobang-hop4309-v1','1');localStorage.setItem('saobang-gfx-v66','light');})()"""
+ROB = """(()=>{const i=%d;const PP=[[5,8],[10,11],[7,9],[12,12],[2,6],[0,0],[1,4]];/* V3.0: CT6 hợp thể đơn ô 0 (tàu 4 nghỉ hưu) */localStorage.setItem('saobang-robots-v1',JSON.stringify({unlocked:[],selected:'sss:'+i,supers:[0,1,2,3,4,5,6].map(k=>({key:'sss:'+k,model:k,a:PP[k][0],b:PP[k][1],form:0})),fusionVersion:2}));localStorage.setItem('saobang-hop4309-v1','1');localStorage.setItem('saobang-gfx-v66','light');})()"""
 INST = """async(n)=>{const g=ctx;let sh=0,fi=0;const di=g.drawImage;g.drawImage=function(){if(g.shadowBlur>0)sh++;if(g.filter&&g.filter!=='none')fi++;return di.apply(this,arguments)};
  const f=()=>new Promise(r=>requestAnimationFrame(r));const n0=V24EAPI.ncv();for(let i=0;i<n;i++)await f();g.drawImage=di;let dpr=0;try{dpr=+(canvas.width/canvas.clientWidth).toFixed(2)}catch{}return {sh,fi,nc:V24EAPI.ncv()-n0,dpr,q:VisualFX.counts().quality}}"""
 C = "()=>V24EAPI.cnt()"
