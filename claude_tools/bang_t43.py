@@ -7,7 +7,7 @@ F = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 def font(n):
     try: return ImageFont.truetype(F, n)
     except Exception: return ImageFont.load_default()
-f1, f2, f3 = font(34), font(22), font(17)
+f1, f2, f3 = font(27), font(22), font(15)
 def im(p, w=390):
     x = Image.open(p).convert('RGB'); return x.resize((w, int(x.height * w / x.width)))
 cols = [('SẢNH · TRƯỚC (V3.0-A)', A + '/sanh.png'), ('SẢNH · SAU', B + '/sanh.png'), ('KHO · TRƯỚC', A + '/kho.png'), ('KHO · SAU', B + '/kho.png'),
@@ -27,7 +27,7 @@ for row in (row1, row2):
     for t, p in row:
         d.text((x, y), t, font=f2, fill=(160, 230, 255)); o.paste(im(p), (x, y + 34)); x += W + G
     y += H1 + 40
-d.text((G, y), 'ĐỘ NÉT CHIẾN CƠ (cận cảnh, cùng tỉ lệ) — trước: Sảnh/Kho vẽ DPR 1,0 + khung trận phóng ~2,9× · sau: DPR thiết bị + khung trận ×2,4 + ảnh 320 px', font=f3, fill=(255, 255, 255))
+d.text((G, y), 'ĐỘ NÉT CHIẾN CƠ (cận cảnh, cùng tỉ lệ) — trước: Sảnh/Kho vẽ DPR 1,0 + khung trận phóng ~2,9× · sau: DPR thiết bị + khung trận ×2,0 tự hạ theo FPS + ảnh 320 px', font=f3, fill=(255, 255, 255))
 x = G
 for t, c in sh:
     o.paste(c, (x, y + 30)); d.text((x + 6, y + 36), t, font=f2, fill=(255, 216, 74)); x += 360 + G
@@ -35,5 +35,5 @@ y += 420
 d.text((G, y), 'KẾT QUẢ tests/t_v30b.py: %d/%d' % (sum(1 for r in R if r[1]), len(R)), font=f2, fill=(120, 255, 170)); y += 34
 for i, r in enumerate(R):
     xx = G + (i % 2) * (TW // 2); yy = y + (i // 2) * 36
-    d.text((xx, yy), ('✔ ' if r[1] else '✘ ') + r[0][:92], font=f3, fill=(140, 255, 180) if r[1] else (255, 120, 120))
+    d.text((xx, yy), ('✔ ' if r[1] else '✘ ') + r[0][:82], font=f3, fill=(140, 255, 180) if r[1] else (255, 120, 120))
 o.save(OUT, quality=82); print(OUT, o.size)

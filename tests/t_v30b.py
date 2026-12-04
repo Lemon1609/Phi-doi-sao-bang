@@ -41,8 +41,8 @@ def main():
         ok('1c · nền Hangar vẽ trên sân khấu, canvas phủ kín từ đỉnh màn, bỏ nhãn "XƯỞNG"', L['bg'] > 0 and L['cv'][0] <= 0 and L['cv'][1] >= 840 and (L['before'].startswith('none')), {'bg': L['bg'], 'cv': L['cv'], 'before': L['before']})
         ok('1d · thanh tài nguyên đỉnh khớp số Thể lực · Hợp kim · Kim cương', L['top'] == L['hd'] and all(L['top']), [L['top'], L['hd']])
         ok('1e · dòng danh hiệu #tt84 nằm trong màn', (L['tt'] is None) or (L['tt'][0] >= 0 and L['tt'][1] <= 390), L['tt'])
-        D = pg.evaluate("async()=>{const sc=document.querySelector('#hgr41 .h1-stage canvas');return {stage:[sc.width,Math.round(sc.getBoundingClientRect().width)],game:canvas.width,rs:window.LOBRS30||0,ship:await new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth);i.onerror=()=>r(-1);i.src=SHIP118['0'].tim;})}}")
-        ok('1f · Sảnh nét: canvas sân khấu theo DPR (×2), khung trận chép ≥ ×1,9 bề ngang 480, ảnh chiến cơ ≥ 320 px', D['stage'][0] >= D['stage'][1] * 2 - 2 and D['game'] >= 480 * 1.9 and D['ship'] >= 320, D)
+        D = pg.evaluate("async()=>{const sc=document.querySelector('#hgr41 .h1-stage canvas');return {stage:[sc.width,Math.round(sc.getBoundingClientRect().width)],game:canvas.width,rs:window.LOBRS30||0,drop:V30B.cnt().rsDrop||0,ship:await new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth);i.onerror=()=>r(-1);i.src=SHIP118['0'].tim;})}}")
+        ok('1f · Sảnh nét: canvas sân khấu theo DPR (×2), khung trận chép theo mức tự hạ 2,0 → 1,6 → 1,3 → 1,0 (FPS), ảnh chiến cơ ≥ 320 px', D['stage'][0] >= D['stage'][1] * 2 - 2 and D['game'] >= 480 * 0.99 and D['ship'] >= 320, D)
         # ---------- 2 · Điều hướng: mỗi nút Sảnh mở đúng chỗ ----------
         nav = {}
         def tapl(k, check, wait=1200):

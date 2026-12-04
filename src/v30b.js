@@ -81,7 +81,11 @@
  /* Độ nét Sảnh (chủ dự án 04/12: chiến cơ / tàu con ở Sảnh mờ so với nút):
     · khung trận (nguồn chép lên sân khấu) vẽ ở LOBRS30 = DPR (≤2) × (bề ngang sân khấu / 480) × 1,78 (độ phóng hangar-v41), trần 2,4 — trước đây NHẸ 1,0 → phóng ~2,9×
     · canvas sân khấu theo DPR thiết bị (≤2) kể cả NHẸ (DPRU1 cũ ép 1) · imageSmoothingQuality 'high'. Tắt: window.SHARP30=false */
- function lobRs(on){let v=0;if(on&&window.SHARP30!==false){const d=Math.min(2,devicePixelRatio||1),sw=Math.min(innerWidth,480);v=Math.min(2.4,Math.max(1,d*(sw/480)*(sw<420?1.78:1.5)));v=Math.round(v*20)/20;}
+ /* tự hạ theo nhịp khung Sảnh (máy yếu): trần 2,0 → 1,6 → 1,3 → 1,0 khi trung vị 60 khung > 20 ms (đo trên máy không GPU: ×2,4 làm Sảnh 60 → 20 khung/giây) */
+ const LV30=[2.0,1.6,1.3,1.0];let lvi=0,ft=[],lt=0,hold30=0;
+ function lobFps(){if(!window.__h30){lt=0;ft.length=0;return;}const n=performance.now();if(lt){ft.push(n-lt);if(ft.length>=60){const a=ft.slice().sort((x,y)=>x-y)[30];ft.length=0;if(hold30>0)hold30--;else if(a>20&&lvi<LV30.length-1){lvi++;hold30=2;CNT.rsDrop=(CNT.rsDrop||0)+1;}}}lt=n;}
+ (function loop30(){requestAnimationFrame(loop30);try{lobFps();}catch{}})();
+ function lobRs(on){let v=0;if(on&&window.SHARP30!==false){const d=Math.min(2,devicePixelRatio||1),sw=Math.min(innerWidth,480);v=Math.min(window.LOBRS30MAX||LV30[lvi],Math.max(1,d*(sw/480)*(sw<420?1.78:1.5)));v=Math.round(v*20)/20;}
   if((window.LOBRS30||0)!==v){window.LOBRS30=v||undefined;try{resize();}catch{}CNT.rs=v;}}
  function hookDpr(){if(window.__v30dpr||typeof window.DPRU1!=='function')return;window.__v30dpr=1;const o=window.DPRU1;window.DPRU1=function(){if(window.__h30&&window.SHARP30!==false)return Math.min(2,devicePixelRatio||1);return o.apply(this,arguments);};}
  function tickLobby(){if(!document.body)return;if(!root)build();const on=inLobby();if(on!==last){last=on;root.hidden=!on;setC(H,'lob30',on);window.__h30=on;if(on)CNT.lob++;}let pl=false;try{pl=mode==='play'||mode==='pause';}catch{}lobRs(on&&!pl);hookDpr();if(on)try{sync();}catch(e){}}
