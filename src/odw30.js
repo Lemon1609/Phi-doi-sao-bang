@@ -3,7 +3,7 @@
 //  Tầng 1 · Overdrive Core (dùng chung, BÁM lõi Bạo Tẩu có sẵn của game — activateSuper(): 6 s / SS 9 s, bất tử 0,8 s, sát thương ×1,4):
 //   đọc superTime → wingProgress: bung 0→1 trong 0,25 s đầu (easeOutBack) · giữ 1 · nhấp nháy cảnh báo 1,5 s cuối · thu về 0 trong 0,25 s cuối.
 //   Lúc kích hoạt bổ sung: xóa đạn địch bán kính 180 px (game gốc 120), bất tử tối thiểu 0,5 s (game đã 0,8), rung màn ~4 px 0,2 s.
-//   Thời lượng giữ nguyên. V3.0 vá (05/12, chủ dự án): Bộ có renderer riêng nhận hỏa lực ×1,5 khi Bạo Tẩu (Combat.factor, ODWFIRE).
+//   Thời lượng giữ nguyên. Hỏa lực ×1,5 khi Bạo Tẩu cho MỌI chiến cơ / bộ (chủ dự án 05/12; Combat.factor, tắt ODWFIRE=false).
 //  Tầng 2 · Registry: window.OVERDRIVE_WINGS[setId] = {onActivate(player,fx), update(dt,player,st), renderUnder(ctx,player,wp,time), renderOver?(…)}
 //   setId = số Bộ (sets_v26.json) của chiến cơ đang bay. Bộ chưa đăng ký → 'default' = để nguyên cánh ảnh cũ của game (không vẽ thêm, không lỗi).
 //   Bộ có renderer riêng → tắt cánh ảnh cũ (Evo21.drawWing / BtFx218.back) cho chiến cơ đó, vẽ cánh mới DƯỚI thân tàu (bọc SuperGame.drawShip ngoài cùng).
@@ -61,14 +61,14 @@
  // ---------------- V3.0 vá Bộ 6 (05/12): nền tối + nền trôi nhanh + hỏa lực ×1,5 ----------------
  //  on6(): Bộ có renderer riêng đang Bạo Tẩu (các mô-đun LED / tia chạm / tàu con đọc để tách lớp, đổi màu)
  //  nền: phủ rgba(0,0,0,.35) mượt 0,3 s (bọc NEN194.draw, sau lớp nền) · tốc độ nền ×2,4 (pkc26 đọc window.__odwSp)
- //  hỏa lực: Combat.factor ×1,5 trong lúc Bạo Tẩu (thay ×1,4 cũ của đạn Bạo Tẩu không đổi — cộng thêm hệ số tổng). Tắt: ODWDARK / ODWFIRE = false
+ //  hỏa lực: Combat.factor ×1,5 trong lúc Bạo Tẩu cho MỌI bộ (luật lõi, chủ dự án 05/12). Tắt: ODWDARK / ODWFIRE = false
  function on6(){return ON()&&st.on&&customNow();}
  let dk=0,dkT=0;function tickDark(){const n=performance.now()/1000,dt=Math.min(.3,dkT?n-dkT:0);dkT=n;/* đồng hồ thật, không chặn 0,05 s → đúng 0,3 s cả khi máy chậm */const tg=window.ODWDARK!==false&&on6()?1:0;dk=tg?Math.min(1,dk+dt/.3):Math.max(0,dk-dt/.3);window.__odwSp=dk>0?1+1.4*dk:0;}
  function hookNen(){if(typeof NEN194==='undefined'||!NEN194.draw||NEN194.draw.__odw)return;const o=NEN194.draw;
   const w=function(){const r=o.apply(this,arguments);try{if(dk>.004){ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle='rgba(0,0,0,'+(.35*dk).toFixed(3)+')';ctx.fillRect(0,0,W,H);ctx.restore();CNT.dark=(CNT.dark||0)+1;}}catch{}return r;};
   for(const k in o)w[k]=o[k];w.__odw=1;NEN194.draw=w;}
  function hookFire(){if(typeof Combat==='undefined'||!Combat.factor||Combat.factor.__odw)return;const o=Combat.factor;
-  const w=function(){const r=o.apply(this,arguments);try{let m='';try{m=mode;}catch{}if(window.ODWFIRE!==false&&(m==='play'||m==='pause')&&!window.HANGAR_DEMO&&superTime>0&&on6())return r*1.5;}catch{}return r;};
+  const w=function(){const r=o.apply(this,arguments);try{let m='';try{m=mode;}catch{}if(window.ODWFIRE!==false&&ON()&&(m==='play'||m==='pause')&&!window.HANGAR_DEMO&&superTime>0)return r*1.5;/* chủ dự án 05/12: luật lõi Bạo Tẩu cho MỌI bộ */}catch{}return r;};
   for(const k in o)w[k]=o[k];w.__odw=1;Combat.factor=w;}
  // ---------------- default: giữ nguyên cánh ảnh cũ ----------------
  REG.default=REG.default||{id:'default',onActivate(){CNT.def++;},update(){},renderUnder(){}};
