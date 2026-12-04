@@ -28,6 +28,7 @@
  const MV={x:null,y:null,t:0,b:1};
  function moveBoost(){let x,y;try{x=player.x;y=player.y;}catch{return 1;}const t=NOW(),dt=t-MV.t;if(MV.x!=null&&dt>0&&dt<.2){const v=Math.hypot(x-MV.x,y-MV.y)/dt,tg=v>260?1.25:1;MV.b+=(tg-MV.b)*Math.min(1,dt*8);}MV.x=x;MV.y=y;MV.t=t;return MV.b;}
  const supNow=()=>{try{return superTime>0;}catch{return false;}};
+ const o6=()=>{try{return window.ODW30LED!==false&&!!(window.ODW30API&&ODW30API.on6&&ODW30API.on6());}catch{return false;}};
  // ---------- chiến cơ: lõi + 2 mạch cánh + 2 đèn chóp cánh (theo SHIP309BB) ----------
  const CNT={ship:0,ct:0,pod:0,mis:0,miss:0};
  const formed=id=>{try{return !!(window.TH17API&&TH17API.formed(id));}catch{return false;}};
@@ -59,7 +60,7 @@
    g.restore();return true;}
  function hookShip(){try{if(typeof SuperGame==='undefined'||!SuperGame.drawShip)return false;if(HK.ship)return true;const od=SuperGame.drawShip;if(!od.__l3&&window.L3309!==false&&window.SHIP309V4&&performance.now()<9000)return false;
    const f=function(id,rot){const r=od.apply(this,arguments);try{if(ON()&&Number.isInteger(id)&&typeof player!=='undefined'){const sp=supNow(),F=(76+(sp?12:0))*1.4*(sp?1.08:1);let bank=0;try{bank=V118.state().bank||0;}catch{}
-     ctx.save();ctx.translate(player.x,player.y);ctx.rotate((rot||0)*.6+bank);shipLED(ctx,id,tierOf(id),F,NOW(),sp,moveBoost());ctx.restore();}}catch(e){try{ctx.restore();}catch{}}return r;};
+     ctx.save();if(sp&&o6()){ctx.globalAlpha*=.1;CNT.dim=(CNT.dim||0)+1;}/* V3.0 vá Bộ 6: LED phủ mặt trước thân ≤ .12 khi Bạo Tẩu */ctx.translate(player.x,player.y);ctx.rotate((rot||0)*.6+bank);shipLED(ctx,id,tierOf(id),F,NOW(),sp,moveBoost());ctx.restore();}}catch(e){try{ctx.restore();}catch{}}return r;};
    for(const k of Object.keys(od))try{f[k]=od[k];}catch{}f.__led=1;SuperGame.drawShip=f;HK.ship=1;return true;}catch{return false;}}
  // ---------- Chiến Thần (chiến cơ / robot) ----------
  const CTC=[['#c026d3','#22d3ee'],['#a855f7','#2dd4bf'],['#facc15','#ef4444'],['#3b82f6','#a855f7'],['#38bdf8','#f8fafc'],['#dc2626','#fbbf24'],['#eab308','#9333ea'],['#18e0ff','#ffc82e']];
@@ -89,7 +90,7 @@
  function pod(g,x,y,w,I,sp,fireAge){if(!ON()||!I)return;const tier=tierG(I),pal=I.pal||[],c1=pal[1]||'#7dd3fc',c3=pal[3]||c1,t=NOW(),P=TB[tier]||TB.tim;
    const lo=I.sss?(tier==='sss'?.55:tier==='ss'?.45:.35):[.35,.40,.48,.55,.58,.62][['thuong','luc','lam','tim','tim5','ss'].indexOf(tier)]||.45,hi=I.sss?(tier==='sss'?.75:.65):lo+.2;
    let s=.5+.5*Math.sin(t*6.2832*(sp?P[2]*1.6:P[2])+x*.02);if(sp)s=.6+.4*Math.abs(Math.sin(t*5*Math.PI));/* Bạo Tẩu: cùng nhịp phồng xẹp cánh mini */
-   const a=lo+(hi-lo)*s;g.save();g.globalCompositeOperation='lighter';dot(g,x,y,w*(.20+.06*s),c1,a);dot(g,x,y,w*.08,'#ffffff',a*.7);
+   const d6=sp&&o6();if(d6)CNT.dim=(CNT.dim||0)+1;const a=(lo+(hi-lo)*s)*(d6?.1:1);g.save();g.globalCompositeOperation='lighter';dot(g,x,y,w*(.20+.06*s),c1,a);dot(g,x,y,w*.08,'#ffffff',a*.7);
    if(fireAge!=null&&fireAge<.12){const u=1-fireAge/.12;dot(g,x,y-w*.42,w*(.16+.12*u),c3,.9*u);vein(g,x,y-w*.36,x,y-w*.75,w*.10,c3,.7*u,null);}
    g.restore();}
  // tên lửa: đèn đầu đạn + vệt LED dọc sống (toạ độ đã xoay theo hướng bay, gốc = tâm đạn)

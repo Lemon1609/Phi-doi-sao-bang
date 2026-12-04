@@ -99,7 +99,7 @@ const L7309=(()=>{
  let cel=null,ctab='ship',csel=null;
  function shipImg(i,big){try{const s=SHIP118[String(i)];return s&&(s.tim||s.thuong||Object.values(s)[0]);}catch{return '';}}
  function cards(){const o=owned();
-   if(ctab==='ship'){let P=[];try{P=Fighters28.profiles;}catch{}return P.slice(0,13).map((p,i)=>({k:'s'+i,img:shipImg(i),name:p.name,own:o.ship.includes(i)}));}
+   if(ctab==='ship'){let P=[];try{P=Fighters28.profiles;}catch{}return P.slice(0,13).map((p,i)=>({k:'s'+i,img:shipImg(i),name:p.name,own:o.ship.includes(i)})).filter((x,i)=>!(window.MIG30&&MIG30.RET.ships.includes(i)));/* V3.0: tàu đã quy đổi (tàu 4 → Bộ #6) gỡ khỏi Bách khoa */}
    if(ctab==='rob'){let N=[];try{N=FusionBlueprints.names;}catch{}return N.slice(0,window.NCT||7).map((n,i)=>({k:'r'+i,img:IMG['r'+i+'f'],img2:IMG['r'+i+'b'],name:n,own:o.rob.includes(i)}));}
    let D=[];try{D=Gear44.defs();}catch{}return D.map(d=>({k:'x'+d.id,img:IMG['x_'+d.id],name:d.name,own:o.sss.includes(d.id),d}));}
  const KN={armor:'Giáp',missiles:'Tên lửa',sidearm:'Tàu con'};
@@ -111,13 +111,13 @@ const L7309=(()=>{
    return `<div class="cx7-big ${c.own?'':'lk'}"><img src="${c.img||''}" alt="">${c.img2?`<img src="${c.img2}" alt="">`:''}</div><div class="cx7-dt"><h4>${c.name}${c.own?'':' <em>CHƯA CÓ</em>'}</h4><ul>${rows}</ul></div>`;}
  function render(){if(!cel)return;const b=bonus(),o=b.o;const pct=v=>'+'+(Math.round(v*1000)/10).toLocaleString('vi-VN')+'%';
    const C=cards();const cur=C.find(c=>c.k===csel)||null;
-   cel.querySelector('.cx7-bonus').innerHTML=`<b>THƯỞNG SƯU TẦM</b><span>Công <i>${pct(b.atk)}</i></span><span>Máu <i>${pct(b.hp)}</i></span><small>Chiến cơ ${o.ship.length}/${window.NC14||13} · Chiến Thần ${o.rob.length}/${window.NCT||7} · SSS ${o.sss.length}/${(()=>{try{return Gear44.defs().filter(d=>d.tier==="sss").length}catch{return 21}})()}</small>`;
+   cel.querySelector('.cx7-bonus').innerHTML=`<b>THƯỞNG SƯU TẦM</b><span>Công <i>${pct(b.atk)}</i></span><span>Máu <i>${pct(b.hp)}</i></span><small>Chiến cơ ${o.ship.filter(i=>!(window.MIG30&&MIG30.RET.ships.includes(i))).length}/${(window.NC14||13)-((window.MIG30&&MIG30.RET.ships.length)||0)} · Chiến Thần ${o.rob.length}/${window.NCT||7} · SSS ${o.sss.length}/${(()=>{try{return Gear44.defs().filter(d=>d.tier==="sss").length}catch{return 21}})()}</small>`;
    cel.querySelectorAll('[data-cx7t]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.cx7t===ctab)));
    cel.querySelector('.cx7-detail').innerHTML=detail(cur);
    cel.querySelector('.cx7-grid').className='cx7-grid t-'+ctab;
    cel.querySelector('.cx7-grid').innerHTML=C.map(c=>`<button type="button" class="cx7-c ${c.own?'':'lk'} ${c.k===csel?'sel':''}" data-cx7="${c.k}"><span>${c.img?`<img src="${c.img}" alt="">`:''}${c.img2&&ctab==='rob'?`<img class="b" src="${c.img2}" alt="">`:''}</span><small>${c.own?c.name:'???'}</small></button>`).join('');}
  function open(){if(!cOn())return;if(!cel){cel=document.createElement('div');cel.className='m63 cx7';cel.hidden=true;cel.innerHTML=`<div class="m63-card"><div class="m63-eye">BÁCH KHOA TOÀN THƯ</div><button class="m63-x" data-cx7x="1" aria-label="Đóng">×</button>
-   <div class="cx7-bonus"></div><div class="cx7-tabs"><button data-cx7t="ship">13 CHIẾN CƠ</button><button data-cx7t="rob">7 CHIẾN THẦN</button><button data-cx7t="sss">21 TRANG BỊ SSS</button></div>
+   <div class="cx7-bonus"></div><div class="cx7-tabs"><button data-cx7t="ship">${(window.NC14||13)-((window.MIG30&&MIG30.RET.ships.length)||0)} CHIẾN CƠ</button><button data-cx7t="rob">7 CHIẾN THẦN</button><button data-cx7t="sss">21 TRANG BỊ SSS</button></div>
    <div class="cx7-detail"></div><div class="cx7-grid"></div><p class="cx7-note">Mỗi chiến cơ +0,5% Công · mỗi Chiến Thần +1% Công & Máu · mỗi món SSS +0,5% Máu (cộng vĩnh viễn cho cả đội).</p></div>`;
    cel.addEventListener('click',e=>{const t=e.target;if(t===cel||t.closest('[data-cx7x]')){cel.hidden=true;return;}const tb=t.closest('[data-cx7t]');if(tb){ctab=tb.dataset.cx7t;csel=null;render();return;}const c=t.closest('[data-cx7]');if(c){csel=c.dataset.cx7;render();}});document.body.appendChild(cel);}
    BC=null;render();cel.hidden=false;}

@@ -126,6 +126,17 @@ const Skill81=(()=>{
    return true;}
   if(i.variant==='chrono11_s'){// trường lực thời gian: chậm đạn địch, gây sát thương quái bên trong
    const R=G149(i,75,120,D.r[t]),iv=Math.max(.4,i.interval||1);fx({k:'hg',x:player.x,y:player.y-150,r:R,life:iv*1.2,d:B/iv/1.2,sl:G149(i,.2,.45,D.slow[t])});return true;}
+  if(i.variant==='monarch12_m'&&window.SET06SK!==false){/* V3.0 Bộ #6 · Tên Lửa U Linh — kỹ năng theo bậc B1→B4 (thay lưỡi đao Trảm Không):
+     B1 2 · B2 3 · B3 4 · B4 5 tên lửa hologram truy đuổi (luật tăng số viên giữ sát thương: mỗi mục tiêu nhận 0,7×B như nhát đao cũ, chia đều cho số viên trúng nó);
+     B3+: nổ lan 46 px 20 % viên · B4: sóng lục giác xóa đạn địch 60 px nơi nổ. Tắt: window.SET06SK=false */
+   const N=[2,3,4,5][Math.min(3,t)],L=alive();if(!L.length)return true;const tg=[];const pool=L.slice().sort((a,b)=>(b===boss)-(a===boss)||a.y-b.y);
+   for(let k=0;k<N;k++)tg.push(pool[k%pool.length]);const m=Math.min(N,pool.length),d=B*.7*m/N;
+   for(let k=0;k<N;k++){const e=tg[k],dl=k*.08,sd=k%2?1:-1;later(dl,()=>fx({k:'dive',x:o.x+sd*14,y:o.y,life:.34,v:'monarch12_m',tx:e.x,ty:e.y,sd}));
+    later(dl+.34,()=>{try{if(!e.dead&&(e===boss||alive().includes(e)))hurtV(i,e,d);const ex=e.x,ey=e.y;ring(ex,ey,k%2?'#ff2ae6':'#00f0ff',t>=2?46:30);
+     if(t>=2)for(const q of alive())if(q!==e&&Math.hypot(q.x-ex,q.y-ey)<46)hurtV(i,q,d*.2);
+     if(t>=3){try{for(const b of bullets)if(!b.dead&&Math.hypot(b.x-ex,b.y-ey)<60)b.dead=true;}catch{}fx({k:'pulse',x:ex,y:ey,r:60,life:.35,c:'#00f0ff'});}
+     if(window.TB309)try{TB309.ring(ex,ey,'monarch12_m',t>=2?46:34)}catch{}}catch{}});}
+   window.__set06sk=(window.__set06sk||0)+1;window.__set06skN=N;return true;}
   if(i.variant==='monarch12_m'){// lưỡi đao bán nguyệt bay lên cắt xuyên
    const n=D.n[t],w=G149(i,65,100,D.w[t]),WV=window.TB309QD===false?1:2/* V309: mỗi cột 2 đợt cách 0,22 s, mỗi đợt 1/2 sát thương */;for(let k=0;k<n*WV;k++){const wv=Math.floor(k/n),kk=k%n,dl=wv*.22,cx=player.x+(n>1?(kk?1:-1)*30:0),hit=new Set(),y0=player.y-30;later(dl,()=>fx({k:'cleave',x:cx,y0,w,life:.55,x2:t>=3&&n>1?(kk?-1:1):0}));
      for(let j=1;j<=6;j++)later(dl+j*.09,()=>{const y=y0-(y0+20)*j/6;for(const e of alive()){if(hit.has(e))continue;if(Math.abs(e.x-cx)<w/2+(e===boss?40:10)&&Math.abs(e.y-y)<30){hit.add(e);hurtV(i,e,B*.7/n/WV);if(hit.size===1&&window.TB309)try{TB309.ring(e.x,e.y,'monarch12_m',46)}catch{}}}

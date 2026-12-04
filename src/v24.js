@@ -77,7 +77,7 @@
   if(rob>=0)return WING_CONFIG_BY_ID.robot[rob];let id=-1;try{id=selected;}catch{}try{if(typeof launchCraft==='number')id=launchCraft;}catch{}return WING_CONFIG_BY_ID.ship[id]||WING_CONFIG_BY_ID.ship[0];}
  function overlay(){if(!wingOn())return;let pl=false;try{pl=mode==='play'||mode==='pause'||!!window.HANGAR_DEMO;}catch{}if(!pl)return;
   const sp=superLeft()>0;const t=nowS();
-  if(sp&&!st.lastSuper){st.ring=t;try{st.ringC=curCfg().podColor;}catch{}}
+  if(sp&&!st.lastSuper){st.ring=t;try{st.ringC=(window.ODW30API&&ODW30API.on6&&ODW30API.on6())?'#00f0ff':curCfg().podColor;}catch{}}
   st.lastSuper=sp;
   const g=ctx;let px=0,py=0;try{px=player.x;py=player.y;}catch{return;}
   // hào quang tàu con suốt Bạo Tẩu (tắt cùng nhịp thu cánh)
@@ -149,7 +149,7 @@
   try{if(!a2On()){const lv=Math.max(0,Math.min(4,(typeof powerUpgrades==='number'?powerUpgrades:0))),k=.9+.14*lv,cs=coreSpr();g.globalAlpha=.5+.08*lv;
    for(const s of shots){if(s.gearKind||s.gearItem||s.ally||s.escort40||s.type==='drone'||s.dead)continue;const R=(s.r||4)*1.6*k;g.drawImage(cs,s.x-R,s.y-R*1.4,R*2,R*2.8);}}
    const sp=superLeft()>0;let rob=false;try{rob=!!activeRobot;}catch{}let sid=0;try{sid=selected;if(typeof launchCraft==='number')sid=launchCraft;}catch{}
-   if(sp&&!rob&&!(a2On()&&sid===7)){const col=curCfg().podColor,bs=beamSpr(col),d25=sid===0&&window.BT25!==false,w=(58+10*Math.sin(t*TAU*5))*(a2On()&&sid===1?1.8:1)*(d25?.62:1),y0=player.y-40;/* V2.4-D P0-5: cột Bạo Tẩu tàu 1 (Nộ Hỏa, sid 0) hẹp 38 %, dịu ~30 % (tắt BT25=false) */g.globalAlpha=d25?.36:.5;g.drawImage(bs,player.x-w/2,0,w,Math.max(0,y0));g.globalAlpha=d25?.6:.85;g.drawImage(bs,player.x-w*.22,0,w*.44,Math.max(0,y0));}}catch{}
+   if(sp&&!rob&&!(a2On()&&sid===7)){const o6=(()=>{try{return !!(window.ODW30API&&ODW30API.on6&&ODW30API.on6());}catch{return false;}})()/* V3.0 vá Bộ 6: tia trắng – cyan – hồng */,col=o6?'#ff2ae6':curCfg().podColor,bs=beamSpr(col),d25=sid===0&&window.BT25!==false,w=(58+10*Math.sin(t*TAU*5))*(a2On()&&sid===1?1.8:1)*(d25?.62:1),y0=player.y-40;/* V2.4-D P0-5: cột Bạo Tẩu tàu 1 (Nộ Hỏa, sid 0) hẹp 38 %, dịu ~30 % (tắt BT25=false) */g.globalAlpha=d25?.36:.5;g.drawImage(bs,player.x-w/2,0,w,Math.max(0,y0));g.globalAlpha=d25?.6:.85;g.drawImage(o6?beamSpr('#00f0ff'):bs,player.x-w*.22,0,w*.44,Math.max(0,y0));}}catch{}
   // bông hoa tia sáng
   for(const b of BL){if(!b.on)continue;const u=(t-b.t)/.16;if(u>=1){b.on=0;continue;}const R=(10+16*u)*b.s;g.globalAlpha=1-u;g.save();g.translate(b.x,b.y);g.rotate(b.r+u*.8);g.drawImage(starSpr(b.c),-R,-R,R*2,R*2);g.restore();}
   // chớp trắng thân địch 50 ms

@@ -54,6 +54,30 @@ with sync_playwright() as p:
     ok('wingProgress bung tới 1, có hạt dữ liệu', c1['st']['wp'] > .95 and c1['st']['wp'] < 1.2 and c1['parts'] > 0, 'wp %.2f · hạt %d' % (c1['st']['wp'], c1['parts']))
     ok('lúc kích hoạt: sóng + bất tử ≥ 0,5 s', c1['c']['act'] >= 1, 'act %d' % c1['c']['act'])
     ok('vòng khiên Bộ 6 (giáp U Linh)', pg.evaluate("()=>SET06API.ringOn()") and pg.evaluate("()=>SET06API.cnt().ring") > 0, str(pg.evaluate("()=>SET06API.cnt()")))
+    # ---------- V3.0 vá Bộ 6 (05/12) ----------
+    V = pg.evaluate("""async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));superTime=Math.max(superTime,5);invuln=999;const d0=(EvoLED.state().dim)||0;const smp=[];for(let k=0;k<16;k++){await sl(50);smp.push([+ODW30API.dark().toFixed(2),ODW30API.on6()?1:0,+superTime.toFixed(2)]);}
+      const o={smp,dim:((EvoLED.state().dim)||0)-d0,on6:ODW30API.on6(),dark:ODW30API.dark(),sp:window.__odwSp||0,pool:ODW30API.pool(),parts:ODW30API.parts(),darkN:ODW30API.cnt().dark||0};
+      const f1=Combat.factor();window.ODWFIRE=false;const f0=Combat.factor();delete window.ODWFIRE;o.fire=f0?f1/f0:0;
+      let pal=null;try{pal=TB309.info('lance36','sidearm').pal}catch(e){pal=String(e)}o.pal=pal;
+      // LED trước thân: đo độ sáng vùng thân khi bật / tắt tách lớp (cùng khung trận)
+      const R=()=>{const c=canvas,sx=c.width/W,sy=c.height/H;const d=ctx.getImageData(Math.round((player.x-26)*sx),Math.round((player.y-26)*sy),Math.round(52*sx),Math.round(52*sy)).data;let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;return s/(d.length/4);};
+      let a=0,b=0;for(let k=0;k<6;k++){window.ODW30LED=false;await sl(60);a+=R();delete window.ODW30LED;await sl(60);b+=R();}o.ledOff=a/6;o.ledOn=b/6;return o;}""")
+    ok('V3.0 vá · tách lớp: LED phủ trước thân / tàu con hạ α ×0,1 khi Bạo Tẩu Bộ 6', V['on6'] and V['dim'] > 10, 'lượt hạ %d · L vùng thân tách %.1f / cũ %.1f (nhiễu đạn)' % (V['dim'], V['ledOn'], V['ledOff']))
+    ok('V3.0 vá · nền tối 0,35 mượt 0,3 s + nền trôi nhanh ×2,4', V['dark'] > .99 and abs(V['sp'] - 2.4) < .01 and V['darkN'] > 0 and min(x[0] for x in V['smp'][6:]) > .99, 'dark %.2f · tốc %.2f · %d lần phủ · mẫu %s' % (V['dark'], V['sp'], V['darkN'], V['smp']))
+    ok('V3.0 vá · hỏa lực Bạo Tẩu ×1,5 (Combat.factor bật/tắt ODWFIRE)', abs(V['fire'] - 1.5) < .005, '%.3f' % V['fire'])
+    ok('V3.0 vá · tàu con / tên lửa / giáp Bộ 6 tông cyan – hồng (hệ ulinh)', isinstance(V['pal'], list) and V['pal'][1] == '#00f0ff' and V['pal'][2] == '#ff2ae6', str(V['pal']))
+    ok('V3.0 vá · hạt cánh dùng Object Pool cố định 64 (0 cấp phát trong trận)', V['pool'] == 64 and 0 < V['parts'] <= 64, 'pool %d · đang sống %d' % (V['pool'], V['parts']))
+    js = open(H, encoding='utf-8').read()
+    ok('V3.0 vá · tia chạm Bạo Tẩu Bộ 6 lõi trắng + viền cyan / hồng (không còn vàng – cam)', "col=o6?'#ff2ae6':curCfg().podColor" in js and "o6?beamSpr('#00f0ff'):bs" in js)
+    ok('V3.0 vá · cánh mềm: không shadowBlur, quầng rìa dựng sẵn, vỗ sin(t·8)', '.shadowBlur' not in js[js.find('BẠO TẨU BUNG CÁNH THEO TỪNG SET'):js.find('BẠO TẨU BUNG CÁNH THEO TỪNG SET') + 15500] and 'Math.sin(t*8)*3.2' in js)
+    K = pg.evaluate("""async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const out={};invuln=999;let it=null;try{if(!Progress.getState().items.some(x=>x.variant==='monarch12_m'))Progress.grantChestGear('monarch12_m','','story');it=Progress.getState().items.find(x=>x.variant==='monarch12_m');}catch(e){}
+      if(!it)return {e:'no item'};const tf=Gear81.tierOf;for(let t=0;t<4;t++){Gear81.tierOf=()=>t;window.__set06skN=0;
+        enemies.length=0;for(let k=0;k<5;k++)enemies.push({x:120+k*60,y:200,hp:1e9,maxHp:1e9,v:0,type:0,age:0,phase:0,fire:999,dead:false,bia304:true});let ok=false;try{ok=Skill81.fire(Object.assign({},it,{spec:Object.assign({},it.spec||{})}))}catch(e){out.err=String(e)}await sl(80);out['B'+(t+1)]=window.__set06skN|0;out['ok'+t]=ok;out.en=enemies.length;out.st=Skill81.state();}
+      Gear81.tierOf=tf;return out;}""")
+    ok('V3.0 vá · Tên Lửa U Linh B1→B4 = 2 / 3 / 4 / 5 tên lửa truy đuổi', [K.get('B1'), K.get('B2'), K.get('B3'), K.get('B4')] == [2, 3, 4, 5], str(K))
+    cx = pg.evaluate("""async()=>{mode='menu';try{L7309.open()}catch{}try{const b=document.querySelector('[data-cx7t=ship]');if(b)b.click()}catch{}await new Promise(r=>setTimeout(r,500));
+      const c=document.querySelector('.m63.cx7');const keys=c?[...c.querySelectorAll('[data-cx7]')].map(e=>e.dataset.cx7):[];const tab=c?(c.querySelector('[data-cx7t=ship]')||{}).textContent:'';if(c)c.hidden=true;return {keys,tab}}""")
+    ok('V3.0 vá · Bách khoa gỡ tàu 4 cũ (đã quy đổi sang Bộ #6)', cx['keys'] and 's3' not in cx['keys'] and 's0' in cx['keys'], str(cx)[:200])
     # đợi hết Bạo Tẩu: cánh thu về 0
     pg.evaluate("()=>{superTime=.3}"); pg.wait_for_timeout(900)
     ok('hết Bạo Tẩu: cánh thu về 0', pg.evaluate("()=>ODW30API.st().wp") == 0)

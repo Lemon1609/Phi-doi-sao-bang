@@ -47,11 +47,12 @@
   storm:['#334155','#94a3b8','#facc15','#fef9c3','#38bdf8'],grav:['#475569','#6b21a8','#c084fc','#f5d0fe','#c084fc'],gold:['#f1f5f9','#d97706','#fde047','#fefce8','#38bdf8'],
   void:['#1e1b4b','#64748b','#d946ef','#f5d0fe','#d946ef'],devour:['#1e1b4b','#64748b','#e11d74','#fbcfe8','#e11d74'],fleet:['#1e293b','#64748b','#38bdf8','#e0f2fe','#38bdf8'],
   chrono:['#0f172a','#ca8a04','#2dd4bf','#ccfbf1','#2dd4bf'],monarch:['#0f172a','#ca8a04','#a855f7','#f3e8ff','#a855f7'],
-  phongbao:['#e2e8f0','#ffc82e','#18e0ff','#fff4c2','#18e0ff']};/* V2.6-B Bộ #8 Lôi Thần Phong Bạo: cyan điện – vàng lôi */
- const FOF=v=>/^(storm_|sss_storm)/.test(v)?'phongbao':/^chrono11/.test(v)?'chrono':/^monarch12/.test(v)?'monarch':/^devour10/.test(v)?'devour':/^(aegis9|swarm9|carrier9)$/.test(v)?'fleet':v==='void36'?'void':/36$/.test(v)?'gold':
+  phongbao:['#e2e8f0','#ffc82e','#18e0ff','#fff4c2','#18e0ff'],
+  ulinh:['#e2e8f0','#ff2ae6','#00f0ff','#ffffff','#ff2ae6']};/* V3.0 Bộ #6 Siêu Nghiệm U Linh: bạch kim – cyan – hồng hologram *//* V2.6-B Bộ #8 Lôi Thần Phong Bạo: cyan điện – vàng lôi */
+ const FOF=v=>(window.UL6!==false&&/^(reactive|monarch12_m|lance36)$/.test(v))?'ulinh':/^(storm_|sss_storm)/.test(v)?'phongbao':/^chrono11/.test(v)?'chrono':/^monarch12/.test(v)?'monarch':/^devour10/.test(v)?'devour':/^(aegis9|swarm9|carrier9)$/.test(v)?'fleet':v==='void36'?'void':/36$/.test(v)?'gold':
   /^(nanite|spiral)$/.test(v)?'bio':/^(reactive|inferno|solar)$/.test(v)?'fire':/^(thunder|stellar)$/.test(v)?'storm':/^(orbital|phase|disc|gravity|singularity)$/.test(v)?'grav':'ice';
  // pal = [lõi sáng, lõi, viền, đuôi/vòng nổ, giáp nền]
- function palOf(v,tier,sss){if(sss){const A=FAM[FOF(sss.parents[0])],B=FAM[FOF(sss.parents[1])];return ['#fef08a',A[2],A[1],B[4],A[0]];}
+ function palOf(v,tier,sss){if(sss){const A=FAM[FOF(sss.parents[0])],B=FAM[FOF(sss.parents[1])];return [A===FAM.ulinh?'#ffffff':'#fef08a',A[2],A[1],B[4],A[0]];/* V3.0: SSS Bộ 6 lõi trắng, bỏ vàng */}
   const F=FAM[FOF(v)];let c1=F[3],c0=F[2];if(tier==='tim5'||tier==='ss'){c0=mix(c0,'#ffffff',.15);}return [c1,c0,F[1],F[4],F[0]];}
  const TRAIL={thuong:[5,24],luc:[5,24],lam:[5,24],tim:[8,34],tim5:[8,34],ss:[10,40],sss:[10,40]};
  // món v đang bắn: bậc + SSS (nếu SSS đang lắp chứa v hoặc chính là v)
