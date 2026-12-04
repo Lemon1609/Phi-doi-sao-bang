@@ -298,8 +298,11 @@ const Story80=(()=>{
  // thoại kết chương: hiện khi màn kết quả đã lên (không chặn nút về sảnh)
  setInterval(()=>{try{if(!pendingEnd||!on())return;if(typeof mode!=='undefined'&&mode==='reward'&&document.querySelector('#overlay #rs')){const k=pendingEnd;pendingEnd=null;const ch=k.slice(2,k.indexOf('_'));const C=STORY80['ch'+ch];if(C)setTimeout(()=>play(k,C.end),1200);}}catch{}},400);
  // ---------- nhật ký chiến dịch ----------
+ /* V3.0-B: chương mở theo TIẾN ĐỘ ẢI đã vượt (20 ải/chương: Mở đầu khi đã tới chương, Giữa khi qua ải giữa, Kết khi qua ải cuối) — không còn "Chưa mở" khi tài khoản đã qua ải 200. Tắt: window.JR30=false */
+ function jr30cl(){let n=0;try{const c=Progress.getState().cleared||[];for(const v of c){const x=+v;if(x>n)n=x;}if(!n)n=c.length|0;}catch{}try{n=Math.max(n,Onboard66.cleared()|0);}catch{}return n;}
+ function jr30ok(ch,p){const n=jr30cl(),b=(ch-1)*20;return p==='open'?n>=b:p==='mid'?n>=b+10:n>=b+20;}
  function journal(){let el=document.getElementById('jr80');if(el)el.remove();el=document.createElement('div');el.id='jr80';el.className='m63';
-  const rows=[];for(let ch=1;ch<=10;ch++){const C=STORY80['ch'+ch];for(const [p,n] of [['open','Mở đầu'],['mid','Giữa chương'],['end','Kết chương']]){const k='ch'+ch+'_'+p,ok=!!S[k];rows.push(`<button type="button" class="jr80r ${ok?'':'lk'}" data-jr="${k}" ${ok?'':'disabled'}><b>CHƯƠNG ${ch} · ${n}</b><small>${ok?'Dẫn truyện: '+C.pilot+' · ▶ Phát lại':'Chưa mở'}</small></button>`);}}
+  const rows=[];for(let ch=1;ch<=10;ch++){const C=STORY80['ch'+ch];for(const [p,n] of [['open','Mở đầu'],['mid','Giữa chương'],['end','Kết chương']]){const k='ch'+ch+'_'+p,ok=!!S[k]||(window.JR30!==false&&jr30ok(ch,p));rows.push(`<button type="button" class="jr80r ${ok?'':'lk'}" data-jr="${k}" ${ok?'':'disabled'}><b>CHƯƠNG ${ch} · ${n}</b><small>${ok?'Dẫn truyện: '+C.pilot+' · ▶ Phát lại':'Chưa mở'}</small></button>`);}}
   el.innerHTML=`<div class="m63-card"><div class="m63-top" style="display:flex;align-items:center;justify-content:space-between"><h3 style="margin:0">📜 NHẬT KÝ CHIẾN DỊCH</h3><button type="button" class="v75-x" data-jrx aria-label="Đóng">✕</button></div><div class="jr80l">${rows.join('')}</div></div>`;
   document.body.appendChild(el);el.addEventListener('click',e=>{if(e.target.closest('[data-jrx]')||e.target===el){el.remove();return;}const b=e.target.closest('[data-jr]');if(!b)return;const [c,p]=b.dataset.jr.split('_');const C=STORY80[c];el.remove();show(C[p]);});}
  return {show,play,journal,state:()=>({...S}),_reset:()=>{S={};save();}};

@@ -12,7 +12,7 @@ const L8309=(()=>{
  const T0=performance.now();const TAU=Math.PI*2,now=()=>performance.now(),on=()=>window.SKIN8!==false;
  const KEY='saobang-skin8-v1';let S={trail:'def',hit:'def',frame:'def',title:'none',unl:{},o:{ship:'def',pod:'def',mis:'def'}};
  try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S=Object.assign(S,o);}catch{}
- if(!S.o||typeof S.o!=='object')S.o={ship:'def',pod:'def',mis:'def'};
+ if(!S.o||typeof S.o!=='object')S.o={ship:'def',pod:'def',mis:'def'};if(!S.o.arm)S.o.arm='def';/* V3.0-B: ô Giáp = màu khiên (chỉ hình, không cộng chỉ số, không tính Bộ 3/3) */
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch{}};
  const play=()=>{try{return mode==='play';}catch{return false;}};
  const light=()=>{try{return VisualFX.counts().quality==='light';}catch{return false;}};
@@ -38,7 +38,7 @@ const L8309=(()=>{
   {id:'legend',r:'TRUYỀN THUYẾT',n:'Thâm Uyên Chân Lý',d:'Đen hư không – đỏ huyết – tím điện. Đạn tím–đỏ lõi trắng, vệt Nhật Thực.',atk:.08,req:[[['rob',7],['sss',21]]],
    lut:[[0,'#020006'],[.26,'#16031e'],[.45,'#6b0f1a'],[.62,'#dc2626'],[.78,'#a855f7'],[.9,'#e9a8ff'],[1,'#fff0fb']],b:[[255,240,250],[217,70,239],[153,27,27]],tr:'eclipse',tc:['#f5d0fe','#a855f7','#7f1d1d'],hk:'hole',hc:['#f5d0fe','#a855f7'],sw:['#16031e','#dc2626','#a855f7']}];
  const SET=.03;
- const SLOT={ship:'Chiến Cơ',pod:'Tàu Con',mis:'Tên Lửa'};
+ const SLOT={ship:'Chiến Cơ',pod:'Tàu Con',mis:'Tên Lửa',arm:'Giáp (khiên)'};
  const oget=id=>O.find(x=>x.id===id)||O[0];
  const D={
   frame:[{id:'def',n:'Thép Xanh',d:'Khung mặc định.'},
@@ -165,9 +165,13 @@ const L8309=(()=>{
    if(tab==='av'){mid.hidden=true;strip.hidden=true;ls.hidden=false;ls.innerHTML='<h4>KHUNG AVATAR</h4>'+D.frame.map(x=>card('frame',x)).join('')+'<h4>DANH HIỆU</h4>'+D.title.map(x=>card('title',x)).join('');return;}
    mid.hidden=false;strip.hidden=false;ls.hidden=true;
    const o=oget(pick[tab]||S.o[tab]),own=oOwned(o),use=wear(tab).id===o.id;
-   mid.innerHTML=`<div class="rw8"><span class="rk8 rk8-${o.id}">${o.r||'MẶC ĐỊNH'}</span><b class="on8">${o.n}</b><span class="at8">${o.atk?pct(o.atk):'+0% Công'}</span></div><p>${o.d} <i>Áp cho ô ${SLOT[tab]}.</i></p>`
+   mid.innerHTML=`<div class="rw8"><span class="rk8 rk8-${o.id}">${o.r||'MẶC ĐỊNH'}</span><b class="on8">${o.n}</b><span class="at8">${tab==='arm'?'Màu khiên':o.atk?pct(o.atk):'+0% Công'}</span></div><p>${o.d} <i>Áp cho ô ${SLOT[tab]}.</i></p>`
      +(own?`<button type="button" class="wr8 ${use?'use':''}" data-wr8="1">${use?'ĐANG MẶC':'MẶC CHO '+SLOT[tab].toUpperCase()}</button>`:`<div class="pg8">${progRows(o.req)}</div>`);
-   strip.innerHTML=O.map(oCard).join('');}
+   strip.innerHTML=O.map(oCard).join('');
+   if(V30T()&&tab==='ship')hull30(ls);}
+ /* V3.0-B (SKIN30): 1 màn Trang phục duy nhất — tab CHIẾN CƠ nhúng luôn MÀU THÂN của Tủ skin cũ (Skin69) bên dưới dải trang phục; chạm avatar ở đầu màn = Khung avatar & Danh hiệu. Tắt: window.SKIN30=false */
+ function V30T(){return window.SKIN30!==false;}
+ function hull30(ls){try{if(!origOpen)return;let k=document.querySelector('.m63.sk69');if(!k||!ls.contains(k)){origOpen.call(Skin69);k=document.querySelector('.m63.sk69');if(k&&k.parentNode!==ls){ls.innerHTML='<h4>MÀU THÂN CHIẾN CƠ</h4>';ls.appendChild(k);}}if(k){k.hidden=false;k.classList.add('in30');ls.hidden=false;}}catch(e){}}
  function shipImg(){try{const i=selected,s=SHIP118[String(i)];const k=s&&(s.tim5||s.tim||Object.values(s)[0]);const im=new Image();im.src=k;return im;}catch{return null;}}
  const MISK={inferno:'c_m_inferno',nova36:'c_m_inferno',cryo:'c_m_cryo',thunder:'c_m_thunder',singularity:'c_m_singularity',devour10_m:'c_m_singularity',spiral:'c_m_spiral',swarm9:'c_m_spiral',stellar:'c_m_stellar',comet36:'c_m_sword_gold',judgement36:'c_m_sword_gold',monarch12_m:'c_m_sword_gold',chrono11_m:'c_m_chrono'};
  function gearImg(kind){try{const it=(gear.equipment||[]).find(i=>i.kind===kind);const v=it&&it.variant;if(kind==='sidearm'){const im=window.TB309&&(TB309.img('pod_'+v)||TB309.img('pod_disc'));if(im)return im;const ks=Object.keys(window.TB309_IMG||{}).filter(k=>/^pod_/.test(k));return ks.length?TB309.img(ks[0]):null;}
@@ -197,21 +201,21 @@ const L8309=(()=>{
    fxDraw(g,pv.F,dt);
    g.globalCompositeOperation='source-over';g.globalAlpha=1;
    if(pim){const im=bake(pim,oP)||pim,iw=im.width||im.naturalWidth,ih=im.height||im.naturalHeight,s=34/Math.max(iw,ih);for(const sd of [-1,1]){const px=x+sd*64,py=y-4+Math.sin(t*2.4+sd)*3;g.drawImage(im,px-iw*s/2,py-ih*s/2,iw*s,ih*s);}}
-   if(pv.im&&pv.im.complete&&pv.im.naturalWidth){const im=okS?(bake(pv.im,oS)||pv.im):pv.im,s=86;g.drawImage(im,x-s/2,y-s/2,s,s);}}
+   if(pv.im&&pv.im.complete&&pv.im.naturalWidth){const im=okS?(bake(pv.im,oS)||pv.im):pv.im,s=86;g.drawImage(im,x-s/2,y-s/2,s,s);}
+   if(V30T()&&tab==='arm'){const oa=sel('arm'),c=oa.sw?oa.sw[1]:'#5ee7ff';g.save();g.globalCompositeOperation='lighter';g.strokeStyle=c;for(let j=0;j<2;j++){g.globalAlpha=j?.35:.9;g.lineWidth=j?7:2.2;g.beginPath();g.arc(x,y,52,0,TAU);g.stroke();}g.globalAlpha=.1;g.fillStyle=c;g.beginPath();g.arc(x,y,50,0,TAU);g.fill();g.restore();}}
  function wearPick(){const o=oget(pick[tab]||S.o[tab]);if(!oOwned(o))return;S.o[tab]=o.id;save();delete pick[tab];render();}
  function apply(t,id){const x=item(t,id);pick[t]=id;if(owned(t,x)){S[t]=id;save();lobby();}render();}
  function open(){if(!on()){return origOpen&&origOpen.apply(this,arguments);}
    if(!el){el=document.createElement('div');el.className='m63 sk8';el.hidden=true;el.innerHTML=`<div class="m63-card"><div class="m63-eye">TRANG PHỤC</div><button class="m63-x" data-x8="1" aria-label="Đóng">×</button>
      <div class="pv8"><canvas width="360" height="200"></canvas><div class="hd8"></div><div class="tr8"><span class="cnt8"></span><span class="set8"></span></div></div>
      <div class="mid8"></div><div class="str8"></div><div class="ls8" hidden></div>
-     <div class="tb8"><button data-t8="ship">CHIẾN CƠ</button><button data-t8="pod">TÀU CON</button><button data-t8="mis">TÊN LỬA</button><button data-t8="av">AVATAR &amp; DANH HIỆU</button></div>
-     <button type="button" class="old8" data-old8="1">SKIN CHIẾN CƠ (MÀU THÂN) ›</button></div>`;
-     el.addEventListener('click',e=>{const t=e.target;if(t===el||t.closest('[data-x8]')){close();return;}const b=t.closest('[data-t8]');if(b){tab=b.dataset.t8;render();return;}
+     ${window.SKIN30!==false?'<div class="tb8 t30"><button data-t8="ship">CHIẾN CƠ</button><button data-t8="arm">GIÁP</button><button data-t8="mis">TÊN LỬA</button><button data-t8="pod">TÀU CON</button></div>':'<div class="tb8"><button data-t8="ship">CHIẾN CƠ</button><button data-t8="pod">TÀU CON</button><button data-t8="mis">TÊN LỬA</button><button data-t8="av">AVATAR &amp; DANH HIỆU</button></div>\n     <button type="button" class="old8" data-old8="1">SKIN CHIẾN CƠ (MÀU THÂN) ›</button>'}</div>`;
+     el.addEventListener('click',e=>{const t=e.target;if(t===el||t.closest('[data-x8]')){close();return;}const b=t.closest('[data-t8]');if(b){tab=b.dataset.t8;render();return;}if(V30T()&&t.closest('.hd8 .av8')){tab=tab==='av'?'ship':'av';render();return;}
        const oc=t.closest('[data-oc8]');if(oc){pick[tab]=oc.dataset.oc8;render();return;}if(t.closest('[data-wr8]')){wearPick();return;}
        const it=t.closest('[data-it8]');if(it){const [k,id]=it.dataset.it8.split(':');apply(k,id);return;}if(t.closest('[data-old8]')){close();try{origOpen&&origOpen.call(Skin69);}catch{}}});
      document.body.appendChild(el);pv={c:el.querySelector('canvas'),T:Trail(),F:[],b:[],pb:[],m:[],sh:0,ps:.1,ms:.3,kt:.5,lt:0,st:Array.from({length:40},()=>({x:Math.random()*360,y:Math.random()*200,v:20+Math.random()*50,s:Math.random()<.2?2:1,a:.3+Math.random()*.6}))};}
    pick={};pv.im=shipImg();pv.pod=gearImg('sidearm');pv.mis=gearImg('missiles');render();el.hidden=false;if(!raf)raf=requestAnimationFrame(loop);}
- function close(){if(el)el.hidden=true;pick={};}
+ function close(){if(el)el.hidden=true;pick={};try{const k=document.querySelector('.m63.sk69.in30');if(k){k.hidden=true;k.classList.remove('in30');document.body.appendChild(k);}}catch{}}
  function hookOpen(){try{if(typeof Skin69!=='undefined'&&!Skin69.__l8){Skin69.__l8=1;origOpen=Skin69.open;Skin69.open=function(){return open.apply(this,arguments);};}}catch{}}
  hookOpen();setTimeout(hookOpen,0);setTimeout(hookOpen,1500);
  // nút TỦ SKIN cũ (data-sk69, kể cả lối tắt SKIN ở Sảnh / tab Phi đội) gọi open() nội bộ của Skin69 → chặn ở pha bắt để mở màn mới
