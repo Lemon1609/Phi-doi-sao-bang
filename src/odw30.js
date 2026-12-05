@@ -139,6 +139,7 @@
  const IMGC={};function imgOf(key){let o=IMGC[key];if(!o){o=IMGC[key]={im:null,ok:false};const u=window.ODW30_IMG&&ODW30_IMG[key];if(u){o.im=new Image();o.im.onload=()=>{o.ok=true;};o.im.src=u;}}return o.ok?o.im:null;}
  function flareSpr(a,b){const k='lf'+a+b;if(IMGC[k])return IMGC[k];const c=mk(320,14),g=c.getContext('2d'),q=g.createLinearGradient(0,0,320,0);
   q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(.42,a);q.addColorStop(.5,'#ffffff');q.addColorStop(.58,b);q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,5,320,4);g.globalAlpha=.35;g.fillRect(0,2,320,10);return IMGC[k]=c;}
+ const RYf=C=>typeof C.ry==='function'?C.ry():C.ry;
  function imgWing(C){
   const ws=()=>{const im=imgOf(C.key);return im?{im,L:{sx:0,sy:0,sw:512,sh:576,px:C.L.px,py:C.L.py,len:C.L.len},R:{sx:512,sy:0,sw:512,sh:576,px:C.R.px,py:C.R.py,len:C.R.len}}:null;};
   const geo=()=>{const sw=shipW(),rx=C.rx(sw),len=sw*C.span/2-rx;return {sw,rx,len,s:len/C.L.len};};
@@ -154,14 +155,14 @@
     if(C.glitch&&gl.t>=gl.next){gl.until=gl.t+.06+Math.random()*.03;gl.dx=(Math.random()<.5?-1:1)*(2+Math.random());gl.next=gl.t+1.2+Math.random()*1.2;CNT.glitch++;}
     if(st.wp>.6){const G=geo(),pul=st.open-st.p0<.35,T=C.tier?C.tier():3,b=.45+.04*T;const n=(Math.random()<(pul?.95:b)?1:0)+(Math.random()<(pul?.95:.7)?1:0)+(pul&&Math.random()<.6?1:0);
      for(let j=0;j<n;j++){let q=null;for(const o of P)if(!o.on){q=o;break;}if(!q)break;q.on=true;q.life=0;const dust=j>0,side=Math.random()<.5?-1:1,f=.25+Math.random()*.75;
-      q.x=p.x+side*(G.rx+G.len*f);q.y=p.y+C.ry-G.len*f*(.1+Math.random()*.35);q.vx=side*(dust?6+Math.random()*14:14+Math.random()*22)-st.vx*.25;q.vy=dust?110+Math.random()*90:70+Math.random()*80;
+      q.x=p.x+side*(G.rx+G.len*f);q.y=p.y+RYf(C)-G.len*f*(.1+Math.random()*.35);q.vx=side*(dust?6+Math.random()*14:14+Math.random()*22)-st.vx*.25;q.vy=dust?110+Math.random()*90:70+Math.random()*80;
       q.max=dust?.5+Math.random()*.35:.45+Math.random()*.3;q.dust=dust;q.im=dust?S.dust[(Math.random()*S.dust.length)|0]:S.sh[(Math.random()*S.sh.length)|0];CNT.part++;}}
     let n2=0;for(const q of P){if(!q.on)continue;q.life+=dt;if(q.life>=q.max){q.on=false;continue;}q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.96;n2++;}C.n=n2;},
    renderUnder(g,p,wp,t){C.bake();const W=ws(),S=C.spr(),G=geo(),x=p.x,y=p.y,cl=.4+.6*st.cl,A=st.al,T=C.tier?C.tier():3,aT=C.alpT?C.alpT[T]:1;
     g.save();g.globalCompositeOperation='lighter';
     if(S.ring){const R=S.ring,rs=.92*wingK(p)*st.sx*cl;g.save();g.translate(x,y+4);g.rotate(t*.35);g.globalAlpha=.5*A;g.drawImage(R,-R.width/2*rs,-R.height/2*rs,R.width*rs,R.height*rs);g.restore();}
     if(W){const osc=.5+.5*Math.sin(t*7),fl=.05*Math.sin(t*7),flG=.05*Math.sin((t-.15)*7),gx=gl.t<gl.until?gl.dx:0;
-     for(const side of [-1,1]){const ax=x+side*G.rx,ay=y+C.ry;
+     for(const side of [-1,1]){const ax=x+side*G.rx,ay=y+RYf(C);
       drawWing(g,W,side,ax+gx,ay,G.s*1.08*cl,st.sx,flG-st.tiltG*side,.35*A*aT);
       drawWing(g,W,side,ax,ay,G.s*cl,st.sx,fl-st.tilt*side,(.88+.12*osc)*A*aT);
       const pu=(st.open-st.p0)/.35;if(pu>=0&&pu<1){const d=G.len*st.sx*cl*pu,fx=ax+side*d,fy=ay-d*C.sweep;const k=.32+.22*(1-pu);g.globalAlpha=A*(1-pu)*.9;g.drawImage(S.flash,fx-48*k,fy-48*k,96*k,96*k);}}}
@@ -170,7 +171,7 @@
  // ---- Bộ 6: ảnh cánh plasma hologram cyan–hồng (gốc cánh = mũi nhọn trong cùng; lùi ra 4 px để lộ khối lưới lục giác) ----
  const sprS6=()=>({waveA:S6.waveC,waveB:S6.waveM,flash:S6.flash,ring:S6.ring,dust:S6.dust,sh:S6.sh});
  const C6W={id:6,name:'Siêu Nghiệm U Linh',key:'set06_wing',beam:{outer:'#ff2ae6',inner:'#00f0ff',ring:'#00f0ff'},col:{a:'#00f0ff',b:'#ff2ae6',core:'#ffffff'},
-  L:{px:418,py:270,len:418},R:{px:93,py:270,len:418},span:2.35,rx:sw=>sw*.42+4,ry:4,sweep:.38,glitch:true,bake:()=>bake6(),spr:sprS6,pool:POOL6,n:0};
+  L:{px:418,py:270,len:418},R:{px:93,py:270,len:418},span:2.35,rx:sw=>sw*.36+2/* T47: sát sườn hơn (cũ .42·sw+4) */,ry:4,sweep:.38,glitch:true,bake:()=>bake6(),spr:sprS6,pool:POOL6,n:0};
  REG[6]=imgWing(C6W);
  // ---- Bộ 1: ảnh cánh plasma đỏ–cam–vàng (khớp gốc = lõi phản lực tròn; gắn sát sườn chiến cơ Bộ 1) ----
  const C1={core:'#fff3c4',main:'#ff8a1f',edge:'#ff2e1a',tip:'#ffd23f'};
@@ -182,9 +183,10 @@
   const dot=col=>{const c=mk(12,12),g=c.getContext('2d'),r=g.createRadialGradient(6,6,0,6,6,6);r.addColorStop(0,'#fffbe8');r.addColorStop(.35,col);r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,12,12);return c;};
   const streak=col=>{const c=mk(4,14),g=c.getContext('2d'),q=g.createLinearGradient(0,0,0,14);q.addColorStop(0,'#fff6d8');q.addColorStop(.4,col);q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(1,0,2,14);return c;};
   S1.dust=[dot(C1.main),dot(C1.tip),dot(C1.edge)];S1.sh=[streak(C1.main),streak(C1.tip)];}
+ const RX1=[8.5,15.7,25.6,31.2],RY1=[15.5,16.5,17.2,13.4];/* px game, bậc T1..T4 (Tím+5/SS dùng T4) */
  function tier1(){let t='tim';try{t=(window.Dan299&&Dan299.tierOf(5))||'tim';}catch{}return t==='thuong'?0:t==='luc'?1:t==='lam'?2:3;}
  const C1W={id:1,name:'Đột Kích Tiên Phong',key:'set01_wing',beam:{outer:'#ff3b1f',inner:'#ffb020',ring:'#ff8a1f'},col:{a:'#ffb020',b:'#ff3b1f',core:'#fff3c4'},
-  L:{px:426.5,py:287.4,len:407},R:{px:86.6,py:286.9,len:407},span:2.35,rx:sw=>sw*.5,ry:2,sweep:.22,glitch:false,tier:tier1,alpT:[.78,.86,.94,1],
+  L:{px:426.5,py:287.4,len:407},R:{px:86.6,py:286.9,len:407},span:2.35,rx:()=>RX1[tier1()],ry:()=>RY1[tier1()]/* T47: gốc cánh ngang GIỮA sườn tàu (giữa đỉnh–đáy thân, đo trên ảnh từng bậc) và lùi vào trong 85 % nửa bề ngang thân ở hàng đó */,sweep:.22,glitch:false,tier:tier1,alpT:[.78,.86,.94,1],
   bake:()=>bake1(),spr:()=>({waveA:S1.waveO,waveB:S1.waveR,flash:S1.flash,ring:null,dust:S1.dust,sh:S1.sh}),pool:POOL1,n:0};
  REG[1]=imgWing(C1W);
  // ====================================================================================================
@@ -211,7 +213,7 @@
   const n=t;if(n-pcT>.05){const dt=Math.min(.05,n-(pcT||n));pcT=n;tickPC(dt);}
   c.save();try{c.globalCompositeOperation='lighter';
    // vòng hào quang mini
-   const D=w*1.3*(.4+.6*st.cl)*Math.min(1,st.sx),R=S.ring;c.save();c.translate(x,y);c.rotate(t*.6*(side<0?1:-1));c.globalAlpha=.75*A;c.drawImage(R,-D/2,-D/2,D,D);c.restore();
+   if(window.PODRING30===true){const D=w*1.3*(.4+.6*st.cl)*Math.min(1,st.sx),R=S.ring;c.save();c.translate(x,y);c.rotate(t*.6*(side<0?1:-1));c.globalAlpha=.75*A;c.drawImage(R,-D/2,-D/2,D,D);c.restore();}/* T47 (chủ dự án 05/12): bỏ vòng hào quang tàu con — chỉ cánh vuốt + lửa 1,8×; bật lại: window.PODRING30=true */
    // lửa quá tải 1,8× (gốc lửa thường ~0,55× cỡ tàu con)
    const fl=S.fl,FL=w*.55*1.8*(1+.08*Math.sin(t*40+x)),FW=w*.34;c.globalAlpha=.95*A;c.drawImage(fl,x-FW/2,y+w*.3,FW,FL);
    if(Math.random()<.5){for(const q of POOLC)if(!q.on){q.on=true;q.life=0;q.max=.35+Math.random()*.25;q.x=x+(Math.random()-.5)*w*.2;q.y=y+w*.3+FL*.4;q.vx=(Math.random()-.5)*20-st.vx*.2;q.vy=140+Math.random()*90;q.im=S.sp[(Math.random()*2)|0];break;}}

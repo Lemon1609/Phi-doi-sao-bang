@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NEW = 'Đột Kích Tiên Phong'; OLD5 = 'Siêu Nghiệm U Linh'
 PAIRS = [
  ("{name:\"%s\",img:'playerShip3_orange.png',hp:4,shield:2,speed:375,weapon:1,desc:'Cơn bão sấm sét. Bắn thêm 2 tia xuyên mỗi 2,4 giây; vũ khí đạn tỏa.'}" % OLD5,
-  "{name:\"%s\",img:'playerShip3_orange.png',hp:4,shield:2,speed:375,weapon:1,desc:'Chiến cơ đột kích Bộ #1 · bắn thêm 2 tia xuyên mỗi 2,4 giây; vũ khí đạn tỏa.'}" % NEW, 1),
+  "{name:\"%s\",img:'playerShip3_orange.png',hp:4,shield:2,speed:375,weapon:1,desc:'Chiến cơ đột kích Bộ #1 · liên thanh hỏa lực dày; kỹ năng Bom Xung Kích quét đạn quanh thân.'}" % NEW, 1),
  ('{"name": "%s", "weapon": "Laser",' % OLD5, '{"name": "%s", "weapon": "Plasma Đột Kích",' % NEW, 1),
  ('<button data-craft="5">%s</button>' % OLD5, '<button data-craft="5">%s</button>' % NEW, 1),
  ('<span class="atlas-art craft-art craft5" aria-hidden="true"></span>%s</button>' % OLD5, '<span class="atlas-art craft-art craft5" aria-hidden="true"></span>%s</button>' % NEW, 1),

@@ -19,7 +19,7 @@
  const FXL=[];// hiệu ứng ngắn: {k,x,y,x2,y2,t,life,tt,e}
  const fx=(o)=>{if(FXL.length>60)FXL.shift();FXL.push(Object.assign({t:0},o));};
  // ---------- gắn hành vi lúc phát đạn (gọi từ dan307 emit) ----------
- function decor(id,s,k,n,bt){if(off(id))return;s.co309=id;const dk=DK[id]||1;if(dk!==1)s.damage*=dk;
+ function decor(id,s,k,n,bt){{const M=window.CO309MAP;if(M&&M[id]!=null){const m=M[id];if(m<0){if(window.CO309B!==false)s.damage*=(window.CO309PURE||1.15);return;}id=m;}}/* T47: Bộ mới đổi cơ chế đạn của ô tàu (Bộ 6 ô 0 → khóa mục tiêu; Bộ 1 ô 5 → liên thanh thuần, bù ×1,15) */if(off(id))return;s.co309=id;const dk=DK[id]||1;if(dk!==1)s.damage*=dk;
   if(id===3||id===13){s.piercing=true;s.p309=0;s.d309=s.damage;}
   else if(id===6){s.r=(s.r||4)*C.crescentR;}
   else if(id===11){s.damage*=C.sawPre;s.saw309=s.damage*(1-C.sawPre)/C.sawPre;}

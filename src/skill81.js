@@ -9,12 +9,12 @@ const SKILL81={
  aurora36:{cd:[18,16,14,12],melt:[4,6,8,12],dmg:[1.2,1.6,2.1,2.8],skill:'Lò Phản Ứng Nhiệt Hạch'},
  void36:{cd:[18,16,14,12],cloak:[2.5,3,3.8,4.5],nova:[.9,1.3,1.8,2.4],skill:'Áo Choàng Bóng Tối'},
  seraph36:{cd:[22,20,18,15],red:[.35,.45,.55,.65],heal:[.06,.08,.10,.14],skill:'Đôi Cánh Thánh Dực'},
- comet36:{n:[2,2,3,4],skill:'Kiếm Vũ Thiên Không'},
+ comet36:{n:[2,2,3,4],skill:'Mưa Tên Lửa Tiên Phong'},
  nova36:{n:[2,2,3,4],rad:[55,65,75,90],skill:'Ngư Lôi Không Gian'},
  judgement36:{n:[1,2,2,3],w:[32,38,44,52],skill:'Cột Sáng Phán Quyết'},
- lance36:{tick:[.25,.35,.45,.6],burst:[.9,1.2,1.6,2.1],skill:'Mũi Thương Xuyên Giáp'},
+ lance36:{tick:[.25,.35,.45,.6],burst:[.9,1.2,1.6,2.1],skill:'Laser Giải Tích'},
  orbit36:{w:[110,135,160,195],slow:[.15,.2,.25,.35],skill:'Dây Xích Sự Kiện'},
- halo36:{r:[24,28,32,38],skill:'Vòng Nhật Thực'},
+ halo36:{r:[24,28,32,38],skill:'Loạt Đạn Tiên Phong'},
  // V83 · bộ 10–12 (REVIEW81 §4B) — đi kèm chiến cơ #11–#13
  devour10_a:{cd:[18,16,14,12],req:[6,6,5,5],heal:[.05,.06,.07,.08],skill:'Hấp Thụ Tinh Năng'},
  devour10_m:{slow:[.06,.08,.10,.12],skill:'Truy Kích Huyết Tinh'},
@@ -23,7 +23,7 @@ const SKILL81={
  chrono11_m:{echo:[.5,.6,.68,.75],skill:'Nổ Vọng Thời Gian'},
  chrono11_s:{r:[75,85,95,110],slow:[.2,.25,.3,.35],skill:'Trường Lực Thời Gian'},
  monarch12_a:{cd:[24,22,20,18],start:[1,1,2,2],clear:[100,115,125,140],skill:'Khiên Hoàng Quyền'},
- monarch12_m:{n:[1,1,2,2],w:[65,75,85,95],skill:'Trảm Không Gian'},
+ monarch12_m:{n:[1,1,2,2],w:[65,75,85,95],skill:'Tên Lửa U Linh'},
  monarch12_s:{n:[2,3,3,4],skill:'Ấn Triện Hắc Quang'}};
 const GEAR83={devour10_a:{kind:'armor',name:'Giáp Phệ Tinh',behavior:'nanite',color:'#b45cff',set:10},devour10_m:{kind:'missiles',name:'Tên Lửa Huyết Tinh',behavior:'spiral',color:'#ff5a8a',set:10},devour10_s:{kind:'sidearm',name:'Hạt Nhân Thôn Phệ',behavior:'gravity',color:'#9b5cff',set:10},
  chrono11_a:{kind:'armor',name:'Giáp Nghịch Thời',behavior:'phase',color:'#5fe6ff',set:11},chrono11_m:{kind:'missiles',name:'Tên Lửa Quá Khứ',behavior:'stellar',color:'#7fe8ff',set:11},chrono11_s:{kind:'sidearm',name:'Đồng Hồ Cát Tinh Hà',behavior:'prism',color:'#9ff3ff',set:11},
@@ -104,9 +104,9 @@ const Skill81=(()=>{
    return true;}
   if(i.variant==='lance36'){// mũi thương ghim quái lớn / boss, khoan 4 nhịp rồi nổ
    const e=T.filter(e=>e===boss||e.large||e.elite).sort((a,b)=>dist(a,o)-dist(b,o))[0]||T.sort((a,b)=>dist(a,o)-dist(b,o))[0];if(!e)return true;
-   const tot=D.tick[t]*4+D.burst[t],k0=B/tot;fx({k:'lance',a:{x:o.x,y:o.y},e,life:.7});
+   const tot=D.tick[t]*4+D.burst[t],k0=B/tot;const ul=window.SET06!==false&&window.SET06OLD!==true&&!!window.SET06API;/* T47: Bộ #6 — bỏ mũi thương cũ, thay bằng tia Laser Giải Tích cyan–hồng từ 2 tàu con (cùng sát thương). Về cũ: window.SET06OLD=true */fx(ul?{k:'ulb',e,life:.7}:{k:'lance',a:{x:o.x,y:o.y},e,life:.7});
    for(let k=0;k<4;k++)later(.12+k*.12,()=>{if(!e.dead)hurtV(i,e,k0*D.tick[t]);});
-   later(.62,()=>{if(e.dead)return;hurtV(i,e,k0*D.burst[t]);ring(e.x,e.y,'#ffd36a',36);if(t>=3){e.crack81=3.5;}});
+   later(.62,()=>{if(e.dead)return;hurtV(i,e,k0*D.burst[t]);ring(e.x,e.y,ul?'#00f0ff':'#ffd36a',36);if(t>=3){e.crack81=3.5;}});
    return true;}
   if(i.variant==='orbit36'){// dây cáp tia tối quét lên cắt ngang đội hình
    const w=G149(i,120,200,D.w[t]),hit=new Set();const y0=player.y-30;fx({k:'tether',x:player.x,y0,w,life:.6});
@@ -147,6 +147,11 @@ const Skill81=(()=>{
    for(let k=0;k<n;k++){const e=k===0?pickTop():T[Math.floor(Math.random()*Math.max(1,T.length))];if(!e)break;const pd=pods[k%pods.length];hurtV(i,e,B/n*(t>=3&&e===boss?1.25:1));fx({k:'beam',a:{x:pd.x,y:pd.y-10},b:{x:e.x,y:e.y},life:.2,c:'#2a0f3d',c2:'#c9a8ff',v:'monarch12_s'});}
    return true;}
   if(i.variant==='halo36'){// cặp vòng boomerang: đi và về
+   if(window.SET01!==false&&window.SET01OLD!==true){/* T47 (chủ dự án 05/12): Bộ #1 — bỏ hẳn vòng Nhật Thực cũ; kỹ năng tàu con = loạt đạn tàu con MỚI (ảnh wg_halo36_b*) từ 2 tàu con, cùng tổng sát thương. Về cũ: window.SET01OLD=true */
+    let pods=[];try{pods=Battle28.support();}catch{}if(!pods||pods.length<2)pods=[{x:player.x-50,y:player.y},{x:player.x+50,y:player.y}];const tg=T.includes(boss)?boss:T.sort((a,b)=>dist(a,o)-dist(b,o))[0];
+    for(let s2=0;s2<2;s2++)for(let k=0;k<3;k++){const pd=pods[s2],dl=k*.08;later(dl,()=>{const tx=tg&&!tg.dead?tg.x:pd.x,ty=tg&&!tg.dead?tg.y:pd.y-420,fl=Math.max(.18,Math.min(.45,Math.hypot(tx-pd.x,ty-pd.y)/1100));fx({k:'pb1',sx:pd.x,sy:pd.y-12,tx:tx+(k-1)*6,ty,life:fl,l0:fl,i});
+      later(fl,()=>{for(const e of alive())if(Math.hypot(e.x-tx,e.y-ty)<(e===boss?60:22)){hurtV(i,e,B/6);break;}});});}
+    return true;}
    const r=D.r[t],tg=T.includes(boss)?boss:T.sort((a,b)=>dist(a,o)-dist(b,o))[0];const tx=tg?tg.x:player.x,ty=tg?tg.y-30:player.y-320;
    for(const side of [-1,1]){fx({k:'halo',sx:player.x+side*30,sy:player.y-20,tx:tx+side*40,ty,life:.9,side,r});
     for(const [tt,f] of [[.42,.45],[.88,.55]]){later(tt,()=>{const px=tt<.5?tx+side*40:player.x+side*20,py=tt<.5?ty:player.y-60;for(const e of alive())if(Math.hypot(e.x-px,e.y-py)<r+(e===boss?50:16))hurtV(i,e,B*f/2);});}}
@@ -195,6 +200,11 @@ const Skill81=(()=>{
    else if(v.k==='lance'){if(v.e&&!v.e.dead){g.strokeStyle='#ffd36a';g.lineWidth=3;g.beginPath();g.moveTo(v.e.x,v.e.y+30);g.lineTo(v.e.x,v.e.y);g.stroke();const f=pj('lance36',sup(),v.life);if(f)pjDraw(g,f,v.e.x,v.e.y+26,44,Math.sin(v.life*40)*.12);else{const im=img('lance36_proj81n')||img('lance36_beam81n');if(im){g.save();g.translate(v.e.x,v.e.y+22);g.rotate(Math.sin(v.life*40)*.15);g.drawImage(im,-9,-24,18,48);g.restore();}}}}
    else if(v.k==='tether'&&bm('orbit36',sup())){const prog=1-v.life/.6,y=v.y0-(v.y0+20)*prog;bmDraw(g,bm('orbit36',sup()),player.x+v.w/2,y,v.w,20,Math.PI/2,.95);}
    else if(v.k==='tether'){const prog=1-v.life/.6,y=v.y0-(v.y0+20)*prog;g.strokeStyle='#cbb8ff';g.lineWidth=3;g.beginPath();g.moveTo(player.x-v.w/2,y);g.lineTo(player.x+v.w/2,y);g.stroke();g.fillStyle='#160a28';for(const s of [-1,1]){g.beginPath();g.arc(player.x+s*v.w/2,y,7,0,6.283);g.fill();g.strokeStyle='#815dff';g.stroke();}}
+   else if(v.k==='ulb'){if(v.e&&!v.e.dead){let pods=[];try{pods=Battle28.support();}catch{}if(!pods||!pods.length)pods=[{x:player.x,y:player.y}];const fk=.75+.25*Math.sin(v.life*60);
+    for(const pd of pods){g.globalAlpha=a*.35*fk;g.strokeStyle='#ff2ae6';g.lineWidth=6;g.beginPath();g.moveTo(pd.x,pd.y-10);g.lineTo(v.e.x,v.e.y);g.stroke();g.globalAlpha=a*.9;g.strokeStyle='#00f0ff';g.lineWidth=3;g.stroke();g.globalAlpha=a*.65;g.strokeStyle='#e8ffff';g.lineWidth=1;g.stroke();}
+    g.globalAlpha=a*.7*fk;g.fillStyle='#00f0ff';g.beginPath();g.arc(v.e.x,v.e.y,7+4*fk,0,6.283);g.fill();g.globalAlpha=a;g.fillStyle='#ffffff';g.beginPath();g.arc(v.e.x,v.e.y,3,0,6.283);g.fill();}}
+   else if(v.k==='pb1'){/* T47 · đạn tàu con Bộ #1 (nền đen → lighter) */const q=1-v.life/v.l0,px=v.sx+(v.tx-v.sx)*q,py=v.sy+(v.ty-v.sy)*q;let im=null,w=14;try{const I=TB309.info('halo36','sidearm');im=Evo21.gearImg(false,I);const z=window.SET01API&&SET01API.gsz?SET01API.gsz(I,false,im.naturalWidth,im.naturalHeight):null;if(z)w=z.w;}catch{}
+    if(im){const h=w*im.naturalHeight/im.naturalWidth;g.save();g.globalAlpha=1;g.translate(px,py);g.rotate(Math.atan2(v.ty-v.sy,v.tx-v.sx)+Math.PI/2);g.drawImage(im,-w/2,-h/2,w,h);g.restore();}}
    else if(v.k==='halo'){const p=1-v.life/.9,out=p<.5,q=out?p*2:(p-.5)*2;const px=out?v.sx+(v.tx-v.sx)*q:v.tx+(player.x+v.side*20-v.tx)*q,py=out?v.sy+(v.ty-v.sy)*q:v.ty+(player.y-60-v.ty)*q;
     const hf=pj('halo36',sup(),p);if(hf){pjDraw(g,hf,px,py,v.r*2.2,out?0:Math.PI);}else{const ci=img(sup()?'halo36_proj81s':'halo36_proj81n');if(ci){g.save();g.translate(px,py);g.rotate(p*18);g.drawImage(ci,-v.r,-v.r,v.r*2,v.r*2);g.restore();}else{g.strokeStyle='#fff0b0';g.lineWidth=3;g.beginPath();g.arc(px,py,v.r*.55,0,6.283);g.stroke();}}}
    else if(v.k==='dive'&&pj(v.v||'nova36',sup(),v.life)){const f=pj(v.v||'nova36',sup(),v.life),y=v.y-(.3-v.life)*500;g.save();g.globalAlpha=Math.min(1,v.life*4);pjDraw(g,f,v.x,y,40,0);g.restore();}

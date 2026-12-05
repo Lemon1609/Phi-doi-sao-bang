@@ -21,6 +21,7 @@
    {s:'Ngưng Đọng Thời Không',ss:'Vĩnh Hằng Luân Hồi Trận',cd:15,d:[2.5,3.0],m:[7.0,10.0],col:'#ffc23d',fx:'chrono'},
    {s:'Thiên Phạt Thứ Nguyên',ss:'Thần Phạt Hư Không · Thập Tự Phán Quyết',cd:15,d:[1.8,2.2],m:[8.0,11.2],col:'#c55cff',fx:'pillars'}];
   const now=()=>typeof time==='number'?time:performance.now()/1000;
+  const OVK=i=>{try{return (window.SK121OV&&window.SK121OV[i])||null;}catch{return null;}};/* T47: Bộ mới ghi đè kỹ năng S/SS của ô tàu (tên, màu, vùng, vẽ) — xóa hẳn kỹ năng của tàu cũ */
   const lite=()=>{try{return VisualFX.counts().quality==='light';}catch{return false;}};
   const calm=()=>{try{return VisualFX.reduced();}catch{return false;}};
   const gradeOf=()=>{try{return Rank36.grade()||'';}catch{return '';}};
@@ -44,10 +45,10 @@
   function clearBullets(test,max){let n=0,w=0;try{for(let k=0;k<bullets.length;k++){const b=bullets[k];if(n<max&&test(b)){n++;continue;}bullets[w++]=b;}bullets.length=w;}catch{}return n;}
   // ---------- trạng thái kỹ năng ----------
   let cur=null,cool=0,slowOn=null;
-  function start(){const i=shipId(),g=gradeOf();if(i<0||!g||!SK[i])return false;if(mode!=='play'||cool>0||cur)return false;const S=SK[i],ss=g==='SS';
+  function start(){const i=shipId(),g=gradeOf();if(i<0||!g||!SK[i])return false;if(mode!=='play'||cool>0||cur)return false;const S=Object.assign({},SK[i],OVK(i)||{}),ss=g==='SS';
     const total=S.m[ss?1:0]*(ss?K_SS:K_S)*baseDPS(),dur=S.d[ss?1:0];
     const tc309=(()=>{if(window.KN309===false)return null;if(window.MAUA309!==false)return null;/* V309 Phương án A: kỹ năng giữ màu riêng tàu ở mọi bậc */let t='tim';try{t=Dan299.tierOf(i)||'tim';}catch{}if(window.MAU309B!==false)return {thuong:'#5bc0eb',luc:'#10b981',lam:'#0284c7',tim:null,tim5:'#d946ef',ss:'#f59e0b'}[t];/* V309b: bảng chống lóa Gemini */return {thuong:'#dce8ff',luc:'#1ee155',lam:'#2378ff',tim:null,tim5:'#ff37cd',ss:'#ffb919'}[t];})(),t309=(()=>{try{return Dan299.tierOf(i)||'tim';}catch{return 'tim';}})();/* V309: màu kỹ năng theo bậc (Tím = màu riêng tàu) */
-    cur={i,ss,tc309,t309,t0:now(),dur,total,done:0,col:tc309||(ss?'#ffd700':S.col),c2:S.col,x:player.x,y:player.y,seed:Math.random()*9,ticks:ss?14:10,tk:0,data:{}};cool=S.cd;
+    cur={S,i,ss,tc309,t309,t0:now(),dur,total,done:0,col:tc309||(ss?'#ffd700':S.col),c2:S.col,x:player.x,y:player.y,seed:Math.random()*9,ticks:ss?14:10,tk:0,data:{}};cool=S.cd;
     try{toast((ss?'TUYỆT KỸ · ':'KỸ NĂNG · ')+(ss?S.ss:S.s).toUpperCase());}catch{}
     if(S.fx==='chrono')slow(ss?.85:.7,dur);
     if(S.fx==='phoenix'&&ss)cur.data.shield=now()+2.5;
@@ -57,7 +58,7 @@
   function stepSlow(){if(!slowOn)return;const t=now();try{for(const b of bullets){if(slowOn.seen.has(b))continue;slowOn.seen.add(b);b.vx*=1-slowOn.f;b.vy*=1-slowOn.f;b.__sl121=1-slowOn.f;}}catch{}
     if(t>=slowOn.end){try{for(const b of bullets)if(b.__sl121){b.vx/=b.__sl121;b.vy/=b.__sl121;delete b.__sl121;}}catch{}slowOn=null;}}
   function skUpdate(){const t=now();if(cool>0)cool=Math.max(0,cool-(t-(skUpdate.l||t)));skUpdate.l=t;stepSlow();if(!cur)return;if(mode!=='play'){return;}
-    const S=SK[cur.i],u=(t-cur.t0)/cur.dur;if(u>=1){finish();return;}
+    const S=cur.S||SK[cur.i],u=(t-cur.t0)/cur.dur;if(u>=1){finish();return;}try{if(S.update)S.update(cur,u,clearBullets);}catch{}
     // nhịp sát thương đều theo thời lượng
     const want=Math.min(cur.ticks,Math.floor(u*cur.ticks)+1);while(cur.tk<want){cur.tk++;const d=cur.total/cur.ticks;tick(d,zoneFor(S.fx,u));}
     // dọn đạn địch theo kỹ năng (REVIEW121)
@@ -67,7 +68,7 @@
       for(const e of alive()){if(e===boss||e.bossPart)continue;const d=Math.hypot(e.x-hx,e.y-hy);if(d<R*1.6&&d>3){e.x+=(hx-e.x)/d*3;e.y+=(hy-e.y)/d*3;}}}
     if(S.fx==='cage'&&cur.ss&&!cur.data.para){cur.data.para=1;try{for(const e of alive())e.frozen=Math.max(e.frozen||0,1);}catch{}}
     if(S.fx==='xcross'&&!cur.data.fz){cur.data.fz=1;try{for(const e of alive())if(!(e===boss||e.bossPart))e.frozen=Math.max(e.frozen||0,2);}catch{}}}
-  function zoneFor(fx,u){const px=player.x;switch(fx){
+  function zoneFor(fx,u){const px=player.x;if(cur&&cur.S&&cur.S.zone){const Z=cur.S.zone;return e=>Z(e,cur,u);}switch(fx){
       case 'lance':return e=>Math.abs(e.x-px)<(cur.ss?70:34)&&e.y<player.y;
       case 'aurora':return e=>e.y<player.y;
       case 'slash':return e=>e.y<player.y;
@@ -86,7 +87,7 @@
     g.putImageData(d,0,0);return RC9[key]=cv;}catch{return im;}}
   function rgba(h,a){const n=parseInt(h.slice(1,7),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;}
   function drawSkill(){if(!cur)return;if(window.KN309===false)return drawSkill0();ctx.save();try{if(window.MAU309B===false)ctx.filter='brightness(1.22) saturate(1.2)';/* V309b: màu đã nướng sẵn theo bảng chống lóa → bỏ ctx.filter (đắt khi vẽ ảnh lớn) */}catch{}try{drawSkill0();}finally{ctx.restore();}}/* V309: kỹ năng sáng hơn, dày hơn (×1,2), màu theo bậc. Tắt: window.KN309=false */
-  function drawSkill0(){if(!cur)return;try{if(window.Evo21&&Evo21.hasSong(cur.i))return;}catch{}/* V2.1: tàu có Sóng kỹ năng Evo21 mới → bỏ hình cũ (sát thương / xóa đạn giữ nguyên) */const t=now(),u=Math.min(1,(t-cur.t0)/cur.dur),S=SK[cur.i],c=cur.col,c2=cur.c2,sc=(cur.ss?1.25:1)*(window.KN309===false?1:1.2),fade=u<.1?u/.1:u>.85?(1-u)/.15:1,few=lite();
+  function drawSkill0(){if(!cur)return;if(cur.S&&cur.S.draw){const t=now(),u=Math.min(1,(t-cur.t0)/cur.dur),fade=u<.1?u/.1:u>.85?(1-u)/.15:1;ctx.save();try{cur.S.draw(ctx,cur,u,t,fade,lite());}catch{}ctx.restore();return;}/* T47: kỹ năng riêng của Bộ (SK121OV) */try{if(window.Evo21&&Evo21.hasSong(cur.i))return;}catch{}/* V2.1: tàu có Sóng kỹ năng Evo21 mới → bỏ hình cũ (sát thương / xóa đạn giữ nguyên) */const t=now(),u=Math.min(1,(t-cur.t0)/cur.dur),S=SK[cur.i],c=cur.col,c2=cur.c2,sc=(cur.ss?1.25:1)*(window.KN309===false?1:1.2),fade=u<.1?u/.1:u>.85?(1-u)/.15:1,few=lite();
     ctx.save();ctx.globalCompositeOperation='lighter';const A=art('ult_'+String(cur.i+1).padStart(2,'0'));
     switch(S.fx){
      case 'phoenix':{const x=W/2+Math.sin(u*TAU)*W*.28,y=player.y-180-Math.sin(u*TAU*2)*90-u*120,s=210*sc;ctx.globalAlpha=fade;if(A)ctx.drawImage(A,x-s/2,y-s/2,s,s);else{ctx.fillStyle=rgba(c2,.55);for(const sd of [-1,1]){ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+sd*s*.6,y-s*.5,x+sd*s*.55,y+s*.05);ctx.quadraticCurveTo(x+sd*s*.3,y-s*.05,x,y+s*.2);ctx.fill();}ctx.fillStyle=rgba(c,.9);ctx.beginPath();ctx.ellipse(x,y,10*sc,26*sc,0,0,TAU);ctx.fill();}break;}

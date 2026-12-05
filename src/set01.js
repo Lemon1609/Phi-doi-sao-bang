@@ -27,6 +27,23 @@
  function podTier(){try{const e=gear.equipment&&gear.equipment.find(i=>i.kind==='sidearm');if(!e||e.variant!==POD)return -1;const I=window.TB309&&TB309.info(POD,'sidearm');return gT(I);}catch{return -1;}}
  // khoảng cách tàu con khi bay chiến cơ Bộ 1: rộng chiến cơ/2 + rộng tàu con/2 + 12
  function podSpace(){if(!ON()||!shipOn())return 0;let m='';try{m=mode;}catch{}if(m!=='play'&&m!=='pause')return 0;const pt=podTier(),ww=pt>=0?SZ.podW[pt]:40;CNT.sp++;return SZ.shipW[shipT()]/2+ww/2+12;}
+
+ // ---- T47 (chủ dự án 05/12): xóa tàn dư bộ cũ ở ô tàu 6 — kỹ năng S/SS riêng "Bom Xung Kích", đạn chính liên thanh thuần (bỏ cơ chế khóa mục tiêu của tàu cũ) ----
+ if(window.SET01!==false&&window.SET01OLD!==true){
+  (window.CO309MAP=window.CO309MAP||{})[SHIP]=-1;
+  const R1=[190,240],NP=[3,4];
+  const front=(c,k)=>{const n=NP[c.ss?1:0],u0=k/n;return u0;};
+  (window.SK121OV=window.SK121OV||{})[SHIP]={s:'Bom Xung Kích',ss:'Bom Xung Kích Liên Hoàn',col:'#ff6a1f',fx:'pulse1',noSong:1,
+   zone:(e,c,u)=>{const R=R1[c.ss?1:0];return Math.hypot(e.x-player.x,e.y-player.y)<R+(e===(typeof boss!=='undefined'?boss:null)?60:12);},
+   update:(c,u,clear)=>{const n=NP[c.ss?1:0],R=R1[c.ss?1:0];c.data.pk=c.data.pk||0;while(c.data.pk<n&&u>=front(c,c.data.pk)){c.data.pk++;try{clear(b=>Math.hypot(b.x-player.x,b.y-player.y)<R,c.ss?24:16);}catch{}try{L6309.kick(2.5,.1);}catch{}}},
+   draw:(g,c,u,t,fade,lite)=>{const n=NP[c.ss?1:0],R=R1[c.ss?1:0],x=player.x,y=player.y;g.globalCompositeOperation='lighter';
+    for(let k=0;k<n;k++){const u0=front(c,k),v=(u-u0)/.42;if(v<0||v>1)continue;const e=1-Math.pow(1-v,3),r=18+R*e,a=(1-v)*fade;
+     g.globalAlpha=a*.22;g.strokeStyle='#ff3b1f';g.lineWidth=16*(1-v)+4;g.beginPath();g.arc(x,y,r,0,6.283);g.stroke();
+     g.globalAlpha=a*.75;g.strokeStyle='#ffb020';g.lineWidth=4;g.stroke();
+     g.globalAlpha=a*.95;g.strokeStyle='#fff3c4';g.lineWidth=1.4;g.stroke();
+     if(v<.25){const f=1-v/.25;g.globalAlpha=f*.8*fade;g.fillStyle='#ffd27a';g.beginPath();g.arc(x,y,16+22*v,0,6.283);g.fill();g.globalAlpha=f*fade;g.fillStyle='#ffffff';g.beginPath();g.arc(x,y,7,0,6.283);g.fill();}
+     if(!lite){g.globalAlpha=a*.85;g.fillStyle='#ffcf6a';for(let j=0;j<10;j++){const an=j/10*6.283+k*.7,rr=r*(.92+.08*Math.sin(j*3+t*9));g.fillRect(x+Math.cos(an)*rr-1.5,y+Math.sin(an)*rr-1.5,3,3);}}}}};
+ }
  window.SET01SP=podSpace;
  window.SET01API={SZ,main,gsz,pod,podSpace,shipOn,shipT,cnt:()=>JSON.parse(JSON.stringify(CNT))};
 })();

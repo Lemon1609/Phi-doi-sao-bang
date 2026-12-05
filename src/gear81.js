@@ -122,7 +122,7 @@ const Gear81=(()=>{
  let ramp=0,rampT=0,heat=0,links=[],nChain=0,nWave=0;
  function hurtE(n,amt){try{if(n===boss||n.bossPart){damageBoss(amt,'gear',n);return;}n.hp-=amt;try{Feedback31.damage(n,amt,{});}catch{}if(n.hp<=0)kill(n);}catch{}}
  function onHit(s,e){if(!on()||!s||s.art28==null||!e)return;
-  if(s.art28===5&&s.ray28){const l=s.level30|0,sup=(typeof superTime!=='undefined'&&superTime>0);const cnt=2+(l>=2?1:0)+(l>=4?1:0)+(sup?1:0);
+  if(s.art28===5&&s.ray28&&!(window.SET01!==false&&window.SET01OLD!==true)){/* T47: ô tàu 6 nay là Bộ #1 — bỏ tia chuyền Lượng Tử Khúc Xạ của tàu cũ */const l=s.level30|0,sup=(typeof superTime!=='undefined'&&superTime>0);const cnt=2+(l>=2?1:0)+(l>=4?1:0)+(sup?1:0);
    const ts=(enemies||[]).filter(n=>n!==e&&!n.dead&&Math.hypot(n.x-e.x,n.y-e.y)<120).sort((a,b)=>Math.hypot(a.x-e.x,a.y-e.y)-Math.hypot(b.x-e.x,b.y-e.y)).slice(0,cnt);
    nChain+=ts.length;let prev=e;for(const n of ts){hurtE(n,s.damage*.35);links.push({a:{x:prev.x,y:prev.y},b:{x:n.x,y:n.y},life:.16,c:s.color});prev=n;}if(links.length>14)links.splice(0,links.length-14);
    if(e===boss||e.bossPart){rampT=.35;ramp=Math.min(.4,ramp+.08*.22);if(ramp>0)hurtE(e,s.damage*ramp);}}
@@ -132,8 +132,8 @@ const Gear81=(()=>{
    try{const x=X();x&&x.ring(s.x,s.y,'#ff9a5a',R);x&&x.ring(s.x,s.y,'#ffe0b0',R*.55);}catch{}}}}
  function upd2(dt){ramp=rampT>0?ramp:Math.max(0,ramp-dt*.5);rampT=Math.max(0,rampT-dt);for(const k of links)k.life-=dt;links=links.filter(k=>k.life>0);}
  function draw2(){if(!links.length)return;try{const g=ctx;g.save();g.globalCompositeOperation='lighter';g.lineWidth=2;for(const k of links){g.globalAlpha=k.life/.16;g.strokeStyle=k.c||'#b98cff';g.beginPath();g.moveTo(k.a.x,k.a.y);const mx=(k.a.x+k.b.x)/2+(Math.random()-.5)*14,my=(k.a.y+k.b.y)/2+(Math.random()-.5)*14;g.lineTo(mx,my);g.lineTo(k.b.x,k.b.y);g.stroke();}g.restore();}catch{}}
- function labels(){try{const P=Fighters28.profiles;if(P[5])P[5].weapon='Lượng Tử Khúc Xạ';if(P[7])P[7].weapon='Pháo Nhiệt Áp';}catch{}
-  try{if(crafts[5]&&crafts[5].desc)crafts[5].desc=crafts[5].desc.replace(/·\s*Laser\./,'· Lượng Tử Khúc Xạ.');if(crafts[7]&&crafts[7].desc)crafts[7].desc=crafts[7].desc.replace(/·\s*Thiêu Đốt\./,'· Pháo Nhiệt Áp.');}catch{}}
+ function labels(){try{const P=Fighters28.profiles;if(P[5]&&!(window.SET01!==false&&window.SET01OLD!==true))P[5].weapon='Lượng Tử Khúc Xạ';if(P[7])P[7].weapon='Pháo Nhiệt Áp';}catch{}
+  try{if(crafts[5]&&crafts[5].desc&&!(window.SET01!==false&&window.SET01OLD!==true))crafts[5].desc=crafts[5].desc.replace(/·\s*Laser\./,'· Lượng Tử Khúc Xạ.');if(crafts[7]&&crafts[7].desc)crafts[7].desc=crafts[7].desc.replace(/·\s*Thiêu Đốt\./,'· Pháo Nhiệt Áp.');}catch{}}
  // ---------- 5. móc vào vòng trận ----------
  function install(){hookArt();labels();hookNearest();
   try{if(!Equipment25.__g81){const u=Equipment25.update,d=Equipment25.draw,r=Equipment25.reset;

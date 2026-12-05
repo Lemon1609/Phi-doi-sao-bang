@@ -1,0 +1,62 @@
+{
+"_ghi_chu": "T47 (chủ dự án 05/12): ảnh của bộ cũ ở ô tàu 1 (Bộ 6) và ô tàu 6 (Bộ 1) không còn đường vẽ nào dùng → thay bằng ảnh 1 px lúc dựng (claude_tools/t47_rep.py). Bộ sau cũng thêm vào đây.",
+"gear44-assets": [
+"halo36_pod_normal",
+"halo36_pod_super",
+"halo36_projectile_normal",
+"halo36_projectile_super",
+"halo36_impact_normal",
+"halo36_impact_super",
+"halo36_muzzle",
+"halo36_trail",
+"halo36_beam_normal",
+"halo36_beam_super",
+"comet36_pod_normal",
+"comet36_pod_super",
+"comet36_projectile_normal",
+"comet36_projectile_super",
+"comet36_impact_normal",
+"comet36_impact_super",
+"comet36_muzzle",
+"comet36_trail",
+"comet36_beam_normal",
+"comet36_beam_super",
+"lance36_pod_normal",
+"lance36_pod_super",
+"lance36_projectile_normal",
+"lance36_projectile_super",
+"lance36_impact_normal",
+"lance36_impact_super",
+"lance36_muzzle",
+"lance36_trail",
+"lance36_beam_normal",
+"lance36_beam_super",
+"comet36_beam81n",
+"comet36_beam81s",
+"comet36_trail81",
+"comet36_muzzle81",
+"lance36_beam81n",
+"lance36_beam81s",
+"lance36_trail81",
+"halo36_proj81n",
+"halo36_proj81s",
+"comet36_proj81n",
+"comet36_proj81s",
+"lance36_proj81n",
+"lance36_proj81s"
+],
+"sk121-art": [
+"ult_01",
+"ult_06"
+],
+"g36": [
+"halo36",
+"lance36"
+],
+"evo21-img-js": [
+"tau1_canh",
+"tau1_song",
+"tau6_canh",
+"tau6_song"
+]
+}

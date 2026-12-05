@@ -134,8 +134,8 @@ def fxhook(h):
 # ---- cắt ảnh chết: khóa KHÔNG dùng (đo audit_v26c/tools/cap_dung30.py: VKTT đã chọn, 14 chiến cơ + kỹ năng S/SS, 8 Bộ SSS + robot + Tuyệt kỹ,
 #  Xưởng SSS, Bách khoa, Trang phục, cốt truyện…) trong các khối đời cũ → thay bằng ảnh 1×1 trong suốt (mã cũ vẫn chạy, không lỗi tải ảnh) ----
 PX = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='
-def strip_dead(h):
-    try: D = __import__('json').load(open(ROOT + '/src/v30_dung.json', encoding='utf-8'))
+def strip_dead(h, path=None):
+    try: D = __import__('json').load(open(path or (ROOT + '/src/v30_dung.json'), encoding='utf-8'))
     except FileNotFoundError: print('v30a_rep: chưa có src/v30_dung.json → bỏ qua cắt ảnh'); return h, 0, 0
     out = []; pos = 0; n = 0; mb = 0
     for m in re.finditer(r'<(script|style)([^>]*)>(.*?)</\1>', h, re.S):

@@ -70,7 +70,7 @@
  // kỹ năng S / SS (v121): bùng nổ lúc kích hoạt + tia lửa trên mục tiêu trúng trong lúc kỹ năng chạy
  let skCur=null,skT=0;
  function skillTick(){try{const st=window.V121&&V121.state&&V121.state();const c=st&&st.cur;if(!c){skCur=null;return null;}const id=sel();if(id<0)return null;
-   if(skCur!==c.i+'|'+c.tk&&!skCur){const V=VK[tierOf(id)]??1,col=colOf(id);flash.push({x:player.x,y:player.y-10,t:0,life:.28,R:40+70*V,col,V,ring:true});sparks(player.x,player.y-10,col,4+Math.round(10*V),200+160*V,.35);const sw=pick('song',id);if(sw)waves.push({im:sw,t:0,dur:c.ss?1.15:.9,V,ss:!!c.ss,x:player.x,y:player.y-40});}
+   if(skCur!==c.i+'|'+c.tk&&!skCur){const V=VK[tierOf(id)]??1,col=colOf(id);flash.push({x:player.x,y:player.y-10,t:0,life:.28,R:40+70*V,col,V,ring:true});sparks(player.x,player.y-10,col,4+Math.round(10*V),200+160*V,.35);const sw=(window.SK121OV&&SK121OV[id]&&SK121OV[id].noSong)?null:pick('song',id);if(sw)waves.push({im:sw,t:0,dur:c.ss?1.15:.9,V,ss:!!c.ss,x:player.x,y:player.y-40});}
    skCur=c.i+'|'+c.tk;return id;}catch{return null;}}
  function onDamage(e,amt,src){if(!on('EVO21FX')||!skCur||!e||amt<=0||!playing())return;if(src&&typeof src==='object'&&(src.d307||src.gearKind))return;const id=sel();if(id<0)return;const t=performance.now();if(t-skT<40)return;
   const l=hitT.get(e)||0;if(t-l<90)return;hitT.set(e,t);skT=t;const V=VK[tierOf(id)]??1;sparks(e.x,e.y,colRnd(id),2+Math.round(4*V),140+120*V,.22+.1*V);}
@@ -107,7 +107,7 @@
  function pick(base,id){const N=id+1,t=T4(tierOf(id));return [IMG[`tau${N}_${base}_${t}`],IMG[`tau${N}_${base}`]].find(ok)||null;}
  function dan(id,bt){if(window.EVO21===false||window.EVO21IMG===false)return null;if(bt){const b=IMG[`tau${id+1}_dan_bt`];if(ok(b))return b;}return pick('dan',id);}
  const SPIN={11:1};function spin(id){return !!SPIN[id]&&window.EVO21!==false;}
- function hasSong(i){if(window.EVO21===false||window.EVO21IMG===false)return false;return !!(ok(IMG[`tau${i+1}_song`])||ok(IMG[`tau${i+1}_song_${T4(tierOf(i))}`]));}
+ function hasSong(i){if(window.EVO21===false||window.EVO21IMG===false)return false;try{if(window.SK121OV&&SK121OV[i]&&SK121OV[i].noSong)return false;}catch{}return !!(ok(IMG[`tau${i+1}_song`])||ok(IMG[`tau${i+1}_song_${T4(tierOf(i))}`]));}
  // tia laser liên tục (tàu 2): cột GPT theo bậc, lặp dọc phần giữa ảnh + cuộn lên, rộng theo bậc; điểm chạm bùng sáng
  const LW={thuong:12,luc:20,lam:28,tim:38,tim5:42,ss:46};
  function laser(s,g){if(window.EVO21===false||window.EVO21IMG===false)return false;const id=1,im=pick('dan',id);if(!im)return false;

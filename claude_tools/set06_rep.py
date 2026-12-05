@@ -9,7 +9,7 @@ NEW = 'Siêu Nghiệm U Linh'
 PAIRS = [
  ('profiles=[{"name": "Nộ Hỏa Phượng Hoàng", "weapon": "Thiêu Đốt", "color": "#ff9655",', 'profiles=[{"name": "%s", "weapon": "Kim Quang Hologram", "color": "#5ff3ff",' % NEW, 1),
  ("const crafts=[{name:\"Nộ Hỏa Phượng Hoàng\",img:'playerShip1_blue.png',hp:5,shield:2,speed:325,weapon:0,desc:'Cân bằng tốc độ và phòng thủ. Khởi đầu bằng liên thanh.'}",
-  "const crafts=[{name:\"%s\",img:'playerShip1_blue.png',hp:5,shield:2,speed:325,weapon:0,desc:'Chiến cơ hologram Bộ #6 · cân bằng tốc độ và phòng thủ. Khởi đầu bằng liên thanh.'}" % NEW, 1),
+  "const crafts=[{name:\"%s\",img:'playerShip1_blue.png',hp:5,shield:2,speed:325,weapon:0,desc:'Chiến cơ hologram Bộ #6 · đạn khóa mục tiêu; kỹ năng Laser Giải Tích.'}" % NEW, 1),
  ('"Giáp Long Viêm"', '"Giáp U Linh"', 2),
  ("'Tên Lửa Trảm Không'", "'Tên Lửa U Linh'", 1),
  ("['lance36','rail','Pháo Quang Thương']", "['lance36','rail','Tàu Con U Linh']", 1),

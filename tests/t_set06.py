@@ -53,7 +53,8 @@ with sync_playwright() as p:
     ok('Bộ 6 dùng renderer riêng, bỏ cánh ảnh cũ', c1['r'] == 6 and c1['c']['under'] > c0['under'] + 20 and c1['c']['skipOld'] > 0, str(c1['c']))
     ok('wingProgress bung tới 1, có hạt dữ liệu', c1['st']['wp'] > .95 and c1['st']['wp'] < 1.2 and c1['parts'] > 0, 'wp %.2f · hạt %d' % (c1['st']['wp'], c1['parts']))
     ok('lúc kích hoạt: sóng + bất tử ≥ 0,5 s', c1['c']['act'] >= 1, 'act %d' % c1['c']['act'])
-    ok('vòng khiên Bộ 6 (giáp U Linh)', pg.evaluate("()=>SET06API.ringOn()") and pg.evaluate("()=>SET06API.cnt().ring") > 0, str(pg.evaluate("()=>SET06API.cnt()")))
+    # T47: khiên thống nhất 1 vòng (V30A ring47) — vòng riêng Bộ 6 chỉ chạy khi SH47=false
+    ok('khiên Bộ 6 = 1 vòng thống nhất (T47)', pg.evaluate("()=>SET06API.ringOn()") and (pg.evaluate("()=>window.SH47===false") or pg.evaluate("()=>SET06API.cnt().ring")==0), str(pg.evaluate("()=>SET06API.cnt()")))
     # ---------- V3.0 vá Bộ 6 (05/12) ----------
     V = pg.evaluate("""async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));superTime=Math.max(superTime,5);invuln=999;const d0=(EvoLED.state().dim)||0;const smp=[];for(let k=0;k<16;k++){await sl(50);smp.push([+ODW30API.dark().toFixed(2),ODW30API.on6()?1:0,+superTime.toFixed(2)]);}
       const o={smp,dim:((EvoLED.state().dim)||0)-d0,on6:ODW30API.on6(),dark:ODW30API.dark(),sp:window.__odwSp||0,pool:ODW30API.pool(),parts:ODW30API.parts(),darkN:ODW30API.cnt().dark||0};
