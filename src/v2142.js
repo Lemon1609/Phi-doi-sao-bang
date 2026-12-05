@@ -175,7 +175,7 @@
  const setIdx=key=>{try{const k=V26A.setOf(key);return k==null?-1:k;}catch{return -1;}};
  const setOfShip=s=>s.type==='ct'?SETS().findIndex(x=>x.ct===s.i):setIdx('c'+s.i);
  const SHORT=['Thiên Vũ','Phệ Tinh','Viêm Hoàng','Đế Vương','Hàn Phong','Long Thương','Quang Hoàng','Phong Bạo'];
- function badge(k){const st=SETS()[k];if(!st)return '';return `<i class="bo26c" style="--b1:${st.col[0]};--b2:${st.col[1]||st.col[0]}">BỘ ${st.id} · ${SHORT[k]||st.ten}</i>`;}
+ function badge(k){const st=SETS()[k];if(!st)return '';return `<i class="bo26c" data-h31="0" style="--b1:${st.col[0]};--b2:${st.col[1]||st.col[0]}">${st.kind==='ct'?st.ngan:'SET '+st.id+' · '+st.hang} · ${st.kind==='ct'?(st.ten.split(' · ')[1]||st.ten):(st.ngan||SHORT[k]||st.ten)}</i>`;}
  const LS=()=>{try{return window.Loadout&&Loadout.on()?Loadout.ship():{type:'craft',i:typeof launchCraft==='number'?launchCraft:0};}catch{return {type:'craft',i:0};}};
  const cpNow=()=>{try{return Combat.stats().cp;}catch{return 0;}};
  const fmtCP=v=>(v>0?'+':v<0?'−':'±')+Math.abs(Math.round(v)).toLocaleString('vi-VN');

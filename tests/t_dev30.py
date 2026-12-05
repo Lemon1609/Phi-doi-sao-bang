@@ -34,9 +34,9 @@ with sync_playwright() as p:
     a = pg.evaluate("()=>({sh:Loadout.ship(),ap:DEV30API.last(),n:V70.craftN(5),eq:Progress.v70.equipped(),lv:(Progress.v70.get(Progress.v70.equipped().armor)||{}).level})")
     ok('áp Bộ 1 · T1 · +0 · Lv1: chiến cơ ô 6, nấc khung 0, giáp Lv1', a['sh'] == {'type': 'craft', 'i': 5} and a['n'] == 0 and a['lv'] == 1 and a['ap'] and a['ap']['n'] == 0, a)
     # cấu hình 2: Bộ 8 Chiến Thần T4 +10 Lv 100
-    pg.evaluate("()=>DEV30API.apply({set:8,ct:true,t:4,p:10,lv:100})"); pg.wait_for_timeout(1500); pg.wait_for_load_state(); pg.wait_for_timeout(9500)
-    b = pg.evaluate("()=>{const s=Object.values(V26A.SETS).find(x=>x.id===8);return {sh:Loadout.ship(),ct:s.ct,adv:Hop309.adv?Hop309.adv(s.ct):null,enh:Hop309.enh?Hop309.enh(s.ct):null,ap:DEV30API.last(),sss:['armor','missiles','sidearm'].map(k=>{try{return Gear44.activeId(k)}catch{return null}}),want:s.sss}}")
-    ok('áp Bộ 8 · Chiến Thần · T4 · +10 · Lv100: xuất kích CT8, bậc +10, 3 SSS Bộ 8', b['sh'] == {'type': 'ct', 'i': b['ct']} and b['ap'] and b['ap']['lvUsed'] == 100 and (b['enh'] == 10 or b['adv'] == 10) and b['sss'] == [b['want'][k] for k in ('armor', 'missiles', 'sidearm')], b)
+    pg.evaluate("()=>DEV30API.apply({set:3,ct:true,ctk:1,t:4,p:10,lv:100})"); pg.wait_for_timeout(1500); pg.wait_for_load_state(); pg.wait_for_timeout(9500)
+    b = pg.evaluate("()=>{const s=Object.values(V26A.SETS).find(x=>x.id==='G-A1');return {sh:Loadout.ship(),ct:s.ct,adv:Hop309.adv?Hop309.adv(s.ct):null,enh:Hop309.enh?Hop309.enh(s.ct):null,ap:DEV30API.last(),sss:['armor','missiles','sidearm'].map(k=>{try{return Gear44.activeId(k)}catch{return null}}),want:s.sss}}")
+    ok('áp Bộ CT #G-A1 · T4 · +10 · Lv100: xuất kích CT (mẫu 7), bậc +10, 3 Trang bị Hợp Thể', b['sh'] == {'type': 'ct', 'i': b['ct']} and b['ap'] and b['ap']['lvUsed'] == 100 and (b['enh'] == 10 or b['adv'] == 10) and b['sss'] == [b['want'][k] for k in ('armor', 'missiles', 'sidearm')], b)
     # trong trận
     pg.evaluate("()=>{DEV30API.close();DEV30API.quick()}"); pg.wait_for_timeout(2500)
     ok('VÀO TRẬN THỬ', pg.evaluate("()=>mode==='play'"))

@@ -30,7 +30,7 @@ with sync_playwright() as p:
       nanite:h.items.filter(x=>x.variant==='nanite'||x.variant==='orbit36').length,models:c.models.filter(x=>x==='nanite'||x==='orbit36').length,
       bk:Object.keys(localStorage).filter(k=>k.startsWith('_bk_mig1_')).length,sel:(()=>{try{return selected}catch{return null}})(),
       name0:crafts[0].name,set6:(V26A.SETS||[]).find(s=>s.id===6),hull:!!(SHIP118&&SHIP118['0']),ui:(document.querySelector('#active-craft')||{}).textContent}}""")
-    ok('mig30 chạy bước v1 (rồi v2 Bộ 1)', r['ver'] == 2 and r['rep']['ran'] and r['rep']['ran'][0]['v'] == 1, str(r['rep']['ran'][0]['keys'] if r['rep']['ran'] else r['rep']))
+    ok('mig30 chạy bước v1 (rồi v2 Bộ 1)', r['ver'] == 3 and r['rep']['ran'] and r['rep']['ran'][0]['v'] == 1, str(r['rep']['ran'][0]['keys'] if r['rep']['ran'] else r['rep']))
     ok('chiến cơ mới giữ bậc / cấp / nấc cao nhất (tàu 4 cũ)', r['rank0'] == 'SS' and r['lv0'] == 100 and r['en0'] == 5 and r['tier0'] == {'n': 11}, '%s lv%s +%s %s' % (r['rank0'], r['lv0'], r['en0'], r['tier0']))
     ok('tàu 4 cũ hết sở hữu, ô đang chọn trỏ về chiến cơ mới', 3 not in r['crafts'] and r['craft'] == 0 and r['lo'] == {'type': 'craft', 'i': 0} and (r['tier3'] is None or (r['tier3'] or {}).get('n',0) == 0) and r['sel'] == 0, str((r['crafts'], r['craft'], r['lo'], r['sel'])))
     ok('trang bị nghỉ hưu đổi sang khe mới, ô đang mặc hợp lệ', r['eqA'] == 'reactive' and r['eqS'] == 'lance36' and r['nanite'] == 0 and r['models'] == 0, '%s / %s' % (r['eqA'], r['eqS']))
@@ -38,7 +38,7 @@ with sync_playwright() as p:
     ok('tên + Bộ 6 mới', r['name0'] == 'Siêu Nghiệm U Linh' and r['set6'] and r['set6']['ten'] == 'Siêu Nghiệm U Linh' and r['set6']['crafts'] == [0], r['set6'] and r['set6']['ten'])
     # nạp lại: không chạy lần 2
     pg.reload(timeout=180000); pg.wait_for_timeout(8000)
-    ok('nạp lại không quy đổi lần 2', pg.evaluate("()=>MIG30.report().ran.length===0&&MIG30.ver()===2"))
+    ok('nạp lại không quy đổi lần 2', pg.evaluate("()=>MIG30.report().ran.length===0&&MIG30.ver()===3"))
     # vào trận với chiến cơ ô 0, mặc giáp U Linh
     def start(st):
         pg.evaluate("st=>{try{Progress.canStart=()=>true}catch{};mode='menu';Lobby.show();try{V75.addEn(99)}catch{};document.getElementById('gamemode').value='campaign';document.getElementById('mission-select').value=String(st);Lobby.hide();reset();if(mode==='pause')mode='play';invuln=999;}", st)
@@ -79,12 +79,13 @@ with sync_playwright() as p:
     ok('V3.0 vá · Tên Lửa U Linh B1→B4 = 2 / 3 / 4 / 5 tên lửa truy đuổi', [K.get('B1'), K.get('B2'), K.get('B3'), K.get('B4')] == [2, 3, 4, 5], str(K))
     cx = pg.evaluate("""async()=>{mode='menu';try{L7309.open()}catch{}try{const b=document.querySelector('[data-cx7t=ship]');if(b)b.click()}catch{}await new Promise(r=>setTimeout(r,500));
       const c=document.querySelector('.m63.cx7');const keys=c?[...c.querySelectorAll('[data-cx7]')].map(e=>e.dataset.cx7):[];const tab=c?(c.querySelector('[data-cx7t=ship]')||{}).textContent:'';if(c)c.hidden=true;return {keys,tab}}""")
-    ok('V3.0 vá · Bách khoa gỡ tàu 4 cũ (đã quy đổi sang Bộ #6)', cx['keys'] and 's3' not in cx['keys'] and 's0' in cx['keys'], str(cx)[:200])
+    ok('Bách khoa: tàu 9 cũ (Bộ #1) gỡ · ô tàu 4 mở lại cho Set #4 (khung 13 Set)', cx['keys'] and 's8' not in cx['keys'] and 's3' in cx['keys'] and 's0' in cx['keys'], str(cx)[:200])
     # đợi hết Bạo Tẩu: cánh thu về 0
     pg.evaluate("()=>{superTime=.3}"); pg.wait_for_timeout(900)
     ok('hết Bạo Tẩu: cánh thu về 0', pg.evaluate("()=>ODW30API.st().wp") == 0)
-    # Bộ khác (tàu 2 = Bộ 7) → default, giữ cánh ảnh cũ
-    pg.evaluate("()=>{mode='menu';try{selectCraft(1)}catch(e){}try{Loadout.setShip('craft',1)}catch{}}"); start(12); pg.wait_for_timeout(1500)
+    # Set nhóm 'cánh' chưa có tranh riêng (ô 12 = Set #13) → default, giữ cánh Bạo Tẩu sẵn có của tàu
+    pg.reload(timeout=180000); pg.wait_for_timeout(7000)  # rời trận sạch trước khi đổi tàu
+    pg.evaluate("()=>{mode='menu';try{Fusion.select(null)}catch{};try{Campaign36.unlock('craft',12)}catch{};try{Loadout.setShip('craft',12)}catch{};try{selectCraft(12)}catch(e){}}"); start(12); pg.wait_for_timeout(1500)
     s0 = pg.evaluate("()=>ODW30API.cnt().skipOld"); pg.evaluate("()=>{invuln=0;ODW30API.test()}"); pg.wait_for_timeout(900)
     c2 = pg.evaluate("()=>({r:ODW30API.rendererFor(),c:ODW30API.cnt()})")
     f2 = pg.evaluate("()=>{superTime=Math.max(superTime,3);const a=Combat.factor();window.ODWFIRE=false;const b=Combat.factor();delete window.ODWFIRE;return b?a/b:0}")

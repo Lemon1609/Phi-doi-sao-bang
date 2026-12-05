@@ -1,7 +1,7 @@
 'use strict';
 // V3.0 · DEV TEST MODE (chủ dự án 05/12): bảng thử ẩn trong CÀI ĐẶT — chạm dòng PHIÊN BẢN 5 lần → hiện công tắc CHẾ ĐỘ THỬ.
 //  Chạy trên dữ liệu NHÁP (dev30pre.js): bật = chép dữ liệu thật sang vùng nháp; tắt = xóa vùng nháp → dữ liệu thật nguyên vẹn; không đồng bộ đám mây.
-//  Bảng: chọn Bộ #1–#8 (chiến cơ thường + 3 món thường) hoặc Chiến Thần CT1–CT8 (+ 3 SSS của Bộ) · bậc T1–T4 · +0..+10 · Lv 1/50/100 (kẹp theo trần bậc)
+//  Bảng: chọn Set #1–#13 (chiến cơ + 3 món thường) hoặc 7 Bộ Chiến Thần #G0 · #G-A1 · #G-A2 · #G1–#G4 (+ 3 Trang bị Hợp Thể) · bậc T1–T4 · +0..+10 · Lv 1/50/100 (kẹp theo trần bậc)
 //   · Bạo Tẩu ngay / vô hạn · gọi Boss · laser đỏ · Xung Kích ×2 (mưa tinh thể) · Bất tử · thanh hiệu năng (FPS thật · DPR · hạt Bạo Tẩu).
 //  API thử: window.DEV30API.
 (function(){
@@ -22,11 +22,13 @@
  const setOf=n=>{const S=SETS();return Object.values(S).find(s=>s&&s.id===n)||null;};
  const pairOf=ct=>{try{return FusionBlueprints.pairs[ct].slice();}catch{return null;}};
  function tierN(t,p){t=Math.max(1,Math.min(4,t|0));return BASE[t-1]+Math.min(p|0,PMAX[t-1]);}
- function plan(c){/* c {set,ct,t,p,lv} → kế hoạch ghi */const s=setOf(c.set);if(!s)return null;const ct=!!c.ct;
+ const ctList=()=>Object.values(SETS()).filter(s=>s&&s.kind==='ct');/* khung 13 Set: 7 Bộ Chiến Thần #G0 · #G-A1 · #G-A2 · #G1–#G4 */
+ function plan(c){/* c {set,ct,ctk,t,p,lv} → kế hoạch ghi */const ct=!!c.ct,s=ct?ctList()[Math.max(0,Math.min(ctList().length-1,c.ctk|0))]:setOf(c.set);if(!s)return null;
   const ip=ct?Math.ceil((c.p|0)/2):(c.p|0);/* Chiến Thần / SSS +n = 2 × bậc cộng nhỏ nhất của thành phần */
   const n=tierN(c.t,ip),lv=Math.min(c.lv|0||1,CAPN[n]),E=Eof(n);
   const crafts=ct?(pairOf(s.ct)||s.crafts):s.crafts.slice(0,1);
-  const gear={};for(const k of ['armor','missiles','sidearm']){const v=s.normal&&s.normal[k]&&s.normal[k][0];if(v)gear[k]=v;}
+  const src=ct?(setOf((s.thanhPhan||[])[0])||s):s;/* Bộ Chiến Thần: món thường lấy theo Set thành phần đầu (để có món mẹ); mặc 3 Trang bị Hợp Thể */
+  const gear={};for(const k of ['armor','missiles','sidearm']){const v=src.normal&&src.normal[k]&&src.normal[k][0];if(v)gear[k]=v;}
   return {s,ct,ctI:s.ct,crafts:[...new Set(crafts)],gear,sss:ct?s.sss:null,n,lv,E,p:c.p|0,lvAsk:c.lv|0,t:c.t|0};}
  function apply(c){if(!ON)return {ok:false,why:'chưa bật chế độ thử'};const P=plan(c);if(!P)return {ok:false,why:'không có Bộ '+c.set};
   const camp=J('saobang-campaign-v36',{}),ws=J('saobang-workshop-v1',{}),hg=J('saobang-hangar-v1',{}),t70=J('saobang-tier70-v1',{});
@@ -85,21 +87,20 @@
 #dv30perf{position:fixed;right:calc(6px + env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 150px);z-index:2147483590;background:rgba(0,0,0,.66);color:#9effa6;font:700 11px ui-monospace,monospace;padding:3px 7px;border-radius:6px;pointer-events:none}
 .st66 [data-dv30v]{cursor:pointer;user-select:none}`;
  function css(){if(document.getElementById('dv30-css'))return;const s=document.createElement('style');s.id='dv30-css';s.textContent=CSS;document.head.appendChild(s);}
- let cfg=Object.assign({set:1,ct:false,t:4,p:0,lv:50},J('saobang-dev30-cfg',{})||{});
+ let cfg=Object.assign({set:1,ct:false,ctk:0,t:4,p:0,lv:50},J('saobang-dev30-cfg',{})||{});
  let el=null;
  const chip=(k,v,lab,on)=>`<span data-dv="${k}" data-v="${v}" class="${on?'on':''}">${lab}</span>`;
  function nameOf(n){const s=setOf(n);return s?String(s.ten||('Bộ '+n)):'Bộ '+n;}
- function status(){const L=[];try{const sh=Loadout.ship();L.push('Đang dùng: '+(sh.type==='ct'?'Chiến Thần CT'+(sh.i+1):'chiến cơ ô '+(sh.i+1)));}catch{}
-  try{const st=V26A.state&&V26A.state();if(st&&st.set)L.push('Bộ '+st.set+' · '+(st.n||0)+'/4 món');}catch{}
+ function status(){const L=[];try{const sh=Loadout.ship();L.push('Đang dùng: '+(sh.type==='ct'?'Chiến Thần mẫu '+(sh.i+1):'chiến cơ ô '+(sh.i+1)));}catch{}
+  try{const st=V26A.state&&V26A.state();if(st&&st.set>=0){const x=V26A.SETS[st.set];if(x)L.push((x.kind==='ct'?'Bộ '+x.ngan:'Set #'+x.id)+' · '+(st.n||0)+'/4 món');}}catch{}
   try{L.push('Lực chiến '+Math.round(Combat.stats().cp).toLocaleString('vi-VN'));}catch{}
   let a=window.__dev30applied;if(!a)try{a=JSON.parse(ss.get('dev30-last')||'null');}catch{}if(a)L.push('Vừa áp: bậc nấc '+a.n+' · Lv '+a.lvUsed);return L.join(' · ');}
  function render(){if(!el)return;const P=plan(cfg),capLv=P?CAPN[P.n]:0;
-  const sets=Object.values(SETS()).map(s=>s&&s.id).filter(n=>n>0).sort((a,b)=>a-b);
+  const sets=Object.values(SETS()).filter(s=>s&&s.kind!=='ct'&&s.id>0).map(s=>s.id).sort((a,b)=>a-b),CTL=ctList();
   el.innerHTML=`<div class="dvc"><h4><span>🧪 CHẾ ĐỘ THỬ · DỮ LIỆU NHÁP</span><span data-dv="x" data-v="1">✕</span></h4>
   <div class="dvl">CẤU HÌNH (áp xong game tải lại)</div>
-  <div class="dvr">${sets.map(n=>chip('set',n,'Bộ '+n,cfg.set===n)).join('')}</div>
-  <div class="dvn">${nameOf(cfg.set)}</div>
-  <div class="dvr" style="margin-top:6px">${chip('ct',0,'Chiến cơ thường',!cfg.ct)}${chip('ct',1,'Chiến Thần CT'+((setOf(cfg.set)||{}).ct+1||''),cfg.ct)}</div>
+  <div class="dvr" style="margin-top:2px">${chip('ct',0,'SET THƯỜNG (13)',!cfg.ct)}${chip('ct',1,'CHIẾN THẦN (7)',cfg.ct)}</div>
+  ${cfg.ct?`<div class="dvr">${CTL.map((s,k)=>chip('ctk',k,'#'+s.id,(cfg.ctk|0)===k)).join('')}</div><div class="dvn" data-h31="0">${(CTL[cfg.ctk|0]||{}).ten||''} · Hạng ${(CTL[cfg.ctk|0]||{}).hang||''} · Set ${((CTL[cfg.ctk|0]||{}).thanhPhan||[]).join(' + ')}</div>`:`<div class="dvr">${sets.map(n=>chip('set',n,'#'+n,cfg.set===n)).join('')}</div><div class="dvn" data-h31="0">${nameOf(cfg.set)} · Hạng ${(setOf(cfg.set)||{}).hang||''}</div>`}
   <div class="dvl">BẬC</div><div class="dvr">${[1,2,3,4].map(t=>chip('t',t,'T'+t,cfg.t===t)).join('')}</div>
   <div class="dvl">CỘNG +N</div><div class="dvr">${Array.from({length:11},(_,i)=>chip('p',i,'+'+i,cfg.p===i)).join('')}</div>
   <div class="dvl">CẤP</div><div class="dvr">${[1,50,100].map(l=>chip('lv',l,'Lv '+l,cfg.lv===l)).join('')}</div>
@@ -115,7 +116,7 @@
  function close(){if(!el)return;el.hidden=true;try{if(el.__pz&&md()==='pause'){mode='play';}}catch{}el.__pz=0;}
  function onClick(e){const b=e.target.closest('[data-dv]');if(!b){if(e.target===el)close();return;}const k=b.dataset.dv,v=+b.dataset.v;
   if(k==='x')return close();
-  if(k==='set'){cfg.set=v;}else if(k==='ct'){cfg.ct=!!v;}else if(k==='t'){cfg.t=v;}else if(k==='p'){cfg.p=v;}else if(k==='lv'){cfg.lv=v;}
+  if(k==='set'){cfg.set=v;}else if(k==='ctk'){cfg.ctk=v;}else if(k==='ct'){cfg.ct=!!v;}else if(k==='t'){cfg.t=v;}else if(k==='p'){cfg.p=v;}else if(k==='lv'){cfg.lv=v;}
   else if(k==='apply'){apply(cfg);return;}else if(k==='quick'){quick(12);return;}
   else if(k==='super'){close();super_();return;}else if(k==='inf'){inf=!inf;if(inf&&inB())super_();}else if(k==='god'){god=!god;}
   else if(k==='boss'){close();boss_();return;}else if(k==='laser'){close();laser_();return;}else if(k==='rain'){close();rain_();return;}

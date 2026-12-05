@@ -122,9 +122,10 @@ with sync_playwright() as p:
 
     # ---------- 3. 7 bộ, 2 cấp, lắp lẫn, CT 4/4 robot + vệ tinh + về chiến cơ
     SETS = pg.evaluate("()=>V26A.SETS.map(s=>{const o={};for(const k in s.normal)o[k]=[].concat(s.normal[k]);return o})")
-    for k in range(7): pg.evaluate(GRANT, [k, SETS[k]])
-    r3 = pg.evaluate("""()=>{const out=[];for(let k=0;k<7;k++){try{const r=V26A.quick(k);const s=V26A.state();out.push([k,s.id,s.n,s.tier]);}catch(e){out.push([k,'err',String(e).slice(0,60)])}}return out}""")
-    chk('Mặc nhanh cả bộ 7 bộ: mỗi bộ 4/4 cấp ≥ 1', all(isinstance(x[2], int) and x[2] == 4 and x[3] >= 1 for x in r3), r3)
+    NN = pg.evaluate("()=>V26A.SETS.filter(s=>s.kind!=='ct').length")  # khung 13 Set: 13 Set thường (Bộ CT kiểm riêng)
+    for k in range(NN): pg.evaluate(GRANT, [k, SETS[k]])
+    r3 = pg.evaluate("""n=>{const out=[];for(let k=0;k<n;k++){try{try{Campaign36.unlock('craft',V26A.SETS[k].crafts[0])}catch{};const r=V26A.quick(k);const s=V26A.state(true);out.push([k,s.set,s.n,s.tier]);}catch(e){out.push([k,'err',String(e).slice(0,60)])}}return out}""", NN)
+    chk('Mặc nhanh cả bộ 13 Set: mỗi Set 4/4 cấp ≥ 1', all(isinstance(x[2], int) and x[2] == 4 and x[3] >= 1 for x in r3), r3)
     r3b = pg.evaluate("""()=>{V26A.quick(0);let base=V26A.bonus();try{const S=V26A.SETS[1];const it=(Progress.getState().items||[]).find(z=>z&&z.kind==='armor'&&[].concat(S.normal.armor).includes(z.variant));if(it)Progress.equip(it.id);}catch{};try{gear=Progress.stats()}catch{};const s=V26A.state(true);return {n:s.n,b0:base,b1:V26A.bonus()}}""")
     chk('Lắp lẫn: đổi 1 món sang bộ khác → còn 3/4 bộ (không lỗi, thưởng giảm)', r3b['n'] in (2, 3) and r3b['b1']['atk'] + r3b['b1']['hp'] <= r3b['b0']['atk'] + r3b['b0']['hp'], r3b)
     r3c = pg.evaluate("""()=>{try{Fusion.select&&Fusion.select('sss:4')}catch{};try{V26A.quick(4)}catch{};const s=V26A.state();return {id:s.id,n:s.n,tier:s.tier,sel:(Fusion.getSelected&&Fusion.getSelected()||{}).key}}""")
@@ -145,7 +146,7 @@ with sync_playwright() as p:
     pg.evaluate("()=>{try{Nav74.tab('equip')}catch{}}"); pg.wait_for_timeout(1500)
     r5 = pg.evaluate("""()=>{const ic=[...document.querySelectorAll('[data-e26]')].length;const t=document.body.innerText;const raw=(t.match(/\\b(sss_[a-z_]+|gear_[a-z_]+|[a-z]+_[a-z]+_(?:s|m|a))\\b/g)||[]).slice(0,5);
       const card=document.getElementById('set26');return {ic,raw,card:!!card,txt:card?card.textContent.slice(0,60):''}}""")
-    chk('Kho: thẻ bộ hiện + ảnh evo21 theo bậc', r5['card'] and 'BỘ' in r5['txt'], r5)
+    chk('Kho: thẻ bộ hiện + ảnh evo21 theo bậc', r5['card'] and ('SET' in r5['txt'] or 'BỘ' in r5['txt']), r5)
     chk('Kho: 0 mã ID tiếng Anh thô trên màn', not r5['raw'], r5)
     shot('t26_kho')
 

@@ -100,7 +100,7 @@ const L7309=(()=>{
  function shipImg(i,big){try{const s=SHIP118[String(i)];return s&&(s.tim||s.thuong||Object.values(s)[0]);}catch{return '';}}
  function cards(){const o=owned();
    if(ctab==='ship'){let P=[];try{P=Fighters28.profiles;}catch{}return P.slice(0,13).map((p,i)=>({k:'s'+i,img:shipImg(i),name:p.name,own:o.ship.includes(i)})).filter((x,i)=>!(window.MIG30&&MIG30.RET.ships.includes(i)));/* V3.0: tàu đã quy đổi (tàu 4 → Bộ #6) gỡ khỏi Bách khoa */}
-   if(ctab==='rob'){let N=[];try{N=FusionBlueprints.names;}catch{}return N.slice(0,window.NCT||7).map((n,i)=>({k:'r'+i,img:IMG['r'+i+'f'],img2:IMG['r'+i+'b'],name:n,own:o.rob.includes(i)}));}
+   if(ctab==='rob'){let N=[];try{N=FusionBlueprints.names;}catch{}return N.slice(0,window.NCT||7).map((n,i)=>({k:'r'+i,img:IMG['r'+i+'f'],img2:IMG['r'+i+'b'],name:n,own:o.rob.includes(i)})).filter((x,i)=>!(window.SET13API&&!SET13API.ctOk(i)));/* khung 13 Set: CT4 nghỉ hưu gỡ khỏi Bách khoa */}
    let D=[];try{D=Gear44.defs();}catch{}return D.map(d=>({k:'x'+d.id,img:IMG['x_'+d.id],name:d.name,own:o.sss.includes(d.id),d}));}
  const KN={armor:'Giáp',missiles:'Tên lửa',sidearm:'Tàu con'};
  function detail(c){if(!c)return '<p class="cx7-hint">Chạm một mẫu để xem phóng to và chỉ số gốc.</p>';let rows='';

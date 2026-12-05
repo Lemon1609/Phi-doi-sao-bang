@@ -190,6 +190,59 @@
   bake:()=>bake1(),spr:()=>({waveA:S1.waveO,waveB:S1.waveR,flash:S1.flash,ring:null,dust:S1.dust,sh:S1.sh}),pool:POOL1,n:0};
  REG[1]=imgWing(C1W);
  // ====================================================================================================
+ // V3.0 KHUNG 13 SET (chủ dự án 05/12 12:11) · 4 NHÓM HIỆU ỨNG BẠO TẨU theo Set (sets_v26.json st.bt):
+ //  'canh'    Cánh xòe              — #1 / #6 ảnh cánh riêng ở trên; #4 / #13 dùng cánh Bạo Tẩu sẵn có của tàu (chưa có tranh)
+ //  'phao'    Pháo đài · Vệ tinh    — #2 / #7: 4 vệ tinh lục giác quay quỹ đạo elip (nửa sau dưới thân, nửa trước đè thân) + 2 tấm giáp vai
+ //  'halo'    Vòng Halo · Trường lực — #10 / #12: vòng kép khắc vạch xoay + vòng trong ngược chiều + sóng trường lực mỗi nhịp xung 1,2 s
+ //  'phanluc' Phản lực · Lưỡi đao   — #3 / #5 / #8 / #9 / #11: 2 cặp lưỡi phản lực vuốt dọc ra sau từ vai + luồng phản lực giữa
+ //  Sprite dựng 1 lần theo màu Set (lúc tải trang, ngoài trận), 0 shadowBlur, vẽ 'lighter' DƯỚI thân. Tắt cả nhóm: window.BT13G=false.
+ // ====================================================================================================
+ const GRP={};
+ function grpBake(kind,a,b){const key=kind+a+b;if(GRP[key])return GRP[key];const o={};
+  const glow=(R,c0,c1)=>{const c=mk(R*2,R*2),g=c.getContext('2d'),r=g.createRadialGradient(R,R,0,R,R,R);r.addColorStop(0,c0);r.addColorStop(.4,c1);r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,R*2,R*2);return c;};
+  o.flash=glow(48,'rgba(255,255,255,1)',a);
+  if(kind==='phao'){const c=mk(44,44),g=c.getContext('2d');g.globalCompositeOperation='lighter';
+    g.drawImage(glow(22,'rgba(255,255,255,.9)',a),0,0);for(const [w,al] of [[5,.3],[2,.95]]){g.globalAlpha=al;g.strokeStyle=al>.5?b:a;g.lineWidth=w;hexPath(g,22,22,12,Math.PI/6);g.stroke();}
+    g.globalAlpha=.9;g.strokeStyle='#ffffff';g.lineWidth=1.6;g.beginPath();g.moveTo(22,10);g.lineTo(22,2);g.moveTo(17,12);g.lineTo(15,5);g.moveTo(27,12);g.lineTo(29,5);g.stroke();o.sat=c;
+    const p=mk(64,28),q=p.getContext('2d'),gr=q.createLinearGradient(0,0,64,0);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.35,a);gr.addColorStop(1,b);q.globalAlpha=.55;q.fillStyle=gr;q.beginPath();q.moveTo(4,6);q.lineTo(60,2);q.lineTo(56,24);q.lineTo(10,20);q.closePath();q.fill();
+    q.globalAlpha=1;q.strokeStyle='#ffffff';q.lineWidth=1.2;q.stroke();o.plate=p;}
+  if(kind==='halo'){const R=100,c=mk(R*2+8,R*2+8),g=c.getContext('2d'),C=R+4;g.globalCompositeOperation='lighter';
+    for(const [w,al,col] of [[10,.16,a],[3.2,.7,a],[1.2,1,'#ffffff']]){g.globalAlpha=al;g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.arc(C,C,R-6,0,TAU);g.stroke();}
+    g.globalAlpha=.55;g.strokeStyle=b;g.lineWidth=1.4;g.beginPath();g.arc(C,C,R-18,0,TAU);g.stroke();
+    g.globalAlpha=.85;g.strokeStyle=b;g.lineWidth=2;for(let k=0;k<24;k++){const t=k*TAU/24,r0=R-18,r1=k%3?R-12:R-2;g.beginPath();g.moveTo(C+Math.cos(t)*r0,C+Math.sin(t)*r0);g.lineTo(C+Math.cos(t)*r1,C+Math.sin(t)*r1);g.stroke();}o.ring=c;
+    const c2=mk(140,140),q=c2.getContext('2d');q.globalCompositeOperation='lighter';q.setLineDash([10,7]);q.strokeStyle=b;q.globalAlpha=.75;q.lineWidth=2.4;q.beginPath();q.arc(70,70,62,0,TAU);q.stroke();
+    q.setLineDash([]);q.strokeStyle='#ffffff';q.globalAlpha=.6;q.lineWidth=1;q.beginPath();q.arc(70,70,55,0,TAU);q.stroke();o.ring2=c2;
+    const w=mk(136,136),wg=w.getContext('2d');wg.globalCompositeOperation='lighter';for(const [lw,al,col] of [[9,.2,a],[3.5,.6,b],[1.3,1,'#fff']]){wg.globalAlpha=al;wg.strokeStyle=col;wg.lineWidth=lw;wg.beginPath();wg.arc(68,68,60,0,TAU);wg.stroke();}o.wave=w;}
+  if(kind==='phanluc'){const W=34,H=170,c=mk(W,H),g=c.getContext('2d');g.globalCompositeOperation='lighter';
+    const L=(w2,al,c0,c1)=>{const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,c0);gr.addColorStop(.25,c1);gr.addColorStop(1,'rgba(0,0,0,0)');g.globalAlpha=al;g.fillStyle=gr;g.beginPath();g.moveTo(W/2-w2,4);g.quadraticCurveTo(W/2-w2*1.15,H*.4,W/2,H);g.quadraticCurveTo(W/2+w2*1.15,H*.4,W/2+w2,4);g.closePath();g.fill();};
+    L(15,.45,a,b);L(8,.8,'#ffffff',a);L(2.6,1,'#ffffff','#ffffff');o.blade=c;
+    const e=mk(40,120),q=e.getContext('2d'),gr=q.createLinearGradient(0,0,0,120);gr.addColorStop(0,'#ffffff');gr.addColorStop(.2,a);gr.addColorStop(.6,b);gr.addColorStop(1,'rgba(0,0,0,0)');q.globalCompositeOperation='lighter';q.fillStyle=gr;
+    q.beginPath();q.moveTo(8,0);q.lineTo(32,0);q.lineTo(22,120);q.lineTo(18,120);q.closePath();q.fill();o.exh=e;}
+  return GRP[key]=o;}
+ function grpWing(s0){const kind=s0.bt,col={a:s0.col[0],b:s0.col[1]||s0.col[0],core:'#ffffff'};
+  const bake=()=>grpBake(kind,col.a,col.b);
+  const sat=(g,S,x,y,k,al)=>{g.globalAlpha=al;g.drawImage(S.sat,x-22*k,y-22*k,44*k,44*k);};
+  return {id:s0.id,name:s0.ten,grp:kind,col,beam:{outer:col.b,inner:col.a,ring:col.a},
+   onActivate(p,fx){const S=bake();if(!p)return;const x=p.x,y=p.y;CNT.grp=(CNT.grp|0)+1;
+    fx.add({d:.2,draw(g,w,u){const L=flareSpr(col.a,col.b),k=.5+1.4*u;g.save();g.globalCompositeOperation='lighter';g.globalAlpha=(1-u);g.drawImage(L,x-L.width*k/2,y-7,L.width*k,14);g.restore();}});
+    fx.add({d:.18,draw(g,w,u){const s=(1+u*1.6)*.9;g.save();g.globalCompositeOperation='lighter';g.globalAlpha=(1-u);g.drawImage(S.flash,x-48*s,y-48*s,96*s,96*s);g.restore();}});
+    if(S.wave)fx.add({d:.35,draw(g,w,u){const r=14+130*(1-Math.pow(1-u,2)),s=r/60;g.save();g.globalCompositeOperation='lighter';g.globalAlpha=(1-u)*.85;g.drawImage(S.wave,x-68*s,y-68*s,136*s,136*s);g.restore();}});},
+   update(){},
+   renderUnder(g,p,wp,t){const S=bake(),x=p.x,y=p.y,A=st.al*(.4+.6*st.cl),sx=st.sx,sw=shipW();if(A<=0)return;CNT.grpU=(CNT.grpU|0)+1;
+    g.save();g.globalCompositeOperation='lighter';
+    if(kind==='phao'){const rx=sw*.86*sx,ry=sw*.36*sx;for(const sd of [-1,1]){g.save();g.translate(x+sd*sw*.5*sx,y+8);g.rotate(sd*.32-st.tilt*sd);g.scale(sd*sx,1);g.globalAlpha=.85*A;g.drawImage(S.plate,-6,-14,64*.9,28*.9);g.restore();}
+     for(let k=0;k<4;k++){const an=t*1.4+k*TAU/4,sy=Math.sin(an);if(sy<0)sat(g,S,x+Math.cos(an)*rx,y+4+sy*ry,.62+.12*sy,.75*A);}}
+    if(kind==='halo'){const D=sw*1.95*sx*(.9+.1*st.cl),D2=sw*1.32*sx;g.save();g.translate(x,y+4);g.rotate(t*.8);g.globalAlpha=.72*A;g.drawImage(S.ring,-D/2,-D/2,D,D);g.restore();
+     g.save();g.translate(x,y+4);g.rotate(-t*1.3);g.globalAlpha=.7*A;g.drawImage(S.ring2,-D2/2,-D2/2,D2,D2);g.restore();
+     const u=(st.open-st.p0)/.6;if(u>=0&&u<1){const r=sw*.5+sw*1.4*u,s=r/60;g.globalAlpha=(1-u)*.8*A;g.drawImage(S.wave,x-68*s,y+4-68*s,136*s,136*s);}}
+    if(kind==='phanluc'){const fl=1+.07*Math.sin(t*31+x*.1),L=sw*1.45*sx*fl;
+     for(const sd of [-1,1])for(const [dx,an,lk,al] of [[.28,.42,1,.9],[.42,.78,.78,.7]]){g.save();g.translate(x+sd*sw*dx,y+2);g.rotate(sd*(-an)+(-st.tilt*sd*.6));const w=34*L/170;g.globalAlpha=al*A;g.drawImage(S.blade,-w/2,0,w,L*lk);g.restore();}
+     const E=sw*.95*fl;g.globalAlpha=.9*A;g.drawImage(S.exh,x-E*.17,y+sw*.18,E*.34,E);}
+    g.restore();},
+   renderOver(g,p,wp,t){if(kind!=='phao')return;const S=bake(),x=p.x,y=p.y,A=st.al*(.4+.6*st.cl),sx=st.sx,sw=shipW(),rx=sw*.86*sx,ry=sw*.36*sx;g.save();g.globalCompositeOperation='lighter';
+    for(let k=0;k<4;k++){const an=t*1.4+k*TAU/4,sy=Math.sin(an);if(sy>=0)sat(g,S,x+Math.cos(an)*rx,y+4+sy*ry,.62+.12*sy,.9*A);}g.restore();}};}
+ try{const SL=(window.V26A&&V26A.SETS)||[];for(const s0 of SL){if(window.BT13G===false)break;if(!s0||s0.kind==='ct'||!s0.bt||s0.bt==='canh'||REG[s0.id])continue;REG[s0.id]=grpWing(s0);try{grpBake(s0.bt,s0.col[0],s0.col[1]||s0.col[0]);}catch{}}}catch{}
+ // ====================================================================================================
  // TÀU CON khi Bạo Tẩu (chuẩn chung mọi Bộ có renderer riêng — chủ dự án 05/12 07:27): gọi từ tb309.pod NGAY TRƯỚC khi vẽ thân tàu con
  //  (lớp dưới 'lighter', thân tàu con source-over đè lên). Trạng thái thường: không vẽ gì.
  //  · cánh phản lực vuốt dọc: dùng lại wingLeft / wingRight của Bộ (R.wings) × 0,32 cánh chính, vuốt xuôi về đuôi 40°, α .7, vỗ cùng nhịp sin(t·7)

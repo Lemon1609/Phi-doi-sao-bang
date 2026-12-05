@@ -29,7 +29,7 @@ window.BO8API=(()=>{
  // ---------- Bộ 4/4 Phong Bạo: cánh mini tàu con 0,35× khi Bạo Tẩu ----------
  let WG=null;
  function wingSpr(){if(WG)return WG;const src=(window.EVO21_IMG||{}).wg_storm_s_wing;if(!src)return null;const m=new Image();m.src=src;return WG=m;}
- function set8(){try{const s=V26A.state();return s.set===7&&s.n>=4?s:null;}catch{return null;}}
+ function set8(){try{const s=V26A.state(),x=V26A.SETS[s.set];/* khung 13 Set: Lôi Đình Bão Sét = Set #3 (ô tàu 14) · Bộ CT8 = model 7 */return x&&(x.id===3||x.ct===7)&&s.n>=4?s:null;}catch{return null;}}
  function drawWing(g){if(!on('BO8WING')||!play())return;let sup=false;try{sup=superTime>0;}catch{}if(!sup||!set8())return;const im=wingSpr();if(!im||!im.complete||!im.naturalWidth)return;
   let pts=null;try{pts=Battle28.support();}catch{}if(!pts||!pts.length)return;const t=T();g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.7;
   for(const q of pts){if(!q)continue;const w=52*.35*2.2,h=w*im.naturalHeight/im.naturalWidth,fl=1+.08*Math.sin(t*12);g.save();g.translate(q.x,q.y+2);g.scale(fl,1);g.drawImage(im,-w/2,-h/2,w,h);g.restore();}
@@ -58,7 +58,7 @@ window.BO8API=(()=>{
  let DG=null;function drumSpr(){if(DG)return DG;const c=mk(64,64),g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#ffffff');r.addColorStop(.22,'#fff4c2');r.addColorStop(.45,'#ffc82e');r.addColorStop(.7,'rgba(24,224,255,.45)');r.addColorStop(1,'rgba(24,224,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return DG=c;}
  function jag(g,x0,y0,x1,y1,seed,amp){const n=7;g.beginPath();g.moveTo(x0,y0);for(let k=1;k<n;k++){const f=k/n,j=Math.sin(seed+k*2.7)*amp;g.lineTo(x0+(x1-x0)*f+j,y0+(y1-y0)*f+j*.5);}g.lineTo(x1,y1);}
  function arc2(g,x0,y0,x1,y1,seed,k,A0=1){for(const [w,c,a] of [[5*k,'#18e0ff',.5],[1.8*k,'#fff4c2',.95]]){g.globalAlpha=a*A0;g.strokeStyle=c;g.lineWidth=w;jag(g,x0,y0,x1,y1,seed,9);g.stroke();}}
- function ct8(g,C,tier,t,st){if(window.BO8CT===false)return;/* 01/12: Hợp Thể lắp ráp → chữ ký hiện dần khi asm ≥ .7; Bạo Tẩu mở → 2 tháp đầu cánh trượt theo cánh (+7 px màn) */const fa=st&&st.asm!=null?Math.max(0,Math.min(1,(st.asm-.7)/.3)):1;if(fa<=0)return;const s=g.getTransform().a||1,sl=(st&&st.open||0)*7/s,k=Math.max(1,1/s*.9),D=drumSpr(),ct44=(()=>{try{const q=V26A.state();return q.set===7&&q.lv==='ct';}catch{return false;}})(),f=Math.floor(t*14);
+ function ct8(g,C,tier,t,st){if(window.BO8CT===false)return;/* 01/12: Hợp Thể lắp ráp → chữ ký hiện dần khi asm ≥ .7; Bạo Tẩu mở → 2 tháp đầu cánh trượt theo cánh (+7 px màn) */const fa=st&&st.asm!=null?Math.max(0,Math.min(1,(st.asm-.7)/.3)):1;if(fa<=0)return;const s=g.getTransform().a||1,sl=(st&&st.open||0)*7/s,k=Math.max(1,1/s*.9),D=drumSpr(),ct44=(()=>{try{const q=V26A.state(),x=V26A.SETS[q.set];return !!x&&x.ct===7&&q.lv==='ct';}catch{return false;}})(),f=Math.floor(t*14);
   g.save();g.globalCompositeOperation='lighter';const A0=g.globalAlpha*fa;
   const lit=LIT[Math.max(0,Math.min(2,tier|0))];for(let j=0;j<DRUM.length;j++){const on=lit.includes(j),p=DRUM[j],R=(on?34:16)*(1+.12*Math.sin(t*7+j));g.globalAlpha=A0*(on?.85:.18);g.drawImage(D,p[0]-R,p[1]-R,R*2,R*2);}
   const pyl=tier>=2||ct44,beam=tier>=1||ct44;

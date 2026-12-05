@@ -39,7 +39,7 @@ with sync_playwright() as p:
     st = {k: v for k, v in old2.items()}
     node = 'const D=%s;const LS={_:D,getItem(k){return k in this._?this._[k]:null},setItem(k,v){this._[k]=String(v)},key(i){return Object.keys(this._)[i]},get length(){return Object.keys(this._).length}};global.window={localStorage:LS};%s;console.log(JSON.stringify({ver:window.MIG30.ver(),crafts:JSON.parse(LS._["saobang-campaign-v36"]).crafts}))' % (json.dumps(st), js)
     out = json.loads(subprocess.run(['node', '-e', node], capture_output=True, text=True).stdout.strip().split('\n')[-1])
-    ok('save không có tàu 9: mig30 không tự cấp chiến cơ Bộ 1', out['ver'] == 2 and 5 not in out['crafts'] and 8 not in out['crafts'], str(out))
+    ok('save không có tàu 9: mig30 không tự cấp chiến cơ Bộ 1', out['ver'] == 3 and 5 not in out['crafts'] and 8 not in out['crafts'], str(out))
     ctx = br.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=1); ctx.add_init_script(INIT % json.dumps(old))
     pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto('file://' + H + '?nopop', timeout=180000); pg.wait_for_timeout(9000)
@@ -49,14 +49,14 @@ with sync_playwright() as p:
       craft:g('saobang-craft'),lo:g('saobang-loadout-v26c').ship,eq:[eq.armor,eq.missiles,eq.sidearm].map(i=>it(i)&&it(i).variant),
       left:h.items.filter(x=>['phase','nova36','carrier9'].includes(x.variant)).length,bk:Object.keys(localStorage).filter(k=>k.startsWith('_bk_mig2_')).length,
       sel:(()=>{try{return selected}catch{return null}})(),name5:crafts[5].name,name0:crafts[0].name,set1:(V26A.SETS||[]).find(s=>s.id===1),pair:FusionBlueprints.pairs?FusionBlueprints.pairs[0]:null}}""")
-    ok('mig30 v2 chạy (sau v1)', r['ver'] == 2 and r['rep']['ran'] and r['rep']['ran'][0]['v'] == 2, str(r['rep']['ran'][0]['keys'] if r['rep']['ran'] else r['rep']))
+    ok('mig30 v2 chạy (sau v1)', r['ver'] == 3 and r['rep']['ran'] and r['rep']['ran'][0]['v'] == 2, str(r['rep']['ran'][0]['keys'] if r['rep']['ran'] else r['rep']))
     ok('chiến cơ Bộ 1 giữ bậc / cấp / nấc cao nhất (tàu 9 cũ)', r['rank5'] == 'SS' and r['lv5'] == 90 and r['en5'] == 4 and r['tier5'] == {'n': 10}, '%s lv%s +%s %s' % (r['rank5'], r['lv5'], r['en5'], r['tier5']))
     ok('tàu 9 hết sở hữu, ô đang chọn trỏ về ô 5', 8 not in r['crafts'] and 5 in r['crafts'] and r['craft'] == 5 and r['lo'] == {'type': 'craft', 'i': 5} and r['sel'] == 5, str((r['crafts'], r['craft'], r['lo'], r['sel'])))
     ok('trang bị nghỉ hưu → orbital / comet36 (tàu con bộ 9 vốn lưu dạng rail trong save)', r['eq'][:2] == ['orbital', 'comet36'] and r['left'] == 0, str(r['eq']) + (' (save thiếu %s)' % need if need else ''))
     ok('sao lưu _bk_mig2_* trước khi đổi', r['bk'] >= 4, '%d khóa' % r['bk'])
     ok('tên + dữ liệu Bộ 1 mới, hết trùng tên với Bộ 6', r['name5'] == 'Đột Kích Tiên Phong' and r['name0'] == 'Siêu Nghiệm U Linh' and r['set1']['ten'] == 'Đột Kích Tiên Phong' and r['set1']['crafts'] == [5], r['set1']['ten'])
     pg.reload(timeout=180000); pg.wait_for_timeout(8000)
-    ok('nạp lại không quy đổi lần 2', pg.evaluate("()=>MIG30.report().ran.length===0&&MIG30.ver()===2"))
+    ok('nạp lại không quy đổi lần 2', pg.evaluate("()=>MIG30.report().ran.length===0&&MIG30.ver()===3"))
     # ảnh chiến cơ: buồng lái nằm ở tâm khung (→ hitbox player.x,y = lõi buồng lái)
     ck = pg.evaluate("""()=>new Promise(res=>{const out={};const ks=['thuong','luc','lam','tim'];let n=0;for(const k of ks){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);
       const cx=im.width>>1,cy=im.height>>1,d=g.getImageData(cx-2,cy-2,5,5).data;let a=0,m=0;for(let i=0;i<d.length;i+=4){a+=d[i+3];m+=Math.max(d[i],d[i+1],d[i+2]);}out[k]={a:a/25,m:m/25,w:im.width};if(++n===4)res(out);};im.src=(SHIP118['5']&&SHIP118['5'][k])||'';}setTimeout(()=>res(out),3000);})""")
