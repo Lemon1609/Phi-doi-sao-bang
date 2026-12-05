@@ -36,7 +36,7 @@ Mô-đun chèn bằng `rep(a,b)` (khẳng định đúng số lần xuất hiệ
 3. **Khóa ký** (chứng chỉ `CN=Phi Doi Sao Bang, O=Lemon1609`, SHA-256 bắt đầu `B1:34:…:DC:0E` — phải TRÙNG để cài đè giữ dữ liệu): nằm trong **GitHub Actions Secrets** `SIGNING_KEYSTORE_B64` · `SIGNING_STORE_PASS` · `SIGNING_KEY_ALIAS` · `SIGNING_KEY_PASS`; workflow giải mã ra `$RUNNER_TEMP` (commit 4892909). **Không bao giờ** commit / in log / gửi lại khóa hay mật khẩu; `.gitignore` chặn `signing/`, `*.keystore`, `*.jks`. Keystore cũ VẪN còn trong lịch sử git (tag V2.2.x trở về trước) — chỉ đổi khóa mới hết rủi ro nhưng đổi thì bản cũ không cài đè được (chờ chủ dự án quyết). Không tự đổi phần ký.
 4. Kiểm sau dựng: chữ ký APK trùng SHA-256 trên; số tệp `assets/public` khớp `www/`; 0 keystore trong APK; chạy `www` qua http không lỗi JS.
 5. Bàn giao khi xuất bản: HTML offline + APK + ảnh chụp + báo cáo ngắn. Phiên Claude cũ **không sửa được** cờ pre-release / "Latest" và **không đẩy được tag** → chủ dự án tự làm trên GitHub.
-- **T49 xong + duyệt (05/12 18:19)** → APK thử **V3.0.0-rc2** (gồm Bộ #1, T46–T48, T49). Chi tiết T49 ở đầu mục Trạng thái trong CLAUDE.md.
+- **T49 xong + duyệt (05/12 18:19)** → APK thử **V3.0.0-rc2.50** (run 47514448300, 70.946.609 byte, sha256 `bfb96222…6919f8`, chữ ký `CN=Phi Doi Sao Bang, O=Lemon1609` SHA-256 `B1:34:…:DC:0E` trùng rc1 → cài đè giữ dữ liệu; nguồn d9c701b, `build-apk-v198` = dac9352, www 3.100 tệp, 0 thiếu, 0 keystore; chạy www qua http 0 lỗi JS). Gồm Bộ #1, T46–T48, T49. Chi tiết T49 ở đầu mục Trạng thái trong CLAUDE.md.
 - Bản APK gần nhất: **V3.0.0-rc1.49** (05/12 00:38, nguồn aa66267 = V3.0-A + Bộ #6 + Chặng 2). Từ đó tới nay CHƯA dựng APK (Bộ #1, T46–T48 chưa có trong APK).
 
 ---
