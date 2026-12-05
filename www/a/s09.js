@@ -228,7 +228,7 @@ const GEAR_FX=(()=>{'use strict';const DATA=[
     "kind": "armor",
     "tier": "base",
     "ring": 2,
-    "name": "Giáp Quỹ Đạo",
+    "name": "Giáp Tiên Phong",
     "color": "#929fff",
     "second": "#e0ddff",
     "trait": {

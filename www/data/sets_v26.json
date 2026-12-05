@@ -1,16 +1,18 @@
 {
- "phienBan": "V2.6-B",
- "moTa": "8 Bộ 4 món: 1 ô tàu (2 chiến cơ nền hoặc Chiến Thần) + giáp + tên lửa + tàu con. Món thường = món mẹ của 3 SSS cùng Bộ.",
+ "phienBan": "V3.0-13SET",
+ "moTa": "13 Set thường (Hạng B #1–2 · A #3–5 · S #6–13): 1 chiến cơ + giáp + tên lửa + tàu con. 7 Bộ Chiến Thần (#G0 · #G-A1 · #G-A2 · #G1–#G4): Chiến Thần + 3 Trang bị Hợp Thể. 4/4 → +6 % Công/Máu và +2 s Bạo Tẩu.",
  "moc": {
   "dongDieu": {
    "n": 2,
    "pct": 6
   },
   "boThuong": {
-   "n": 4
+   "n": 4,
+   "btGiay": 2
   },
   "boChienThan": {
-   "n": 4
+   "n": 4,
+   "btGiay": 2
   }
  },
  "vongLap": {
@@ -40,254 +42,73 @@
  "sets": [
   {
    "id": 1,
-   "ten": "Thiên Vũ Quang Dực",
-   "ct": 0,
+   "ten": "Đột Kích Tiên Phong",
+   "ngan": "Tiên Phong",
+   "hang": "B",
+   "bt": "canh",
+   "ct": null,
    "crafts": [
-    5,
-    8
+    5
    ],
-   "sss": {
-    "armor": "sss_orbital_phase",
-    "missiles": "sss_comet_nova",
-    "sidearm": "sss_halo_carrier"
-   },
+   "sss": {},
    "normal": {
     "armor": [
-     "orbital",
-     "phase"
+     "orbital"
     ],
     "missiles": [
-     "comet36",
-     "nova36"
+     "comet36"
     ],
     "sidearm": [
-     "halo36",
-     "carrier9"
+     "halo36"
     ]
    },
    "col": [
-    "#e879f9",
-    "#f5f3ff"
+    "#ff3b2f",
+    "#ffb020"
    ],
-   "mau": "Hồng–Tím Neon / Trắng Ngọc",
+   "stat": "atk",
    "noiTai": "Quang Ấn · Bóng ảnh khi bật Khiên / Bạo Tẩu",
-   "stat": "atk"
+   "mau": "Bạc Thép–Đỏ Thẫm / Cam–Vàng Plasma"
   },
   {
    "id": 2,
-   "ten": "Thời Không Phệ Tinh",
-   "ct": 1,
+   "ten": "Pháo Đài Thiết Giáp",
+   "ngan": "Pháo Đài",
+   "hang": "B",
+   "bt": "phao",
+   "ct": null,
    "crafts": [
-    10,
-    11
-   ],
-   "sss": {
-    "armor": "sss_devour_chrono_a",
-    "missiles": "sss_devour_chrono_m",
-    "sidearm": "sss_devour_chrono_s"
-   },
-   "normal": {
-    "armor": [
-     "devour10_a",
-     "chrono11_a"
-    ],
-    "missiles": [
-     "devour10_m",
-     "chrono11_m"
-    ],
-    "sidearm": [
-     "devour10_s",
-     "chrono11_s"
-    ]
-   },
-   "col": [
-    "#f5b942",
-    "#2dd4bf"
-   ],
-   "mau": "Vàng Đồng Hồ–Tím / Xanh Ngọc",
-   "noiTai": "Ngưng Đọng · Nổ trễ kép · Xóa đạn khi vỡ khiên",
-   "stat": "atk"
-  },
-  {
-   "id": 3,
-   "ten": "Thái Dương Viêm Hoàng",
-   "ct": 2,
-   "crafts": [
-    7,
     9
    ],
-   "sss": {
-    "armor": "sss_seraph_aegis9",
-    "missiles": "sss_judgement_swarm",
-    "sidearm": "sss_solar_gravity"
-   },
+   "sss": {},
    "normal": {
     "armor": [
-     "seraph36",
      "aegis9"
     ],
     "missiles": [
-     "judgement36",
      "swarm9"
     ],
     "sidearm": [
-     "solar",
      "gravity"
     ]
    },
    "col": [
-    "#ffb020",
-    "#ff4d2e"
+    "#7dd3fc",
+    "#cbd5e1"
    ],
-   "mau": "Vàng Hoàng Kim–Đỏ Lửa / Trắng Chói",
-   "noiTai": "5 tầng Cháy Nắng · Gom & Kích nổ lan",
-   "stat": "atk"
-  },
-  {
-   "id": 4,
-   "ten": "Hư Không Đế Vương",
-   "ct": 3,
-   "crafts": [
-    12
-   ],
-   "sss": {
-    "armor": "sss_aurora_void",
-    "missiles": "sss_thunder_singularity",
-    "sidearm": "sss_rail_disc"
-   },
-   "normal": {
-    "armor": [
-     "aurora36",
-     "void36"
-    ],
-    "missiles": [
-     "thunder",
-     "singularity"
-    ],
-    "sidearm": [
-     "rail",
-     "disc"
-    ]
-   },
-   "col": [
-    "#8b5cf6",
-    "#f472b6"
-   ],
-   "mau": "Tím Hắc Diện Thạch / Hồng–Vàng Lôi",
-   "noiTai": "Rạn Hư Không · Đĩa cắt & Lôi Kỳ Dị",
-   "stat": "atk"
-  },
-  {
-   "id": 5,
-   "ten": "Hàn Phong Kỵ Sĩ",
-   "ct": 4,
-   "crafts": [
-    2,
-    6
-   ],
-   "sss": {
-    "armor": "sss_aegis_mirror",
-    "missiles": "sss_inferno_cryo",
-    "sidearm": "sss_ricochet_prism"
-   },
-   "normal": {
-    "armor": [
-     "aegis",
-     "mirror"
-    ],
-    "missiles": [
-     "inferno",
-     "cryo"
-    ],
-    "sidearm": [
-     "ricochet",
-     "prism"
-    ]
-   },
-   "col": [
-    "#38bdf8",
-    "#fb923c"
-   ],
-   "mau": "Xanh Băng Điện / Bạch Kim–Cam Sốc Nhiệt",
-   "noiTai": "Hàn Sương · Quang pháo nảy tường · Sốc Nhiệt Băng–Hỏa",
    "stat": "hp"
   },
   {
-   "id": 6,
-   "ten": "Siêu Nghiệm U Linh",
-   "ct": 5,
-   "crafts": [
-    0
-   ],
-   "sss": {
-    "armor": "sss_reactive_nanite",
-    "missiles": "sss_monarch_inferno",
-    "sidearm": "sss_lance_orbit"
-   },
-   "normal": {
-    "armor": [
-     "reactive"
-    ],
-    "missiles": [
-     "monarch12_m"
-    ],
-    "sidearm": [
-     "lance36"
-    ]
-   },
-   "col": [
-    "#00f0ff",
-    "#ff2ae6"
-   ],
-   "mau": "Bạch Kim–Tím Than / Cyan–Hồng Hologram",
-   "noiTai": "Ấn U Linh xuyên sâu · Hồi nhẹ khi hạ mục tiêu",
-   "stat": "hp"
-  },
-  {
-   "id": 7,
-   "ten": "Tử Diệu Quang Hoàng",
-   "ct": 6,
-   "crafts": [
-    1,
-    4
-   ],
-   "sss": {
-    "armor": "sss_monarch_aegis",
-    "missiles": "sss_spiral_stellar",
-    "sidearm": "sss_monarch_rail"
-   },
-   "normal": {
-    "armor": [
-     "monarch12_a"
-    ],
-    "missiles": [
-     "spiral",
-     "stellar"
-    ],
-    "sidearm": [
-     "monarch12_s"
-    ]
-   },
-   "col": [
-    "#c4b5fd",
-    "#67e8f9"
-   ],
-   "mau": "Đa Sắc Lăng Kính / Vàng–Lam Tinh Hà",
-   "noiTai": "Tách tia cầu vồng · Tăng tốc theo combo",
-   "stat": "atk"
-  },
-  {
-   "id": 8,
-   "ten": "Lôi Thần Phong Bạo",
-   "ct": 7,
+   "id": 3,
+   "ten": "Lôi Đình Bão Sét",
+   "ngan": "Bão Sét",
+   "hang": "A",
+   "bt": "phanluc",
+   "ct": null,
    "crafts": [
     13
    ],
-   "sss": {
-    "armor": "sss_storm_aegis",
-    "missiles": "sss_storm_missile",
-    "sidearm": "sss_storm_pod"
-   },
+   "sss": {},
    "normal": {
     "armor": [
      "storm_a"
@@ -303,9 +124,507 @@
     "#18e0ff",
     "#ffc82e"
    ],
-   "mau": "Xanh Điện Cyan / Vàng Lôi Hoàng Kim – Bạch Kim",
-   "noiTai": "Ấn Tích Điện · Sét Chuỗi · Phản Xung Lôi",
+   "stat": "atk"
+  },
+  {
+   "id": 4,
+   "ten": "Hỏa Phượng Hoàng",
+   "ngan": "Phượng Hoàng",
+   "hang": "A",
+   "bt": "canh",
+   "ct": null,
+   "crafts": [
+    3
+   ],
+   "sss": {},
+   "normal": {
+    "armor": [
+     "phase"
+    ],
+    "missiles": [
+     "inferno"
+    ],
+    "sidearm": [
+     "orbit36"
+    ]
+   },
+   "col": [
+    "#ff6a1a",
+    "#ffd23f"
+   ],
+   "stat": "atk"
+  },
+  {
+   "id": 5,
+   "ten": "Ám Ảnh Lưỡi Liềm",
+   "ngan": "Lưỡi Liềm",
+   "hang": "A",
+   "bt": "phanluc",
+   "ct": null,
+   "crafts": [
+    11
+   ],
+   "sss": {},
+   "normal": {
+    "armor": [
+     "chrono11_a"
+    ],
+    "missiles": [
+     "chrono11_m"
+    ],
+    "sidearm": [
+     "chrono11_s"
+    ]
+   },
+   "col": [
+    "#a855f7",
+    "#e879f9"
+   ],
+   "stat": "atk"
+  },
+  {
+   "id": 6,
+   "ten": "Siêu Nghiệm U Linh",
+   "ngan": "U Linh",
+   "hang": "S",
+   "bt": "canh",
+   "ct": null,
+   "crafts": [
+    0
+   ],
+   "sss": {},
+   "normal": {
+    "armor": [
+     "reactive"
+    ],
+    "missiles": [
+     "monarch12_m"
+    ],
+    "sidearm": [
+     "lance36"
+    ]
+   },
+   "col": [
+    "#00f0ff",
+    "#ff2ae6"
+   ],
+   "stat": "hp",
+   "noiTai": "Ấn U Linh xuyên sâu · Hồi nhẹ khi hạ mục tiêu",
+   "mau": "Bạch Kim–Tím Than / Cyan–Hồng Hologram"
+  },
+  {
+   "id": 7,
+   "ten": "Thiên Khung Ảo Ảnh",
+   "ngan": "Ảo Ảnh",
+   "hang": "S",
+   "bt": "phao",
+   "ct": null,
+   "crafts": [
+    1
+   ],
+   "sss": {},
+   "normal": {
+    "armor": [
+     "monarch12_a"
+    ],
+    "missiles": [
+     "spiral"
+    ],
+    "sidearm": [
+     "monarch12_s"
+    ]
+   },
+   "col": [
+    "#c4b5fd",
+    "#67e8f9"
+   ],
+   "stat": "atk"
+  },
+  {
+   "id": 8,
+   "ten": "Phần Thiên Chiến Ưng",
+   "ngan": "Chiến Ưng",
+   "hang": "S",
+   "bt": "phanluc",
+   "ct": null,
+   "crafts": [
+    7
+   ],
+   "sss": {},
+   "normal": {
+    "armor": [
+     "seraph36"
+    ],
+    "missiles": [
+     "judgement36"
+    ],
+    "sidearm": [
+     "solar"
+    ]
+   },
+   "col": [
+    "#ff4d2e",
+    "#ffb020"
+   ],
+   "stat": "atk"
+  },
+  {
+   "id": 9,
+   "ten": "Ma Vương Đao Phong",
+   "ngan": "Đao Phong",
+   "hang": "S",
+   "bt": "phanluc",
+   "ct": null,
+   "crafts": [
+    6
+   ],
+   "sss": {},
+   "normal": {
+    "armor": [
+     "aegis"
+    ],
+    "missiles": [
+     "singularity"
+    ],
+    "sidearm": [
+     "ricochet"
+    ]
+   },
+   "col": [
+    "#ef4444",
+    "#fca5a5"
+   ],
+   "stat": "atk"
+  },
+  {
+   "id": 10,
+   "ten": "X-Dực Băng Hà",
+   "ngan": "Băng Hà",
+   "hang": "S",
+   "bt": "halo",
+   "ct": null,
+   "crafts": [
+    2
+   ],
+   "sss": {},
+   "normal": {
+    "armor": [
+     "mirror"
+    ],
+    "missiles": [
+     "cryo"
+    ],
+    "sidearm": [
+     "prism"
+    ]
+   },
+   "col": [
+    "#38bdf8",
+    "#e0f2fe"
+   ],
+   "stat": "hp"
+  },
+  {
+   "id": 11,
+   "ten": "Thần Ma Dị Hình",
+   "ngan": "Dị Hình",
+   "hang": "S",
+   "bt": "phanluc",
+   "ct": null,
+   "crafts": [
+    4
+   ],
+   "sss": {},
+   "normal": {
+    "armor": [
+     "aurora36"
+    ],
+    "missiles": [
+     "stellar"
+    ],
+    "sidearm": [
+     "rail"
+    ]
+   },
+   "col": [
+    "#22c55e",
+    "#bef264"
+   ],
+   "stat": "atk"
+  },
+  {
+   "id": 12,
+   "ten": "Hố Đen Chân Không",
+   "ngan": "Hố Đen",
+   "hang": "S",
+   "bt": "halo",
+   "ct": null,
+   "crafts": [
+    10
+   ],
+   "sss": {},
+   "normal": {
+    "armor": [
+     "devour10_a"
+    ],
+    "missiles": [
+     "devour10_m"
+    ],
+    "sidearm": [
+     "devour10_s"
+    ]
+   },
+   "col": [
+    "#8b5cf6",
+    "#f0abfc"
+   ],
+   "stat": "atk"
+  },
+  {
+   "id": 13,
+   "ten": "Thiên Đế Ngân Hà",
+   "ngan": "Ngân Hà",
+   "hang": "S",
+   "bt": "canh",
+   "ct": null,
+   "crafts": [
+    12
+   ],
+   "sss": {},
+   "normal": {
+    "armor": [
+     "void36"
+    ],
+    "missiles": [
+     "thunder"
+    ],
+    "sidearm": [
+     "disc"
+    ]
+   },
+   "col": [
+    "#ffd36a",
+    "#60a5fa"
+   ],
+   "stat": "atk"
+  },
+  {
+   "id": "G0",
+   "kind": "ct",
+   "ten": "#G0 · Thiên Vũ Cơ Hoàng",
+   "ngan": "#G0",
+   "hang": "B",
+   "bt": null,
+   "ct": 0,
+   "thanhPhan": [
+    1,
+    2
+   ],
+   "crafts": [],
+   "sss": {
+    "armor": "sss_orbital_phase",
+    "missiles": "sss_comet_nova",
+    "sidearm": "sss_halo_carrier"
+   },
+   "normal": {
+    "armor": [],
+    "missiles": [],
+    "sidearm": []
+   },
+   "col": [
+    "#ff3b2f",
+    "#ffb020"
+   ],
+   "stat": "atk"
+  },
+  {
+   "id": "G-A1",
+   "kind": "ct",
+   "ten": "#G-A1 · Lôi Thần Phong Bạo",
+   "ngan": "#G-A1",
+   "hang": "A",
+   "bt": null,
+   "ct": 7,
+   "thanhPhan": [
+    3,
+    4
+   ],
+   "crafts": [],
+   "sss": {
+    "armor": "sss_storm_aegis",
+    "missiles": "sss_storm_missile",
+    "sidearm": "sss_storm_pod"
+   },
+   "normal": {
+    "armor": [],
+    "missiles": [],
+    "sidearm": []
+   },
+   "col": [
+    "#18e0ff",
+    "#ffc82e"
+   ],
+   "stat": "atk"
+  },
+  {
+   "id": "G-A2",
+   "kind": "ct",
+   "ten": "#G-A2 · Thời Không Thôn Tinh",
+   "ngan": "#G-A2",
+   "hang": "A",
+   "bt": null,
+   "ct": 1,
+   "thanhPhan": [
+    5,
+    3
+   ],
+   "crafts": [],
+   "sss": {
+    "armor": "sss_devour_chrono_a",
+    "missiles": "sss_devour_chrono_m",
+    "sidearm": "sss_devour_chrono_s"
+   },
+   "normal": {
+    "armor": [],
+    "missiles": [],
+    "sidearm": []
+   },
+   "col": [
+    "#f5b942",
+    "#2dd4bf"
+   ],
+   "stat": "atk"
+  },
+  {
+   "id": "G1",
+   "kind": "ct",
+   "ten": "#G1 · Xích Diễm Long Thương",
+   "ngan": "#G1",
+   "hang": "S",
+   "bt": null,
+   "ct": 5,
+   "thanhPhan": [
+    6,
+    7
+   ],
+   "crafts": [],
+   "sss": {
+    "armor": "sss_reactive_nanite",
+    "missiles": "sss_monarch_inferno",
+    "sidearm": "sss_lance_orbit"
+   },
+   "normal": {
+    "armor": [],
+    "missiles": [],
+    "sidearm": []
+   },
+   "col": [
+    "#00f0ff",
+    "#ff2ae6"
+   ],
+   "stat": "hp"
+  },
+  {
+   "id": "G2",
+   "kind": "ct",
+   "ten": "#G2 · Thái Dương Chiến Thần",
+   "ngan": "#G2",
+   "hang": "S",
+   "bt": null,
+   "ct": 2,
+   "thanhPhan": [
+    8,
+    9
+   ],
+   "crafts": [],
+   "sss": {
+    "armor": "sss_seraph_aegis9",
+    "missiles": "sss_judgement_swarm",
+    "sidearm": "sss_solar_gravity"
+   },
+   "normal": {
+    "armor": [],
+    "missiles": [],
+    "sidearm": []
+   },
+   "col": [
+    "#ffb020",
+    "#ff4d2e"
+   ],
+   "stat": "atk"
+  },
+  {
+   "id": "G3",
+   "kind": "ct",
+   "ten": "#G3 · Hàn Phong Kỵ Sĩ",
+   "ngan": "#G3",
+   "hang": "S",
+   "bt": null,
+   "ct": 4,
+   "thanhPhan": [
+    10,
+    12
+   ],
+   "crafts": [],
+   "sss": {
+    "armor": "sss_aegis_mirror",
+    "missiles": "sss_inferno_cryo",
+    "sidearm": "sss_ricochet_prism"
+   },
+   "normal": {
+    "armor": [],
+    "missiles": [],
+    "sidearm": []
+   },
+   "col": [
+    "#38bdf8",
+    "#fb923c"
+   ],
+   "stat": "hp"
+  },
+  {
+   "id": "G4",
+   "kind": "ct",
+   "ten": "#G4 · Tử Diệu Quang Hoàng",
+   "ngan": "#G4",
+   "hang": "S",
+   "bt": null,
+   "ct": 6,
+   "thanhPhan": [
+    11,
+    13
+   ],
+   "crafts": [],
+   "sss": {
+    "armor": "sss_monarch_aegis",
+    "missiles": "sss_spiral_stellar",
+    "sidearm": "sss_monarch_rail"
+   },
+   "normal": {
+    "armor": [],
+    "missiles": [],
+    "sidearm": []
+   },
+   "col": [
+    "#c4b5fd",
+    "#67e8f9"
+   ],
    "stat": "atk"
   }
- ]
+ ],
+ "nhomBaoTau": {
+  "canh": "Cánh xòe",
+  "phao": "Pháo đài · Vệ tinh",
+  "halo": "Vòng Halo · Trường lực",
+  "phanluc": "Phản lực vuốt dọc · Lưỡi đao"
+ },
+ "ct4": {
+  "model": 3,
+  "trangThai": "nghỉ hưu — hoàn nguyên liệu tiến bậc",
+  "sssMoCoi": {
+   "armor": "sss_aurora_void",
+   "missiles": "sss_thunder_singularity",
+   "sidearm": "sss_rail_disc"
+  }
+ }
 }

@@ -3,7 +3,7 @@ const SSS_ATLAS="assets/2ac7753b6884.webp";const SSS_ATLAS_BAY="assets/d810ff693
 // Siêu Chiến Cơ V2 — 5 mẫu SSS hợp thể. Dùng chung bộ máy SuperForms V2 (kính trong suốt, glow, dư ảnh, lấp lánh),
 // thêm: hình thái MAX robot, tia sét, nhật miện, vũ khí Thường/MAX và tuyệt kỹ. Chỉ là hình ảnh, không đổi luật game.
 const SSS_MODELS=[
- {name:'Thiên Vũ Cơ Hoàng',skills:'Phân Giải + Xung Kích',color:'#ff79e7',second:'#64eaff',pair:[5,8],ult:'VŨ ĐIỆU THIÊN VŨ',
+ {name:'Thiên Vũ Cơ Hoàng',skills:'Phân Giải + Xung Kích',color:'#ff79e7',second:'#64eaff',pair:[5,5],ult:'VŨ ĐIỆU THIÊN VŨ',
   normal:'Dạng chiến cơ lông vũ quang tử tím–cyan; đạn phân tách thành lông vũ tự tìm mục tiêu.',
   max:'Nữ cơ khí giáp bạc–titan, sáu cánh lông vũ quang tử xòe rộng; mưa mũi tên phân thân + sóng xung kích đẩy đạn địch.'},
  {name:'Thời Không Thôn Tinh',skills:'Hố Đen + Nghịch Thời',color:'#a78bfa',second:'#2dd4bf',pair:[10,11],ult:'THÔN TINH NGHỊCH THỜI',
@@ -12,8 +12,8 @@ const SSS_MODELS=[
  {name:'Thái Dương Chiến Thần',skills:'Quân Đoàn + Thiêu Đốt',color:'#ffb34c',second:'#ff79da',pair:[9,7],ult:'NHẬT MIỆN THIÊU THIÊN',
   normal:'Pháo hạm đỏ thẫm–vàng kim với lõi mặt trời và ụ pháo vệ tinh; cột lửa chính.',
   max:'Nam cơ khí giáp đỏ–vàng hoàng gia, ụ pháo vệ tinh quanh vai, hào quang mặt trời bùng nổ chữ X lửa.'},
- {name:'Hư Không Đế Vương',skills:'Đế Vương Độc Tôn',color:'#c084fc',second:'#fde047',pair:[12,12],ult:'ĐẾ VƯƠNG HƯ KHÔNG',
-  normal:'Hư Không Đế Vương tự thức tỉnh: chiến cơ tím–vàng hoàng gia.',
+ {name:'Thiên Đế Ngân Hà',skills:'Đế Vương Độc Tôn',color:'#c084fc',second:'#fde047',pair:[12,12],ult:'ĐẾ VƯƠNG HƯ KHÔNG',
+  normal:'Thiên Đế Ngân Hà tự thức tỉnh: chiến cơ tím–vàng hoàng gia.',
   max:'Nam cơ khí giáp đen–vàng, vương miện, áo choàng hoàng kỳ và cánh pha lê tím.'},
  {name:'Hàn Phong Kỵ Sĩ',skills:'Trảm Kích + Hàn Băng',color:'#83eaff',second:'#bd9bff',pair:[6,2],ult:'BĂNG HÀ VẠN KIẾM',
   normal:'Tiêm kích băng xanh–thép trắng sắc nhọn; tia không độ và nhát chém băng.',
