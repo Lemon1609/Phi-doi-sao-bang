@@ -226,7 +226,7 @@
    "kind": "armor",
    "parents": [
     "orbital",
-    "phase"
+    "orbital"
    ],
    "name": "Hư Không Tinh Vệ",
    "cost": {
@@ -1566,7 +1566,7 @@
    "kind": "missiles",
    "parents": [
     "comet36",
-    "nova36"
+    "comet36"
    ],
    "name": "Thiên Kiếm Diệt Tinh",
    "cost": {
@@ -2772,7 +2772,7 @@
    "kind": "sidearm",
    "parents": [
     "halo36",
-    "carrier9"
+    "halo36"
    ],
    "name": "Thiên Hoàn Mẫu Hạm",
    "cost": {

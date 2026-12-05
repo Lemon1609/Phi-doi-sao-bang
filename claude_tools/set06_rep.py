@@ -15,23 +15,31 @@ PAIRS = [
  ("['lance36','rail','Pháo Quang Thương']", "['lance36','rail','Tàu Con U Linh']", 1),
  ('[2,6],[0,3],[1,4]', '[2,6],[0,0],[1,4]', 1),   # CT6 = hợp thể đơn chiến cơ ô 0 (tàu 4 nghỉ hưu) — như CT4 [12,12]
 ]
+def img_mod():
+    # ảnh cánh Bạo Tẩu theo Bộ (giữ nền đen, WebP q88) → window.ODW30_IMG
+    import base64, glob
+    d = {}
+    for f in sorted(glob.glob(ROOT + '/src/odw30img/*.webp')):
+        d[os.path.basename(f)[:-5]] = 'data:image/webp;base64,' + base64.b64encode(open(f, 'rb').read()).decode()
+    import json
+    return '<script id="odw30-img-js">window.ODW30_IMG=%s;</script>' % json.dumps(d)
 def mod(n):
     return '<script id="%s-js">%s</script>' % (n, open(ROOT + '/src/%s.js' % n, encoding='utf-8').read())
 def apply_html(h):
     for a, b, n in PAIRS:
         c = h.count(a); assert c == n, ('set06_rep', a[:70], c); h = h.replace(a, b)
     rest = h.count('Nộ Hỏa Phượng Hoàng'); h = h.replace('Nộ Hỏa Phượng Hoàng', NEW)   # nút / nhãn HTML cũ, chú thích, cốt truyện
-    assert 'id="mig30-js"' not in h
+    assert 'id="mig30-js"' not in h and 'id="odw30-img-js"' not in h
     i = h.find('<script'); h = h[:i] + mod('mig30') + h[i:]
-    j = h.rfind('</body>'); h = h[:j] + mod('set06') + mod('odw30') + h[j:]
+    j = h.rfind('</body>'); h = h[:j] + mod('set06') + img_mod() + mod('odw30') + h[j:]
     print('set06_rep:', len(PAIRS), 'cặp · tên cũ còn', rest, '→ đổi · mig30 đầu trang · set06 + odw30 cuối'); return h
 if __name__ == '__main__':
     h = open(sys.argv[1], encoding='utf-8').read()
-    for sid in ('mig30-js', 'set06-js', 'odw30-js'):
+    for sid in ('mig30-js', 'set06-js', 'odw30-img-js', 'odw30-js'):
         if 'id="%s"' % sid in h:
             i = h.index('<script id="%s">' % sid); j = h.index('</script>', i) + 9; h = h[:i] + h[j:]
     for a, b, n in PAIRS: h = h.replace(a, b)
     h = h.replace('Nộ Hỏa Phượng Hoàng', NEW)
     i = h.find('<script'); h = h[:i] + mod('mig30') + h[i:]
-    j = h.rfind('</body>'); h = h[:j] + mod('set06') + mod('odw30') + h[j:]
+    j = h.rfind('</body>'); h = h[:j] + mod('set06') + img_mod() + mod('odw30') + h[j:]
     open(sys.argv[2], 'w', encoding='utf-8').write(h); print(round(len(h) / 1e6, 2), 'MB')

@@ -91,7 +91,7 @@
   if(on('SHIELD24D')){let sh=false;try{sh=bulletShieldTime>0||Equipment25.blocksBullet()||(typeof Shield78!=='undefined'&&Shield78.state&&Shield78.state().bub);}catch{}
    const bb=im('fx_shield_bubble');if(sh&&ok(bb)){const R=50*(1+.03*Math.sin(t*4.2));g.globalAlpha=.55+.12*Math.sin(t*3.1);g.drawImage(bb,px-R,py-R,R*2,R*2);}}
   // --- tàu con: Bạo Tẩu → cánh mini + dây năng lượng ---
-  if(sup&&on('POD24D')){let P=null;try{P=Battle28.support();}catch{}const wi=im('fx_wingman_wing_r');if(P&&P.length){const bm=beam();
+  if(sup&&on('POD24D')&&!(()=>{try{return window.ODW30API&&ODW30API.custom&&ODW30API.custom();}catch{return false;}})()){/* V3.0: Bộ có cánh Bạo Tẩu riêng → tàu con do ODW30API.podUnder vẽ */let P=null;try{P=Battle28.support();}catch{}const wi=im('fx_wingman_wing_r');if(P&&P.length){const bm=beam();
     for(const p of P){if(!p)continue;const dx=p.x-px,dy=p.y-py,Ls=Math.hypot(dx,dy);if(Ls>8){g.save();g.translate(px,py);g.rotate(Math.atan2(dy,dx)-Math.PI/2);g.globalAlpha=.45+.25*Math.sin(t*14+p.x);g.drawImage(bm,-4,0,8,Ls);g.restore();}
      if(ok(wi)){const s=p.x<px?-1:1,w=34,h=w*wi.naturalHeight/wi.naturalWidth,fl=.06*Math.sin(t*9);g.save();g.translate(p.x+s*4,p.y);g.scale(s,1);g.rotate(-(.30+fl));g.globalAlpha=.85;g.drawImage(wi,-w*.06,-h*.48,w,h);g.restore();}}}}
   // --- tên lửa: ngoặc khóa [ ] trên mục tiêu ---

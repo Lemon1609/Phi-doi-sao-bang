@@ -9,6 +9,7 @@
  const VER='saobang-mig-ver';
  const STEPS=[
   {v:1,id:'set06_sieu_nghiem_u_linh',ten:'Bộ #6 Xích Diễm Long Thương → Siêu Nghiệm U Linh',ships:{3:0},gear:{nanite:'reactive',orbit36:'lance36'}},
+  {v:2,id:'set01_dot_kich_tien_phong',ten:'Bộ #1 Thiên Vũ Quang Dực → Đột Kích Tiên Phong',ships:{8:5},gear:{phase:'orbital',nova36:'comet36',carrier9:'halo36'}},
  ];
  const RANK=['','D','C','B','A','S','SS','SSS'];const rk=v=>Math.max(0,RANK.indexOf(String(v||'')));
  const LS=window.localStorage;const rep={ran:[],keys:{},err:[]};
@@ -20,7 +21,7 @@
  function shipStep(S,store,touch){const M=S.ships||{};for(const fs in M){const f=+fs,t=+M[fs];
    const w=store['saobang-workshop-v1'];if(w&&typeof w==='object'){for(const k of Object.keys(w)){const a=w[k];if(!Array.isArray(a)||a.length<=f)continue;if(!/^craft/.test(k))continue;
      a[t]=best(a[t],a[f]);a[f]=typeof a[f]==='number'?(k==='craftLevels'?1:0):'';}touch('saobang-workshop-v1');}
-   const c=store['saobang-campaign-v36'];if(c&&Array.isArray(c.crafts)){c.crafts=[...new Set(c.crafts.filter(x=>x!==f).concat([t]))].sort((a,b)=>a-b);touch('saobang-campaign-v36');}
+   const c=store['saobang-campaign-v36'];if(c&&Array.isArray(c.crafts)&&c.crafts.includes(f)){/* chỉ cấp chiến cơ mới khi CÓ chiến cơ nghỉ hưu (v2: tàu 6 không phải tàu khởi đầu) */c.crafts=[...new Set(c.crafts.filter(x=>x!==f).concat([t]))].sort((a,b)=>a-b);touch('saobang-campaign-v36');}
    const tr=store['saobang-tier70-v1'];if(tr&&tr.c&&tr.c[f]!=null){tr.c[t]=best(tr.c[t],tr.c[f]);delete tr.c[f];touch('saobang-tier70-v1');}
    if(store['saobang-craft']===f){store['saobang-craft']=t;touch('saobang-craft');}
    const lo=store['saobang-loadout-v26c'];if(lo&&lo.ship&&lo.ship.type==='craft'&&lo.ship.i===f){lo.ship.i=t;touch('saobang-loadout-v26c');}

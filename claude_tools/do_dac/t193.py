@@ -23,7 +23,7 @@ ci=b['ship']-1
 SEED="if(!sessionStorage.getItem('b89')){sessionStorage.setItem('b89','1');const h=JSON.parse(localStorage.getItem('saobang-hangar-v1')||'{}');h.cleared=Array.from({length:%d},(_,i)=>i+1);localStorage.setItem('saobang-hangar-v1',JSON.stringify(h));}"%(S-1 if S<=180 else 199)
 BUILD="""(a)=>{const [b,ci,FR,PCAP]=a;const o={};Progress.setLocked(false);Progress.grantCredits(5e8);try{Workshop.exp70(1e8)}catch{};
  for(let i=0;i<13;i++)try{Campaign36.acquire('craft',i,'','story')}catch{};V70.setTier('craft',ci,FR[b.sf]);
- const ids=[];for(const m of Campaign36.sets[b.set]){Campaign36.acquire('gear',m,'','story');const it=Progress.getState().items.filter(x=>x.variant===m).slice(-1)[0];V70.setTier('gear',it.id,FR[b.gf]);Progress.equip(it.id);ids.push(it.id);
+ const ids=[];for(const m of Campaign36.sets[b.set]){Campaign36.acquire('gear',m,'','story');const mv=window.MIG30?MIG30.gearTo(m):m;/* V3.0: món nghỉ hưu nhận về món mới */const it=Progress.getState().items.filter(x=>x.variant===mv).slice(-1)[0];if(!it)continue;V70.setTier('gear',it.id,FR[b.gf]);Progress.equip(it.id);ids.push(it.id);
   for(let k=0;k<200;k++){const g=Progress.v70.get(it.id);if(!g||g.level>=b.gl)break;if(Progress.upgrade(it.id)===false)break;}}
  if(window.__SSG){for(const m of ['aegis','inferno','rail']){Campaign36.acquire('gear',m,'SS','endless');}const ss=Progress.getState().items.filter(x=>x.grade==='SS');const byK={};for(const it of ss)if(!byK[it.kind])byK[it.kind]=it;ids.length=0;for(const k in byK){const it=byK[k];V70.setTier('gear',it.id,FR[b.gf]);Progress.equip(it.id);ids.push(it.id);for(let q=0;q<200;q++){const g=Progress.v70.get(it.id);if(!g||g.level>=b.gl)break;if(Progress.upgrade(it.id)===false)break;}}}
  o.gearLv=ids.map(id=>Progress.v70.get(id).level);

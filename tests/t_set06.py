@@ -30,7 +30,7 @@ with sync_playwright() as p:
       nanite:h.items.filter(x=>x.variant==='nanite'||x.variant==='orbit36').length,models:c.models.filter(x=>x==='nanite'||x==='orbit36').length,
       bk:Object.keys(localStorage).filter(k=>k.startsWith('_bk_mig1_')).length,sel:(()=>{try{return selected}catch{return null}})(),
       name0:crafts[0].name,set6:(V26A.SETS||[]).find(s=>s.id===6),hull:!!(SHIP118&&SHIP118['0']),ui:(document.querySelector('#active-craft')||{}).textContent}}""")
-    ok('mig30 chạy đúng 1 phiên bản', r['ver'] == 1 and r['rep']['ran'] and r['rep']['ran'][0]['v'] == 1, str(r['rep']['ran'][0]['keys'] if r['rep']['ran'] else r['rep']))
+    ok('mig30 chạy bước v1 (rồi v2 Bộ 1)', r['ver'] == 2 and r['rep']['ran'] and r['rep']['ran'][0]['v'] == 1, str(r['rep']['ran'][0]['keys'] if r['rep']['ran'] else r['rep']))
     ok('chiến cơ mới giữ bậc / cấp / nấc cao nhất (tàu 4 cũ)', r['rank0'] == 'SS' and r['lv0'] == 100 and r['en0'] == 5 and r['tier0'] == {'n': 11}, '%s lv%s +%s %s' % (r['rank0'], r['lv0'], r['en0'], r['tier0']))
     ok('tàu 4 cũ hết sở hữu, ô đang chọn trỏ về chiến cơ mới', 3 not in r['crafts'] and r['craft'] == 0 and r['lo'] == {'type': 'craft', 'i': 0} and (r['tier3'] is None or (r['tier3'] or {}).get('n',0) == 0) and r['sel'] == 0, str((r['crafts'], r['craft'], r['lo'], r['sel'])))
     ok('trang bị nghỉ hưu đổi sang khe mới, ô đang mặc hợp lệ', r['eqA'] == 'reactive' and r['eqS'] == 'lance36' and r['nanite'] == 0 and r['models'] == 0, '%s / %s' % (r['eqA'], r['eqS']))
@@ -38,7 +38,7 @@ with sync_playwright() as p:
     ok('tên + Bộ 6 mới', r['name0'] == 'Siêu Nghiệm U Linh' and r['set6'] and r['set6']['ten'] == 'Siêu Nghiệm U Linh' and r['set6']['crafts'] == [0], r['set6'] and r['set6']['ten'])
     # nạp lại: không chạy lần 2
     pg.reload(timeout=180000); pg.wait_for_timeout(8000)
-    ok('nạp lại không quy đổi lần 2', pg.evaluate("()=>MIG30.report().ran.length===0&&MIG30.ver()===1"))
+    ok('nạp lại không quy đổi lần 2', pg.evaluate("()=>MIG30.report().ran.length===0&&MIG30.ver()===2"))
     # vào trận với chiến cơ ô 0, mặc giáp U Linh
     def start(st):
         pg.evaluate("st=>{try{Progress.canStart=()=>true}catch{};mode='menu';Lobby.show();try{V75.addEn(99)}catch{};document.getElementById('gamemode').value='campaign';document.getElementById('mission-select').value=String(st);Lobby.hide();reset();if(mode==='pause')mode='play';invuln=999;}", st)
@@ -68,8 +68,9 @@ with sync_playwright() as p:
     ok('V3.0 vá · tàu con / tên lửa / giáp Bộ 6 tông cyan – hồng (hệ ulinh)', isinstance(V['pal'], list) and V['pal'][1] == '#00f0ff' and V['pal'][2] == '#ff2ae6', str(V['pal']))
     ok('V3.0 vá · hạt cánh dùng Object Pool cố định 64 (0 cấp phát trong trận)', V['pool'] == 64 and 0 < V['parts'] <= 64, 'pool %d · đang sống %d' % (V['pool'], V['parts']))
     js = open(H, encoding='utf-8').read()
-    ok('V3.0 vá · tia chạm Bạo Tẩu Bộ 6 lõi trắng + viền cyan / hồng (không còn vàng – cam)', "col=o6?'#ff2ae6':curCfg().podColor" in js and "o6?beamSpr('#00f0ff'):bs" in js)
-    ok('V3.0 vá · cánh mềm: không shadowBlur, quầng rìa dựng sẵn, vỗ sin(t·8)', '.shadowBlur' not in js[js.find('BẠO TẨU BUNG CÁNH THEO TỪNG SET'):js.find('BẠO TẨU BUNG CÁNH THEO TỪNG SET') + 15500] and 'Math.sin(t*8)*3.2' in js)
+    ok('V3.0 vá · tia chạm Bạo Tẩu theo Bộ (Bộ 6 hồng ngoài · cyan lõi)', "col=o6?bm6.outer:curCfg().podColor" in js and "o6?beamSpr(bm6.inner):bs" in js and "beam:{outer:'#ff2ae6',inner:'#00f0ff'" in js)
+    i0 = js.find('BẠO TẨU BUNG CÁNH THEO TỪNG SET'); seg = js[i0:js.find('</script>', i0)]
+    ok('05/12 · cánh ảnh Bộ 6 (nền đen, lighter, không shadowBlur), vỗ ±0,05 sin(t·7), 2 lớp lệch pha 0,15 s', '.shadowBlur' not in seg and "key:'set06_wing'" in seg and '.05*Math.sin(t*7)' in seg and '(t-.15)*7' in seg and 'window.ODW30_IMG=' in js)
     K = pg.evaluate("""async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const out={};invuln=999;let it=null;try{if(!Progress.getState().items.some(x=>x.variant==='monarch12_m'))Progress.grantChestGear('monarch12_m','','story');it=Progress.getState().items.find(x=>x.variant==='monarch12_m');}catch(e){}
       if(!it)return {e:'no item'};const tf=Gear81.tierOf;for(let t=0;t<4;t++){Gear81.tierOf=()=>t;window.__set06skN=0;
         enemies.length=0;for(let k=0;k<5;k++)enemies.push({x:120+k*60,y:200,hp:1e9,maxHp:1e9,v:0,type:0,age:0,phase:0,fire:999,dead:false,bia304:true});let ok=false;try{ok=Skill81.fire(Object.assign({},it,{spec:Object.assign({},it.spec||{})}))}catch(e){out.err=String(e)}await sl(80);out['B'+(t+1)]=window.__set06skN|0;out['ok'+t]=ok;out.en=enemies.length;out.st=Skill81.state();}

@@ -40,11 +40,10 @@
  "sets": [
   {
    "id": 1,
-   "ten": "Thiên Vũ Quang Dực",
+   "ten": "Đột Kích Tiên Phong",
    "ct": 0,
    "crafts": [
-    5,
-    8
+    5
    ],
    "sss": {
     "armor": "sss_orbital_phase",
@@ -53,23 +52,20 @@
    },
    "normal": {
     "armor": [
-     "orbital",
-     "phase"
+     "orbital"
     ],
     "missiles": [
-     "comet36",
-     "nova36"
+     "comet36"
     ],
     "sidearm": [
-     "halo36",
-     "carrier9"
+     "halo36"
     ]
    },
    "col": [
-    "#e879f9",
-    "#f5f3ff"
+    "#ff3b2f",
+    "#ffb020"
    ],
-   "mau": "Hồng–Tím Neon / Trắng Ngọc",
+   "mau": "Bạc Thép–Đỏ Thẫm / Cam–Vàng Plasma",
    "noiTai": "Quang Ấn · Bóng ảnh khi bật Khiên / Bạo Tẩu",
    "stat": "atk"
   },
