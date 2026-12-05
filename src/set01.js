@@ -12,7 +12,7 @@
 (()=>{
  const ON=()=>window.SET01!==false&&window.V30B_OFF!==true;
  const SHIP=5,MIS='comet36',POD='halo36';
- const SZ={ship:[76,82,88,94],shipW:[58.5,71.5,87.9,94.0],pod:[36,38,41,44],podW:[32.1,33.2,41,44],main:[12,15,19,22],mainH:64,wing:[10,12,14,16],wingH:48,mis:[14,16,18,20]};
+ const SZ={ship:[86,92,99,106],shipW:[66.4,80.3,99.1,105.9],pod:[36,38,41,44],podW:[32.1,33.2,41,44],main:[12,15,19,22],mainH:64,wing:[10,12,14,16],wingH:48,mis:[14,16,18,20]};
  const TI={thuong:0,luc:1,lam:2,tim:3,tim5:3,ss:3};
  const CNT={main:0,gear:0,pod:0,sp:0,last:{}};
  const shipT=()=>{let t='tim';try{t=(window.Dan299&&Dan299.tierOf(SHIP))||'tim';}catch{}const v=TI[t];return v==null?3:v;};

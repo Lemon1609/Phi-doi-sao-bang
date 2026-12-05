@@ -17,7 +17,7 @@
  //  31 vòng xung kích rỗng · 32 lưỡi cánh · 33 vệt dọc · 34 tia sét · 41 vệt gió (ngang; xoay 90° làm luồng dọc) · 42 hạt · 43 tinh thể · 44 lục giác rỗng
  const CNT={tf0:0,tf1:0,tf2:0,rob0:0,rob1:0,rob2:0,muz:0,hit:0,sh:0,cau:0};
  const CELL=256;let AT=null,ATok=false;
- function atlas(){if(ATok)return AT;if(!AT&&I.atlas){AT=new Image();AT.onload=()=>{ATok=true;warm(BASE);};AT.src=I.atlas;}return null;}
+ function atlas(){if(ATok)return AT;if(!AT&&I.atlas){AT=new Image();AT.onload=()=>{ATok=true;warm(BASE);setTimeout(()=>{if(!inB()){bakeT(31,'#5ee7ff',256);bakeT(44,'#5ee7ff',256);}},60);};AT.src=I.atlas;}return null;}
  const BK=new Map();let NCV=0;const Q=new Set();
  const rgb=c=>{const m=/^#?([0-9a-f]{6})/i.exec(String(c||''));return m?[parseInt(m[1].slice(0,2),16),parseInt(m[1].slice(2,4),16),parseInt(m[1].slice(4,6),16)]:[90,220,255];};
  function bake(cell,col,sz){const k=cell+'|'+col+'|'+sz;let c=BK.get(k);if(c)return c;const A=atlas();if(!A)return null;if(inB()){Q.add(k);return null;}
@@ -29,7 +29,7 @@
  const CELLS=[11,12,13,14,21,22,23,24,31,32,34,41,44];/* 33 vệt dọc · 42 hạt · 43 tinh thể: chưa dùng ở Chặng 1 → không dựng sẵn */
  const BASE=['#ffffff','#5ee7ff','#7fe9ff','#ffd34d','#fff3b0'];
  function warm(cols){if(!ATok)return;let i=0;const L=[];for(const c of cols)for(const e of CELLS)L.push([e,c]);(function step(){if(inB()){setTimeout(step,1500);return;}const n=Math.min(L.length,i+24);for(;i<n;i++)bake(L[i][0],L[i][1],SZ(L[i][0]));if(i<L.length)setTimeout(step,30);})();}
- function flushQ(){if(inB()||!Q.size)return;for(const k of [...Q]){const [c,col,sz]=k.split('|');bake(+c,col,+sz);Q.delete(k);}}
+ function flushQ(){if(inB()||!Q.size)return;for(const k of [...Q]){if(k[0]==='T'){const [c,col,sz]=k.slice(1).split('|');bakeT(+c,col,+sz);}else{const [c,col,sz]=k.split('|');bake(+c,col,+sz);}Q.delete(k);}}
  setInterval(flushQ,2000);
  // màu theo bối cảnh: Bộ (sets_v26) · Chiến Thần (V24EAPI.CTC) · chiến cơ (SHIP309COL)
  function setCol(){try{const st=window.V26A&&V26A.state?V26A.state():null;const s=st&&V26A.SETS[st.set];if(s&&s.col)return s.col[0];}catch{}return null;}
@@ -37,7 +37,7 @@
  function shipCol(){try{const c=window.SHIP309COL&&SHIP309COL[selected];if(c)return c;}catch{}return '#5ee7ff';}
  function ctxCols(){const L=new Set(BASE);try{const s=setCol();if(s)L.add(s);L.add(shipCol());const sel=window.Loadout&&Loadout.ship&&Loadout.ship();if(sel&&sel.type==='ct')L.add(ctCol(sel.i|0));}catch{}return [...L];}
  // dựng trước khi vào trận (bọc reset: gọi trước bản gốc, lúc mode còn là menu)
- function hookReset(){try{if(typeof reset!=='function'||reset.__v30)return false;const o=reset;window.reset=reset=function(){try{if(ATok){for(const c of ctxCols())for(const e of CELLS)bake(e,c,SZ(e));}}catch{}return o.apply(this,arguments);};reset.__v30=1;return true;}catch{return false;}}
+ function hookReset(){try{if(typeof reset!=='function'||reset.__v30)return false;const o=reset;window.reset=reset=function(){try{if(ATok){for(const c of ctxCols())for(const e of CELLS)bake(e,c,SZ(e));const ac=armCol()||'#5ee7ff';bakeT(31,ac,256);bakeT(44,ac,256);}}catch{}return o.apply(this,arguments);};reset.__v30=1;return true;}catch{return false;}}
  function put(g,cell,col,x,y,w,h,rot,a){const s=spr(cell,col);if(!s||a<=0.003)return;g.globalAlpha=Math.min(1,a);if(rot){g.save();g.translate(x,y);g.rotate(rot);g.drawImage(s,-w/2,-h/2,w,h);g.restore();}else g.drawImage(s,x-w/2,y-h/2,w,h);}
  const ease=u=>1-Math.pow(1-Math.max(0,Math.min(1,u)),3);
  // ---------------- ngân sách thị giác (alpha) cho đạn chính / đạn robot / chữ ký CT ----------------
@@ -79,8 +79,19 @@
  function hitDraw(g){if(!HS.length)return;const t=T();g.save();g.globalCompositeOperation='lighter';for(let k=HS.length-1;k>=0;k--){const h=HS[k],u=(t-h.t0)/h.l;if(u>=1){HS.splice(k,1);continue;}CNT.hit++;const s=(h.c===23?54:46)*(.6+.6*ease(u));put(g,h.c,h.col,h.x,h.y,s,s,h.r,1-u*u);put(g,11,'#ffffff',h.x,h.y,18*(1-u),18*(1-u),0,1-u);}g.restore();}
  // ---------------- khiên "lòng rỗng — viền sắc" (vfx23c sh26 gọi: g đã dời về tàu + xoay + lighter) ----------------
  function armCol(){try{if(window.SKIN30===false||typeof L8309==='undefined')return null;const o=L8309.wear('arm');return o&&o.id!=='def'&&o.sw?o.sw[1]:null;}catch{return null;}}/* V3.0-B: Trang phục ô GIÁP = màu khiên */
- function shield(g,R,t){if(!ON('V30SH')||!atlas())return false;const ac=armCol();const s=spr(31,ac||'#5ee7ff'),h=spr(44,ac||'#7fe9ff');if(!s||!h)return false;const ts=t/1000,p=.5+.5*Math.sin(ts*3);
-  CNT.sh++;g.save();g.globalCompositeOperation='lighter';const d=R*2.25;put(g,31,'#5ee7ff',0,0,d,d,0,.88+.08*p);g.rotate(-ts*.7);put(g,44,'#7fe9ff',0,0,R*1.9,R*1.9,0,.86);g.restore();return true;}
+ // V3.0 T45 (chủ dự án 05/12): khiên = viền năng lượng MẢNH — nhuộm giữ màu (không trộn trắng), bỏ quầng mềm, α .25–.35; Bạo Tẩu mờ dần còn ×.25 (0,3 s) để lộ thân + gốc cánh. Bản cũ: window.SH45=false
+ function bakeT(cell,col,sz){const k='t|'+cell+'|'+col+'|'+sz;let c=BK.get(k);if(c)return c;const A=atlas();if(!A)return null;if(inB()){Q.add('T'+cell+'|'+col+'|'+sz);return null;}
+  const r=Math.floor(cell/10)-1,q=cell%10-1;c=document.createElement('canvas');NCV++;c.width=c.height=sz;const g=c.getContext('2d');g.drawImage(A,q*CELL,r*CELL,CELL,CELL,0,0,sz,sz);
+  try{const d=g.getImageData(0,0,sz,sz),p=d.data,[R,G,B]=rgb(col);for(let i=0;i<p.length;i+=4){const v=p[i]/255,m=.45+.55*v;p[i]=R*m;p[i+1]=G*m;p[i+2]=B*m;p[i+3]=p[i+3]*Math.pow(v,1.6);}g.putImageData(d,0,0);}catch{}
+  BK.set(k,c);return c;}
+ let shK=1,shT=0;
+ function shield(g,R,t){if(!ON('V30SH')||!atlas())return false;const ac=armCol();
+  if(window.SH45===false){const s=spr(31,ac||'#5ee7ff'),h=spr(44,ac||'#7fe9ff');if(!s||!h)return false;const ts=t/1000,p=.5+.5*Math.sin(ts*3);
+   CNT.sh++;g.save();g.globalCompositeOperation='lighter';const d=R*2.25;put(g,31,'#5ee7ff',0,0,d,d,0,.88+.08*p);g.rotate(-ts*.7);put(g,44,'#7fe9ff',0,0,R*1.9,R*1.9,0,.86);g.restore();return true;}
+  const col=ac||'#5ee7ff',ts=t/1000;let st=0;try{st=superTime;}catch{}const dt=Math.min(.1,Math.max(0,ts-shT));shT=ts;const tg=st>0?.25:1;shK+=(tg-shK)*Math.min(1,dt/.3*3);
+  window.__sh45=shK;const s=bakeT(31,col,256),h=bakeT(44,col,256);CNT.sh++;if(!s)return true;/* chưa dựng (lần đầu trong trận) → không vẽ khiên cũ chói */
+  const a=(.30+.05*Math.sin(ts*3))*shK,d=R*2.25;g.save();g.globalCompositeOperation='lighter';g.globalAlpha=a;g.drawImage(s,-d/2,-d/2,d,d);
+  if(h){g.rotate(-ts*.5);g.globalAlpha=a*.4;const e=R*1.9;g.drawImage(h,-e/2,-e/2,e,e);}g.restore();return true;}
  // ---------------- Lôi Cầu Bộ #8: 3 vành vàng sáng, vẽ TRÊN cung khiên ----------------
  const aegis8=()=>{try{return Gear44.activeId('armor')==='sss_storm_aegis';}catch{return false;}};
  function cau(g){if(!ON('V30CAU')||!play()||!aegis8()||!atlas())return;let p;try{p=player;}catch{return;}CNT.cau++;const t=T();g.save();g.globalCompositeOperation='lighter';

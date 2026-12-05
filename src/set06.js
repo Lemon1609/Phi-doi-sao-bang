@@ -19,9 +19,9 @@
  function armorVar(){try{const s=Progress.getState();const id=s.equipped&&s.equipped.armor;const it=(s.items||[]).find(x=>x.id===id);return it?it.variant:'';}catch{return '';}}
  let av='',avT=0,inv0=0,flashT=0;
  function ringOn(){const n=performance.now();if(n-avT>700){avT=n;av=armorVar();}return ON()&&av==='reactive';}
- let grad=null;function ring(g,x,y,R,t){
+ let k6=1,k6T=0;let grad=null;function ring(g,x,y,R,t){
   let iv=0;try{iv=invuln;}catch{}if(iv>inv0+.05){flashT=t;CNT.flash++;}inv0=iv;
-  const f=Math.max(0,1-(t-flashT)/.22);const a=.25+.05*Math.sin(t*3.2)+.05+.35*f;
+  const f=Math.max(0,1-(t-flashT)/.22);let st=0;try{st=superTime;}catch{}const dt=Math.min(.1,Math.max(0,t-k6T));k6T=t;k6+=((st>0?.3:1)-k6)*Math.min(1,dt*10);/* T45: Bạo Tẩu mờ vòng khiên còn ×.3 */const a=(.25+.05*Math.sin(t*3.2)+.05+.35*f)*k6;
   if(!grad||grad.x!==x||grad.y!==y){grad=g.createLinearGradient(x-R,y-R,x+R,y+R);grad.addColorStop(0,'#00f0ff');grad.addColorStop(1,'#ff2ae6');grad.x=x;grad.y=y;}
   g.save();g.globalCompositeOperation='lighter';g.strokeStyle=grad;g.lineWidth=1.5;g.globalAlpha=Math.min(.7,a);g.beginPath();g.arc(x,y,R,0,Math.PI*2);g.stroke();
   if(f>0){g.globalAlpha=f*.35;g.lineWidth=4;g.stroke();}g.restore();CNT.ring++;}

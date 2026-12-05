@@ -78,9 +78,9 @@ with sync_playwright() as p:
         start(12, None); pg.wait_for_timeout(3200)
         pg.evaluate("()=>{window.ANIM10=false}"); pg.wait_for_timeout(300)
         m = pg.evaluate(MEAS); pg.evaluate("()=>{delete window.ANIM10}")
-        T = m['T']; want = [76, 82, 88, 94][T]; mx = max(m['ship']) if m['ship'] else 0
+        T = m['T']; want = [86, 92, 99, 106][T]; mx = max(m['ship']) if m['ship'] else 0
         ok('chiến cơ T%d: cạnh lớn nhất %d px (±3)' % (T + 1, want), abs(mx - want) <= 3, str(m))
-        sw = [58.5, 71.5, 87.9, 94.0][m['T']]
+        sw = [66.4, 80.3, 99.1, 105.9][m['T']]
         ok('tàu con T%d: offsetX = rộng chiến cơ/2 + rộng tàu con/2 + 12 (±2)' % (T + 1), m['sp'] and abs(m['podDx'] - m['sp']) <= 2 and abs(m['sp'] - (sw / 2 + 12 + 16)) <= 9, 'dx %s · công thức %s' % (m['podDx'], m['sp']))
         lm = m['c']['last'].get('main') or [0, 0, -1]
         ok('đạn chính vẽ lighter đúng bảng rộng (T%d): rộng %s, cao ≤ 64' % (T + 1, [12, 15, 19, 22][T]), m['c']['main'] > 0 and lm[2] == T and abs(lm[0] - [12, 15, 19, 22][T]) < .6 and lm[1] <= 64, str(lm))

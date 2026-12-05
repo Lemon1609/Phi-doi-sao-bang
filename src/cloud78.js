@@ -35,7 +35,7 @@ const Cloud78=(()=>{
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')tick(true);});
   watchMode();board(true).catch(()=>{});
  }
- async function pull(md){
+ async function pull(md){if(window.DEV30)return;/* V3.0 Dev Test Mode: dữ liệu nháp không đồng bộ đám mây */
   try{const o={};for(let i=0;i<(md.n|0);i++){const d=await col.doc('s'+i).get();if(!d.exists)throw new Error('thiếu phần '+i);Object.assign(o,d.data().kv||{});}
    if(!Object.keys(o).length)throw new Error('rỗng');
    for(const k of keys())if(!(k in o))localStorage.removeItem(k);
@@ -45,7 +45,7 @@ const Cloud78=(()=>{
   }catch(e){status='err';paint();}
  }
  async function push(force,override){
-  if(!col||busy)return;busy=true;
+  if(window.DEV30||!col||busy)return;busy=true;
   try{
    const o=snap(),h=hash(o);if(!force&&h===lastHash){busy=false;return;}
    // máy khác vừa lưu bản mới hơn → tải bản đó về thay vì ghi đè
@@ -69,7 +69,7 @@ const Cloud78=(()=>{
   try{const b=BK78.state();o.bk=b.best|0;o.seed=b.sd&&b.sd.best|0;o.seedDay=b.sd&&b.sd.d||'';}catch{}
   try{o.cp=Math.round(Combat.stats().cp)||0;}catch{}
   return o;}
- async function pushBoard(){if(!db||!uid||status==='noperm')return;const e=entry(),k=JSON.stringify(e);
+ async function pushBoard(){if(window.DEV30||!db||!uid||status==='noperm')return;const e=entry(),k=JSON.stringify(e);
   if(k!==lbLast){await db.doc('lb/'+uid).set({...e,ts:Date.now()});lbLast=k;}
   if(teleDirty){await db.doc('tele/'+uid).set({v:1,st:J(TL,{}),cp:e.cp,stage:e.stage,ts:Date.now()});teleDirty=false;}}
  let rows=[];

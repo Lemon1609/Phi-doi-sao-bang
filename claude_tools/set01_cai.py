@@ -1,6 +1,6 @@
 # Lắp Bộ #1 "Đột Kích Tiên Phong" (đã cắt bằng set_cat2.py) vào khe ảnh game — theo QUY CHUẨN KÍCH THƯỚC V3.0 (chủ dự án 05/12)
 #  python3 claude_tools/set01_cai.py <thư mục cắt> [tàu N=6] [giáp=orbital] [tên lửa=comet36] [tàu con=halo36]
-#  Chiến cơ (cạnh lớn nhất, px logic game 480): T1 76 · T2 82 · T3 88 · T4 94 → đặt vào khung 512 với hệ số F (px game / px khung,
+#  Chiến cơ (cạnh lớn nhất, px logic game 480): T1 86 · T2 92 · T3 99 · T4 106 (T45 05/12; bản đầu 76/82/88/94) → đặt vào khung 512 với hệ số F (px game / px khung,
 #    đo trong trận: khung 512 vẽ cao 129,7 px game → F = 0,2534; đổi bằng biến môi trường F=…), TÂM BUỒNG LÁI = tâm khung
 #    → hitbox người chơi (player.x,y) nằm đúng lõi buồng lái ở mọi bậc. 6 khung game: Thường T1 · Lục T2 · Lam T3 · Tím T4 ·
 #    Tím+5 T4 sáng ×1,08 · SS T4 sáng ×1,15; thân Bạo Tẩu = sáng ×1,22.
@@ -17,7 +17,7 @@ ARM = sys.argv[3] if len(sys.argv) > 3 else 'orbital'; MIS = sys.argv[4] if len(
 F = float(os.environ.get('F', '0.2534'))
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/src/'; BK = '/home/claude/bk_bo1/'; os.makedirs(BK, exist_ok=True)
 J = json.load(open(os.path.join(C, 'cat.json')))
-SHIP_PX = [76, 82, 88, 94]
+SHIP_PX = [int(x) for x in os.environ.get('SHIP_PX', '86,92,99,106').split(',')]  # T45 chủ dự án 05/12: 76/82/88/94 ×1,128 → cân với các bộ cũ ~110
 def bk(p):
     q = BK + p.replace('/', '__')
     if os.path.exists(R + p) and not os.path.exists(q): shutil.copy(R + p, q)
@@ -48,6 +48,9 @@ def frame(t):
     s = SHIP_PX[t - 1] / F / max(im.size); w, h = round(im.width * s), round(im.height * s)
     im2 = im.resize((w, h), Image.LANCZOS); can = Image.new('RGBA', (512, 512), (0, 0, 0, 0))
     x0, y0 = round(256 - cx * s), round(256 - cy * s)
+    # T45: cỡ lớn có thể tràn khung 512 (buồng lái ở 31 % chiều cao) → dịch ảnh ít nhất có thể, ghi độ lệch buồng lái so với hitbox
+    x1, y1 = min(max(x0, 0), 512 - w), min(max(y0, 0), 512 - h); dx, dy = (x1 - x0) * F, (y1 - y0) * F; x0, y0 = x1, y1
+    if dx or dy: log.append('  T%d buồng lái lệch hitbox %.1f, %.1f px game (ảnh dịch để vừa khung 512)' % (t, dx, dy))
     assert x0 >= 0 and y0 >= 0 and x0 + w <= 512 and y0 + h <= 512, ('tràn khung', t, x0, y0, w, h)
     can.paste(im2, (x0, y0), im2); log.append('T%d %dx%d px khung → %.1f×%.1f px game · buồng lái (256,256)' % (t, w, h, w * F, h * F)); return can
 FR = {t: frame(t) for t in (1, 2, 3, 4)}

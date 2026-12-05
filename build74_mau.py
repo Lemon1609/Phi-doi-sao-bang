@@ -1305,6 +1305,7 @@ import v26c_rep as _v26c;h=_v26c.apply_html(h)  # V2.6-C dọn gốc bản gốc
 import v30a_rep as _v30a;h=_v30a.apply_html(h)  # V3.0-A Chặng 1 Bản vẽ Tổng: atlas VFX, bỏ Graze, hitbox 3,0, boss vào ≤ 3,5 s, bỏ nén v66, ngân sách đạn, cắt ảnh chết
 import set06_rep as _s06;h=_s06.apply_html(h)  # V3.0 Bộ #6 Siêu Nghiệm U Linh: mig30 (quy đổi save) đầu trang, set06 + odw30 (cánh Bạo Tẩu theo Bộ) cuối, đổi tên khe
 import set01_rep as _s01;h=_s01.apply_html(h)  # V3.0 Bộ #1 Đột Kích Tiên Phong: đổi tên khe, CT1 [5,5], đội hình tàu con theo quy chuẩn px, set01.js
+import dev30_rep as _d30;h=_d30.apply_html(h)  # V3.0 Dev Test Mode: lớp cát dữ liệu nháp (đầu trang) + bảng thử ẩn trong Cài đặt
 import v30b_rep as _v30b;h=_v30b.apply_html(h)  # V3.0-B Chặng 2: Sảnh cơ khí sống, Kho 4 tầng, tinh gọn điều hướng, SFX + rung, MASTER_CATALOG
 open('Phi_Doi_Sao_Bang_V74_mau.html','w',encoding='utf-8').write(h)
 # V309 Lượt 15 · giảm dung lượng sau khi dựng: PNG→WebP q90 + gộp ảnh trùng (claude_tools/opt15_assets.py). Bỏ qua: OPT15_ANH=0
