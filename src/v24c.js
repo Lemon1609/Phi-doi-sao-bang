@@ -78,9 +78,9 @@
  // ---------- laser dọc ----------
  function hookBeam(){try{if(typeof Bosses28==='undefined'||!Bosses28.drawBeam||Bosses28.drawBeam.__v24c)return;const od=Bosses28.drawBeam;
   const f=function(b){const r=od.apply(this,arguments);try{if(on('LASER24')&&b){const g=ctx,t=nowS();
-    if(b.age<b.warn){const rem=b.warn-b.age;if(rem<=.75){if(!b.__w24c){b.__w24c=1;try{window.SND24S&&SND24S.play('beep');}catch{}}
-      g.save();const bl=(Math.sin(t*TAU*6)>0)?1:.45;g.globalAlpha=.85;g.fillStyle='#ff2a2a';g.fillRect(b.x-.75,Math.max(0,b.y),1.5,H);g.globalAlpha=.25*bl;g.fillRect(b.x-3,Math.max(0,b.y),6,H);
-      const tr=warnTri(),y=Math.max(150,(b.y||0)+8);g.globalAlpha=bl;g.drawImage(tr,b.x-16,y,32,29);g.restore();}}
+    if(b.age<b.warn){const rem=b.warn-b.age,T49L=!!(window.T49API&&T49API.on('T49LAS'));if(rem<=(T49L?.9:.75)){if(!b.__w24c){b.__w24c=1;try{window.SND24S&&SND24S.play('beep');}catch{}}
+      if(T49L&&T49API.laser(g,b,rem,t)){}/* T49: đường chỉ đỏ + dấu ! mép trên 0,9 s */else{g.save();const bl=(Math.sin(t*TAU*6)>0)?1:.45;g.globalAlpha=.85;g.fillStyle='#ff2a2a';g.fillRect(b.x-.75,Math.max(0,b.y),1.5,H);g.globalAlpha=.25*bl;g.fillRect(b.x-3,Math.max(0,b.y),6,H);
+      const tr=warnTri(),y=Math.max(150,(b.y||0)+8);g.globalAlpha=bl;g.drawImage(tr,b.x-16,y,32,29);g.restore();}}}
     }}catch{}return r;};
   for(const k of Object.keys(od))f[k]=od[k];f.__v24c=1;Bosses28.drawBeam=f;}catch{}}
  function hookVFX(){try{if(typeof VisualFX==='undefined'||VisualFX.__v24cc)return;const od=VisualFX.draw;VisualFX.draw=function(){const r=od.apply(this,arguments);try{draw();}catch{}return r;};VisualFX.__v24cc=1;}catch{}}

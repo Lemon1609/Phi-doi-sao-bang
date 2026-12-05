@@ -90,6 +90,14 @@ div.h309-adv.h309-adv small{display:block;opacity:.88;font-size:11.5px}div.h309-
 div.h309-adv.h309-adv .row{display:flex;gap:8px;align-items:stretch;margin-top:7px}
 div.h309-adv.h309-adv .row button{all:unset;box-sizing:border-box;flex:1;min-height:38px;padding:0 10px;border-radius:9px;font-weight:900;font-size:13px;text-align:center;display:flex;align-items:center;justify-content:center;cursor:pointer;background:linear-gradient(#ffe48f,#e3a62b)!important;color:#2a1800!important;box-shadow:0 0 0 1px #fff3 inset,0 2px 8px #0008}
 div.h309-adv.h309-adv .row button[disabled]{background:#3a3424!important;color:#b9ad8d!important;cursor:default;font-size:11.5px}
+div.h309-adv.t49ba{padding:7px 10px;background:linear-gradient(#0f2244,#0A162B)!important;border-color:#2E7BE6!important;color:#d8ecff}
+div.h309-adv.t49ba b.t{display:flex;align-items:baseline;gap:6px;color:#9fe3ff;font-size:13px;margin:0 0 4px}div.h309-adv.t49ba b.t .o{color:#fff}div.h309-adv.t49ba b.t i{font-style:normal;color:#3ee07a}div.h309-adv.t49ba b.t .n{color:#5dff9a}
+div.h309-adv.t49ba b.t em{margin-left:auto;font:700 10px/1 inherit;font-style:normal;color:#bcd6f2}div.h309-adv.t49ba b.t em b{color:#ffe27a}
+div.h309-adv.t49ba .ba49{display:grid;grid-template-columns:1fr 112px;gap:8px;align-items:center}
+div.h309-adv.t49ba table{border-collapse:collapse;font-size:11px;line-height:1.35;width:100%}div.h309-adv.t49ba td{padding:1px 2px;white-space:nowrap}div.h309-adv.t49ba td:first-child{color:#9fb9d8}
+div.h309-adv.t49ba td.ar{color:#3ee07a;font-weight:900;text-align:center}div.h309-adv.t49ba td.up{color:#5dff9a;font-weight:900}
+div.h309-adv.t49ba .row{flex-direction:column;gap:4px;margin:0}div.h309-adv.t49ba .row button{min-height:34px;font-size:12px}div.h309-adv.t49ba .row button.g{min-height:24px;font-size:11px}
+div.h309-adv.t49ba small.l49{margin-top:3px;font-size:10px;opacity:.75}
 div.h309-adv.h309-adv .row button.g{flex:0 0 auto;padding:0 12px;background:#2a2150!important;color:#e0d2ff!important;border:1px solid #b388ff77}`;
  function build(){
   el=document.createElement('div');el.className='m63 adv69 h309';el.hidden=true;document.body.appendChild(el);
@@ -111,6 +119,12 @@ div.h309-adv.h309-adv .row button.g{flex:0 0 auto;padding:0 12px;background:#2a2
  function panel(i){const a=adv(i),L=limit(i),c=cost(a),w=why(i),nx=a+1;
   if(!owned(i))return '';
   const m=mark(a),mn=['','Dạng 1 (+0–2)','Dạng 2 (+3–9)','Dạng MAX (+10)'][m];
+  if(window.T49API&&T49API.on('T49UI')){/* T49: Tiến bậc Chiến Thần xếp Trước → Sau song song, chỉ số tăng mũi tên xanh lá */
+   const DU=[5,5.2,5.5,5.8,6.2,6.6,7,7.4,7.8,8.1,8.5],MX=['','Dạng 1','Dạng 2','Dạng MAX'],z=nx>10?a:nx,m2=mark(z),pc=v=>v.toFixed(1).replace('.',',')+'%',sv=v=>v.toFixed(1).replace('.',',')+' s';
+   const row=(k,o,n)=>`<tr><td>${k}</td><td>${o}</td><td class="ar">${a<10?'➜':''}</td><td class="${a<10&&o!==n?'up':''}">${a<10?n:''}</td></tr>`;
+   return `<div class="h309-adv t49ba"><b class="t">TIẾN BẬC <span class="o">+${a}</span>${a<10?'<i>➜</i><span class="n">+'+nx+'</span>':' · TỐI ĐA'}${a<10?`<em>Cần <b>${c.sets} bộ</b> (có ${sets()}) + <b>${fmt(c.cr)} ◈</b></em>`:''}</b>
+    <div class="ba49"><table>${row('Đồng bộ',pc(C.sync[a]),pc(C.sync[z]))}${row('Robot đứng',sv(DU[a]),sv(DU[z]))}${row('Hình',MX[m],MX[m2])}</table>
+    <div class="row">${a<10?`<button type="button" data-h309p="${i}" ${w?'disabled':''}>${w||'TIẾN BẬC +'+nx}</button>`:''}<button type="button" class="g" data-h309o="1">VẬT LIỆU</button></div></div><small class="l49">Trần theo thành phần: +${L}</small></div>`;}
   return `<div class="h309-adv"><b class="t">TIẾN BẬC +${a}${a<10?' → +'+nx:' · TỐI ĐA'}</b>
    <small>Trần theo thành phần: +${L} · Đồng bộ ${C.sync[a].toFixed(1).replace('.',',')}% · ${mn}</small>
    ${a<10?`<small>Cần <b>${c.sets} bộ</b> (đang có ${sets()} bộ) + <b>${fmt(c.cr)} ◈</b></small>`:''}

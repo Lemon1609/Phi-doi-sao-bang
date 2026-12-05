@@ -122,6 +122,7 @@
  const QG={inferno:'fan',cryo:'fan',swarm9:'fan',thunder:'bend',chrono11_m:'bend',spiral:'spiral',devour10_m:'spiral',singularity:'straight',stellar:'straight',comet36:'straight',nova36:'straight',judgement36:'straight',monarch12_m:'straight'};
  function qd(p,q,dt,speed,a){if(window.TB309QD===false||!on())return;const g=QG[p.id];if(!g)return;if(!p.__sd)p.__sd=((p.phase||Math.random())*1e3|0)%2?1:-1;const sd=p.__sd;
   if(g==='fan'){if(!p.__qd){p.__qd=1;const sp=Math.hypot(p.vx,p.vy)||speed,an=Math.atan2(p.vy||-1,p.vx||0)+sd*.95;p.vx=Math.cos(an)*sp;p.vy=Math.sin(an)*sp;}}   // tỏa vòng cung rồi bám lại
+  else if(g==='arc'){if(!p.__qd){p.__qd=1;const sp=Math.hypot(p.vx,p.vy)||speed,an=Math.atan2(p.vy||-1,p.vx||0)+sd*.5;p.vx=Math.cos(an)*sp*.9;p.vy=Math.sin(an)*sp*.9;}}   // T49: chếch nhẹ ra 2 bên rồi uốn cong vào mục tiêu
   else if(g==='bend'){if(p.age<.18){p.vx=sd*speed*.72;p.vy=-speed*.72;}else if(!p.__qd){p.__qd=1;p.vx=Math.cos(a)*speed*1.15;p.vy=Math.sin(a)*speed*1.15;BEND.push({x:p.x,y:p.y,t:performance.now()/1000,id:p.id});}}   // chéo 0,18 s rồi gập góc lao thẳng
   else if(g==='straight'){if(p.age<.22){p.vx*=.6;p.vy=-speed;}if(!p.__qd){p.__qd=1;LIVE.set(p,{x:p.x,y:p.y,id:p.id});}}}
  const BEND=[],LIVE=new Map(),RINGS=[];

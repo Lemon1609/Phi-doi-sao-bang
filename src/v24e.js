@@ -137,6 +137,7 @@
    g.beginPath();g.moveTo(cx-34,y);g.lineTo(cx,y+20);g.lineTo(cx+34,y);g.strokeStyle='#2a0006';g.lineWidth=12;g.stroke();g.strokeStyle='#ff2a3a';g.lineWidth=7;g.stroke();g.strokeStyle='#ffd0d4';g.lineWidth=1.6;g.stroke();}
   g.restore();}
  function drawBW(g,Wd){const u=T()-S.bw;const B3=window.V30BOSS===false?1.5:1.6;if(u<0||u>B3)return;/* 1,5 s (chủ dự án 29/11) · V3.0-A 1,6 s */const T26=window.HUDT26C&&HUDT26C.on(),y0=T26?Math.round(HUDT26C.y(3,0)):Math.round((typeof H!=='undefined'?H:900)*.16),bh=T26?Math.max(30,Math.round(HUDT26C.y(3,1)-y0)):80;/* V2.6-C: băng cảnh báo gọn 1 dòng ở tầng 3 (80–112 px) */const xin=u<.16?-Wd*(1-ease(u/.16)):u>B3-.2?Wd*ease((u-(B3-.2))/.2):0;
+  if(window.T49API&&T49API.band(g,xin,y0,Wd,bh,u,S.bwName||(S.bwName=bossName())||'')){window.__bw26c={r:[0,y0,Wd,bh],t:performance.now()};cnt('bwf');return;}/* T49: băng WARNING sọc chéo chạy ngang */
   g.save();g.globalCompositeOperation='source-over';g.globalAlpha=1;g.drawImage(SP.band,xin,y0,Wd,bh);window.__bw26c={r:[0,y0,Wd,bh],t:performance.now()};
   const fl=.35+.35*Math.abs(Math.sin(u*TAU*2.2));g.globalAlpha=fl;{const ey=T26?y0-6:y0-60,eh=T26?bh+12:200;g.drawImage(SP.edge,0,ey,34,eh);g.save();g.translate(Wd,0);g.scale(-1,1);g.drawImage(SP.edge,0,ey,34,eh);g.restore();}
   g.globalAlpha=1;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';

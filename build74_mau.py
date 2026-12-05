@@ -1307,6 +1307,7 @@ import set06_rep as _s06;h=_s06.apply_html(h)  # V3.0 Bộ #6 Siêu Nghiệm U L
 import set01_rep as _s01;h=_s01.apply_html(h)  # V3.0 Bộ #1 Đột Kích Tiên Phong: đổi tên khe, CT1 [5,5], đội hình tàu con theo quy chuẩn px, set01.js
 import dev30_rep as _d30;h=_d30.apply_html(h);import t47_rep as _t47;h=_t47.apply_html(h);import set13_rep as _s13;h=_s13.apply_html(h)  # T47: xóa ảnh bộ cũ  # V3.0 Dev Test Mode: lớp cát dữ liệu nháp (đầu trang) + bảng thử ẩn trong Cài đặt
 import v30b_rep as _v30b;h=_v30b.apply_html(h)  # V3.0-B Chặng 2: Sảnh cơ khí sống, Kho 4 tầng, tinh gọn điều hướng, SFX + rung, MASTER_CATALOG
+import t49_rep as _t49;h=_t49.apply_html(h)  # T49: Kho đồ & Game Feel · nền vũ trụ, bắn thử Kho / popup hologram, hạng B/A/S/Hợp Thể, nháy sáng + tia lửa, tinh thể, bom, WARNING, laser !, sóng dọc
 open('Phi_Doi_Sao_Bang_V74_mau.html','w',encoding='utf-8').write(h)
 # V309 Lượt 15 · giảm dung lượng sau khi dựng: PNG→WebP q90 + gộp ảnh trùng (claude_tools/opt15_assets.py). Bỏ qua: OPT15_ANH=0
 if os.environ.get('OPT15_ANH','1')!='0':
