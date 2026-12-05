@@ -122,7 +122,7 @@
    const n=performance.now(),fresh=!doll.classList.contains('d9b');if(!fresh&&n-KH.t<250)return;if(!visHub())return;KH.busy=true;KH.t=n;
    try{try{KHO307.patch();}catch{}try{L9309.kho();}catch{}try{L9B309.kho();}catch{}try{if(typeof UI17!=='undefined'&&UI17.frames)UI17.frames();}catch{}}finally{try{mo&&mo.takeRecords();}catch{}KH.busy=false;}
 }
- let mo=null;try{mo=new MutationObserver(()=>{try{khoNow();}catch{}});mo.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','style','class']});}catch{}
+ let mo=null;try{mo=new MutationObserver(()=>{if(window.T50!==false&&window.T50UI!==false){if(!mo.__r){mo.__r=requestAnimationFrame(()=>{mo.__r=0;try{khoNow();}catch{}});}return;}/* T50: 1 lần / khung */try{khoNow();}catch{}});mo.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','style','class']});}catch{}
 
  // ======================= 10) Giao diện mượt: dựng bảng trong 1 khung · dừng canvas nền khi có bảng · sân khấu 30 FPS =======================
  const MSEL='.m63,#nc307,#k307,#hub40,#nav74p,#m40,#cmap,#q307,#cd9,#ch10,#cp9,.cx7';
@@ -131,10 +131,10 @@
  function runUI(){const R=window.__iv42||[];const t0=performance.now();for(const r of R.slice()){try{r.fn();}catch(e){}}uiRuns++;uiMs=performance.now()-t0;}
  function uiNow(){if(!ON()||window.UI42===false||UB||play())return;let opened=[];for(const e of document.querySelectorAll(MSEL)){const v=shown(e);if(v&&!VS.get(e))opened.push(e);VS.set(e,v);}
    if(!opened.length)return;UB=true;try{for(const e of opened)e.classList.add('v42hold');runUI();try{khoNow();}catch{}}finally{for(const e of opened)e.classList.remove('v42hold');try{mo2&&mo2.takeRecords();mo&&mo.takeRecords();}catch{}UB=false;}}
- let mo2=null;try{mo2=new MutationObserver(()=>{try{uiNow();}catch{}});mo2.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','style','class']});}catch{}
+ let mo2=null;try{mo2=new MutationObserver(()=>{if(window.T50!==false&&window.T50UI!==false){if(!mo2.__r){mo2.__r=requestAnimationFrame(()=>{mo2.__r=0;try{uiNow();}catch{}});}return;}/* T50 */try{uiNow();}catch{}});mo2.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','style','class']});}catch{}
  // bảng che sân khấu? (điểm giữa màn hình không thuộc sân khấu Sảnh / Kho)
  // V2.2.1: thêm danh sách hộp tường minh (hộp không phủ điểm giữa màn vẫn tính là đang che) → sân khấu Sảnh / Kho dừng hẳn khi mở bất kỳ hộp nào
- const MOD22='.m63:not([hidden]),#k307:not([hidden]),#nc307:not([hidden]),#q307:not([hidden]),#c74:not([hidden]),#cmap:not([hidden]),#m40:not([hidden]),#nav74p:not([hidden]),#w74:not([hidden]),#cd9:not([hidden]),#ch10:not([hidden]),#cp9:not([hidden])';
+ const MOD22='.m63:not([hidden]),#k307:not([hidden]),#nc307:not([hidden]),#q307:not([hidden]),#c74:not([hidden]),#cmap:not([hidden]),#m40:not([hidden]),#nav74p:not([hidden]),#w74:not([hidden]),#cd9:not([hidden]),#ch10:not([hidden]),#cp9:not([hidden]),#pv49:not([hidden]),#set26p:not([hidden]),#p42:not([hidden])';/* T50: popup BẮN THỬ / Bảng Bộ / bảng chọn cũng dừng sân khấu */
  const vis22=e=>{const c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'&&e.getClientRects().length>0;};
  function modalOpen(){try{if(window.MOD22!==false){for(const e of document.querySelectorAll(MOD22))if(vis22(e))return true;}const e=document.elementFromPoint(innerWidth/2,innerHeight*.45);if(!e)return false;return !e.closest('#hgr41,#hub40 .stg9,#hub40 .hb-doll,canvas#game,#hdr9,#lb68');}catch{return false;}}
  setInterval(()=>{try{window.__modal42=ON()&&window.UI42!==false&&!play()&&modalOpen();window.__hub42=ON()&&!play()&&shown(document.getElementById('hub40'));}catch{window.__modal42=false;}},150);

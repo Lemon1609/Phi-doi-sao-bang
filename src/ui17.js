@@ -46,13 +46,16 @@ const UI17=(()=>{
  function curShip(){try{const t=(document.querySelector('.np9')||{}).textContent||'';for(let i=0;i<NCRAFT;i++){try{if(t.startsWith(Fighters28.profiles[i].name))return i;}catch{}}}catch{}try{return Hub40.cur307();}catch{}try{return launchCraft;}catch{return 0;}}
  function frames(){
   // Kho đồ: 4 ô (3 trang bị + chiến cơ)
-  for(const s of document.querySelectorAll('#hb-body .hb-slot')){if(!s.getClientRects().length)continue;let f=0,k=null,sss=false;
+  const T50R=window.T50!==false&&window.T50UI!==false;/* T50: pha đọc trước (getClientRects 1 lần cho cả danh sách), pha ghi sau */
+  const SL=[...document.querySelectorAll('#hb-body .hb-slot')],SLv=T50R?SL.map(s=>s.getClientRects().length>0):null;
+  for(const [si,s] of SL.entries()){if(T50R?!SLv[si]:!s.getClientRects().length)continue;let f=0,k=null,sss=false;
    if(s.classList.contains('c9ship')){const i=curShip();try{f=frameN(V70.craftN(i));}catch{}k='c'+i;}
    else{const it=itemOf(s.dataset.it);if(it){try{f=frameN(V70.nOf(it));}catch{}k='g:'+it.id;sss=isSSS(it);}}
    frameOn(s,pickF(f,k,sss),'f17slot');
    const st=s.querySelector('.gear25-art .c9s');let u=s.querySelector(':scope > i.u17s');const t=st?st.textContent:'';if(t){if(!u){u=document.createElement('i');u.className='u17s';s.appendChild(u);}if(u.textContent!==t)u.textContent=t;}else if(u)u.remove();}
   // Túi đồ / Cải tạo: dòng có data-f
-  for(const r of document.querySelectorAll('.k307-row')){const ic=r.querySelector('.k307-ic');if(!ic||!r.getClientRects().length)continue;const k=r.dataset.k==='ship'?'c'+r.dataset.id:(r.dataset.id?'g:'+r.dataset.id:null);
+  const RW=[...document.querySelectorAll('.k307-row')],RWv=T50R?RW.map(r=>r.getClientRects().length>0):null;
+  for(const [ri,r] of RW.entries()){const ic=r.querySelector('.k307-ic');if(!ic||(T50R?!RWv[ri]:!r.getClientRects().length))continue;const k=r.dataset.k==='ship'?'c'+r.dataset.id:(r.dataset.id?'g:'+r.dataset.id:null);
    const it=r.dataset.k==='ship'?null:itemOf(r.dataset.id);frameOn(ic,pickF(+r.dataset.f||0,k,isSSS(it)),'f17ic');}
   // Cường hóa
   try{const el=document.getElementById('nc307');if(el&&el.classList.contains('open')){let cur=null;try{cur=NC307.get(NC307.cur());}catch{}

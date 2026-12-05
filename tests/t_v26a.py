@@ -74,7 +74,7 @@ with sync_playwright() as p:
 
     r2f = pg.evaluate("""async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const a=FX26BS.cnt();const f0=window.__sh26fl|0;try{bulletShieldTime=0;shield=0}catch{};await sl(400);try{bulletShieldTime=6}catch{};await sl(500);let s0=null,s1=null;try{s0=shield;shield=(shield|0)+1;s1=shield}catch{};await sl(1400);const b=FX26BS.cnt();return {a,b,s0,s1,fl:(window.__sh26fl|0)-f0,ncv:FX26BS.ncv(),hk:FX26BS.hooked(),bub:window.SHIELD24D}}""")
     d = {k: r2f['b'][k]-r2f['a'][k] for k in r2f['a']}
-    chk('Chớp đầu nòng (chiến cơ + tàu con) · lửa đuôi giãn · bóng đổ · hạt tiền cảnh đều vẽ', (d['muz'] > 0 and d['pmuz'] > 0 or (pg.evaluate("()=>window.V30A?V30A.cnt().muz:0") or 0) > 0) and d['flm'] > 0 and d['shd'] > 0 and d['par'] > 0, [d, r2f['hk']])
+    chk('Chớp đầu nòng (chiến cơ + tàu con; T50 thay bằng chớp tại họng pháo) · lửa đuôi giãn · bóng đổ · hạt tiền cảnh đều vẽ', (d['muz'] > 0 and d['pmuz'] > 0 or (pg.evaluate("()=>window.V30A?V30A.cnt().muz:0") or 0) > 0 or (pg.evaluate("()=>window.T50API?T50API.cnt().muz:0") or 0) > 0) and d['flm'] > 0 and d['shd'] > 0 and d['par'] > 0, [d, r2f['hk']])
     chk('Khiên mở cánh: chớp lưới lục giác khi khiên đổi; bong bóng khép kín V2.4-D tắt', (r2f['fl'] >= 1 or (pg.evaluate("()=>window.V30A?V30A.cnt().sh:0") or 0) > 0) and r2f['bub'] is False, r2f)
     # ---------- 2. dễ đọc chiến trường + HUD
     lobby(); enter(25, 0); pg.wait_for_timeout(2500)

@@ -20,9 +20,11 @@
   if(dt>0&&SW.x!=null){const v=(player.x-SW.x)/dt;SW.v+=(v-SW.v)*Math.min(1,dt*12);}SW.x=player.x;
   const tg=Math.max(-1,Math.min(1,SW.v/650))*(7*Math.PI/180);SW.a+=(tg-SW.a)*Math.min(1,dt*9);return Math.abs(SW.a)<(4*Math.PI/180)&&Math.abs(SW.v)>40?Math.sign(SW.a)*Math.max(Math.abs(SW.a),Math.min(Math.abs(SW.a)*1.6,4*Math.PI/180)):SW.a;}
  // ---- 1 luồng ----
+ let CAP50=0;/* T50: trần dài lửa đuôi (px), đặt trong ship()/stageShip() */
  function draw(g,x,y,len,wid,e,seed,boost,ang,alpha){const im=img(e)||img('cyan');if(!im)return false;const t=performance.now()/1000,s=seed||0;
   const sy=1.02+.08*Math.sin(t*29+s)+.04*Math.sin(t*53+s*2.3),sx=1+.035*Math.sin(t*37+s*1.7)+.015*Math.sin(t*61+s);
-  const L=len*sy*(boost?1.45:1)*(window.VFX23!==false&&window.__vy23K?window.__vy23K:1),W=wid*sx*(boost?1.06:1);/* V2.2.3: lên +18 % / xuống −18 % theo vận tốc dọc (vfx23) */
+  let L=len*sy*(boost?1.45:1)*(window.VFX23!==false&&window.__vy23K?window.__vy23K:1),W=wid*sx*(boost?1.06:1);if(CAP50>0&&L>CAP50){W*=Math.max(.75,CAP50/L);L=CAP50;}/* T50 */
+  /* V2.2.3: lên +18 % / xuống −18 % theo vận tốc dọc (vfx23) */
   const pc=g.globalCompositeOperation,pa=g.globalAlpha;g.save();g.translate(x,y);if(ang)g.rotate(ang);g.globalCompositeOperation='lighter';g.globalAlpha=pa*(alpha!=null?alpha:(boost?.95:.82));
   g.drawImage(im,-W/2,-L*.03,W,L);g.restore();g.globalCompositeOperation=pc;g.globalAlpha=pa;return true;}
  // ---- 1 đơn vị theo bảng neo ----
@@ -34,10 +36,10 @@
  function ship(g,id,tf,sp,F,col){if(!ON())return false;const A=T().ship&&T().ship[id];if(!A)return false;const list=(sp&&A[tf+'_bt'])||A[tf]||A.tim;const e=(T().el&&T().el.ship&&T().el.ship[id])||el(col);
   /* V2.2.1 PL221: lửa thường ≤ 60 % chiều cao phần ĐẶC thân (Bạo Tẩu vẫn ×1,45 trong draw). Tắt: window.PL221=false */
   const bh=window.__bh221,base=(window.PL221!==false&&bh>0)?Math.min(F*.42,bh*(window.PL221K||.6)):F*.42;window.__bh221=0;
-  return unit(g,list,0,0,F,base,'ship',e,sp,sway(),id*.9);}
+  CAP50=(window.T50!==false&&window.T50FLM!==false)?(bh>0?bh:F*.5)*.6:0;try{return unit(g,list,0,0,F,base,'ship',e,sp,sway(),id*.9);}finally{CAP50=0;}}
  // ---- Kho / Sảnh: tàu id vẽ ở (x,y) cỡ S (khung vuông) ----
  function stageShip(g,id,x,y,S,boost){if(!ON())return false;const A=T().ship&&T().ship[id];if(!A)return false;let tf='tim';try{tf=L3309S.tierOf(id)||'tim';}catch{}
-  const e=(T().el&&T().el.ship&&T().el.ship[id])||'cyan';let base=S*.42;try{const B=window.PL221!==false&&L3309S.BB[id]&&L3309S.BB[id][tf];if(B)base=Math.min(base,(B[3]-B[1])*S*(window.PL221K||.6));}catch{}return unit(g,A[tf]||A.tim,x,y,S,base,'ship',e,boost,0,id*.9);}
+  const e=(T().el&&T().el.ship&&T().el.ship[id])||'cyan';let base=S*.42;try{const B=window.PL221!==false&&L3309S.BB[id]&&L3309S.BB[id][tf];if(B)base=Math.min(base,(B[3]-B[1])*S*(window.PL221K||.6));}catch{}CAP50=(window.T50!==false&&window.T50FLM!==false)?base:0;try{return unit(g,A[tf]||A.tim,x,y,S,base,'ship',e,boost,0,id*.9);}finally{CAP50=0;}}
  // ---- tàu con: ảnh thân đang vẽ đặt ở window.__pim22 ngay trước podWing ----
  const PK=new WeakMap();let RS=null;
  function podKey(im){if(!im)return null;let k=PK.get(im);if(k!==undefined)return k;k=null;try{const src=im.src||'';if(src&&window.EVO21_IMG){if(!RS){RS=new Map();for(const [kk,v] of Object.entries(EVO21_IMG))if(/^(wg_|sw_)/.test(kk))RS.set(v,kk);}k=RS.get(src)||null;}}catch{}PK.set(im,k);return k;}

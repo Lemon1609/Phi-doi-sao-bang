@@ -242,7 +242,7 @@ html.t49w #wv26{display:none!important}
  function spark(x,y,n,up){for(let i=0;i<n;i++){const p=SPK.find(q=>!q.on);if(!p)return;const a=(up?-Math.PI/2:R()*TAU)+(R()-.5)*1.9,v=90+R()*190;p.on=1;p.x=x;p.y=y;p.vx=Math.cos(a)*v;p.vy=Math.sin(a)*v;p.t=0;p.L=.16+R()*.14;p.s=.7+R()*.6;p.k=R()<.5?1:0;CNT.spk++;}}
  function hookHit(){try{if(typeof Feedback31==='undefined'||!Feedback31.damage||Feedback31.damage.__t49)return;const od=Feedback31.damage;
   const f=function(t2,d,src){const r=od.apply(this,arguments);try{if(ON('T49HIT')&&play()&&t2&&typeof t2==='object'&&t2.x!=null){const n=now();let isB=false;try{isB=t2===boss||!!t2.bossPart;}catch{}if(!isB)t2.__h49=n;
-     if(n-(t2.__s49||0)>(isB?.11:.07)){t2.__s49=n;const sz=isB?60:(t2.large?40:28);spark(t2.x+(R()-.5)*sz*.6,t2.y+sz*.35,lite()?2:(isB?3:4),true);}}}catch{}return r;};
+     if(n-(t2.__s49||0)>(isB?.11:.07)){t2.__s49=n;const sz=isB?60:(t2.large?40:28);/* T50: đúng điểm chạm = vị trí viên đạn (nếu có, trong vòng thân mục tiêu) */const ex=src&&typeof src==='object'&&src.x!=null&&window.T50!==false&&Math.abs(src.x-t2.x)<sz*1.6&&Math.abs(src.y-t2.y)<sz*1.6;spark(ex?src.x:t2.x+(R()-.5)*sz*.6,ex?src.y:t2.y+sz*.35,lite()?2:(isB?3:4),true);}}}catch{}return r;};
   for(const k of Object.keys(od))f[k]=od[k];f.__t49=1;Feedback31.damage=f;}catch{}}
  function hookEnemy(){try{if(typeof EnemyFleet==='undefined'||!EnemyFleet.drawEnemy||EnemyFleet.drawEnemy.__t49)return;const od=EnemyFleet.drawEnemy;
   const f=function(e){if(!ON('T49HIT')||!e||!e.__h49||now()-e.__h49>.05)return od.apply(this,arguments);
