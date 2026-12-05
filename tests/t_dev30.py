@@ -2,9 +2,10 @@
 #  python3 tests/t_dev30.py <html tuyệt đối> [thư mục ảnh]
 import sys, json, os
 from playwright.sync_api import sync_playwright
+SAVE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'save_admin.json')  # save quản trị mẫu (trong repo)
 H = sys.argv[1]; OUT = sys.argv[2] if len(sys.argv) > 2 else None
 if OUT: os.makedirs(OUT, exist_ok=True)
-base = json.load(open('/home/claude/sc30b/save_admin.json'))
+base = json.load(open(SAVE))
 R = []
 def ok(n, c, d=''):
     R.append((n, bool(c))); print(('ĐẠT ' if c else 'TRƯỢT') + ' · ' + n + ('' if c else ' · ' + str(d)[:400]))

@@ -2,9 +2,10 @@
 #  python3 tests/t_set06.py <html tuyệt đối> [thư mục ảnh]
 import sys, json, os, copy
 from playwright.sync_api import sync_playwright
+SAVE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'save_admin.json')  # save quản trị mẫu (trong repo)
 H = sys.argv[1]; OUT = sys.argv[2] if len(sys.argv) > 2 else None
 if OUT: os.makedirs(OUT, exist_ok=True)
-base = json.load(open('/home/claude/sc30b/save_admin.json'))
+base = json.load(open(SAVE))
 old = copy.deepcopy(base)
 # save cũ: đang chọn tàu 4 (ô 3), tàu 4 tiến xa hơn tàu 1; đang mặc Giáp Nano + tàu con Chân Trời
 w = json.loads(old['saobang-workshop-v1']); w['crafts'][0] = 'B'; w['crafts'][3] = 'SS'; w['craftLevels'][0] = 30; w['craftLevels'][3] = 100; w['craftEnhancements'][0] = 1; w['craftEnhancements'][3] = 5

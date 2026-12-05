@@ -1,5 +1,7 @@
 # Phi Đội Sao Băng · ghi nhớ dự án cho Claude (đọc trước mọi việc)
 
+**PHIÊN MỚI: đọc `docs_claude/HANDOVER.md` TRƯỚC (bàn giao 05/12/2026: repo, môi trường, dựng/APK, luật hiện hành, bản đồ mã, test, việc đang làm T49).**
+
 Thay cho 52 tệp BAN_GIAO cũ (đã chuyển vào `docs_claude/luu_tru/ban_giao/`, chỉ đọc khi cần tra lịch sử).
 Luật phong cách chi tiết + nhật ký quyết định: `docs_claude/CHUAN_PHONG_CACH_DA_CHOT.md` (mục "QUY ĐỊNH HIỆN HÀNH" ở đầu tệp).
 
