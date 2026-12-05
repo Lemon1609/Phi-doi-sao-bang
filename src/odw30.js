@@ -136,7 +136,12 @@
  //  chớp bung 0,2 s (lens flare ngang + vòng sóng) · xung 1,2 s: vệt sáng quét gốc → ngọn + rụng hạt dày hơn, lệch ngược vx (Object Pool 64)
  //  cfg: key ảnh trong ODW30_IMG · L/R = {px,py (khớp gốc trong NỬA ảnh 512×576), len (khớp → ngọn xa nhất)} · rx(sw) = khoảng khớp gốc ↔ tâm
  // ====================================================================================================
- const IMGC={};function imgOf(key){let o=IMGC[key];if(!o){o=IMGC[key]={im:null,ok:false};const u=window.ODW30_IMG&&ODW30_IMG[key];if(u){o.im=new Image();o.im.onload=()=>{o.ok=true;};o.im.src=u;}}return o.ok?o.im:null;}
+ const IMGC={};function imgOf(key){let o=IMGC[key];if(!o){o=IMGC[key]={im:null,ok:false};const u=window.ODW30_IMG&&ODW30_IMG[key];if(u){o.im=new Image();o.im.onload=()=>{o.ok=true;};o.im.src=u;}}if(!o.ok)return null;if(window.T51===false||window.T51WING===false)return o.im;return o.a||(o.a=alpha51(o.im));}
+ /* T51 (chủ dự án 05/12 21:33): ảnh cánh nền đen → bản có kênh alpha (α = sáng nhất 3 kênh, màu chia lại) dựng 1 lần. Vẽ 'lighter' trên nền đục cho kết quả y hệt bản nền đen,
+    nhưng trên canvas trong suốt (sân khấu Sảnh chép khung trận) không còn khối chữ nhật đen. Tắt: window.T51WING=false */
+ function alpha51(im){try{const c=mk(im.naturalWidth,im.naturalHeight),g=c.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,c.width,c.height),p=d.data;
+   for(let i=0;i<p.length;i+=4){const m=Math.max(p[i],p[i+1],p[i+2]);if(m<3){p[i+3]=0;continue;}const k=255/m;p[i]=Math.min(255,p[i]*k);p[i+1]=Math.min(255,p[i+1]*k);p[i+2]=Math.min(255,p[i+2]*k);p[i+3]=m;}
+   g.putImageData(d,0,0);c.naturalWidth=c.width;c.naturalHeight=c.height;return c;}catch{return im;}}
  function flareSpr(a,b){const k='lf'+a+b;if(IMGC[k])return IMGC[k];const c=mk(320,14),g=c.getContext('2d'),q=g.createLinearGradient(0,0,320,0);
   q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(.42,a);q.addColorStop(.5,'#ffffff');q.addColorStop(.58,b);q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,5,320,4);g.globalAlpha=.35;g.fillRect(0,2,320,10);return IMGC[k]=c;}
  const RYf=C=>typeof C.ry==='function'?C.ry():C.ry;
@@ -155,14 +160,15 @@
     if(C.glitch&&gl.t>=gl.next){gl.until=gl.t+.06+Math.random()*.03;gl.dx=(Math.random()<.5?-1:1)*(2+Math.random());gl.next=gl.t+1.2+Math.random()*1.2;CNT.glitch++;}
     if(st.wp>.6){const G=geo(),pul=st.open-st.p0<.35,T=C.tier?C.tier():3,b=.45+.04*T;const n=(Math.random()<(pul?.95:b)?1:0)+(Math.random()<(pul?.95:.7)?1:0)+(pul&&Math.random()<.6?1:0);
      for(let j=0;j<n;j++){let q=null;for(const o of P)if(!o.on){q=o;break;}if(!q)break;q.on=true;q.life=0;const dust=j>0,side=Math.random()<.5?-1:1,f=.25+Math.random()*.75;
-      q.x=p.x+side*(G.rx+G.len*f);q.y=p.y+RYf(C)-G.len*f*(.1+Math.random()*.35);q.vx=side*(dust?6+Math.random()*14:14+Math.random()*22)-st.vx*.25;q.vy=dust?110+Math.random()*90:70+Math.random()*80;
+      const W51=window.T51!==false&&window.T51WING!==false;q.x=p.x+side*((W51?G.rx*(window.T51RX??.82):G.rx)+G.len*f);q.y=p.y+RYf(C)-(W51?G.sw*(window.T51RY??.12):0)-G.len*f*(.1+Math.random()*.35);q.vx=side*(dust?6+Math.random()*14:14+Math.random()*22)-st.vx*.25;q.vy=dust?110+Math.random()*90:70+Math.random()*80;
       q.max=dust?.5+Math.random()*.35:.45+Math.random()*.3;q.dust=dust;q.im=dust?S.dust[(Math.random()*S.dust.length)|0]:S.sh[(Math.random()*S.sh.length)|0];CNT.part++;}}
     let n2=0;for(const q of P){if(!q.on)continue;q.life+=dt;if(q.life>=q.max){q.on=false;continue;}q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.96;n2++;}C.n=n2;},
    renderUnder(g,p,wp,t){C.bake();const W=ws(),S=C.spr(),G=geo(),x=p.x,y=p.y,cl=.4+.6*st.cl,A=st.al,T=C.tier?C.tier():3,aT=C.alpT?C.alpT[T]:1;
     g.save();g.globalCompositeOperation='lighter';
     if(S.ring){const R=S.ring,rs=.92*wingK(p)*st.sx*cl;g.save();g.translate(x,y+4);g.rotate(t*.35);g.globalAlpha=.5*A;g.drawImage(R,-R.width/2*rs,-R.height/2*rs,R.width*rs,R.height*rs);g.restore();}
     if(W){const osc=.5+.5*Math.sin(t*7),fl=.05*Math.sin(t*7),flG=.05*Math.sin((t-.15)*7),gx=gl.t<gl.until?gl.dx:0;
-     for(const side of [-1,1]){const ax=x+side*G.rx,ay=y+RYf(C);
+     const W51=window.T51!==false&&window.T51WING!==false,rx51=W51?G.rx*(window.T51RX??.82):G.rx,ry51=W51?RYf(C)-G.sw*(window.T51RY??.12):RYf(C);/* T51: gốc cánh đẩy lên ngang vai (−0,12 bề ngang thân) + kéo sát hông (×0,82); scale theo bề ngang thân thật (shipW) */
+     for(const side of [-1,1]){const ax=x+side*rx51,ay=y+ry51;
       drawWing(g,W,side,ax+gx,ay,G.s*1.08*cl,st.sx,flG-st.tiltG*side,.35*A*aT);
       drawWing(g,W,side,ax,ay,G.s*cl,st.sx,fl-st.tilt*side,(.88+.12*osc)*A*aT);
       const pu=(st.open-st.p0)/.35;if(pu>=0&&pu<1){const d=G.len*st.sx*cl*pu,fx=ax+side*d,fy=ay-d*C.sweep;const k=.32+.22*(1-pu);g.globalAlpha=A*(1-pu)*.9;g.drawImage(S.flash,fx-48*k,fy-48*k,96*k,96*k);}}}

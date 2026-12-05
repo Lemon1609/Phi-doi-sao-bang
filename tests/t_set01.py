@@ -84,7 +84,8 @@ with sync_playwright() as p:
         sw = [66.4, 80.3, 99.1, 105.9][m['T']]
         ok('tàu con T%d: offsetX = rộng chiến cơ/2 + rộng tàu con/2 + 12 (±2)' % (T + 1), m['sp'] and abs(m['podDx'] - m['sp']) <= 2 and abs(m['sp'] - (sw / 2 + 12 + 16)) <= 9, 'dx %s · công thức %s' % (m['podDx'], m['sp']))
         lm = m['c']['last'].get('main') or [0, 0, -1]
-        ok('đạn chính vẽ lighter đúng bảng rộng (T%d): rộng %s, cao ≤ 64' % (T + 1, [12, 15, 19, 22][T]), m['c']['main'] > 0 and lm[2] == T and abs(lm[0] - [12, 15, 19, 22][T]) < .6 and lm[1] <= 64, str(lm))
+        MW51 = [14, 17, 20, 24]  # T51 (chủ dự án 05/12 21:33): đạn chính 14/17/20/24 (bản cũ 12/15/19/22 khi window.T51SZ=false)
+        ok('đạn chính vẽ lighter đúng bảng rộng (T%d): rộng %s, cao ≤ 64' % (T + 1, MW51[T]), m['c']['main'] > 0 and lm[2] == T and abs(lm[0] - MW51[T]) < .6 and lm[1] <= 64, str(lm))
         if OUT: pg.screenshot(path=OUT + '/tran_T%d.png' % (T + 1))
     # tên lửa / đạn tàu con / tàu con dùng bảng px
     pg.wait_for_timeout(9000)

@@ -28,6 +28,13 @@
  let root=null,last=null;
  const LEFT=[['mis','NHIỆM VỤ','ic_nhiemvu'],['pl','PHÚC LỢI','ic_phucloi'],['bst','BỘ SƯU TẬP','ic_bosuutap'],['exp','THÁM HIỂM','ic_thamhiem']];
  const RIGHT=[['chest','KHO BÁU','ic_khobau'],['shop','CỬA HÀNG','ic_cuahang']];
+ /* T51 (chủ dự án 05/12 21:28): Sảnh gọn — đỉnh 3 trái / 3 phải, mục phụ gom vào TIỆN ÍCH, BỘ 1–3 / LƯU chuyển vào Kho, bệ nút bỏ 2 ổ tròn, hàng phụ KHO ĐỒ · PHI CÔNG · CỬA HÀNG. Tắt: window.T51LOB=false (hoặc T51=false) */
+ const T51L=()=>window.T51!==false&&window.T51LOB!==false&&!!(window.T51_IMG&&T51_IMG.be_nut51);
+ const LEFT51=[['mis','NHIỆM VỤ','ic_nhiemvu'],['pl','PHÚC LỢI','ic_phucloi'],['bst','BỘ SƯU TẬP','ic_bosuutap']];
+ const RIGHT51=[['chest','KHO BÁU','ic_khobau'],['more','TIỆN ÍCH','ic_tienich'],['sys','HỆ THỐNG','ic_hethong']];
+ const DECK51=[['kho','KHO ĐỒ',.0756,.0305,.3077,.2977,'b'],['pilot','PHI CÔNG',.3859,.0305,.6179,.2977,'b'],['shop','CỬA HÀNG',.6962,.0305,.9282,.2977,'b'],
+  ['endless','VÔ TẬN',.054,.4198,.465,.8168,'o'],['camp','CHIẾN DỊCH',.535,.4198,.946,.8168,'y']];
+ const MORE51=[['event83','SỰ KIỆN TUẦN'],['exp','THÁM HIỂM'],['fuse','XƯỞNG HỢP THỂ'],['wheel','VÒNG QUAY'],['challenge','THỬ THÁCH'],['story','CỐT TRUYỆN']];
  // ô bệ nút (phân số theo ảnh be_nut 780×286 — đo bằng mặt nạ màu bão hòa trong v30b_cat.py)
  const DECK=[['sys','HỆ THỐNG',.078,.140,.160,.364,'c'],['pilot','PHI CÔNG',.249,.143,.481,.364,'b'],['kho','KHO ĐỒ',.518,.140,.751,.364,'b'],['fuse','XƯỞNG HỢP THỂ',.838,.140,.922,.364,'c'],
   ['endless','VÔ TẬN',.054,.479,.465,.832,'o'],['camp','CHIẾN DỊCH',.535,.479,.946,.832,'y']];
@@ -35,18 +42,19 @@
   root=el('div','');root.id='lob30';root.hidden=true;
   const I=IMG();
   root.appendChild(topBar('t30'));
-  const L=el('div','c30 c30L');for(const [k,n,ic] of LEFT)L.appendChild(dock(k,n,ic));
-  const R=el('div','c30 c30R');for(const [k,n,ic] of RIGHT)R.appendChild(dock(k,n,ic));
-  const ld=el('div','ld30');for(const k of ['0','1','2','s'])ld.appendChild(btn('ld30b','ld:'+k,k==='s'?'<b>LƯU</b>':`<b>BỘ ${+k+1}</b>`));R.appendChild(ld);
+  const t51=T51L();if(t51){root.classList.add('t51');window.__t51lob=1;}
+  const L=el('div','c30 c30L');for(const [k,n,ic] of (t51?LEFT51:LEFT))L.appendChild(dock(k,n,ic));
+  const R=el('div','c30 c30R');for(const [k,n,ic] of (t51?RIGHT51:RIGHT))R.appendChild(dock(k,n,ic));
+  if(!t51){const ld=el('div','ld30');for(const k of ['0','1','2','s'])ld.appendChild(btn('ld30b','ld:'+k,k==='s'?'<b>LƯU</b>':`<b>BỘ ${+k+1}</b>`));R.appendChild(ld);}
   const plate=el('div','pl30');
-  const deck=el('div','dk30');deck.style.backgroundImage=I.be_nut?`url("${I.be_nut}")`:'';
-  for(const [k,n,x0,y0,x1,y1,t] of DECK){const b=btn('dk30b dk30-'+t,'go:'+k,t==='c'?`<i>${k==='sys'?GEAR:FUSE}</i><small>${n}</small>`:t==='o'||t==='y'?`<b>${n}</b><small></small>`:`<b>${n}</b>`);
+  const deck=el('div','dk30'+(t51?' dk51':''));deck.style.backgroundImage=t51?`url("${T51_IMG.be_nut51}")`:(I.be_nut?`url("${I.be_nut}")`:'');
+  for(const [k,n,x0,y0,x1,y1,t] of (t51?DECK51:DECK)){const b=btn('dk30b dk30-'+t,'go:'+k,t==='c'?`<i>${k==='sys'?GEAR:FUSE}</i><small>${n}</small>`:t==='o'||t==='y'?`<b>${n}</b><small></small>`:`<b>${n}</b>`);
    b.style.cssText=`left:${(x0*100).toFixed(2)}%;top:${(y0*100).toFixed(2)}%;width:${((x1-x0)*100).toFixed(2)}%;height:${((y1-y0)*100).toFixed(2)}%`;deck.appendChild(b);}
   root.append(L,R,plate,deck);document.body.appendChild(root);
   root.addEventListener('click',onTap);
  }
  function btn(c,k,h){const e=el('div',c,h);e.setAttribute('role','button');e.tabIndex=0;e.dataset.l30=k;return e;}
- function dock(k,n,ic){const I=IMG();return btn('dc30','go:'+k,`<i>${I[ic]?`<img alt="" src="${I[ic]}">`:''}</i><small>${n}</small><em class="dt30"></em>`);}
+ function dock(k,n,ic){const I=Object.assign({},IMG(),window.T51_IMG||{});return btn('dc30','go:'+k,`<i>${I[ic]?`<img alt="" src="${I[ic]}">`:''}</i><small>${n}</small><em class="dt30"></em>`);}
  function topBar(cls){const I=IMG();const t=el('div',cls+' tb30');t.innerHTML=`${I.thanh_dinh?`<img class="tbg" alt="" src="${I.thanh_dinh}">`:''}`;
   // ô theo ảnh thanh_dinh (780×121): hổ phách .064–.340 · giữa .359–.638 (đồng xu tới .436) · phải .658–.937 (kim cương tới .744); dọc .28–.774
   const pill=(k,x0,x1,icx)=>{const b=btn('tv30 tv30-'+k,'res:'+k,(k==='en'?`<i class="bolt">${BOLT}</i>`:'')+'<b>0</b>');/* % đệm tính theo bề ngang THANH (khối chứa), không theo ô */b.style.cssText=`left:${x0*100}%;width:${(x1-x0)*100}%;padding-left:${((icx-x0)*100+(k==='en'?6.4:.8)).toFixed(2)}%`;return b;};
@@ -61,15 +69,25 @@
    if(g==='exp'){try{U3V23S.open('exp');}catch{tap('#lob22 [data-u3r=exp]');}return;}
    if(g==='chest'){try{Nav74.F.chest.go();}catch{shopGo();}return;}
    if(g==='shop'){shopGo();return;}
+   if(g==='more'){more51();return;}
    if(g==='sys'){tap('#lob22 [data-l22=gear]');return;}
    if(g==='pilot'||g==='kho'||g==='endless'||g==='camp'){tap('#lob22 [data-l22="go:'+g+'"]');return;}
    if(g==='fuse'){const f=Nav74.F.sss;if(f&&f.lk&&!f.lk()){try{toast('XƯỞNG HỢP THỂ MỞ Ở ẢI '+(f.lv||40));}catch{}return;}if(f&&f.go)f.go();return;}
   }catch(err){}}
+ // T51 · bảng TIỆN ÍCH (mục phụ ít dùng)
+ function more51(){let m=$('#mo51');if(!m){m=el('div','');m.id='mo51';m.innerHTML='<div class="mo51c"><div class="mo51h"><b>SỰ KIỆN · TIỆN ÍCH</b><i role="button" data-m51="x">✕</i></div><div class="mo51g"></div></div>';
+   m.addEventListener('click',e=>{const b=e.target.closest('[data-m51]');if(!b){if(e.target===m)m.hidden=true;return;}e.stopPropagation();const k=b.dataset.m51;m.hidden=true;if(k==='x')return;
+    try{if(k==='exp'){try{U3V23S.open('exp');}catch{tap('#lob22 [data-u3r=exp]');}return;}if(k==='fuse'){onTap({target:{closest:()=>({dataset:{l30:'go:fuse'}})},stopPropagation(){}});return;}
+     const f=Nav74.F[k];if(!f)return;if(f.lk&&!f.lk()){try{toast((f.n||'')+' MỞ Ở ẢI '+(f.lv||''));}catch{}return;}f.go&&f.go();}catch{}});document.body.appendChild(m);}
+  const I=Object.assign({},IMG(),window.T51_IMG||{});const g=m.querySelector('.mo51g');let h='';
+  for(const [k,n] of MORE51){let lk=false;try{if(k!=='exp'&&k!=='fuse'){const f=Nav74.F[k];lk=!!(f&&f.lk&&!f.lk());}else if(k==='fuse'){const f=Nav74.F.sss;lk=!!(f&&f.lk&&!f.lk());}}catch{}
+   const UK={event83:'calendar',wheel:'target',challenge:'swords',story:'badge'};let ic=k==='exp'?I.ic_thamhiem:null;if(!ic&&UK[k])try{ic=UI_ICONS.src(UK[k]);}catch{}h+=`<div role="button" class="mo51b${lk?' lk':''}" data-m51="${k}"><i class="mi51 mi51-${k}">${ic?`<img alt="" src="${ic}">`:(k==='fuse'?FUSE:'')}</i><b>${n}</b></div>`;}
+  g.innerHTML=h;m.hidden=false;CNT.more=(CNT.more||0)+1;}
  function inLobby(){try{return ON('LOB30')&&window.LOB222&&LOB222.inLobby();}catch{return false;}}
  function syncTop(t){for(const k of ['en','cr','dm']){const v=$('#hdr9 [data-v='+k+']');setT(t.querySelector('.tv30-'+k+' b'),v?v.textContent:'');}}
  function sync(){
   syncTop(root.querySelector('.t30'));
-  for(const [k] of LEFT.concat(RIGHT)){const n=root.querySelector('[data-l30="go:'+k+'"]');let on=false;
+  for(const [k] of (window.__t51lob?LEFT51.concat(RIGHT51):LEFT.concat(RIGHT))){if(k==='more'||k==='sys')continue;const n=root.querySelector('[data-l30="go:'+k+'"]');let on=false;
    if(k==='exp'){try{on=U3V23S.exDone()&&U3V23S.capLeft()>0;}catch{}}
    else if(k==='chest'){try{on=!!Cot307.items().find(x=>x.k==='chest'&&x.dot&&x.dot());}catch{}}
    else{const o=$('#lob22 [data-l22="go:'+k+'"]');on=!!o&&o.classList.contains('dot');}
