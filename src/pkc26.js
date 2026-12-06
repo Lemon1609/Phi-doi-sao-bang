@@ -22,7 +22,7 @@ const PKC26=(()=>{
     Tắt: window.T53=false · riêng nền T53BG=false · hệ số T53K (độ sáng) / T53SAT / T53DIMK (lớp tối) */
  const LIFT={};
  function lift53(k,img){if(LIFT[k]!==undefined)return LIFT[k];LIFT[k]=null;try{const w=img.naturalWidth,h=img.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(img,0,0);
-   const d=g.getImageData(0,0,w,h),p=d.data,K=window.T53K??1.32,SA=window.T53SAT??1.3,wm=k.indexOf('lava')===0?.5:1,lr=1-.11*wm,lg=1+.035*wm,lb=1+.16*wm;
+   const d=g.getImageData(0,0,w,h),p=d.data,K=window.T53K??1.10,SA=window.T53SAT??1.3,wm=k.indexOf('lava')===0?.5:1,lr=1-.11*wm,lg=1+.035*wm,lb=1+.16*wm;
    for(let i=0;i<p.length;i+=4){if(p[i+3]<4)continue;const l=p[i]*.3+p[i+1]*.55+p[i+2]*.15;let r=l+(p[i]-l)*SA,gg=l+(p[i+1]-l)*SA,b=l+(p[i+2]-l)*SA;
     r=(r*K+7)*lr;gg=(gg*K+9)*lg;b=(b*K+14)*lb;p[i]=r>255?255:r<0?0:r;p[i+1]=gg>255?255:gg<0?0:gg;p[i+2]=b>255?255:b<0?0:b;}
    g.putImageData(d,0,0);c.naturalWidth=w;c.naturalHeight=h;LIFT[k]=c;}catch{}return LIFT[k];}

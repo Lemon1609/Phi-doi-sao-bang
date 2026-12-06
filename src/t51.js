@@ -66,7 +66,7 @@ ${P} .h1-stage .h1-chev{opacity:.92}
  function bt(){try{return superTime>0;}catch{return false;}}
  function inPlay(){const m=md();return m==='play'||m==='pause';}
  function hookPod(){const o=window.SET01SP;if(typeof o!=='function'||o.__t51)return;const f=function(){const v=o.apply(this,arguments);try{if(ON('T51POD')){
-   if(window.HANGAR_DEMO&&!inPlay()){const b=v||fallback();if(b){CNT.pod++;return b+(window.T51PODX||32);}}
+   if(window.HANGAR_DEMO&&!inPlay()){const b=v||fallback();if(b){CNT.pod++;return b+((window.T51PODX??6));}}
    else if(inPlay()&&bt()){const b=v||fallback();if(b){CNT.podBT=(CNT.podBT||0)+1;return b+(window.T51PODBT??7);}}}}catch{}return v;};f.__t51=1;window.SET01SP=f;}
  setInterval(()=>{try{hookPod();}catch{}},1000);hookPod();
  // Bạo Tẩu (Sảnh + trận): cánh 'lighter' vẽ trong lượt chiến cơ, sau tàu con → phủ mờ tàu con. Hoãn lượt vẽ tàu con (TB309.pod trả true = đã vẽ, đường cũ không vẽ thêm)
