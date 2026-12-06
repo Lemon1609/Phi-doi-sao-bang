@@ -24,21 +24,21 @@
   const i=im(on?'e_mine_arming':'e_mine_idle');if(!i)return false;ctx.save();ctx.translate(b.x,b.y);ctx.rotate(now()*1.2);ctx.drawImage(i,-d/2,-d/2,d,d);ctx.restore();
   const T0=o.t0||(o.t0=Math.max(t,.01)),u=Math.max(0,Math.min(1,t/T0));ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle='#ff1e42';ctx.globalAlpha=hot?.85:.45;ctx.lineWidth=2.2;ctx.beginPath();ctx.arc(b.x,b.y,r*2.4,-Math.PI/2,-Math.PI/2+u*6.283);ctx.stroke();ctx.restore();return true;}
  /* T51 (chủ dự án 05/12 21:28): đạn địch chuẩn bullet-hell — 3 lớp: lõi trắng ~45 % · thân neon bão hòa (đỏ hồng #FF2A6D / cam #FF7A00 / tím hồng #E040FB) · quầng mềm.
-    Sprite dựng 1 lần theo (dáng, màu) bằng radial gradient vào canvas phụ — 0 shadowBlur. Hình to +15 %, hitbox (b.r) giữ nguyên. Phi tiêu / mìn giữ tranh riêng.
+    Sprite dựng 1 lần theo (dáng, màu) bằng radial gradient vào canvas phụ — 0 shadowBlur. Hình to ×1,44 (T51 +15 %, T51b +25 %), hitbox (b.r) giữ nguyên; T51b thêm vành sáng trong + quầng dày hơn. Phi tiêu / mìn giữ tranh riêng.
     Tắt: window.T51DQ=false */
- const NEON={o:'#FF7A00',r:'#FF2A6D',b:'#E040FB'},S51={};
+ const NEON={o:'#FF7A00',r:'#FF2A6D',b:'#E040FB'},HOT={o:'#FFC266',r:'#FF8FB5',b:'#F3A6FF'},S51={};/* T51b: HOT = vành sáng trong (neon pha trắng) cho đạn rực hơn */
  function hx(c,a){const v=parseInt(c.slice(1),16);return `rgba(${v>>16},${v>>8&255},${v&255},${a})`;}
  function spr51(shape,col){const k=shape+col;if(S51[k])return S51[k];const c=document.createElement('canvas'),g=c.getContext('2d');
   if(shape==='round'||shape==='heavy'){const S=64;c.width=c.height=S;const gr=g.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);/* thân tới r .70, lõi trắng .32 (= 45 % đường kính thân) */
-   gr.addColorStop(0,'#fff');gr.addColorStop(.30,'#fff');gr.addColorStop(.38,hx(col,1));gr.addColorStop(shape==='heavy'?.62:.66,hx(col,1));gr.addColorStop(.72,hx(col,.5));gr.addColorStop(.86,hx(col,.16));gr.addColorStop(1,hx(col,0));g.fillStyle=gr;g.fillRect(0,0,S,S);
+   const ht=HOT[Object.keys(NEON).find(k=>NEON[k]===col)]||'#ffffff';gr.addColorStop(0,'#fff');gr.addColorStop(.28,'#fff');gr.addColorStop(.35,hx(ht,1));gr.addColorStop(.42,hx(col,1));gr.addColorStop(shape==='heavy'?.6:.63,hx(col,1));gr.addColorStop(.7,hx(col,.78));gr.addColorStop(.84,hx(col,.38));gr.addColorStop(1,hx(col,0));g.fillStyle=gr;g.fillRect(0,0,S,S);
    if(shape==='heavy'){g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.6;g.beginPath();g.arc(S/2,S/2,S*.33,0,6.283);g.stroke();}}
   else if(shape==='needle'){c.width=36;c.height=96;g.translate(18,48);g.scale(1,2.6);const R=18,gr=g.createRadialGradient(0,0,0,0,0,R);
-   gr.addColorStop(0,'#fff');gr.addColorStop(.32,'#fff');gr.addColorStop(.40,hx(col,1));gr.addColorStop(.66,hx(col,1));gr.addColorStop(.74,hx(col,.45));gr.addColorStop(1,hx(col,0));g.fillStyle=gr;g.beginPath();g.arc(0,0,R,0,6.283);g.fill();}
+   const ht=HOT[Object.keys(NEON).find(k=>NEON[k]===col)]||'#ffffff';gr.addColorStop(0,'#fff');gr.addColorStop(.30,'#fff');gr.addColorStop(.37,hx(ht,1));gr.addColorStop(.44,hx(col,1));gr.addColorStop(.64,hx(col,1));gr.addColorStop(.74,hx(col,.7));gr.addColorStop(1,hx(col,0));g.fillStyle=gr;g.beginPath();g.arc(0,0,R,0,6.283);g.fill();}
   else{/* thoi */c.width=48;c.height=72;const P=(k,f)=>{g.beginPath();g.moveTo(24,36-34*k);g.lineTo(24+20*k,36);g.lineTo(24,36+34*k);g.lineTo(24-20*k,36);g.closePath();g.fillStyle=f;g.fill();};
-   P(1,hx(col,.12));P(.86,hx(col,.22));P(.7,hx(col,1));P(.34,'#fff');}
+   P(1,hx(col,.22));P(.86,hx(col,.42));P(.7,hx(col,1));P(.48,hx(HOT[Object.keys(NEON).find(k=>NEON[k]===col)]||'#ffffff',1));P(.34,'#fff');}
   return S51[k]=c;}
  function draw51(b){if(window.T51===false||window.T51DQ===false)return false;const t=b.type;if(t==='saw')return false;/* phi tiêu xoay giữ tranh riêng; trăng khuyết / sóng → cầu 3 lớp, lông vũ → kim (dễ đọc hơn trên nền sáng) */
-  const g=grp(),r=Math.max(3,b.r||4),sp=Math.hypot(b.vx||0,b.vy||0),col=NEON[(b.aimed30&&g!=='b')?'o':g]||NEON.r,K=(window.T51DQK||1.15)*(window.DQ309K||1);let shape='round',d,dir=false;
+  const g=grp(),r=Math.max(3,b.r||4),sp=Math.hypot(b.vx||0,b.vy||0),col=NEON[(b.aimed30&&g!=='b')?'o':g]||NEON.r,K=(window.T51DQK||1.44)*(window.DQ309K||1)/* T51b: +15 % rồi +25 % = ×1,44 (hitbox b.r giữ nguyên) */;let shape='round',d,dir=false;
   if(r>=8){shape='heavy';d=Math.max(30,r*3.0*1.25)*K;}else if(t==='needle'||t==='rice'||t==='feather28'){shape='needle';d=Math.max(22,r*(sp>380?5.4:5.0))*K;dir=true;}else if(b.splitter){shape='diamond';d=Math.max(20,r*4.0)*K;dir=true;}else d=Math.max(18,r*3.3*1.18)*K;
   const im=spr51(shape,col),w=shape==='needle'?d*.375:shape==='diamond'?d*.667:d;ctx.save();ctx.translate(b.x,b.y);if(dir)ctx.rotate(Math.atan2(b.vy||1,b.vx||0)-Math.PI/2);
   ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.drawImage(im,-w/2,-d/2,w,d);ctx.restore();C51++;return true;}

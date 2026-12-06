@@ -61,15 +61,24 @@ ${P} .h1-stage .h1-chev{opacity:.92}
   if(ld.hidden!==!show)ld.hidden=!show;if(show){const v=top+'px';if(ld.style.top!==v)ld.style.top=v;sync();CNT.kho++;}}
  setInterval(()=>{try{khoTick();}catch{}},400);
  // ---------- Sảnh: tàu con ra ngoài rìa cánh ----------
- function hookPod(){const o=window.SET01SP;if(typeof o!=='function'||o.__t51)return;const f=function(){const v=o.apply(this,arguments);try{if(ON('T51POD')&&window.HANGAR_DEMO&&md()!=='play'&&md()!=='pause'){
-   const base=Math.min(window.SPMAX22||100,Math.max(62,(window.__half22||0)*(window.__L42&&window.SCALE42!==false?1.22:1)*(window.SZ221!==false?(window.__sz221||1):1)+(window.__podh22||20)+(window.GAP22||10)));CNT.pod++;return (v||base)+(window.T51PODX||32);}}catch{}return v;};f.__t51=1;window.SET01SP=f;}
+ // khoảng cách tàu con: Sảnh +32 px (khỏi giữa cánh) · trong trận lúc Bạo Tẩu +7 px (T51b, chủ dự án 06/12 07:58)
+ function fallback(){let upper=false;try{upper=player.y<H/2;}catch{}return (window.V22!==false&&window.FORM22!==false)?Math.min(window.SPMAX22||100,Math.max(upper?52:62,(window.__half22||0)*(window.__L42&&window.SCALE42!==false?1.22:1)*(window.SZ221!==false?(window.__sz221||1):1)+(window.__podh22||20)+(window.GAP22||10))):0;}
+ function bt(){try{return superTime>0;}catch{return false;}}
+ function inPlay(){const m=md();return m==='play'||m==='pause';}
+ function hookPod(){const o=window.SET01SP;if(typeof o!=='function'||o.__t51)return;const f=function(){const v=o.apply(this,arguments);try{if(ON('T51POD')){
+   if(window.HANGAR_DEMO&&!inPlay()){const b=v||fallback();if(b){CNT.pod++;return b+(window.T51PODX||32);}}
+   else if(inPlay()&&bt()){const b=v||fallback();if(b){CNT.podBT=(CNT.podBT||0)+1;return b+(window.T51PODBT??7);}}}}catch{}return v;};f.__t51=1;window.SET01SP=f;}
  setInterval(()=>{try{hookPod();}catch{}},1000);hookPod();
- // Sảnh + Bạo Tẩu: cánh (lớp 'lighter', vẽ sau tàu con) phủ mờ tàu con → vẽ lại 2 tàu con lên trên sau thân chiến cơ (chỉ Sảnh)
- const PQ=[];let pqT=0,re=false;
- function lobBT(){try{return ON('T51POD')&&window.HANGAR_DEMO&&md()!=='play'&&md()!=='pause'&&superTime>0;}catch{return false;}}
- function hookPodDraw(){if(typeof TB309==='undefined'||!TB309.pod||TB309.pod.__t51)return;const op=TB309.pod;const f=function(c,i,p,sp,demo){const r=op.apply(this,arguments);try{if(!re&&r&&lobBT()){const n=performance.now();if(n-pqT>12){PQ.length=0;pqT=n;}if(PQ.length<2)PQ.push([c,i,Object.assign({},p),sp,demo]);}}catch{}return r;};f.__t51=1;TB309.pod=f;
-  if(typeof SuperGame!=='undefined'&&SuperGame.drawShip&&!SuperGame.drawShip.__t51p){const od=SuperGame.drawShip;const g=function(){const r=od.apply(this,arguments);try{if(PQ.length&&lobBT()&&performance.now()-pqT<40){re=true;for(const q of PQ)op.apply(TB309,q);re=false;CNT.podTop=(CNT.podTop||0)+1;}}catch{re=false;}return r;};for(const k of Object.keys(od))g[k]=od[k];g.__t51p=1;SuperGame.drawShip=g;}}
+ // Bạo Tẩu (Sảnh + trận): cánh 'lighter' vẽ trong lượt chiến cơ, sau tàu con → phủ mờ tàu con. Hoãn lượt vẽ tàu con (TB309.pod trả true = đã vẽ, đường cũ không vẽ thêm)
+ // tới ngay sau thân chiến cơ → tàu con nằm TRÊN cánh, mỗi khung vẽ đúng 1 lần. Nếu khung đó không có lượt chiến cơ (robot / hợp thể) thì không hoãn; lượt còn sót được xả ở lớp hiệu ứng.
+ const PQ=[];let re=false,shipT=0;
+ function defer(){try{if(!ON('T51POD')||!bt())return false;if(typeof activeRobot!=='undefined'&&activeRobot)return false;if(performance.now()-shipT>120)return false;return inPlay()||(window.HANGAR_DEMO&&!inPlay());}catch{return false;}}
+ function flush(op){if(!PQ.length)return;re=true;try{for(const q of PQ)op.apply(TB309,q);CNT.podTop=(CNT.podTop||0)+PQ.length;}catch{}re=false;PQ.length=0;}
+ let OP=null;
+ function hookPodDraw(){if(typeof TB309==='undefined'||!TB309.pod||TB309.pod.__t51)return;const op=OP=TB309.pod;const f=function(c,i,p,sp,demo){if(!re&&defer()&&PQ.length<4){PQ.push([c,i,Object.assign({},p),sp,demo]);return true;}return op.apply(this,arguments);};f.__t51=1;TB309.pod=f;
+  if(typeof SuperGame!=='undefined'&&SuperGame.drawShip&&!SuperGame.drawShip.__t51p){const od=SuperGame.drawShip;const g=function(){const r=od.apply(this,arguments);shipT=performance.now();try{flush(op);}catch{}return r;};for(const k of Object.keys(od))g[k]=od[k];g.__t51p=1;SuperGame.drawShip=g;}}
  setInterval(()=>{try{hookPodDraw();}catch{}},1000);
+ try{FXHOOK26C(()=>{if(PQ.length&&OP)flush(OP);},'t51pod');}catch{}
  // ---------- đạn chính: bề ngang theo bậc ----------
  const TI={thuong:0,luc:1,lam:2,tim:3,tim5:3,ss:3},MW=[14,17,20,24];
  function mainK(s,wS,h){if(!ON('T51SZ')||!s||s.bt307||!(wS>0)||!(h>0))return 1;let t=3;try{const v=TI[(window.Dan299&&Dan299.tierOf(s.art28))||'tim'];if(v!=null)t=v;}catch{}
