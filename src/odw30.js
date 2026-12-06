@@ -120,7 +120,7 @@
  // 3 tầng lưỡi: góc (độ, 0 = ngang ra ngoài, âm = chếch lên mũi), gốc lệch so với tâm tàu, chiều dài theo lưỡi
  function wingK(p){let s=46;try{s=(p&&(p.size||p.r||p.radius))||46;}catch{}return Math.max(.7,Math.min(1.25,s/46));}
  // ---- chung: bề ngang thân chiến cơ đang bay (px game) — đo phần đặc ảnh SHIP118 một lần / khung; khung vẽ cao 129,7 px game ----
- const SWC={};function shipW(){let i=0;try{i=selected|0;}catch{}try{if(window.SET01API&&i===5&&window.SET01!==false)return SET01API.SZ.shipW[SET01API.shipT()]*1.08;}catch{}
+ const SWC={};function shipW(){let i=0;try{i=selected|0;}catch{}try{if(window.SET01API&&window.SET01!==false){const w1=SET01API.shipWOf&&SET01API.shipWOf(i);if(w1)return w1;}}catch{}
   let t='tim';try{t=(window.Dan299&&Dan299.tierOf(i))||'tim';}catch{}const k=i+'_'+t;const v=SWC[k];if(typeof v==='number')return v*1.08;
   if(!v){SWC[k]='…';try{const u=SHIP118[String(i)]&&SHIP118[String(i)][t];if(u){const im=new Image();im.onload=()=>{try{const c=mk(im.width,im.height),g=c.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,c.width,c.height).data;let x0=1e9,x1=-1;
      for(let y=0;y<c.height;y+=2)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>80){if(x<x0)x0=x;if(x>x1)x1=x;}SWC[k]=x1>0?(x1-x0+1)*129.7/im.width:100;}catch{SWC[k]=100;}};im.src=u;}}catch{}}
@@ -136,6 +136,7 @@
  //  chớp bung 0,2 s (lens flare ngang + vòng sóng) · xung 1,2 s: vệt sáng quét gốc → ngọn + rụng hạt dày hơn, lệch ngược vx (Object Pool 64)
  //  cfg: key ảnh trong ODW30_IMG · L/R = {px,py (khớp gốc trong NỬA ảnh 512×576), len (khớp → ngọn xa nhất)} · rx(sw) = khoảng khớp gốc ↔ tâm
  // ====================================================================================================
+ const IMGC0={};function imgOf0(key){let o=IMGC0[key];if(!o){o=IMGC0[key]={im:null,ok:false};const u=window.ODW30_IMG&&ODW30_IMG[key];if(u){o.im=new Image();o.im.onload=()=>{o.ok=true;};o.im.src=u;}}return o;}
  const IMGC={};function imgOf(key){let o=IMGC[key];if(!o){o=IMGC[key]={im:null,ok:false};const u=window.ODW30_IMG&&ODW30_IMG[key];if(u){o.im=new Image();o.im.onload=()=>{o.ok=true;};o.im.src=u;}}if(!o.ok)return null;if(window.T51===false||window.T51WING===false)return o.im;return o.a||(o.a=alpha51(o.im));}
  /* T51 (chủ dự án 05/12 21:33): ảnh cánh nền đen → bản có kênh alpha (α = sáng nhất 3 kênh, màu chia lại) dựng 1 lần. Vẽ 'lighter' trên nền đục cho kết quả y hệt bản nền đen,
     nhưng trên canvas trong suốt (sân khấu Sảnh chép khung trận) không còn khối chữ nhật đen. Tắt: window.T51WING=false */
@@ -227,7 +228,10 @@
   return GRP[key]=o;}
  function grpWing(s0){const kind=s0.bt,col={a:s0.col[0],b:s0.col[1]||s0.col[0],core:'#ffffff'};
   const bake=()=>grpBake(kind,col.a,col.b);
-  const sat=(g,S,x,y,k,al)=>{g.globalAlpha=al;g.drawImage(S.sat,x-22*k,y-22*k,44*k,44*k);};
+  /* Set #2 (06/12): vệ tinh = pháo tháp tròn vàng vành lục (ảnh set02_turret, nền trong suốt, source-over, 34–38 px), thay lục giác chung + bỏ 2 tấm giáp vai. Về cũ: window.SET02OLD=true */
+  const TUR=()=>{if(s0.id!==2||window.SET02===false||window.SET02OLD===true)return null;const o=imgOf0('set02_turret');return o&&o.ok?o.im:null;};
+  const sat=(g,S,x,y,k,al)=>{const T=TUR();if(T){const d=34+(k-.5)/.24*4,a=Math.min(1,al*1.15),c=g.globalCompositeOperation;g.globalCompositeOperation='source-over';g.globalAlpha=a;g.drawImage(T,x-d/2,y-d/2,d,d);g.globalCompositeOperation=c;CNT.tur=(CNT.tur|0)+1;return;}g.globalAlpha=al;g.drawImage(S.sat,x-22*k,y-22*k,44*k,44*k);};
+  const rec=(x,y,sw,sx,t)=>{const rx=sw*.86*sx,ry=sw*.36*sx,L=[];for(let k=0;k<4;k++){const an=t*1.4+k*TAU/4;L.push(x+Math.cos(an)*rx,y+4+Math.sin(an)*ry);}window.SET02SATS={p:L,t:performance.now()};};
   return {id:s0.id,name:s0.ten,grp:kind,col,beam:{outer:col.b,inner:col.a,ring:col.a},
    onActivate(p,fx){const S=bake();if(!p)return;const x=p.x,y=p.y;CNT.grp=(CNT.grp|0)+1;
     fx.add({d:.2,draw(g,w,u){const L=flareSpr(col.a,col.b),k=.5+1.4*u;g.save();g.globalCompositeOperation='lighter';g.globalAlpha=(1-u);g.drawImage(L,x-L.width*k/2,y-7,L.width*k,14);g.restore();}});
@@ -236,7 +240,7 @@
    update(){},
    renderUnder(g,p,wp,t){const S=bake(),x=p.x,y=p.y,A=st.al*(.4+.6*st.cl),sx=st.sx,sw=shipW();if(A<=0)return;CNT.grpU=(CNT.grpU|0)+1;
     g.save();g.globalCompositeOperation='lighter';
-    if(kind==='phao'){const rx=sw*.86*sx,ry=sw*.36*sx;for(const sd of [-1,1]){g.save();g.translate(x+sd*sw*.5*sx,y+8);g.rotate(sd*.32-st.tilt*sd);g.scale(sd*sx,1);g.globalAlpha=.85*A;g.drawImage(S.plate,-6,-14,64*.9,28*.9);g.restore();}
+    if(kind==='phao'){const rx=sw*.86*sx,ry=sw*.36*sx;if(TUR())rec(x,y,sw,sx,t);else for(const sd of [-1,1]){g.save();g.translate(x+sd*sw*.5*sx,y+8);g.rotate(sd*.32-st.tilt*sd);g.scale(sd*sx,1);g.globalAlpha=.85*A;g.drawImage(S.plate,-6,-14,64*.9,28*.9);g.restore();}
      for(let k=0;k<4;k++){const an=t*1.4+k*TAU/4,sy=Math.sin(an);if(sy<0)sat(g,S,x+Math.cos(an)*rx,y+4+sy*ry,.62+.12*sy,.75*A);}}
     if(kind==='halo'){const D=sw*1.95*sx*(.9+.1*st.cl),D2=sw*1.32*sx;g.save();g.translate(x,y+4);g.rotate(t*.8);g.globalAlpha=.72*A;g.drawImage(S.ring,-D/2,-D/2,D,D);g.restore();
      g.save();g.translate(x,y+4);g.rotate(-t*1.3);g.globalAlpha=.7*A;g.drawImage(S.ring2,-D2/2,-D2/2,D2,D2);g.restore();

@@ -1305,6 +1305,7 @@ import v26c_rep as _v26c;h=_v26c.apply_html(h)  # V2.6-C dọn gốc bản gốc
 import v30a_rep as _v30a;h=_v30a.apply_html(h)  # V3.0-A Chặng 1 Bản vẽ Tổng: atlas VFX, bỏ Graze, hitbox 3,0, boss vào ≤ 3,5 s, bỏ nén v66, ngân sách đạn, cắt ảnh chết
 import set06_rep as _s06;h=_s06.apply_html(h)  # V3.0 Bộ #6 Siêu Nghiệm U Linh: mig30 (quy đổi save) đầu trang, set06 + odw30 (cánh Bạo Tẩu theo Bộ) cuối, đổi tên khe
 import set01_rep as _s01;h=_s01.apply_html(h)  # V3.0 Bộ #1 Đột Kích Tiên Phong: đổi tên khe, CT1 [5,5], đội hình tàu con theo quy chuẩn px, set01.js
+import set02_rep as _s02;h=_s02.apply_html(h)  # V3.0 Set #2 Pháo Đài Thiết Giáp (ô tàu 9): set02.js (kỹ năng Trận Địa Pháo Kích, đạn yểm trợ vệ tinh), mô tả, màu
 import dev30_rep as _d30;h=_d30.apply_html(h);import t47_rep as _t47;h=_t47.apply_html(h);import set13_rep as _s13;h=_s13.apply_html(h)  # T47: xóa ảnh bộ cũ  # V3.0 Dev Test Mode: lớp cát dữ liệu nháp (đầu trang) + bảng thử ẩn trong Cài đặt
 import v30b_rep as _v30b;h=_v30b.apply_html(h)  # V3.0-B Chặng 2: Sảnh cơ khí sống, Kho 4 tầng, tinh gọn điều hướng, SFX + rung, MASTER_CATALOG
 import t49_rep as _t49;h=_t49.apply_html(h)  # T49: Kho đồ & Game Feel · nền vũ trụ, bắn thử Kho / popup hologram, hạng B/A/S/Hợp Thể, nháy sáng + tia lửa, tinh thể, bom, WARNING, laser !, sóng dọc
