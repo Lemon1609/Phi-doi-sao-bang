@@ -1,1 +1,1 @@
-window.ODW30_IMG={"set01_wing": "assets/7f4f0bb8e61f.webp", "set06_wing": "assets/672bbd6f0918.webp"};
+window.ODW30_IMG={"set01_wing": "assets/7f4f0bb8e61f.webp", "set02_turret": "assets/e4f5b2551d22.webp", "set02_wing": "assets/516d8f477443.webp", "set06_wing": "assets/672bbd6f0918.webp"};
