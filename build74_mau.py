@@ -1315,6 +1315,7 @@ import t49_rep as _t49;h=_t49.apply_html(h)  # T49: Kho đồ & Game Feel · n�
 import t50_rep as _t50;h=_t50.apply_html(h)  # T50: tối ưu mượt UI (fade 120 ms, bỏ blur, gộp observer) + chớp nòng, nổ quái, điểm cắt laser Bạo Tẩu, vệt gió
 import t51_rep as _t51;h=_t51.apply_html(h)  # T51: Sảnh gọn + BỘ 1–3 vào Kho, cánh Bạo Tẩu neo vai, nền trận sáng, đạn địch 3 lớp, cỡ đạn chính > tàu con > tên lửa
 import t53_rep as _t53;h=_t53.apply_html(h)  # T53: ảnh khiên / đạn địch / tinh thể GPT (khử tối + VFX hiện đại)
+import t54_rep as _t54;h=_t54.apply_html(h)  # T54: chớp biến hình Bạo Tẩu + cầu nổ lửa cam (ảnh GPT 135759/135760)
 open('Phi_Doi_Sao_Bang_V74_mau.html','w',encoding='utf-8').write(h)
 # V309 Lượt 15 · giảm dung lượng sau khi dựng: PNG→WebP q90 + gộp ảnh trùng (claude_tools/opt15_assets.py). Bỏ qua: OPT15_ANH=0
 if os.environ.get('OPT15_ANH','1')!='0':
