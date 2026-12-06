@@ -51,7 +51,7 @@
   SP.lance=mk(16,200,g=>{const r=g.createLinearGradient(0,0,0,200);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.12,hex('#ffb07a',.95));r.addColorStop(1,hex(CTC[5],0));g.fillStyle=r;g.beginPath();g.moveTo(8,0);g.lineTo(13,30);g.lineTo(9,200);g.lineTo(7,200);g.lineTo(3,30);g.closePath();g.fill();});
   SP.mist=mk(48,48,g=>{const r=g.createRadialGradient(24,24,0,24,24,24);r.addColorStop(0,'rgba(220,245,255,.35)');r.addColorStop(1,'rgba(220,245,255,0)');g.fillStyle=r;g.fillRect(0,0,48,48);});
   SP.dot={};for(const c of CTC.concat([TEAL,GOLD,'#ffffff']))SP.dot[c]=mk(16,16,g=>{const r=g.createRadialGradient(8,8,0,8,8,8);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.35,hex(c,.9));r.addColorStop(1,hex(c,0));g.fillStyle=r;g.fillRect(0,0,16,16);});
-  SP.lbl={};for(const [k,t,c1,c2] of [['bt','BẠO TẨU','#ffd24d','#5a1e00'],['max','VŨ KHÍ MAX','#ffe066','#4a2a00'],['ht','HỢP THỂ BẠO TẨU','#8ff7ea','#04312c'],['gt','GIẢI THỂ','#cfe8ff','#0b1f3a']])
+  SP.lbl={};for(const [k,t,c1,c2] of [['bt',(window.T53!==false&&window.T53TXT!==false)?'SIÊU BẠO TẨU':'BẠO TẨU','#ffd24d','#5a1e00'],['max','VŨ KHÍ MAX','#ffe066','#4a2a00'],['ht','HỢP THỂ BẠO TẨU','#8ff7ea','#04312c'],['gt','GIẢI THỂ','#cfe8ff','#0b1f3a']])
    SP.lbl[k]=mk(300,44,g=>{g.textAlign='center';g.textBaseline='middle';g.font="900 19px 'Be Vietnam Pro',Neo,sans-serif";g.lineJoin='round';g.lineWidth=7;g.strokeStyle='#05070d';g.strokeText(t,150,22);g.lineWidth=4;g.strokeStyle=c2;g.strokeText(t,150,22);g.fillStyle=c1;g.fillText(t,150,22);});
  }
  function prebuild(){if(!NAMES.every(k=>ok(im(k))))return false;

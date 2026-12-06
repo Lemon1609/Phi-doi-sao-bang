@@ -1110,7 +1110,10 @@ rep("function thumb(i){if(i>=10&&window.Ship83)return Ship83.thumb(i);if(thumbs[
 # ---- V309 · 18 quái mới (GPT, atlas 6 phe × 3 cỡ, ô 256×432) thay FOES_V2_ASSET cũ; bản cũ /home/claude/v309bk/foes_atlas_cu.png ----
 if os.path.exists('src/foes309/atlas.png'):
     import io as _io9
-    _fb=_io9.BytesIO();_I.open('src/foes309/atlas.png').save(_fb,'WEBP',quality=88);_fu='data:image/webp;base64,'+base64.b64encode(_fb.getvalue()).decode()
+    _fa=_I.open('src/foes309/atlas.png').convert('RGBA')
+    if os.environ.get('T53QUAI','1')!='0':  # T53: quái sáng +14 % (nổi trên nền mới); chỉ nhân RGB, giữ alpha
+        _t53r,_t53g,_t53b,_t53a=_fa.split();_t53l=[min(255,int(v*1.14+.5)) for v in range(256)];_fa=_I.merge('RGBA',(_t53r.point(_t53l),_t53g.point(_t53l),_t53b.point(_t53l),_t53a))
+    _fb=_io9.BytesIO();_fa.save(_fb,'WEBP',quality=88);_fu='data:image/webp;base64,'+base64.b64encode(_fb.getvalue()).decode()
     _fi=h.find('const FOES_V2_ASSET={src:"');assert _fi>0 and h.count('const FOES_V2_ASSET={src:"')==1
     _fj=h.find('"',_fi+26);h=h[:_fi+26]+_fu+h[_fj:]
 # ---- V309 · va chạm thân quái/boss tính theo TÂM tàu (chủ dự án 20/11): bán kính thân quái + 4,5 px (trước 27 / 55 px). Tắt: window.TAM309=false ----
@@ -1311,6 +1314,7 @@ import v30b_rep as _v30b;h=_v30b.apply_html(h)  # V3.0-B Chặng 2: Sảnh cơ k
 import t49_rep as _t49;h=_t49.apply_html(h)  # T49: Kho đồ & Game Feel · nền vũ trụ, bắn thử Kho / popup hologram, hạng B/A/S/Hợp Thể, nháy sáng + tia lửa, tinh thể, bom, WARNING, laser !, sóng dọc
 import t50_rep as _t50;h=_t50.apply_html(h)  # T50: tối ưu mượt UI (fade 120 ms, bỏ blur, gộp observer) + chớp nòng, nổ quái, điểm cắt laser Bạo Tẩu, vệt gió
 import t51_rep as _t51;h=_t51.apply_html(h)  # T51: Sảnh gọn + BỘ 1–3 vào Kho, cánh Bạo Tẩu neo vai, nền trận sáng, đạn địch 3 lớp, cỡ đạn chính > tàu con > tên lửa
+import t53_rep as _t53;h=_t53.apply_html(h)  # T53: ảnh khiên / đạn địch / tinh thể GPT (khử tối + VFX hiện đại)
 open('Phi_Doi_Sao_Bang_V74_mau.html','w',encoding='utf-8').write(h)
 # V309 Lượt 15 · giảm dung lượng sau khi dựng: PNG→WebP q90 + gộp ảnh trùng (claude_tools/opt15_assets.py). Bỏ qua: OPT15_ANH=0
 if os.environ.get('OPT15_ANH','1')!='0':

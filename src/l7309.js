@@ -104,7 +104,7 @@ const L7309=(()=>{
    let D=[];try{D=Gear44.defs();}catch{}return D.map(d=>({k:'x'+d.id,img:IMG['x_'+d.id],name:d.name,own:o.sss.includes(d.id),d}));}
  const KN={armor:'Giáp',missiles:'Tên lửa',sidearm:'Tàu con'};
  function detail(c){if(!c)return '<p class="cx7-hint">Chạm một mẫu để xem phóng to và chỉ số gốc.</p>';let rows='';
-   try{if(c.k[0]==='s'){const i=+c.k.slice(1),p=Fighters28.profiles[i],cp=craftProfile(i);rows=`<li>Vũ khí: <b>${p.weapon||'—'}</b></li><li>Máu gốc: <b>${cp.hp}</b> · Khiên: <b>${cp.shield}</b></li><li>Tốc độ: <b>${cp.speed}</b> · Nhịp bắn: <b>${p.rate}s</b></li>`;}
+   try{if(c.k[0]==='s'){const i=+c.k.slice(1),p=Fighters28.profiles[i],cp=craftProfile(i);rows=`<li>Vũ khí: <b>${p.weapon||'—'}</b></li><li>Máu gốc: <b>${cp.hp}</b> · Khiên: <b>${cp.shield}</b></li><li>Tốc độ: <b>${Math.round((+cp.speed||0)*10)/10}</b> · Nhịp bắn: <b>${Math.round((+p.rate||0)*100)/100}s</b></li>`;}
      else if(c.k[0]==='r'){const i=+c.k.slice(1),pr=FusionBlueprints.pairs[i],sk=FusionBlueprints.skills[i];const nm=j=>(Fighters28.profiles[j]||{}).name||('Tàu '+(j+1));
        rows=`<li>Công thức: <b>${nm(pr[0])}</b> + <b>${pr[0]===pr[1]?'tự thức tỉnh':nm(pr[1])}</b></li><li>Đặc kỹ: <b>${(sk&&(sk.name||sk))||'—'}</b></li><li>Sát thương dạng robot ×1,35 · đứng 5,0–8,5 s theo bậc</li>`;}
      else{const d=c.d,nm=id=>{try{return Progress.kindName?id:id;}catch{return id;}};rows=`<li>Loại: <b>${KN[d.kind]||d.kind}</b>${d.solo?' · TỰ THỨC TỈNH':''}</li><li>Hệ số sát thương SSS ×1,35</li><li>${(d.desc||d.effect||'').toString().slice(0,120)}</li>`;}}catch{}

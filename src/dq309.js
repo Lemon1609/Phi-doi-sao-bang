@@ -42,8 +42,22 @@
   if(r>=8){shape='heavy';d=Math.max(30,r*3.0*1.25)*K;}else if(t==='needle'||t==='rice'||t==='feather28'){shape='needle';d=Math.max(22,r*(sp>380?5.4:5.0))*K;dir=true;}else if(b.splitter){shape='diamond';d=Math.max(20,r*4.0)*K;dir=true;}else d=Math.max(18,r*3.3*1.18)*K;
   const im=spr51(shape,col),w=shape==='needle'?d*.375:shape==='diamond'?d*.667:d;ctx.save();ctx.translate(b.x,b.y);if(dir)ctx.rotate(Math.atan2(b.vy||1,b.vx||0)-Math.PI/2);
   ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.drawImage(im,-w/2,-d/2,w,d);ctx.restore();C51++;return true;}
+ /* T53 (chủ dự án 06/12): đạn địch = 4 sprite GPT 135745 (nền đen, vẽ 'lighter'; cắt theo cột đen trống) — hitbox giữ nguyên.
+    r cầu đỏ hồng: đạn thường / đạn tỏa · d giọt tím magenta (gốc hướng 6 h → xoay atan2 − π/2): đạn thẳng, kim, nhanh · k thoi ruby: tinh anh / boss / splitter ·
+    w vòng năng lượng: đạn sóng (trăng khuyết, sóng) / đặc biệt. 0 cấp phát trong trận (ảnh tải 1 lần). Tắt: window.T53DQ=false (về T51) */
+ const E53={};function e53(k){let i=E53[k];if(i===undefined){const u=(window.T53_IMG||{})['eb_'+k];if(!u)return null;i=E53[k]=new Image();i.src=u;}return i&&i.complete&&i.naturalWidth?i:null;}
+ let C53=0;window.__dq53=()=>C53;
+ function draw53(b){if(window.T53===false||window.T53DQ===false)return false;const t=b.type;if(t==='saw')return false;const r=Math.max(3,b.r||4),sp=Math.hypot(b.vx||0,b.vy||0);let k,d,rot=false,wid;
+  const big=r>=8||b.splitter||b.boss||b.fromBoss||b.elite||b.src==='boss'||b.elite76;
+  if(t==='crescent30'||t==='wave'||t==='ring'||(b.sp75&&b.sp75.k&&b.sp75.k!=='timer'&&!big&&t!=='needle'&&t!=='rice'&&t!=='feather28')){k='w';d=Math.max(26,r*4.2);}
+  else if(big){k='k';d=Math.max(34,r*4.4);rot=true;}
+  else if(t==='needle'||t==='rice'||t==='feather28'||sp>420){k='d';d=Math.max(30,r*(sp>380?6.6:6))*(window.T51DQK||1.44)/1.44;rot=true;}
+  else{k='r';d=Math.max(22,r*3.6)*(window.DQ309K||1);}
+  d*=1.12;const im=e53(k);if(!im)return false;const h=d,w=d*im.naturalWidth/im.naturalHeight*(k==='d'?1.55:1);/* sprite giọt rất hẹp: nới ngang 1,55 cho dễ đọc */
+  ctx.save();ctx.translate(b.x,b.y);if(rot)ctx.rotate(Math.atan2(b.vy||1,b.vx||0)-Math.PI/2);else if(k==='w')ctx.rotate(((performance.now?performance.now():0)/1000)*1.6);
+  ctx.globalCompositeOperation='lighter';ctx.globalAlpha=1;ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore();C53++;return true;}
  let C51=0;window.__dq51=()=>C51;
- function draw(b){if(b.dead||!Number.isFinite(b.r))return false;if(b.sp75&&b.sp75.k==='timer')return mine(b);if(draw51(b))return true;const g=grp(),p=pick(b,g),i=im(p[0]);if(!i)return false;
+ function draw(b){if(b.dead||!Number.isFinite(b.r))return false;if(b.sp75&&b.sp75.k==='timer')return mine(b);if(draw53(b))return true;if(draw51(b))return true;const g=grp(),p=pick(b,g),i=im(p[0]);if(!i)return false;
   const r=Math.max(3,b.r),d=Math.max(p[0].startsWith('e_round')?16:13,r*p[1])*(window.DQ309K||1);ctx.save();ctx.translate(b.x,b.y);
   if(p[2]==='dir')ctx.rotate(Math.atan2(b.vy||1,b.vx||0)-Math.PI/2);else if(p[2]==='spin')ctx.rotate(now()*p[3]+(b.x*.01));
   ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.drawImage(i,-d/2,-d/2,d,d);ctx.restore();return true;}

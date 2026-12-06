@@ -251,7 +251,22 @@
     g.restore();},
    renderOver(g,p,wp,t){if(kind!=='phao')return;const S=bake(),x=p.x,y=p.y,A=st.al*(.4+.6*st.cl),sx=st.sx,sw=shipW(),rx=sw*.86*sx,ry=sw*.36*sx;g.save();g.globalCompositeOperation='lighter';
     for(let k=0;k<4;k++){const an=t*1.4+k*TAU/4,sy=Math.sin(an);if(sy>=0)sat(g,S,x+Math.cos(an)*rx,y+4+sy*ry,.62+.12*sy,.9*A);}g.restore();}};}
+ /* T53 (chủ dự án 06/12): CÁNH BẠO TẨU riêng Set #2 (ảnh GPT 135748, vàng hổ phách + lục ngọc; nền đen → alpha như Bộ 1/6; neo vai, sát hông, scale theo bề ngang thân thật,
+    vẽ DƯỚI thân) ghép với 4 pháo tháp vệ tinh nhóm 'phao'. Tàu con khi Bạo Tẩu dùng chung luật T51b (đè lên cánh, +7 px). Về cũ: window.SET02WING=false */
+ const S2={};const POOL2=[];for(let j=0;j<64;j++)POOL2.push({on:false,x:0,y:0,vx:0,vy:0,life:0,max:1,im:null,dust:false});
+ function bake2(){if(S2.ok)return;S2.ok=1;const A='#ffc21a',B='#2cff6a';const P=grpBake('phao',A,B);S2.flash=P.flash;S2.wave=P.wave||(()=>{const w=mk(136,136),wg=w.getContext('2d');wg.globalCompositeOperation='lighter';for(const [lw,al,col] of [[9,.2,A],[3.5,.6,B],[1.3,1,'#fff']]){wg.globalAlpha=al;wg.strokeStyle=col;wg.lineWidth=lw;wg.beginPath();wg.arc(68,68,60,0,TAU);wg.stroke();}return w;})();
+  const dot=col=>{const c=mk(12,12),g=c.getContext('2d'),r=g.createRadialGradient(6,6,0,6,6,6);r.addColorStop(0,'#fffbe8');r.addColorStop(.35,col);r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,12,12);return c;};
+  const streak=col=>{const c=mk(4,14),g=c.getContext('2d'),q=g.createLinearGradient(0,0,0,14);q.addColorStop(0,'#fff6d8');q.addColorStop(.4,col);q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(1,0,2,14);return c;};
+  S2.dust=[dot(A),dot(B),dot('#fff3c4')];S2.sh=[streak(A),streak(B)];}
+ const C2W={id:2,name:'Pháo Đài Thiết Giáp',key:'set02_wing',beam:{outer:'#2cff6a',inner:'#ffc21a',ring:'#ffc21a'},col:{a:'#ffc21a',b:'#2cff6a',core:'#fff3c4'},
+  L:{px:432,py:334.4,len:420},R:{px:78.4,py:334.4,len:420},span:2.35,rx:sw=>sw*.40,ry:4,sweep:.3,glitch:false,bake:()=>bake2(),spr:()=>({waveA:S2.wave,waveB:S2.wave,flash:S2.flash,ring:null,dust:S2.dust,sh:S2.sh}),pool:POOL2,n:0};
+ const W2=imgWing(C2W);
  try{const SL=(window.V26A&&V26A.SETS)||[];for(const s0 of SL){if(window.BT13G===false)break;if(!s0||s0.kind==='ct'||!s0.bt||s0.bt==='canh'||REG[s0.id])continue;REG[s0.id]=grpWing(s0);try{grpBake(s0.bt,s0.col[0],s0.col[1]||s0.col[0]);}catch{}}}catch{}
+ try{if(REG[2]&&REG[2].grp==='phao'&&!REG[2].__w2){const G2=REG[2],ou=G2.renderUnder,oa=G2.onActivate;REG[2]=Object.assign({},G2,{__w2:1,
+   wings:()=>(window.SET02WING===false||window.SET02OLD===true)?null:W2.wings(),
+   onActivate(p,fx){if(window.SET02WING===false||window.SET02OLD===true)return oa.apply(this,arguments);W2.onActivate(p,fx);if(!p)return;const x=p.x,y=p.y;/* sóng + flash của cánh; pháo tháp giữ chớp riêng */},
+   update(dt,p,sst){if(window.SET02WING!==false&&window.SET02OLD!==true)W2.update(dt,p,sst);},
+   renderUnder(g,p,wp,t){if(window.SET02WING!==false&&window.SET02OLD!==true)W2.renderUnder(g,p,wp,t);return ou.apply(this,arguments);}});}}catch{}
  // ====================================================================================================
  // TÀU CON khi Bạo Tẩu (chuẩn chung mọi Bộ có renderer riêng — chủ dự án 05/12 07:27): gọi từ tb309.pod NGAY TRƯỚC khi vẽ thân tàu con
  //  (lớp dưới 'lighter', thân tàu con source-over đè lên). Trạng thái thường: không vẽ gì.
@@ -297,6 +312,6 @@
   parts1:()=>C1W.n,bake1,pool1:()=>POOL1.length,tier1,
   podUnder,custom:()=>ON()&&customNow(),parts2:()=>pcn,shipW,
   beam(){if(!on6())return null;const r=rendererFor(shipIdx());return (r.R&&r.R.beam)||null;}};
- function init(){try{bake6();bake1();imgOf('set06_wing');imgOf('set01_wing');}catch{}setInterval(()=>{hookShip();hookOld();hookFx();hookNen();hookFire();testBtn();},500);(function raf(){tick();requestAnimationFrame(raf);})();}
+ function init(){try{bake6();bake1();imgOf('set06_wing');imgOf('set01_wing');imgOf('set02_wing');}catch{}setInterval(()=>{hookShip();hookOld();hookFx();hookNen();hookFire();testBtn();},500);(function raf(){tick();requestAnimationFrame(raf);})();}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

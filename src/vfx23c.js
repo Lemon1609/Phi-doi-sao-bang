@@ -50,7 +50,11 @@
  window.SH26S=()=>sh26info();
  // V2.6-A (đặc tả HUD): bay thường chỉ 2 cung năng lượng ôm 2 bên sải cánh (α .35, thân giữa trống); chớp cả lưới lục giác 0,35 s khi đỡ đòn / khiên hồi đầy
  let sh26p=null,sh26f=0,sh26l=0;window.SH26F=()=>sh26f;
- function sh26(g,R,t){if(window.SH26===false)return false;window.__sh26n=(window.__sh26n|0)+1;const I=sh26info();const c=I.col;
+ function sh26(g,R,t){if(window.SH26===false)return false;if(window.T53!==false&&window.T53SH!==false){/* T53 (chủ dự án 06/12): quả cầu khiên năng lượng GPT 135744, 'lighter', ≈ 1,35 × bề ngang tàu, xoay chậm (caller đã xoay), nhấp nháy khi sắp hết */
+   try{let im=sh26.__i;if(im===undefined){const u=(window.T53_IMG||{}).shield;if(u){im=sh26.__i=new Image();im.src=u;}else im=null;}
+    if(im&&im.complete&&im.naturalWidth){let sz=0;try{sz=(window.Rig23&&Rig23.last&&Rig23.last.size)||0;}catch{}const W=sz>20?sz:R*1.6,d=W*1.35;let a=.9*Math.max(.3,Math.min(1,window.__sh45==null?1:window.__sh45)),bs=0,sh=0;try{bs=bulletShieldTime;sh=shield|0;}catch{}
+     if(bs>0&&bs<1.6&&sh<=0)a*=.55+.45*Math.sin(t/55);g.globalAlpha=Math.max(0,a);g.drawImage(im,-d/2,-d/2,d,d);window.__sh53=(window.__sh53|0)+1;return true;}}catch{}}
+  window.__sh26n=(window.__sh26n|0)+1;const I=sh26info();const c=I.col;
   let s=0,b=0;try{s=shield|0;}catch{}try{b=bulletShieldTime>0?1:0;}catch{}const k=s*2+b;if(sh26p!=null&&(k!==sh26p||t-sh26l>250)){sh26f=t+350;window.__sh26fl=(window.__sh26fl|0)+1;}sh26p=k;sh26l=t;if(window.__sh26flash)sh26f=t+350;
   if(t<sh26f){const u=(sh26f-t)/350;g.globalAlpha=.3+.5*u;const H=hexOf(c)||HEX;g.drawImage(H,-R,-R,R*2,R*2);return true;}
   g.rotate(-t/1000*.35);const A=[[-.95,.95],[Math.PI-.95,Math.PI+.95]];

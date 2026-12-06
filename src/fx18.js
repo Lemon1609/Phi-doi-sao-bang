@@ -48,7 +48,7 @@ const FX18=(()=>{
   g.strokeStyle='rgba(90,170,255,.45)';g.lineWidth=1.2;g.beginPath();g.arc(S/2,S/2,S*.25,0,6.283);g.stroke();
   g.strokeStyle='rgba(160,235,255,.55)';g.lineWidth=2;for(let i=0;i<24;i++){const a=i/24*6.283;g.beginPath();g.moveTo(S/2+Math.cos(a)*S*.41,S/2+Math.sin(a)*S*.41);g.lineTo(S/2+Math.cos(a)*S*(i%6?.43:.46),S/2+Math.sin(a)*S*(i%6?.43:.46));g.stroke();}
   DK.set('d',cv);return cv;}
- function disk(g,cx,cy,rx,ry,t){const im=diskImg();g.save();g.globalCompositeOperation='lighter';g.drawImage(im,cx-rx,cy-ry,rx*2,ry*2);
+ function disk(g,cx,cy,rx,ry,t){const im=diskImg();g.save();g.globalCompositeOperation='lighter';g.drawImage(im,cx-rx,cy-ry,rx*2,ry*2);if(window.T53!==false&&window.T53LOB!==false){g.globalAlpha=.25;g.drawImage(im,cx-rx,cy-ry,rx*2,ry*2);g.globalAlpha=1;}/* T53: vầng sáng bệ +25 % */
   // vòng nét đứt xoay chậm (ngoài) + vòng nét đứt ngược chiều (trong)
   g.lineCap='round';g.setLineDash([rx*.16,rx*.1]);g.lineDashOffset=-(t||0)*rx*.18;g.strokeStyle='rgba(120,230,255,.7)';g.lineWidth=1.6;g.beginPath();g.ellipse(cx,cy,rx*.96,ry*.96,0,0,6.283);g.stroke();
   g.setLineDash([rx*.05,rx*.07]);g.lineDashOffset=(t||0)*rx*.12;g.strokeStyle='rgba(80,160,255,.55)';g.lineWidth=1.2;g.beginPath();g.ellipse(cx,cy,rx*.62,ry*.62,0,0,6.283);g.stroke();
